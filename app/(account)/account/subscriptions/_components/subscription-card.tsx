@@ -73,8 +73,35 @@ export function SubscriptionCard({
     resume: resumeState,
   };
   const latestState = lastAction ? states[lastAction] : null;
-  const displayedSubscription =
-    latestState?.status === "success" ? latestState.subscription : subscription;
+  // Show the last status the server confirmed: a pending or failed action must not
+  // fall back to a stale page prop (e.g. "active" after a pause, then a failed resume).
+  const [confirmed, setConfirmed] = useState(subscription);
+  const [seen, setSeen] = useState({
+    subscription,
+    skipState,
+    pauseState,
+    resumeState,
+  });
+  if (
+    seen.subscription !== subscription ||
+    seen.skipState !== skipState ||
+    seen.pauseState !== pauseState ||
+    seen.resumeState !== resumeState
+  ) {
+    let next = seen.subscription !== subscription ? subscription : confirmed;
+    for (const [previous, current] of [
+      [seen.skipState, skipState],
+      [seen.pauseState, pauseState],
+      [seen.resumeState, resumeState],
+    ] as const) {
+      if (previous !== current && current.status === "success") {
+        next = current.subscription;
+      }
+    }
+    setSeen({ subscription, skipState, pauseState, resumeState });
+    if (next !== confirmed) setConfirmed(next);
+  }
+  const displayedSubscription = confirmed;
   const isActive = displayedSubscription.status === "active";
   const isPaused = displayedSubscription.status === "paused";
   const feedback = latestState ?? initialActionState;
