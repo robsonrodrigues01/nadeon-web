@@ -10,6 +10,12 @@ import {
 import CatsPage, { metadata } from "@/app/(pet)/pet/cats/page";
 import { CatFilters } from "@/app/(pet)/pet/cats/_components/cat-filters";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 const pushMock = vi.hoisted(() => vi.fn());
 
 vi.mock("next/navigation", () => ({

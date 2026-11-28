@@ -14,6 +14,12 @@ import { getMarket, SUPPORTED_MARKETS } from "@/lib/market";
 import { getQuiz, type QuizRecommendationResult } from "@/lib/quiz";
 import { getAllProducts, getAllKits } from "@/data/products";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 // Mock newsletter server action
 const subscribeNewsletterMock = vi
   .fn()

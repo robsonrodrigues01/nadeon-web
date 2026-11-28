@@ -18,6 +18,12 @@ import { catalogProvider, reviewsProvider } from "@/lib/providers";
 import { DEFAULT_MARKET } from "@/lib/market/markets";
 import { PetPurchaseCard } from "@/app/(pet)/pet/products/[slug]/_components/pet-purchase-card";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 // Mock next/navigation notFound
 const mockNotFound = vi.fn();
 vi.mock("next/headers", () => ({

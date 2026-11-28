@@ -15,6 +15,12 @@ import { giftCardProvider as serverGiftCardProvider } from "@/lib/providers";
 import { prepareGiftCardPurchase } from "@/app/(shared)/gift-card/actions";
 import { DEFAULT_MARKET } from "@/lib/market";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 describe("W5-06 /gift-card Route & Semantic Controls", () => {
   beforeEach(() => {
     vi.clearAllMocks();

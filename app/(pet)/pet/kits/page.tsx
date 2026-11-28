@@ -1,4 +1,6 @@
 import React from "react";
+import { notFound } from "next/navigation";
+import { KITS_ENABLED } from "@/lib/launch";
 import type { Metadata } from "next";
 import { catalogProvider } from "@/lib/providers";
 import { buildMetadata, DEFAULT_SITE_URL, JsonLd } from "@/lib/seo";
@@ -24,6 +26,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function PetKitsPage() {
+  if (!KITS_ENABLED) notFound();
   const market = await getRequestMarket();
   const [kits, products] = await Promise.all([
     catalogProvider.getKits("pet"),

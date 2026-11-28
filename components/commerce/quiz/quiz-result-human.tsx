@@ -8,6 +8,7 @@ import type {
 } from "@/lib/quiz";
 import type { Product, Kit } from "@/lib/contracts/catalog";
 import { cartProvider as defaultCartProvider } from "@/lib/providers/client";
+import { KITS_ENABLED } from "@/lib/launch";
 import {
   formatFreeShippingLabel,
   formatMarketPrice,
@@ -70,13 +71,27 @@ export function QuizResultHuman({
     string | undefined
   >(recommendation.recommendedProductSlug);
 
-  const kit = activeKitSlug ? kitsMap[activeKitSlug] : undefined;
+  const kit =
+    KITS_ENABLED && activeKitSlug ? kitsMap[activeKitSlug] : undefined;
   const primaryProduct = activeProductSlug
     ? productsMap[activeProductSlug]
     : undefined;
   const secondaryProduct = recommendation.secondaryProductSlug
     ? productsMap[recommendation.secondaryProductSlug]
     : undefined;
+
+  const alternatives = (recommendation.alternatives ?? []).filter(
+    (alt) => KITS_ENABLED || alt.type !== "kit"
+  );
+
+  // Without kits the routine is the recommended formulas, one jar each.
+  const routineProducts = [primaryProduct, secondaryProduct].filter(
+    (product): product is Product => Boolean(product)
+  );
+  const routineTotal = routineProducts.reduce(
+    (sum, product) => sum + (product.variants[0]?.price.amount ?? 0),
+    0
+  );
 
   // Cart state
   const [isAdding, setIsAdding] = useState(false);
@@ -103,15 +118,22 @@ export function QuizResultHuman({
           quantity: p.quantity,
         }));
         await defaultCartProvider.addLines(lines);
-      } else if (primaryProduct) {
-        const variantId =
-          primaryProduct.variants[0]?.id || `${primaryProduct.slug}-var-1`;
-        await defaultCartProvider.addLines([
-          {
-            variantId,
-            quantity: 1,
-          },
-        ]);
+      } else {
+        // Without kits the routine is the two recommended formulas.
+        const routine = KITS_ENABLED
+          ? [primaryProduct]
+          : [primaryProduct, secondaryProduct];
+        const lines = routine.flatMap((product) =>
+          product
+            ? [
+                {
+                  variantId: product.variants[0]?.id || `${product.slug}-var-1`,
+                  quantity: 1,
+                },
+              ]
+            : []
+        );
+        if (lines.length > 0) await defaultCartProvider.addLines(lines);
       }
       setCartSuccess(true);
     } catch {
@@ -368,31 +390,52 @@ export function QuizResultHuman({
 
         {/* Kit Price and Add to Cart Section */}
         <div className="rounded-card border-2 border-accent bg-bg p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/50 pb-6">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-accent">
-                  Kit Price · Save{" "}
-                  {formatMoney(kitSavings, currencyCode, locale)}
+          {KITS_ENABLED && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/50 pb-6">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-accent">
+                    Kit Price · Save{" "}
+                    {formatMoney(kitSavings, currencyCode, locale)}
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold text-fg mt-1">
+                  {kit?.name || "The Energy Duo"}
+                </h3>
+                <p className="text-xs text-fg-muted mt-0.5">
+                  30-day supply of both formulas · Kit discount applied
+                </p>
+              </div>
+
+              <div className="text-right">
+                <span className="text-sm text-fg-muted line-through block">
+                  {formatMoney(compareAtPrice, currencyCode, locale)}
+                </span>
+                <span className="text-3xl font-extrabold text-fg">
+                  {formatMoney(kitPrice, currencyCode, locale)}
                 </span>
               </div>
-              <h3 className="text-2xl font-bold text-fg mt-1">
-                {kit?.name || "The Energy Duo"}
-              </h3>
-              <p className="text-xs text-fg-muted mt-0.5">
-                30-day supply of both formulas · Kit discount applied
-              </p>
             </div>
+          )}
 
-            <div className="text-right">
-              <span className="text-sm text-fg-muted line-through block">
-                {formatMoney(compareAtPrice, currencyCode, locale)}
-              </span>
-              <span className="text-3xl font-extrabold text-fg">
-                {formatMoney(kitPrice, currencyCode, locale)}
+          {!KITS_ENABLED && routineProducts.length > 0 && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/50 pb-6">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-accent">
+                  Your routine
+                </span>
+                <h3 className="text-2xl font-bold text-fg mt-1">
+                  {routineProducts.map((product) => product.name).join(" + ")}
+                </h3>
+                <p className="text-xs text-fg-muted mt-0.5">
+                  One jar of each formula
+                </p>
+              </div>
+              <span className="text-3xl font-extrabold text-fg text-right">
+                {formatMoney(routineTotal, currencyCode, locale)}
               </span>
             </div>
-          </div>
+          )}
 
           <div className="space-y-4">
             <Button
@@ -438,54 +481,51 @@ export function QuizResultHuman({
       </div>
 
       {/* Alternatives Section */}
-      {recommendation.alternatives &&
-        recommendation.alternatives.length > 0 && (
-          <div className="space-y-4 border-t border-border/60 pt-8">
-            <div>
-              <span className="label text-xs font-bold uppercase tracking-wider text-fg-muted">
-                Alternatives
-              </span>
-              <h2 className="text-xl font-bold text-fg mt-1">
-                Other Good Fits
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {recommendation.alternatives.map((alt) => (
-                <div
-                  key={alt.slug}
-                  className="rounded-card border border-border bg-bg p-5 space-y-3 flex flex-col justify-between"
-                >
-                  <div>
-                    <h3 className="font-bold text-fg text-base">{alt.title}</h3>
-                    {alt.description && (
-                      <p className="text-xs text-fg-muted mt-1 leading-relaxed">
-                        {alt.description}
-                      </p>
-                    )}
-                  </div>
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="default"
-                    onClick={() => {
-                      if (alt.type === "kit") {
-                        setActiveKitSlug(alt.slug);
-                      } else {
-                        setActiveProductSlug(alt.slug);
-                        setActiveKitSlug(undefined);
-                      }
-                    }}
-                    className="w-full min-h-11 cursor-pointer text-xs font-bold"
-                    aria-label={alt.title}
-                  >
-                    <span>{alt.title}</span>
-                  </Button>
-                </div>
-              ))}
-            </div>
+      {alternatives.length > 0 && (
+        <div className="space-y-4 border-t border-border/60 pt-8">
+          <div>
+            <span className="label text-xs font-bold uppercase tracking-wider text-fg-muted">
+              Alternatives
+            </span>
+            <h2 className="text-xl font-bold text-fg mt-1">Other Good Fits</h2>
           </div>
-        )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {alternatives.map((alt) => (
+              <div
+                key={alt.slug}
+                className="rounded-card border border-border bg-bg p-5 space-y-3 flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="font-bold text-fg text-base">{alt.title}</h3>
+                  {alt.description && (
+                    <p className="text-xs text-fg-muted mt-1 leading-relaxed">
+                      {alt.description}
+                    </p>
+                  )}
+                </div>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="default"
+                  onClick={() => {
+                    if (alt.type === "kit") {
+                      setActiveKitSlug(alt.slug);
+                    } else {
+                      setActiveProductSlug(alt.slug);
+                      setActiveKitSlug(undefined);
+                    }
+                  }}
+                  className="w-full min-h-11 cursor-pointer text-xs font-bold"
+                  aria-label={alt.title}
+                >
+                  <span>{alt.title}</span>
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Email / Save Results Section */}
       <div className="rounded-card border border-border bg-bg p-6 sm:p-8 space-y-4">

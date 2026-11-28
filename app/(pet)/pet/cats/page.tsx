@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Product } from "@/lib/contracts/catalog";
+import { KITS_ENABLED } from "@/lib/launch";
 import { catalogProvider } from "@/lib/providers";
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from "@/lib/seo";
 import { cookies } from "next/headers";
@@ -62,7 +63,7 @@ export default async function CatsPage({
       sort === "best-selling" ? "best-selling" : undefined
     ),
     catalogProvider.getProducts({ line: "pet" }),
-    catalogProvider.getKits("pet"),
+    KITS_ENABLED ? catalogProvider.getKits("pet") : [],
   ]);
 
   if (!collection) {

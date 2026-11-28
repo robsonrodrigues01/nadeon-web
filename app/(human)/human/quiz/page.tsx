@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { buildMetadata, buildBreadcrumbJsonLd, JsonLd } from "@/lib/seo";
 import { getQuiz } from "@/lib/quiz";
+import { KITS_ENABLED } from "@/lib/launch";
 import { catalogProvider } from "@/lib/providers";
 import type { Product, Kit } from "@/lib/contracts/catalog";
 import { HumanQuizClient } from "./_components/human-quiz-client";
@@ -22,7 +23,7 @@ export default async function HumanQuizPage() {
 
   const [products, kits] = await Promise.all([
     catalogProvider.getProducts({ line: "human" }),
-    catalogProvider.getKits("human"),
+    KITS_ENABLED ? catalogProvider.getKits("human") : [],
   ]);
 
   const productsMap: Record<string, Product> = {};

@@ -18,6 +18,12 @@ import { cookies } from "next/headers";
 import { getRequestMarket } from "@/app/(pet)/pet/kits/_components/request-market";
 import type { Product } from "@/lib/contracts/catalog";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 
 const PET_KIT_SLUGS = [

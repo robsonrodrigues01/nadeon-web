@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PetRegulatoryNotice } from "../../_components/pet-regulatory-notice";
 import { buildMetadata } from "@/lib/seo";
+import { KITS_ENABLED } from "@/lib/launch";
 
 interface PageProps {
   params: Promise<{ beneficio: string }>;
@@ -208,37 +209,39 @@ export default async function BenefitCollectionPage({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="py-14" aria-labelledby="routine-title">
-          <p className="text-sm font-bold uppercase tracking-wider text-fg-muted">
-            Kits for {label}
-          </p>
-          <h2
-            id="routine-title"
-            className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-          >
-            Build the routine
-          </h2>
-          <p className="mt-3 text-fg-muted">To be confirmed</p>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((item) => (
-              <li
-                key={item}
-                className="rounded-card border border-border bg-bg-elevated p-5"
-              >
-                <h3 className="font-bold text-fg">To be confirmed</h3>
-                <p className="mt-2 text-fg-muted">To be confirmed</p>
-                <p className="mt-3 font-bold text-fg">To be confirmed</p>
-                <button
-                  type="button"
-                  disabled
-                  className="mt-4 min-h-11 rounded-pill bg-fg px-5 font-bold text-bg disabled:opacity-50"
+        {KITS_ENABLED && (
+          <section className="py-14" aria-labelledby="routine-title">
+            <p className="text-sm font-bold uppercase tracking-wider text-fg-muted">
+              Kits for {label}
+            </p>
+            <h2
+              id="routine-title"
+              className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
+            >
+              Build the routine
+            </h2>
+            <p className="mt-3 text-fg-muted">To be confirmed</p>
+            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3].map((item) => (
+                <li
+                  key={item}
+                  className="rounded-card border border-border bg-bg-elevated p-5"
                 >
-                  Add kit to cart
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+                  <h3 className="font-bold text-fg">To be confirmed</h3>
+                  <p className="mt-2 text-fg-muted">To be confirmed</p>
+                  <p className="mt-3 font-bold text-fg">To be confirmed</p>
+                  <button
+                    type="button"
+                    disabled
+                    className="mt-4 min-h-11 rounded-pill bg-fg px-5 font-bold text-bg disabled:opacity-50"
+                  >
+                    Add kit to cart
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section
           className="border-t border-border py-12"

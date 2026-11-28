@@ -1,3 +1,4 @@
+import { GIFT_CARD_ENABLED, KITS_ENABLED } from "@/lib/launch";
 import type {
   CrossLineCardData,
   FooterLine,
@@ -13,9 +14,11 @@ export const HUMAN_FOOTER_COLUMNS: FooterNavColumn[] = [
       { label: "Capsules", href: "/human/shop/capsules" },
       { label: "Powders", href: "/human/shop/powders" },
       { label: "Tinctures", href: "/human/shop/tinctures" },
-      { label: "Bundles", href: "/human/kits" },
+      ...(KITS_ENABLED ? [{ label: "Bundles", href: "/human/kits" }] : []),
       { label: "Best sellers", href: "/human/shop" },
-      { label: "Gift cards", href: "/gift-card" },
+      ...(GIFT_CARD_ENABLED
+        ? [{ label: "Gift cards", href: "/gift-card" }]
+        : []),
     ],
   },
   {
@@ -58,7 +61,7 @@ export const PET_FOOTER_COLUMNS: FooterNavColumn[] = [
       { label: "Horses", href: "/pet/horses" },
       { label: "Soft chews", href: "/pet/dogs" },
       { label: "Oils & drops", href: "/pet/dogs" },
-      { label: "Bundles", href: "/pet/kits" },
+      ...(KITS_ENABLED ? [{ label: "Bundles", href: "/pet/kits" }] : []),
     ],
   },
   {

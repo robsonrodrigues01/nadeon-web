@@ -21,6 +21,12 @@ import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import { DEFAULT_MARKET } from "@/lib/market/markets";
 import type { Product } from "@/lib/contracts/catalog";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 // Páginas de servidor leem o cookie de mercado; o teste não tem requisição.
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),

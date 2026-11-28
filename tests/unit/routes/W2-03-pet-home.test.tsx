@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import React from "react";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import PetPage, { metadata } from "@/app/(pet)/pet/page";
 import { HeroCarousel } from "@/app/(pet)/pet/_components/hero-carousel";
@@ -25,6 +25,12 @@ import { AndForYouSection } from "@/app/(pet)/pet/_components/and-for-you-sectio
 import { BottomCtaBanner } from "@/app/(pet)/pet/_components/bottom-cta-banner";
 import { PetRegulatoryNotice } from "@/app/(pet)/pet/_components/pet-regulatory-notice";
 import { mockCatalogProvider } from "@/lib/providers/mock/catalog";
+
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
 
 describe("W2-03 Pet Home Route (/pet)", () => {
   afterEach(() => {

@@ -7,6 +7,7 @@ import type { Campaign } from "@/lib/contracts/campaign";
 import type { JournalArticle } from "@/lib/contracts/content";
 import { campaignConfig, contentProvider } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
+import { KITS_ENABLED } from "@/lib/launch";
 
 export const metadata: Metadata = buildMetadata({
   title: "Advertisement | Nadeon Labs",
@@ -128,17 +129,19 @@ export default async function CampaignLandingPage({
           )}
           <div className="flex flex-wrap justify-center gap-4">
             <Link
-              href="/pet/kits"
+              href={KITS_ENABLED ? "/pet/kits" : "/pet/dogs"}
               className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-3 font-bold text-accent-fg focus-visible:outline-2 focus-visible:outline-accent"
             >
               Shop {campaign.name}
             </Link>
-            <Link
-              href="/pet/kits"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-6 py-3 font-bold text-fg focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              See gift sets
-            </Link>
+            {KITS_ENABLED && (
+              <Link
+                href="/pet/kits"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-6 py-3 font-bold text-fg focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                See gift sets
+              </Link>
+            )}
           </div>
         </header>
         <section className="grid gap-4 rounded-card border border-border p-6 sm:grid-cols-3">
@@ -146,8 +149,12 @@ export default async function CampaignLandingPage({
             Shipping deadlines: To be confirmed.
           </h2>
           <p>Offer tiers: To be confirmed.</p>
-          <p>Gift options: To be confirmed.</p>
-          <p>Gift set details: To be confirmed.</p>
+          {KITS_ENABLED && (
+            <>
+              <p>Gift options: To be confirmed.</p>
+              <p>Gift set details: To be confirmed.</p>
+            </>
+          )}
         </section>
         <PetDisclaimer article={null} isPet />
       </main>

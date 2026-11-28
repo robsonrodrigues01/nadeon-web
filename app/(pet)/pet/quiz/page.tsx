@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from "@/lib/seo";
 import { getQuiz } from "@/lib/quiz";
+import { KITS_ENABLED } from "@/lib/launch";
 import { catalogProvider } from "@/lib/providers";
 import type { Product, Kit } from "@/lib/contracts/catalog";
 import { PetQuizClient } from "./_components/pet-quiz-client";
@@ -26,7 +27,7 @@ export default async function PetQuizPage() {
 
   const [products, kits] = await Promise.all([
     catalogProvider.getProducts({ line: "pet" }),
-    catalogProvider.getKits("pet"),
+    KITS_ENABLED ? catalogProvider.getKits("pet") : [],
   ]);
 
   const productsMap: Record<string, Product> = {};

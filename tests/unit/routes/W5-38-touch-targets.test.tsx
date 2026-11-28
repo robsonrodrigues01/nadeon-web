@@ -9,6 +9,12 @@ import AffiliatesPage from "@/app/(shared)/affiliates/page";
 import { DEFAULT_MARKET } from "@/lib/market";
 import * as visitorMarket from "@/lib/market/visitor";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();

@@ -6,6 +6,12 @@ import { campaignConfig, contentProvider } from "@/lib/providers";
 import type { Campaign } from "@/lib/contracts/campaign";
 import type { JournalArticle } from "@/lib/contracts/content";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Lock } from "lucide-react";
 import { cartProvider, type Cart } from "@/lib/providers/client";
 import { getInternationalShippingNotice, useMarket } from "@/lib/market";
+import { KITS_ENABLED } from "@/lib/launch";
 import type { CartCatalogProduct, RunCartAction } from "./types";
 import { redirectToCheckout } from "./checkout";
 
@@ -143,8 +144,9 @@ export function CartSummary({ cart, catalog, pending, run }: CartSummaryProps) {
           </ul>
         )}
         <p className="mt-2 text-xs text-fg-muted">
-          One code per order. Kit and Subscribe &amp; Save prices already
-          include their discount.
+          One code per order.{" "}
+          {KITS_ENABLED ? "Kit and Subscribe & Save" : "Subscribe & Save"}{" "}
+          prices already include their discount.
         </p>
       </form>
 

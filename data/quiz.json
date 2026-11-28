@@ -150,7 +150,7 @@
           "recommendedKitSlug": "energy-duo",
           "recommendedProductSlug": "biohack",
           "secondaryProductSlug": "renew",
-          "headline": "Based on your answers, we suggest the Energy Duo: NMN in the morning and direct NAD+ with lunch.*",
+          "headline": "Based on your answers, we suggest BioHack: NMN in the morning, with Renew for direct NAD+ at lunch.*",
           "reasons": [
             "You chose daily energy: 500 mg of NMN per serving supports cellular energy.*",
             "Midday boost: direct NAD+ with lunch powers through the afternoon slump.*"
@@ -178,7 +178,7 @@
           "recommendedKitSlug": "beauty-duo",
           "recommendedProductSlug": "glow",
           "secondaryProductSlug": "prime",
-          "headline": "Based on your answers, we suggest the Beauty Duo: collagen and NMN morning support.*",
+          "headline": "Based on your answers, we suggest Glow with Prime: collagen and NMN morning support.*",
           "reasons": [
             "You chose skin, hair and nails: Glow combines clean NMN with marine collagen peptides.*",
             "Cellular radiance: Prime adds pure NAD+ for mitochondrial support and dermal hydration.*"
@@ -206,7 +206,7 @@
           "recommendedKitSlug": "full-routine",
           "recommendedProductSlug": "biohack",
           "secondaryProductSlug": "renew",
-          "headline": "Based on your answers, we suggest the Full Routine: comprehensive NAD+ and longevity support.*",
+          "headline": "Based on your answers, we suggest BioHack with Renew: comprehensive NAD+ and longevity support.*",
           "reasons": [
             "You chose healthy aging: complete coverage with NMN, direct NAD+ and cellular cofactors.*",
             "Formulated to replenish age-related declines in NAD+ across tissues.*"
@@ -234,7 +234,7 @@
           "recommendedKitSlug": "morning-stack",
           "recommendedProductSlug": "biohack",
           "secondaryProductSlug": "daylight",
-          "headline": "Based on your answers, we suggest the Morning Stack: clean NMN paired with Daylight drops.*",
+          "headline": "Based on your answers, we suggest BioHack paired with Daylight drops: clean NMN plus rapid morning absorption.*",
           "reasons": [
             "You chose focus and recovery: supports fast mental clarity and restorative cycles.*",
             "Daylight drops provide rapid morning absorption to reset circadian rhythm.*"
@@ -261,7 +261,7 @@
         "recommendedKitSlug": "energy-duo",
         "recommendedProductSlug": "biohack",
         "secondaryProductSlug": "renew",
-        "headline": "Based on your answers, we suggest the Energy Duo: NMN in the morning and direct NAD+ with lunch.*",
+        "headline": "Based on your answers, we suggest BioHack: NMN in the morning, with Renew for direct NAD+ at lunch.*",
         "reasons": [
           "500 mg pure NMN in the morning to fuel cellular energy reserves.*",
           "Renew with lunch to sustain afternoon focus and vitality.*"
@@ -565,7 +565,7 @@
           "headline": "Targeted hip and joint drops to restore effortless agility and jumping.*",
           "reasons": [
             "High Jump drops deliver concentrated joint nutrients tailored for feline metabolism.*",
-            "Cat Care kit provides comprehensive dual protection for agility and relaxation.*"
+            "Pairing it with Purr Mode provides comprehensive dual protection for agility and relaxation.*"
           ],
           "alternatives": [
             {
@@ -583,7 +583,7 @@
         "recommendedKitSlug": "cat-care",
         "recommendedProductSlug": "high-jump",
         "secondaryProductSlug": "purr-mode",
-        "headline": "The Cat Care daily drops kit: joint agility plus serene calm support.*",
+        "headline": "Daily drops for joint agility plus serene calm support.*",
         "reasons": [
           "Complete feline wellness combining High Jump joint drops and Purr Mode calming drops.*",
           "Easily measured dropper bottle calibrated for cats."

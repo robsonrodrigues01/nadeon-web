@@ -7,8 +7,6 @@ const routes = [
   "/account/pets",
   "/account/subscriptions/sub_biohack_001/cancel",
   "/human/compare",
-  "/human/kits",
-  "/human/kits/the-duo",
   "/human/shop",
   "/human/shop/capsules",
   "/human/subscribe",
@@ -19,15 +17,12 @@ const routes = [
   "/pet/dose-calculator",
   "/pet/horses",
   "/pet/journal",
-  "/pet/kits",
-  "/pet/kits/pet-vitality-duo",
   "/pet/subscribe",
   "/about",
   "/affiliates",
   "/courses/30-day-longevity",
   "/experts",
   "/faq",
-  "/gift-card",
   "/ingredients",
   "/journal",
   "/journal/nmn-vs-nad-what-is-the-difference",
@@ -58,10 +53,28 @@ async function mockExternalNetwork(page: Page) {
   });
 }
 
+// Kits e vale-presente ficam escondidos no lançamento (lib/launch.ts): as rotas respondem 404.
+const hiddenRoutes = [
+  "/human/kits",
+  "/human/kits/energy-duo",
+  "/pet/kits",
+  "/pet/kits/chew-oil",
+  "/gift-card",
+] as const;
+
 test.describe("W5-32 page route smoke and accessibility", () => {
   test.beforeEach(async ({ page }) => {
     await mockExternalNetwork(page);
   });
+
+  for (const route of hiddenRoutes) {
+    test(`${route} is hidden while kits and gift cards are off`, async ({
+      page,
+    }) => {
+      const response = await page.goto(route);
+      expect(response?.status(), `${route} response status`).toBe(404);
+    });
+  }
 
   for (const route of routes) {
     test(`${route} returns 200, renders one h1, stays error-free and passes axe`, async ({

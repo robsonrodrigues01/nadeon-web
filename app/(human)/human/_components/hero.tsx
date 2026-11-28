@@ -8,6 +8,7 @@ import type { Kit } from "@/lib/contracts/catalog";
 import { cartProvider } from "@/lib/providers/client";
 import { Claim } from "@/components/commerce/product-card/claim";
 import { useMarket } from "@/lib/market";
+import { KITS_ENABLED } from "@/lib/launch";
 import type { KitCartLine } from "./kit-lines";
 
 export interface HeroProps {
@@ -21,7 +22,10 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
   const [isAdding, setIsAdding] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
-  const totalSlides = 4;
+  // Slide 1 is the Energy Duo kit; without kits the others keep their order.
+  const slides = KITS_ENABLED ? [0, 1, 2, 3] : [0, 2, 3];
+  const totalSlides = slides.length;
+  const activeSlide = slides[currentSlide];
 
   const handlePrev = () => {
     setCurrentSlide((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
@@ -78,7 +82,7 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
         </div>
 
         {/* Slide 1: Best Sellers (Default) */}
-        {currentSlide === 0 && (
+        {activeSlide === 0 && (
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="max-w-xl">
               <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
@@ -175,7 +179,7 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
         )}
 
         {/* Slide 2: Bundle & Save (Energy Duo) */}
-        {currentSlide === 1 && (
+        {activeSlide === 1 && (
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="max-w-xl">
               <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
@@ -259,7 +263,7 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
         )}
 
         {/* Slide 3: Quiz Preview */}
-        {currentSlide === 2 && (
+        {activeSlide === 2 && (
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="max-w-xl">
               <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
@@ -325,7 +329,7 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
         )}
 
         {/* Slide 4: Black Friday Campaign Template */}
-        {currentSlide === 3 && (
+        {activeSlide === 3 && (
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="max-w-xl">
               <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
@@ -346,10 +350,10 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
                   Shop the sale
                 </Link>
                 <Link
-                  href="#bundles"
+                  href={KITS_ENABLED ? "#bundles" : "/human/quiz"}
                   className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border px-6 py-3 text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
                 >
-                  See the kits
+                  {KITS_ENABLED ? "See the kits" : "Take the quiz"}
                 </Link>
               </div>
             </div>

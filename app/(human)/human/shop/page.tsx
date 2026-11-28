@@ -2,6 +2,7 @@ import { getVisitorMarket } from "@/lib/market/visitor";
 import { MarketProvider } from "@/lib/market/context";
 import React from "react";
 import type { Metadata } from "next";
+import { KITS_ENABLED } from "@/lib/launch";
 import { catalogProvider } from "@/lib/providers";
 import {
   buildMetadata,
@@ -29,7 +30,7 @@ export default async function HumanShopPage() {
   const market = await getVisitorMarket();
   const [products, kits] = await Promise.all([
     catalogProvider.getProducts({ line: "human" }),
-    catalogProvider.getKits("human"),
+    KITS_ENABLED ? catalogProvider.getKits("human") : [],
   ]);
 
   const breadcrumbsSchema = buildBreadcrumbJsonLd([
@@ -53,11 +54,13 @@ export default async function HumanShopPage() {
       <main id="main-content" className="flex-1" tabIndex={-1}>
         <ShopHero />
         <ShopCollection products={products} />
-        <BetterTogetherSection
-          kits={kits}
-          products={products}
-          market={market}
-        />
+        {KITS_ENABLED && (
+          <BetterTogetherSection
+            kits={kits}
+            products={products}
+            market={market}
+          />
+        )}
         <QuizBanner />
         <ShoppingFaqSection />
       </main>

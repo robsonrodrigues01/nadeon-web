@@ -1,12 +1,15 @@
 import React from "react";
 import Link from "next/link";
+import { KITS_ENABLED } from "@/lib/launch";
 
 export function SubscribeSection() {
   const steps = [
     {
       number: "1",
       title: "Choose",
-      description: "Pick any formula or bundle.",
+      description: KITS_ENABLED
+        ? "Pick any formula or bundle."
+        : "Pick any formula.",
     },
     {
       number: "2",

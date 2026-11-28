@@ -6,6 +6,12 @@ import OfferPage, {
 } from "@/app/(shared)/offers/[oferta]/page";
 import type { Offer } from "@/lib/contracts/offers";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),
 }));

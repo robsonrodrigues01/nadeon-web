@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { KITS_ENABLED } from "@/lib/launch";
 
 export function ChewOrOilSection() {
   return (
@@ -93,14 +94,16 @@ export function ChewOrOilSection() {
           </div>
         </div>
 
-        <div className="mt-10 text-center">
-          <Link
-            href="/pet/kits"
-            className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
-          >
-            Get the bundle
-          </Link>
-        </div>
+        {KITS_ENABLED && (
+          <div className="mt-10 text-center">
+            <Link
+              href="/pet/kits"
+              className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
+            >
+              Get the bundle
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
