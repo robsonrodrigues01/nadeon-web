@@ -1,0 +1,14 @@
+{
+  "data": {
+    "metafieldsSet": {
+      "metafields": [
+        {
+          "namespace": "nadeon",
+          "key": "pets",
+          "value": "[{\"id\":\"pet-test-001\",\"name\":\"TEST Biscuit\",\"species\":\"dog\",\"breed\":\"TEST Labrador\",\"birthDate\":\"2019-04-02\",\"weightLbs\":62,\"activityLevel\":\"high\",\"concerns\":[\"joints\"]},{\"id\":\"pet-test-002\",\"name\":\"TEST Comet\",\"species\":\"horse\",\"breed\":\"TEST Quarter Horse\",\"concerns\":[]}]"
+        }
+      ],
+      "userErrors": []
+    }
+  }
+}
