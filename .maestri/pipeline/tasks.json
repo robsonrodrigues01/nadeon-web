@@ -4903,10 +4903,10 @@
   },
   {
     "onda": 4,
-    "status": "backlog",
-    "responsavel": null,
+    "status": "entregue",
+    "responsavel": "Droid (worker Claude Sonnet 5.5; revisão agy Gemini 3.8 Flash)",
     "lease_ate": null,
-    "pr": "local",
+    "pr": "6d25070",
     "preset": "Droid worker",
     "id": "W4-39",
     "papel": "Backend/API",
@@ -4919,7 +4919,8 @@
       "pnpm gate verde",
       "aprovação do Robson antes do merge"
     ],
-    "branch": "droid/W4-39"
+    "branch": "droid/W4-39",
+    "nota": "28/11: pets do cliente no metafield nadeon.pets (json) pela Customer Account API, compareDigest contra gravação simultânea, limite de 10; script scripts/shopify-customer-metafields.mjs (dry-run ok na loja real); 38 testes; revisão agy sem problemas sérios; gate verde 1878 testes; ação de salvar conferida direto em mock (painel do navegador oculto impediu teste de UI); pendente: --apply com escopos de clientes no CLI e teste com cliente real; merge aprovado pelo Robson"
   },
   {
     "onda": 4,
