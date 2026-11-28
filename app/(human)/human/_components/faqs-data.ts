@@ -17,7 +17,7 @@ export const HUMAN_FAQS: FaqItem[] = [
   {
     question: "Can I take BioHack and Renew together?",
     answer:
-      "Yes. In fact, our Energy Duo pairs BioHack (NMN) with Renew (direct NAD+ and trans-resveratrol) to provide two complementary biological pathways to cellular NAD+ elevation.",
+      "Yes. BioHack (NMN) pairs with Renew (direct NAD+ and trans-resveratrol) to provide two complementary biological pathways to cellular NAD+ elevation.",
   },
   {
     question: "How does Subscribe & Save work?",

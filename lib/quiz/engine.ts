@@ -9,6 +9,7 @@ import type {
 } from "./types";
 import { calculateDose, type PetSpecies, type PetAgeGroup } from "@/lib/dosing";
 import { catalogProvider } from "@/lib/providers";
+import { KITS_ENABLED } from "@/lib/launch";
 
 // Parse and freeze database
 const parsedDb = QuizDatabaseSchema.parse(rawQuizData);
@@ -84,13 +85,17 @@ export async function evaluateQuizRecommendation(
     quiz.defaultRecommendation;
 
   const result: QuizRecommendationResult = {
-    recommendedKitSlug: matchedRule.recommendedKitSlug,
+    recommendedKitSlug: KITS_ENABLED
+      ? matchedRule.recommendedKitSlug
+      : undefined,
     recommendedProductSlug: matchedRule.recommendedProductSlug,
     secondaryProductSlug: matchedRule.secondaryProductSlug,
     headline: matchedRule.headline,
     reasons: [...matchedRule.reasons],
     alternatives: matchedRule.alternatives
-      ? [...matchedRule.alternatives]
+      ? matchedRule.alternatives.filter(
+          (alt) => KITS_ENABLED || alt.type !== "kit"
+        )
       : undefined,
   };
 

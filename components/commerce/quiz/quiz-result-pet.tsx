@@ -8,6 +8,7 @@ import type {
 } from "@/lib/quiz";
 import type { Product, Kit } from "@/lib/contracts/catalog";
 import { cartProvider as defaultCartProvider } from "@/lib/providers/client";
+import { KITS_ENABLED } from "@/lib/launch";
 import { subscribeNewsletter } from "@/components/brand/newsletter/actions";
 import { Button } from "@/components/ui/button";
 import { Claim } from "@/components/commerce/product-card/claim";
@@ -47,9 +48,10 @@ export function QuizResultPet({
   const species = quiz.species || "dog";
   const isHorse = species === "horse";
 
-  const kit = recommendation.recommendedKitSlug
-    ? kitsMap[recommendation.recommendedKitSlug]
-    : undefined;
+  const kit =
+    KITS_ENABLED && recommendation.recommendedKitSlug
+      ? kitsMap[recommendation.recommendedKitSlug]
+      : undefined;
 
   const primaryProduct = recommendation.recommendedProductSlug
     ? productsMap[recommendation.recommendedProductSlug]

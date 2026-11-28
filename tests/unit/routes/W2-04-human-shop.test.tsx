@@ -18,6 +18,12 @@ import { mockCatalogProvider } from "@/lib/providers/mock/catalog";
 import { cartProvider } from "@/lib/providers/client";
 import { DEFAULT_MARKET } from "@/lib/market/markets";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 // Páginas de servidor leem o cookie de mercado; o teste não tem requisição.
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),

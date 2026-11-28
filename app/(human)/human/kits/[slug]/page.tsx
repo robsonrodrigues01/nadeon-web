@@ -1,3 +1,4 @@
+import { KITS_ENABLED } from "@/lib/launch";
 import { getVisitorMarket } from "@/lib/market/visitor";
 import { MarketProvider } from "@/lib/market/context";
 import Link from "next/link";
@@ -19,6 +20,7 @@ async function loadHumanKit(slug: string) {
 }
 
 export async function generateMetadata({ params }: KitPageProps) {
+  if (!KITS_ENABLED) notFound();
   const { slug } = await params;
   const kit = await loadHumanKit(slug);
   if (!kit) notFound();
@@ -32,6 +34,7 @@ export async function generateMetadata({ params }: KitPageProps) {
 // Detail page has no design board yet (catalog 5.2 notes it as not drawn);
 // it renders only catalog data and the components already used on the list.
 export default async function HumanKitPage({ params }: KitPageProps) {
+  if (!KITS_ENABLED) notFound();
   const market = await getVisitorMarket();
   const { slug } = await params;
   const kit = await loadHumanKit(slug);

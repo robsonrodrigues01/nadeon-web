@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { KITS_ENABLED } from "@/lib/launch";
 import { catalogProvider } from "@/lib/providers";
 import { buildMetadata, DEFAULT_SITE_URL, JsonLd } from "@/lib/seo";
 import { Claim } from "@/components/commerce/product-card/claim";
@@ -20,6 +21,7 @@ interface PetKitPageProps {
 export async function generateMetadata({
   params,
 }: PetKitPageProps): Promise<Metadata> {
+  if (!KITS_ENABLED) return {};
   const { slug } = await params;
   const kit = await catalogProvider.getKit(slug);
   if (!kit || kit.line !== "pet") return {};
@@ -32,6 +34,7 @@ export async function generateMetadata({
 }
 
 export default async function PetKitPage({ params }: PetKitPageProps) {
+  if (!KITS_ENABLED) notFound();
   const { slug } = await params;
   const kit = await catalogProvider.getKit(slug);
   if (!kit || kit.line !== "pet") notFound();

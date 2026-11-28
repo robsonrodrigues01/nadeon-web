@@ -17,6 +17,12 @@ import SearchPage from "@/app/(shared)/search/page";
 import DoseCalculatorPage from "@/app/(pet)/pet/dose-calculator/page";
 import { cartProvider, useCartStore } from "@/lib/providers/client";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),
 }));

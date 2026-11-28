@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { QuizDatabaseSchema } from "@/data/quiz.schema";
 import rawQuizData from "@/data/quiz.json";
 import {
@@ -8,6 +8,12 @@ import {
   evaluateQuizRecommendation,
 } from "@/lib/quiz";
 import { catalogProvider } from "@/lib/providers";
+
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
 
 describe("Quiz Schema & Data Validation", () => {
   it("strictly validates data/quiz.json according to QuizDatabaseSchema", () => {

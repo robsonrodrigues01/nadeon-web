@@ -20,6 +20,12 @@ import { getHumanShopGoals } from "@/app/(human)/human/shop/[format]/_components
 import type { Market } from "@/lib/market/types";
 import type { Cart } from "@/lib/contracts/cart";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 const marketCookie = vi.hoisted(() => ({ value: "ca" }));
 const routerPush = vi.hoisted(() => vi.fn());
 

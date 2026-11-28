@@ -24,6 +24,7 @@ import { PetScienceSection } from "./_components/pet-science-section";
 import { PetExpectSection } from "./_components/pet-expect-section";
 import { PetVetSection } from "./_components/pet-vet-section";
 import { PetKitsSection } from "./_components/pet-kits-section";
+import { KITS_ENABLED } from "@/lib/launch";
 import { PetReviewsSection } from "./_components/pet-reviews-section";
 import { PetLabSearch } from "./_components/pet-lab-search";
 import { PetFaqSection } from "./_components/pet-faq-section";
@@ -77,7 +78,7 @@ export default async function PetProductDetailPage(props: PageProps) {
   const market = getMarket(marketId) ?? DEFAULT_MARKET;
 
   // Only kits that include this product. No fallback to other kits.
-  const petKits = await catalogProvider.getKits("pet");
+  const petKits = KITS_ENABLED ? await catalogProvider.getKits("pet") : [];
   const relatedKits = petKits.filter((kit) =>
     kit.products.some((ref) => ref.productSlug === product.slug)
   );

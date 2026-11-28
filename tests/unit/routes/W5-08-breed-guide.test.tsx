@@ -7,6 +7,12 @@ import BreedGuidePage, {
 } from "@/app/(pet)/pet/breeds/[raca]/page";
 import { cartProvider } from "@/lib/providers/client";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 // Mock notFound
 vi.mock("next/navigation", () => ({
   notFound: vi.fn(() => {

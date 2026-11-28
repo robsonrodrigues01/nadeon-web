@@ -23,6 +23,7 @@ import { ReviewsSection } from "./_components/reviews-section";
 import { JournalSection } from "./_components/journal-section";
 import { FaqAccordion } from "./_components/faq-accordion";
 import { HUMAN_FAQS } from "./_components/faqs-data";
+import { KITS_ENABLED } from "@/lib/launch";
 import { buildKitLines } from "./_components/kit-lines";
 import { CrossLineBanner } from "./_components/cross-line-banner";
 import { BottomCta } from "./_components/bottom-cta";
@@ -40,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HumanPage() {
   const [products, energyDuoKit] = await Promise.all([
     catalogProvider.getProducts({ line: "human" }),
-    catalogProvider.getKit("energy-duo"),
+    KITS_ENABLED ? catalogProvider.getKit("energy-duo") : null,
   ]);
 
   const kitLines = buildKitLines(energyDuoKit, products);
@@ -62,7 +63,9 @@ export default async function HumanPage() {
         <IngredientsSection />
         <LabelComparison />
         <WhatToExpect />
-        <BundleSection kit={energyDuoKit} kitLines={kitLines} />
+        {KITS_ENABLED && (
+          <BundleSection kit={energyDuoKit} kitLines={kitLines} />
+        )}
         <SubscribeSection />
         <LabResultsSection />
         <OurStory />

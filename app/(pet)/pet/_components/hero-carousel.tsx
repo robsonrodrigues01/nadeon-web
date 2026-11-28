@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ShieldCheck, Award } from "lucide-react";
 import { Claim } from "@/components/commerce/product-card/claim";
+import { KITS_ENABLED } from "@/lib/launch";
 
 export function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -127,12 +128,14 @@ export function HeroCarousel() {
                 >
                   Shop Golden Years
                 </Link>
-                <Link
-                  href="/pet/kits"
-                  className="min-h-11 px-6 py-3 inline-flex items-center justify-center rounded border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
-                >
-                  See the joint bundle
-                </Link>
+                {KITS_ENABLED && (
+                  <Link
+                    href="/pet/kits"
+                    className="min-h-11 px-6 py-3 inline-flex items-center justify-center rounded border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
+                  >
+                    See the joint bundle
+                  </Link>
+                )}
               </div>
             </div>
 

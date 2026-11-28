@@ -25,7 +25,7 @@ export const SHOPPING_FAQS: ShoppingFaqItem[] = [
   {
     question: "Can I take more than one formula?",
     answer:
-      "Yes. Many customers stack formulas such as BioHack with Renew or Glow. Check our recommended duos above or consult the product directions.",
+      "Yes. Many customers stack formulas such as BioHack with Renew or Glow. Check the product directions for each formula.",
   },
   {
     question: "How does Subscribe & Save work?",

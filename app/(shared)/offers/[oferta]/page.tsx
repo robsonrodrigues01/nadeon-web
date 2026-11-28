@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { offersProvider } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
+import { KITS_ENABLED } from "@/lib/launch";
 import { PetRegulatoryNotice } from "@/app/(pet)/pet/_components/pet-regulatory-notice";
 
 interface PageProps {
@@ -207,33 +208,35 @@ export default async function OfferPage({ params }: PageProps) {
         </section>
 
         {/* Kits */}
-        <section
-          className="border-t border-border py-12"
-          aria-labelledby="kits-on-offer-title"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-fg-muted">
-                OUR KITS
-              </p>
-              <h2
-                id="kits-on-offer-title"
-                className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
+        {KITS_ENABLED && (
+          <section
+            className="border-t border-border py-12"
+            aria-labelledby="kits-on-offer-title"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-fg-muted">
+                  OUR KITS
+                </p>
+                <h2
+                  id="kits-on-offer-title"
+                  className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
+                >
+                  Our kits
+                </h2>
+              </div>
+              <Link
+                href="/pet/kits"
+                className="inline-flex min-h-11 items-center font-bold text-fg underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                Our kits
-              </h2>
+                All kits
+              </Link>
             </div>
-            <Link
-              href="/pet/kits"
-              className="inline-flex min-h-11 items-center font-bold text-fg underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              All kits
-            </Link>
-          </div>
-          <p className="mt-8 rounded-card border border-border bg-bg-elevated p-6 text-sm text-fg-muted">
-            Kits on offer: To be confirmed.
-          </p>
-        </section>
+            <p className="mt-8 rounded-card border border-border bg-bg-elevated p-6 text-sm text-fg-muted">
+              Kits on offer: To be confirmed.
+            </p>
+          </section>
+        )}
 
         {/* On offer section */}
         <section
@@ -278,12 +281,14 @@ export default async function OfferPage({ params }: PageProps) {
               >
                 Horses
               </Link>
-              <Link
-                href="/pet/kits"
-                className="inline-flex min-h-11 items-center rounded-pill border border-border bg-bg-elevated px-4 text-xs font-bold text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                Kits
-              </Link>
+              {KITS_ENABLED && (
+                <Link
+                  href="/pet/kits"
+                  className="inline-flex min-h-11 items-center rounded-pill border border-border bg-bg-elevated px-4 text-xs font-bold text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  Kits
+                </Link>
+              )}
             </nav>
           </div>
           <p className="mt-8 rounded-card border border-border bg-bg-elevated p-6 text-sm text-fg-muted">
@@ -292,49 +297,51 @@ export default async function OfferPage({ params }: PageProps) {
         </section>
 
         {/* Bundle builder section */}
-        <section
-          className="border-t border-border py-12"
-          aria-labelledby="bundle-builder-title"
-        >
-          <div className="rounded-card border border-border bg-bg-elevated p-6 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-accent">
-              BUNDLE BUILDER
-            </p>
-            <h2
-              id="bundle-builder-title"
-              className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-            >
-              Pick To be confirmed, save To be confirmed
-            </h2>
-            <p className="mt-2 text-sm text-fg-muted">
-              Product eligibility: To be confirmed. Bundle rules: To be
-              confirmed.
-            </p>
-            <p className="mt-4 font-bold text-fg">
-              To be confirmed picked · add more to unlock To be confirmed
-            </p>
+        {KITS_ENABLED && (
+          <section
+            className="border-t border-border py-12"
+            aria-labelledby="bundle-builder-title"
+          >
+            <div className="rounded-card border border-border bg-bg-elevated p-6 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">
+                BUNDLE BUILDER
+              </p>
+              <h2
+                id="bundle-builder-title"
+                className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
+              >
+                Pick To be confirmed, save To be confirmed
+              </h2>
+              <p className="mt-2 text-sm text-fg-muted">
+                Product eligibility: To be confirmed. Bundle rules: To be
+                confirmed.
+              </p>
+              <p className="mt-4 font-bold text-fg">
+                To be confirmed picked · add more to unlock To be confirmed
+              </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                disabled
-                className="inline-flex min-h-11 items-center rounded-pill border border-dashed border-border px-4 font-bold text-fg opacity-50 cursor-not-allowed"
-              >
-                + Add item
-              </button>
-              <span className="text-sm font-bold text-fg">
-                Bundle total: To be confirmed
-              </span>
-              <button
-                type="button"
-                disabled
-                className="inline-flex min-h-11 items-center rounded-pill bg-fg px-6 font-bold text-bg opacity-50 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                Add bundle to cart
-              </button>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex min-h-11 items-center rounded-pill border border-dashed border-border px-4 font-bold text-fg opacity-50 cursor-not-allowed"
+                >
+                  + Add item
+                </button>
+                <span className="text-sm font-bold text-fg">
+                  Bundle total: To be confirmed
+                </span>
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex min-h-11 items-center rounded-pill bg-fg px-6 font-bold text-bg opacity-50 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  Add bundle to cart
+                </button>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Offer terms */}
         <section

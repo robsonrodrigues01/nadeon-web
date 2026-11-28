@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { KITS_ENABLED } from "@/lib/launch";
 import { catalogProvider } from "@/lib/providers";
 import { buildMetadata, buildProductJsonLd, JsonLd } from "@/lib/seo";
 import { PurchaseOptions } from "@/components/commerce/purchase-options";
@@ -62,7 +63,7 @@ export default async function ProductPage({ params }: PageProps) {
   }
 
   const [kit, allHumanProducts] = await Promise.all([
-    catalogProvider.getKit("energy-duo"),
+    KITS_ENABLED ? catalogProvider.getKit("energy-duo") : null,
     catalogProvider.getProducts({ line: "human" }),
   ]);
 

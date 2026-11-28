@@ -80,7 +80,7 @@ export function KitAndPairs({
 
   return (
     <section
-      aria-label="Bundles and routine pairings"
+      aria-label={kit ? "Bundles and routine pairings" : "Routine pairings"}
       className="w-full bg-bg py-16 px-4 sm:px-8 lg:px-18 border-b border-border text-fg"
     >
       <div className="mx-auto max-w-7xl space-y-16">

@@ -7,6 +7,12 @@ import HumanPage from "@/app/(human)/human/page";
 import PetPage from "@/app/(pet)/pet/page";
 import { useCartStore } from "@/lib/providers/client";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 describe("5.1 Semantic Elements: Entrada e Homes", () => {
   beforeEach(() => {
     useCartStore.getState().resetCart();

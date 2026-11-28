@@ -1,5 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { GIFT_CARD_ENABLED } from "@/lib/launch";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { buildMetadata } from "@/lib/seo";
@@ -23,6 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GiftCardPage() {
+  if (!GIFT_CARD_ENABLED) notFound();
   let market = DEFAULT_MARKET;
   try {
     const cookieStore = await cookies();

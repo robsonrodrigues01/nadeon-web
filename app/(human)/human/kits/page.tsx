@@ -1,3 +1,5 @@
+import { KITS_ENABLED } from "@/lib/launch";
+import { notFound } from "next/navigation";
 import { getVisitorMarket } from "@/lib/market/visitor";
 import { MarketProvider } from "@/lib/market/context";
 import Link from "next/link";
@@ -15,6 +17,7 @@ export const metadata = buildMetadata({
 });
 
 export default async function HumanKitsPage() {
+  if (!KITS_ENABLED) notFound();
   const market = await getVisitorMarket();
   const [kits, products] = await Promise.all([
     catalogProvider.getKits("human"),

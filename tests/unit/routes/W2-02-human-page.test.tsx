@@ -14,6 +14,12 @@ import { useCartStore, cartProvider } from "@/lib/providers/client";
 import { catalogProvider } from "@/lib/providers";
 import { MarketProvider } from "@/lib/market";
 
+// Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
+vi.mock("@/lib/launch", () => ({
+  KITS_ENABLED: true,
+  GIFT_CARD_ENABLED: true,
+}));
+
 describe("W2-02 Route: /human (Home Human)", () => {
   beforeEach(() => {
     useCartStore.getState().resetCart();

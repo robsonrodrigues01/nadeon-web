@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { contentProvider } from "@/lib/providers";
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from "@/lib/seo";
+import { KITS_ENABLED } from "@/lib/launch";
 import { PetRegulatoryNotice } from "../../_components/pet-regulatory-notice";
 import { AddKitButton } from "./_components/add-kit-button";
 import { GuideFaq } from "./_components/guide-faq";
@@ -550,48 +551,50 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             </div>
           </section>
 
-          {/* Shop for [Breed] Section */}
-          <section
-            aria-labelledby="shop-breed-heading"
-            className="flex flex-col gap-6 pt-6 border-t border-border/50"
-          >
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-              <div>
-                <span className="text-xs font-bold tracking-widest uppercase text-fg-muted">
-                  RECOMMENDED FOR LABS
-                </span>
-                <h2
-                  id="shop-breed-heading"
-                  className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg"
+          {/* Shop for [Breed] Section: only the starter kit lives here */}
+          {KITS_ENABLED && (
+            <section
+              aria-labelledby="shop-breed-heading"
+              className="flex flex-col gap-6 pt-6 border-t border-border/50"
+            >
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                  <span className="text-xs font-bold tracking-widest uppercase text-fg-muted">
+                    RECOMMENDED FOR LABS
+                  </span>
+                  <h2
+                    id="shop-breed-heading"
+                    className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg"
+                  >
+                    Shop for {breed.title}
+                  </h2>
+                </div>
+                <Link
+                  href="/pet/dogs"
+                  className="text-xs sm:text-sm font-bold text-accent hover:underline"
                 >
-                  Shop for {breed.title}
-                </h2>
-              </div>
-              <Link
-                href="/pet/dogs"
-                className="text-xs sm:text-sm font-bold text-accent hover:underline"
-              >
-                Shop all for dogs →
-              </Link>
-            </div>
-
-            {/* Breed Kit Card */}
-            <div className="p-6 sm:p-8 rounded-3xl border border-border/80 bg-gradient-to-r from-bg-elevated/80 via-bg-elevated/40 to-bg-elevated/80 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
-              <div className="flex flex-col gap-1.5 max-w-md">
-                <span className="text-xs font-bold text-accent tracking-wider uppercase">
-                  KIT · To be confirmed
-                </span>
-                <h3 className="font-archivo font-extrabold text-xl sm:text-2xl text-fg">
-                  {breed.title} Starter Kit
-                </h3>
-                <p className="text-xs sm:text-sm text-fg-muted">
-                  To be confirmed.
-                </p>
+                  Shop all for dogs →
+                </Link>
               </div>
 
-              <AddKitButton kitSlug="chew-oil" />
-            </div>
-          </section>
+              {/* Breed Kit Card */}
+              <div className="p-6 sm:p-8 rounded-3xl border border-border/80 bg-gradient-to-r from-bg-elevated/80 via-bg-elevated/40 to-bg-elevated/80 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                <div className="flex flex-col gap-1.5 max-w-md">
+                  <span className="text-xs font-bold text-accent tracking-wider uppercase">
+                    KIT · To be confirmed
+                  </span>
+                  <h3 className="font-archivo font-extrabold text-xl sm:text-2xl text-fg">
+                    {breed.title} Starter Kit
+                  </h3>
+                  <p className="text-xs sm:text-sm text-fg-muted">
+                    To be confirmed.
+                  </p>
+                </div>
+
+                <AddKitButton kitSlug="chew-oil" />
+              </div>
+            </section>
+          )}
 
           {/* Quiz CTA Banner */}
           <section
