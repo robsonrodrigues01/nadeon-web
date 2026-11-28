@@ -13,6 +13,7 @@ import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import { AccountNav } from "../../_components/account-nav";
 import { CancelSteps } from "../../_components/cancel-steps";
 import { formatShortDate, productTitle } from "../../_components/format";
+import { manageOnShopifyUrl } from "../../_components/manage-url";
 
 export const metadata = buildMetadata({
   title: "Cancel subscription",
@@ -157,6 +158,7 @@ export default async function CancelSubscriptionPage({
                 subscription={subscription}
                 capabilities={capabilities}
                 locale={market.locale}
+                manageUrl={manageOnShopifyUrl()}
               />
             </div>
           </div>

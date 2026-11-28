@@ -144,23 +144,20 @@ describe("W3-39 /account/subscriptions mounted behavior", () => {
     ).toBeNull();
   });
 
-  it.fails(
-    "offers Resume and calls the provider for a paused subscription",
-    async () => {
-      const sub = {
-        ...(await freshSubscription("sub_biohack_001")),
-        status: "paused" as const,
-      };
-      const resume = vi
-        .spyOn(subscriptionProvider, "resume")
-        .mockResolvedValue({ ...sub, status: "active" });
-      await renderList([sub]);
+  it("offers Resume and calls the provider for a paused subscription", async () => {
+    const sub = {
+      ...(await freshSubscription("sub_biohack_001")),
+      status: "paused" as const,
+    };
+    const resume = vi
+      .spyOn(subscriptionProvider, "resume")
+      .mockResolvedValue({ ...sub, status: "active" });
+    await renderList([sub]);
 
-      const card = screen.getByRole("article", { name: "BioHack - 1 Jar" });
-      fireEvent.click(within(card).getByRole("button", { name: "Resume" }));
-      await waitFor(() => expect(resume).toHaveBeenCalledWith(sub.id));
-    }
-  );
+    const card = screen.getByRole("article", { name: "BioHack - 1 Jar" });
+    fireEvent.click(within(card).getByRole("button", { name: "Resume" }));
+    await waitFor(() => expect(resume).toHaveBeenCalledWith(sub.id));
+  });
 
   it.fails(
     "changes frequency from the subscription card through the provider",

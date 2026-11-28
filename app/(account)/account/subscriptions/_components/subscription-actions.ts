@@ -204,6 +204,17 @@ export async function pauseSubscriptionWithFeedback(
   );
 }
 
+export async function resumeSubscriptionWithFeedback(
+  _previousState: SubscriptionActionState,
+  formData: FormData
+): Promise<SubscriptionActionState> {
+  return updateWithFeedback(
+    formData,
+    (id) => subscriptionProvider.resume(id),
+    "Subscription resumed."
+  );
+}
+
 export async function cancelSubscriptionWithFeedback(
   _previousState: SubscriptionActionState,
   formData: FormData

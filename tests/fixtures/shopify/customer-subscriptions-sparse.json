@@ -1,0 +1,49 @@
+{
+  "_comment": "TEST data fixture - contract with missing optional fields",
+  "data": {
+    "customer": {
+      "subscriptionContracts": {
+        "nodes": [
+          {
+            "id": "gid://shopify/SubscriptionContract/1006",
+            "status": "PAUSED",
+            "createdAt": "2026-06-01T12:00:00Z",
+            "updatedAt": "2026-07-01T12:00:00Z",
+            "nextBillingDate": null,
+            "currencyCode": null,
+            "billingPolicy": {
+              "interval": "MONTH",
+              "intervalCount": null
+            },
+            "deliveryPolicy": null,
+            "deliveryPrice": null,
+            "deliveryMethod": null,
+            "lines": {
+              "nodes": [
+                {
+                  "id": "gid://shopify/SubscriptionLine/6001",
+                  "title": "TEST Sparse",
+                  "variantTitle": null,
+                  "quantity": 1,
+                  "currentPrice": null,
+                  "lineDiscountedPrice": null,
+                  "image": null,
+                  "variantImage": null
+                },
+                null,
+                {
+                  "id": "gid://shopify/SubscriptionLine/6002",
+                  "title": "Zero quantity",
+                  "quantity": 0
+                }
+              ]
+            },
+            "upcomingBillingCycles": {
+              "nodes": []
+            }
+          }
+        ]
+      }
+    }
+  }
+}

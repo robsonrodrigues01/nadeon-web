@@ -116,7 +116,7 @@ export const GET_CUSTOMER_ADDRESSES_QUERY = `
   }
 `;
 
-interface RawMoney {
+export interface RawMoney {
   amount?: string | number | null;
   currencyCode?: string | null;
 }
@@ -221,7 +221,7 @@ export function deriveFulfillmentStatus(
   return live.some(isShipped) ? "in_transit" : "processing";
 }
 
-function toMoney(raw?: RawMoney | null): Money {
+export function toMoney(raw?: RawMoney | null): Money {
   const amount = Number(raw?.amount);
   return {
     amount: Number.isFinite(amount) ? amount : 0,
@@ -229,7 +229,7 @@ function toMoney(raw?: RawMoney | null): Money {
   };
 }
 
-function httpUrlOrUndefined(value?: string | null): string | undefined {
+export function httpUrlOrUndefined(value?: string | null): string | undefined {
   if (!value) return undefined;
   try {
     const url = new URL(value);

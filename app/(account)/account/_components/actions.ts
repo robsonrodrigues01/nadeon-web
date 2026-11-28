@@ -14,7 +14,7 @@ const IdSchema = z
   .trim()
   .min(1)
   .max(128)
-  .regex(/^[A-Za-z0-9_-]+$/);
+  .regex(/^([A-Za-z0-9_-]+|gid:\/\/shopify\/SubscriptionContract\/\d+)$/);
 
 const VariantIdSchema = z
   .string()

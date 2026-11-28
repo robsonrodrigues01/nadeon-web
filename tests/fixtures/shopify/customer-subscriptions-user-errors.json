@@ -1,0 +1,43 @@
+{
+  "_comment": "TEST data fixture - userErrors for each subscription mutation",
+  "subscriptionContractPause": {
+    "contract": null,
+    "userErrors": [
+      {
+        "field": ["subscriptionContractId"],
+        "message": "Subscription contract has a future contract or schedule edit.",
+        "code": "HAS_FUTURE_EDITS"
+      }
+    ]
+  },
+  "subscriptionContractActivate": {
+    "contract": null,
+    "userErrors": [
+      {
+        "field": ["subscriptionContractId"],
+        "message": "Subscription contract does not exist.",
+        "code": "SUBSCRIPTION_CONTRACT_DOES_NOT_EXIST"
+      }
+    ]
+  },
+  "subscriptionContractCancel": {
+    "contract": null,
+    "userErrors": [
+      {
+        "field": ["subscriptionContractId"],
+        "message": "Subscription contract does not exist.",
+        "code": "SUBSCRIPTION_CONTRACT_DOES_NOT_EXIST"
+      }
+    ]
+  },
+  "subscriptionBillingCycleSkip": {
+    "billingCycle": null,
+    "userErrors": [
+      {
+        "field": ["billingCycleInput"],
+        "message": "The billing cycle is invalid.",
+        "code": "INVALID"
+      }
+    ]
+  }
+}

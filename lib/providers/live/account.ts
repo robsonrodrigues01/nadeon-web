@@ -1056,8 +1056,11 @@ export class LiveAccountProvider
     return raw?.customer ? mapCustomerAddresses(raw.customer) : [];
   }
 
-  /** Runs a query as the signed-in customer; null without a valid session. */
-  private async queryAsCustomer<T>(
+  /**
+   * Runs a query or mutation as the signed-in customer. Null without a valid
+   * session or when Shopify answers 401/403.
+   */
+  async queryAsCustomer<T>(
     query: string,
     variables: Record<string, unknown>
   ): Promise<T | null> {
