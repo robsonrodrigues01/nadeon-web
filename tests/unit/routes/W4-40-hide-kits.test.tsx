@@ -210,6 +210,30 @@ describe("W4-40 quiz recommends individual products only", () => {
     ).toBeDefined();
   });
 
+  it("QuizResultHuman prices the routine it adds when there is no kit", () => {
+    render(
+      <QuizResultHuman
+        quiz={getQuiz("human")!}
+        answers={{ goal: "daily-energy" }}
+        recommendation={kitRecommendation}
+        productsMap={productsMap}
+        kitsMap={kitsMap}
+        onRetake={vi.fn()}
+        onEditAnswers={vi.fn()}
+      />
+    );
+    const total =
+      productsMap.biohack.variants[0].price.amount +
+      productsMap.renew.variants[0].price.amount;
+    const card = screen
+      .getByRole("button", { name: /add routine to cart/i })
+      .closest(".rounded-card") as HTMLElement;
+    expect(card.textContent).toContain("Your routine");
+    expect(card.textContent).toContain(productsMap.biohack.name);
+    expect(card.textContent).toContain(productsMap.renew.name);
+    expect(card.textContent).toContain(`$${total.toFixed(2)}`);
+  });
+
   it("QuizResultHuman adds the two recommended formulas, not a kit", async () => {
     const addLines = vi
       .spyOn(cartProvider, "addLines")

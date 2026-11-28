@@ -84,6 +84,15 @@ export function QuizResultHuman({
     (alt) => KITS_ENABLED || alt.type !== "kit"
   );
 
+  // Without kits the routine is the recommended formulas, one jar each.
+  const routineProducts = [primaryProduct, secondaryProduct].filter(
+    (product): product is Product => Boolean(product)
+  );
+  const routineTotal = routineProducts.reduce(
+    (sum, product) => sum + (product.variants[0]?.price.amount ?? 0),
+    0
+  );
+
   // Cart state
   const [isAdding, setIsAdding] = useState(false);
   const [cartSuccess, setCartSuccess] = useState(false);
@@ -406,6 +415,25 @@ export function QuizResultHuman({
                   {formatMoney(kitPrice, currencyCode, locale)}
                 </span>
               </div>
+            </div>
+          )}
+
+          {!KITS_ENABLED && routineProducts.length > 0 && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/50 pb-6">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-accent">
+                  Your routine
+                </span>
+                <h3 className="text-2xl font-bold text-fg mt-1">
+                  {routineProducts.map((product) => product.name).join(" + ")}
+                </h3>
+                <p className="text-xs text-fg-muted mt-0.5">
+                  One jar of each formula
+                </p>
+              </div>
+              <span className="text-3xl font-extrabold text-fg text-right">
+                {formatMoney(routineTotal, currencyCode, locale)}
+              </span>
             </div>
           )}
 
