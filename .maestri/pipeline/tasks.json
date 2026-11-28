@@ -4881,10 +4881,10 @@
   },
   {
     "onda": 4,
-    "status": "backlog",
-    "responsavel": null,
+    "status": "entregue",
+    "responsavel": "Droid (worker Claude Sonnet 5.5; revisão agy Gemini 3.8 Flash)",
     "lease_ate": null,
-    "pr": "local",
+    "pr": "4db9c69",
     "preset": "Droid worker",
     "id": "W4-38",
     "papel": "Backend/API",
@@ -4898,7 +4898,7 @@
       "pnpm gate verde",
       "aprovação do Robson antes do merge"
     ],
-    "nota": "W4-02 vira a verificação real com o Shopify Subscriptions instalado",
+    "nota": "27/11: assinaturas pela Customer Account API (list/get, pause, resume via activate, cancel, skip via billing cycle; demais ações viram link Manage on Shopify), 54 testes com fixtures; mutations e campos conferidos na doc 2026-10; revisão agy: 3 apontamentos de schema refutados pela doc, 1 real corrigido (cartão mostra último status confirmado); gate verde 1841 testes; navegador em mock ok; assinatura real não testada (loja sem selling plans); merge aprovado pelo Robson",
     "branch": "droid/W4-38"
   },
   {
