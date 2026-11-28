@@ -805,7 +805,7 @@ describe("W4-36 LiveAccountProvider & Customer Account OAuth PKCE", () => {
     });
   });
 
-  describe("auth error page and unimplemented stubs", () => {
+  describe("auth error page", () => {
     it("renders friendly error page without token or error detail leaks", () => {
       render(<AccountAuthErrorPage />);
       expect(
@@ -813,19 +813,6 @@ describe("W4-36 LiveAccountProvider & Customer Account OAuth PKCE", () => {
       ).toBeTruthy();
       const tryAgain = screen.getByRole("link", { name: /try again/i });
       expect(tryAgain.getAttribute("href")).toBe("/account");
-    });
-
-    it("keeps the pet methods throwing not implemented", async () => {
-      const provider = new LiveAccountProvider();
-      await expect(provider.getPets()).rejects.toThrow(
-        "not implemented: onda 4"
-      );
-      await expect(
-        provider.savePet({ name: "Cooper", species: "dog", breed: "Lab" })
-      ).rejects.toThrow("not implemented: onda 4");
-      await expect(provider.removePet("1")).rejects.toThrow(
-        "not implemented: onda 4"
-      );
     });
   });
 });

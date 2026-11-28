@@ -1,0 +1,11 @@
+{
+  "data": {
+    "customer": {
+      "id": "gid://shopify/Customer/999000111",
+      "metafield": {
+        "value": "{\"pets\":[{\"id\":\"pet-test-001\",\"name\":\"TEST Biscuit\",\"species\":\"dog\",\"breed\":\"TEST Labrador\",\"birthDate\":\"2019-04-02\",\"weightLbs\":62,\"activityLevel\":\"high\",\"concerns\":[\"joints\"]}]}",
+        "compareDigest": "TEST-digest-0002"
+      }
+    }
+  }
+}

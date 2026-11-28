@@ -1,0 +1,14 @@
+{
+  "data": {
+    "metafieldsSet": {
+      "metafields": null,
+      "userErrors": [
+        {
+          "field": ["metafields", "0"],
+          "message": "The metafield has been modified since it was loaded.",
+          "code": "STALE_OBJECT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "data": {
+    "customer": {
+      "id": "gid://shopify/Customer/999000111",
+      "metafield": {
+        "value": "[{\"id\":\"pet-test-001\",\"name\":\"TEST Biscuit\",\"species\":\"dog\",\"breed\":\"TEST Labrador\",\"birthDate\":\"2019-04-02\",\"weightLbs\":62,\"activityLevel\":\"high\",\"concerns\":[\"joints\"]},{\"id\":\"pet-test-003\",\"name\":\"TEST Wrong\",\"species\":\"bird\",\"breed\":\"TEST Labrador\",\"birthDate\":\"2019-04-02\",\"weightLbs\":62,\"activityLevel\":\"high\",\"concerns\":[\"joints\"]},\"oops\",{\"id\":\"pet-test-004\",\"species\":\"cat\",\"breed\":\"TEST Tabby\",\"concerns\":[]},{\"id\":\"pet-test-002\",\"name\":\"TEST Comet\",\"species\":\"horse\",\"breed\":\"TEST Quarter Horse\",\"concerns\":[]},{\"id\":\"pet-test-001\",\"name\":\"TEST Duplicate id\",\"species\":\"dog\",\"breed\":\"TEST Labrador\",\"birthDate\":\"2019-04-02\",\"weightLbs\":62,\"activityLevel\":\"high\",\"concerns\":[\"joints\"]}]",
+        "compareDigest": "TEST-digest-0001"
+      }
+    }
+  }
+}

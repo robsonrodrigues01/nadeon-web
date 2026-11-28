@@ -1,0 +1,14 @@
+{
+  "data": {
+    "metafieldsSet": {
+      "metafields": null,
+      "userErrors": [
+        {
+          "field": ["metafields", "0", "value"],
+          "message": "Value is invalid JSON",
+          "code": "INVALID_VALUE"
+        }
+      ]
+    }
+  }
+}

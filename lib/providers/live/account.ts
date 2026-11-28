@@ -13,11 +13,25 @@ import {
   type Pet,
   type PetInput,
   type PetProfileProvider,
+  PetInputSchema,
+  PetSchema,
   type ProfileInput,
   type Session,
   SessionSchema,
 } from "@/lib/contracts/account";
-import { NOT_IMPLEMENTED_MSG } from "./browser";
+import {
+  GET_CUSTOMER_PETS_QUERY,
+  MAX_PETS,
+  PETS_KEY,
+  PETS_METAFIELD_TYPE,
+  PETS_NAMESPACE,
+  SET_CUSTOMER_PETS_MUTATION,
+  describePetsUserErrors,
+  parsePetsValue,
+  serializePets,
+  type RawCustomerPets,
+  type RawMetafieldsSetResult,
+} from "./account-pets";
 import {
   ADDRESSES_PAGE_SIZE,
   GET_CUSTOMER_ADDRESSES_QUERY,
@@ -1136,17 +1150,102 @@ export class LiveAccountProvider
     return mapShopifyCustomer(payload.customer);
   }
 
-  /* eslint-disable @typescript-eslint/no-unused-vars */
   async getPets(): Promise<Pet[]> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
+    const raw = await this.queryAsCustomer<RawCustomerPets>(
+      GET_CUSTOMER_PETS_QUERY,
+      {}
+    );
+    return parsePetsValue(raw?.customer?.metafield?.value);
   }
 
-  async savePet(_pet: PetInput): Promise<Pet> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
+  async savePet(input: PetInput): Promise<Pet> {
+    const parsed = PetInputSchema.safeParse(input);
+    if (!parsed.success) {
+      throw new Error(
+        `Invalid pet: ${parsed.error.issues.map((i) => i.message).join("; ")}`
+      );
+    }
+    const { pets, ...current } = await this.readPetsForWrite();
+
+    const existing = parsed.data.id
+      ? pets.find((pet) => pet.id === parsed.data.id)
+      : undefined;
+    if (parsed.data.id && !existing) {
+      throw new Error(`Pet not found: ${parsed.data.id}`);
+    }
+    if (!existing && pets.length >= MAX_PETS) {
+      throw new Error(`You can save up to ${MAX_PETS} pets.`);
+    }
+
+    const pet = PetSchema.parse({
+      ...parsed.data,
+      id: existing?.id ?? crypto.randomUUID(),
+      concerns: parsed.data.concerns ?? [],
+    });
+    await this.writePets(
+      existing ? pets.map((p) => (p.id === pet.id ? pet : p)) : [...pets, pet],
+      current
+    );
+    return pet;
   }
 
-  async removePet(_id: string): Promise<void> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
+  async removePet(id: string): Promise<void> {
+    const { pets, ...current } = await this.readPetsForWrite();
+    if (!pets.some((pet) => pet.id === id)) {
+      throw new Error(`Pet not found: ${id}`);
+    }
+    await this.writePets(
+      pets.filter((pet) => pet.id !== id),
+      current
+    );
   }
-  /* eslint-enable @typescript-eslint/no-unused-vars */
+
+  private async readPetsForWrite(): Promise<{
+    pets: Pet[];
+    customerId: string;
+    digest: string | null;
+  }> {
+    const raw = await this.queryAsCustomer<RawCustomerPets>(
+      GET_CUSTOMER_PETS_QUERY,
+      {}
+    );
+    const customerId = raw?.customer?.id;
+    if (!customerId) throw new Error("Authentication required");
+    return {
+      pets: parsePetsValue(raw.customer?.metafield?.value),
+      customerId,
+      digest: raw.customer?.metafield?.compareDigest ?? null,
+    };
+  }
+
+  // The digest makes Shopify refuse the write if another session changed the
+  // list since we read it, instead of silently dropping that change.
+  private async writePets(
+    pets: Pet[],
+    current: { customerId: string; digest: string | null }
+  ): Promise<void> {
+    const result = await this.queryAsCustomer<RawMetafieldsSetResult>(
+      SET_CUSTOMER_PETS_MUTATION,
+      {
+        metafields: [
+          {
+            ownerId: current.customerId,
+            namespace: PETS_NAMESPACE,
+            key: PETS_KEY,
+            type: PETS_METAFIELD_TYPE,
+            value: serializePets(pets),
+            compareDigest: current.digest,
+          },
+        ],
+      }
+    );
+    if (!result) throw new Error("Authentication required");
+    const payload = result.metafieldsSet;
+    if (payload?.userErrors?.length) {
+      throw new Error(describePetsUserErrors(payload.userErrors));
+    }
+    if (!payload?.metafields?.length) {
+      throw new Error("Your pets could not be saved. Please try again.");
+    }
+  }
 }
