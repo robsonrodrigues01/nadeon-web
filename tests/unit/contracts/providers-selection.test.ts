@@ -112,7 +112,7 @@ describe("Providers Selection & Stubs", () => {
       "not implemented: onda 4"
     );
     await expect(live.subscriptionProvider.list()).rejects.toThrow(
-      "not implemented: onda 4"
+      /Shopify Customer Account configuration error/i
     );
     await expect(live.reviewsProvider.list()).rejects.toThrow(
       "not implemented: onda 4"

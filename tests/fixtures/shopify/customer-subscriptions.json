@@ -1,0 +1,443 @@
+{
+  "_comment": "TEST data fixture - customer subscription contracts, newest first",
+  "data": {
+    "customer": {
+      "subscriptionContracts": {
+        "nodes": [
+          {
+            "id": "gid://shopify/SubscriptionContract/1005",
+            "status": "ACTIVE",
+            "createdAt": "2026-03-01T12:00:00Z",
+            "updatedAt": "2026-10-01T12:00:00Z",
+            "nextBillingDate": "2026-12-05T12:00:00Z",
+            "currencyCode": "USD",
+            "billingPolicy": {
+              "interval": "DECADE",
+              "intervalCount": {
+                "count": 1
+              }
+            },
+            "deliveryPolicy": null,
+            "deliveryPrice": {
+              "amount": "5.00",
+              "currencyCode": "USD"
+            },
+            "deliveryMethod": {
+              "address": {
+                "firstName": "Test",
+                "lastName": "Customer",
+                "company": null,
+                "address1": "1 Test Street",
+                "address2": "Unit 4",
+                "city": "Austin",
+                "provinceCode": "TX",
+                "zip": "78701",
+                "countryCode": "US",
+                "phone": "+15125550100"
+              }
+            },
+            "lines": {
+              "nodes": [
+                {
+                  "id": "gid://shopify/SubscriptionLine/5001",
+                  "title": "TEST Biohack",
+                  "variantTitle": "1 Jar",
+                  "quantity": 1,
+                  "currentPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "lineDiscountedPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "image": {
+                    "url": "https://cdn.shopify.com/s/files/test/biohack.png"
+                  },
+                  "variantImage": null
+                },
+                {
+                  "id": "gid://shopify/SubscriptionLine/5002",
+                  "title": "TEST Powerhouse",
+                  "variantTitle": "Default Title",
+                  "quantity": 2,
+                  "currentPrice": {
+                    "amount": "20.00",
+                    "currencyCode": "USD"
+                  },
+                  "lineDiscountedPrice": {
+                    "amount": "36.00",
+                    "currencyCode": "USD"
+                  },
+                  "image": null,
+                  "variantImage": {
+                    "url": "https://cdn.shopify.com/s/files/test/powerhouse.png"
+                  }
+                }
+              ]
+            },
+            "upcomingBillingCycles": {
+              "nodes": [
+                {
+                  "cycleIndex": 2,
+                  "billingAttemptExpectedDate": "2026-11-05T12:00:00Z",
+                  "skipped": true
+                },
+                {
+                  "cycleIndex": 3,
+                  "billingAttemptExpectedDate": "2026-12-05T12:00:00Z",
+                  "skipped": false
+                },
+                {
+                  "cycleIndex": 4,
+                  "billingAttemptExpectedDate": "2027-01-05T12:00:00Z",
+                  "skipped": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "gid://shopify/SubscriptionContract/1001",
+            "status": "ACTIVE",
+            "createdAt": "2026-09-01T12:00:00Z",
+            "updatedAt": "2026-10-01T12:00:00Z",
+            "nextBillingDate": "2026-12-05T12:00:00Z",
+            "currencyCode": "USD",
+            "billingPolicy": {
+              "interval": "MONTH",
+              "intervalCount": {
+                "count": 1
+              }
+            },
+            "deliveryPolicy": {
+              "interval": "MONTH",
+              "intervalCount": {
+                "count": 1
+              }
+            },
+            "deliveryPrice": {
+              "amount": "5.00",
+              "currencyCode": "USD"
+            },
+            "deliveryMethod": {
+              "address": {
+                "firstName": "Test",
+                "lastName": "Customer",
+                "company": null,
+                "address1": "1 Test Street",
+                "address2": "Unit 4",
+                "city": "Austin",
+                "provinceCode": "TX",
+                "zip": "78701",
+                "countryCode": "US",
+                "phone": "+15125550100"
+              }
+            },
+            "lines": {
+              "nodes": [
+                {
+                  "id": "gid://shopify/SubscriptionLine/5001",
+                  "title": "TEST Biohack",
+                  "variantTitle": "1 Jar",
+                  "quantity": 1,
+                  "currentPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "lineDiscountedPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "image": {
+                    "url": "https://cdn.shopify.com/s/files/test/biohack.png"
+                  },
+                  "variantImage": null
+                },
+                {
+                  "id": "gid://shopify/SubscriptionLine/5002",
+                  "title": "TEST Powerhouse",
+                  "variantTitle": "Default Title",
+                  "quantity": 2,
+                  "currentPrice": {
+                    "amount": "20.00",
+                    "currencyCode": "USD"
+                  },
+                  "lineDiscountedPrice": {
+                    "amount": "36.00",
+                    "currencyCode": "USD"
+                  },
+                  "image": null,
+                  "variantImage": {
+                    "url": "https://cdn.shopify.com/s/files/test/powerhouse.png"
+                  }
+                }
+              ]
+            },
+            "upcomingBillingCycles": {
+              "nodes": [
+                {
+                  "cycleIndex": 2,
+                  "billingAttemptExpectedDate": "2026-11-05T12:00:00Z",
+                  "skipped": true
+                },
+                {
+                  "cycleIndex": 3,
+                  "billingAttemptExpectedDate": "2026-12-05T12:00:00Z",
+                  "skipped": false
+                },
+                {
+                  "cycleIndex": 4,
+                  "billingAttemptExpectedDate": "2027-01-05T12:00:00Z",
+                  "skipped": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "gid://shopify/SubscriptionContract/1002",
+            "status": "PAUSED",
+            "createdAt": "2026-08-01T12:00:00Z",
+            "updatedAt": "2026-10-01T12:00:00Z",
+            "nextBillingDate": null,
+            "currencyCode": "USD",
+            "billingPolicy": {
+              "interval": "WEEK",
+              "intervalCount": {
+                "count": 4
+              }
+            },
+            "deliveryPolicy": {
+              "interval": "WEEK",
+              "intervalCount": {
+                "count": 4
+              }
+            },
+            "deliveryPrice": {
+              "amount": "5.00",
+              "currencyCode": "USD"
+            },
+            "deliveryMethod": {
+              "address": {
+                "firstName": "Test",
+                "lastName": "Customer",
+                "company": null,
+                "address1": "1 Test Street",
+                "address2": "Unit 4",
+                "city": "Austin",
+                "provinceCode": "TX",
+                "zip": "78701",
+                "countryCode": "US",
+                "phone": "+15125550100"
+              }
+            },
+            "lines": {
+              "nodes": [
+                {
+                  "id": "gid://shopify/SubscriptionLine/5001",
+                  "title": "TEST Biohack",
+                  "variantTitle": "1 Jar",
+                  "quantity": 1,
+                  "currentPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "lineDiscountedPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "image": {
+                    "url": "https://cdn.shopify.com/s/files/test/biohack.png"
+                  },
+                  "variantImage": null
+                }
+              ]
+            },
+            "upcomingBillingCycles": {
+              "nodes": [
+                {
+                  "cycleIndex": 7,
+                  "billingAttemptExpectedDate": "2026-12-20T12:00:00Z",
+                  "skipped": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "gid://shopify/SubscriptionContract/1004",
+            "status": "FAILED",
+            "createdAt": "2026-02-01T12:00:00Z",
+            "updatedAt": "2026-10-01T12:00:00Z",
+            "nextBillingDate": "2026-12-05T12:00:00Z",
+            "currencyCode": "USD",
+            "billingPolicy": {
+              "interval": "DAY",
+              "intervalCount": {
+                "count": 45
+              }
+            },
+            "deliveryPolicy": {
+              "interval": "DAY",
+              "intervalCount": {
+                "count": 45
+              }
+            },
+            "deliveryPrice": {
+              "amount": "5.00",
+              "currencyCode": "USD"
+            },
+            "deliveryMethod": {
+              "address": {
+                "firstName": "Test",
+                "lastName": "Customer",
+                "company": null,
+                "address1": "1 Test Street",
+                "address2": "Unit 4",
+                "city": "Austin",
+                "provinceCode": "TX",
+                "zip": "78701",
+                "countryCode": "US",
+                "phone": "+15125550100"
+              }
+            },
+            "lines": {
+              "nodes": [
+                {
+                  "id": "gid://shopify/SubscriptionLine/5001",
+                  "title": "TEST Biohack",
+                  "variantTitle": "1 Jar",
+                  "quantity": 1,
+                  "currentPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "lineDiscountedPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "image": {
+                    "url": "https://cdn.shopify.com/s/files/test/biohack.png"
+                  },
+                  "variantImage": null
+                },
+                {
+                  "id": "gid://shopify/SubscriptionLine/5002",
+                  "title": "TEST Powerhouse",
+                  "variantTitle": "Default Title",
+                  "quantity": 2,
+                  "currentPrice": {
+                    "amount": "20.00",
+                    "currencyCode": "USD"
+                  },
+                  "lineDiscountedPrice": {
+                    "amount": "36.00",
+                    "currencyCode": "USD"
+                  },
+                  "image": null,
+                  "variantImage": {
+                    "url": "https://cdn.shopify.com/s/files/test/powerhouse.png"
+                  }
+                }
+              ]
+            },
+            "upcomingBillingCycles": {
+              "nodes": [
+                {
+                  "cycleIndex": 2,
+                  "billingAttemptExpectedDate": "2026-11-05T12:00:00Z",
+                  "skipped": true
+                },
+                {
+                  "cycleIndex": 3,
+                  "billingAttemptExpectedDate": "2026-12-05T12:00:00Z",
+                  "skipped": false
+                },
+                {
+                  "cycleIndex": 4,
+                  "billingAttemptExpectedDate": "2027-01-05T12:00:00Z",
+                  "skipped": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "gid://shopify/SubscriptionContract/1003",
+            "status": "CANCELLED",
+            "createdAt": "2026-01-01T12:00:00Z",
+            "updatedAt": "2026-10-01T12:00:00Z",
+            "nextBillingDate": null,
+            "currencyCode": "USD",
+            "billingPolicy": {
+              "interval": "YEAR",
+              "intervalCount": null
+            },
+            "deliveryPolicy": {
+              "interval": "YEAR",
+              "intervalCount": null
+            },
+            "deliveryPrice": {
+              "amount": "5.00",
+              "currencyCode": "USD"
+            },
+            "deliveryMethod": {
+              "address": {
+                "firstName": "Test",
+                "lastName": "Customer",
+                "company": null,
+                "address1": "1 Test Street",
+                "address2": "Unit 4",
+                "city": "Austin",
+                "provinceCode": "TX",
+                "zip": "78701",
+                "countryCode": "US",
+                "phone": "+15125550100"
+              }
+            },
+            "lines": {
+              "nodes": [
+                {
+                  "id": "gid://shopify/SubscriptionLine/5001",
+                  "title": "TEST Biohack",
+                  "variantTitle": "1 Jar",
+                  "quantity": 1,
+                  "currentPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "lineDiscountedPrice": {
+                    "amount": "55.25",
+                    "currencyCode": "USD"
+                  },
+                  "image": {
+                    "url": "https://cdn.shopify.com/s/files/test/biohack.png"
+                  },
+                  "variantImage": null
+                },
+                {
+                  "id": "gid://shopify/SubscriptionLine/5002",
+                  "title": "TEST Powerhouse",
+                  "variantTitle": "Default Title",
+                  "quantity": 2,
+                  "currentPrice": {
+                    "amount": "20.00",
+                    "currencyCode": "USD"
+                  },
+                  "lineDiscountedPrice": {
+                    "amount": "36.00",
+                    "currencyCode": "USD"
+                  },
+                  "image": null,
+                  "variantImage": {
+                    "url": "https://cdn.shopify.com/s/files/test/powerhouse.png"
+                  }
+                }
+              ]
+            },
+            "upcomingBillingCycles": {
+              "nodes": []
+            }
+          }
+        ]
+      }
+    }
+  }
+}

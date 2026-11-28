@@ -24,6 +24,8 @@ interface CancelStepsProps {
   subscription: Subscription;
   capabilities: SubscriptionCapabilities;
   locale: string;
+  /** Shopify account link, set only where the provider cannot skip or change frequency. */
+  manageUrl?: string | null;
 }
 
 const stepHeading = "text-xs font-bold uppercase tracking-widest text-accent";
@@ -38,6 +40,7 @@ export function CancelSteps({
   subscription,
   capabilities,
   locale,
+  manageUrl,
 }: CancelStepsProps) {
   const initialActionState: SubscriptionActionState = { status: "idle" };
   const [state, formAction, pending] = useActionState(
@@ -189,6 +192,29 @@ export function CancelSteps({
                   size="sm"
                 >
                   Switch to {longerInterval} days
+                </Button>
+              </div>
+            </div>
+          ) : null}
+          {manageUrl &&
+          !capabilities.canChangeFrequency &&
+          subscription.status === "active" ? (
+            <div className="flex flex-col gap-3 rounded-card border border-border p-5">
+              <h3 className="font-archivo text-xl font-extrabold text-fg">
+                Change how often it ships
+              </h3>
+              <p className="text-sm text-fg-muted">
+                Frequency changes are handled in your Shopify account.
+              </p>
+              <div className="mt-auto pt-2">
+                <Button
+                  href={manageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                  size="sm"
+                >
+                  Manage on Shopify
                 </Button>
               </div>
             </div>

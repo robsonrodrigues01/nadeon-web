@@ -10,6 +10,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { AccountDashboard } from "./_components/dashboard-view";
 import { buildAccountDashboard } from "./_components/view-model";
+import { manageOnShopifyUrl } from "./subscriptions/_components/manage-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -42,6 +43,7 @@ export default async function AccountPage() {
     orders,
     capabilities,
     market,
+    manageUrl: manageOnShopifyUrl(),
   });
 
   return (

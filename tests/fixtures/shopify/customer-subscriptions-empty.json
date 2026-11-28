@@ -1,0 +1,10 @@
+{
+  "_comment": "TEST data fixture - customer without subscriptions",
+  "data": {
+    "customer": {
+      "subscriptionContracts": {
+        "nodes": []
+      }
+    }
+  }
+}

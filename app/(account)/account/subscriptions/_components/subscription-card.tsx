@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { formatMoneyWithMarket } from "@/lib/market/formatter";
@@ -17,6 +17,7 @@ import {
 } from "./format";
 import {
   pauseSubscriptionWithFeedback,
+  resumeSubscriptionWithFeedback,
   skipSubscriptionWithFeedback,
   type SubscriptionActionState,
 } from "./subscription-actions";
@@ -25,7 +26,11 @@ interface SubscriptionCardProps {
   subscription: Subscription;
   capabilities: SubscriptionCapabilities;
   market: Market;
+  /** Shopify account link, set only where the provider cannot do every action. */
+  manageUrl?: string | null;
 }
+
+type StatusAction = "skip" | "pause" | "resume";
 
 const STATUS_LABEL: Record<Subscription["status"], string> = {
   active: "Active",
@@ -40,6 +45,7 @@ export function SubscriptionCard({
   subscription,
   capabilities,
   market,
+  manageUrl,
 }: SubscriptionCardProps) {
   const { lines } = subscription;
   const title = productTitle(lines);
@@ -56,14 +62,28 @@ export function SubscriptionCard({
     pauseSubscriptionWithFeedback,
     initialActionState
   );
+  const [resumeState, resumeAction, resumePending] = useActionState(
+    resumeSubscriptionWithFeedback,
+    initialActionState
+  );
+  const [lastAction, setLastAction] = useState<StatusAction | null>(null);
+  const states = {
+    skip: skipState,
+    pause: pauseState,
+    resume: resumeState,
+  };
+  const latestState = lastAction ? states[lastAction] : null;
   const displayedSubscription =
-    pauseState.status === "success"
-      ? pauseState.subscription
-      : skipState.status === "success"
-        ? skipState.subscription
-        : subscription;
+    latestState?.status === "success" ? latestState.subscription : subscription;
   const isActive = displayedSubscription.status === "active";
-  const feedback = pauseState.status !== "idle" ? pauseState : skipState;
+  const isPaused = displayedSubscription.status === "paused";
+  const feedback = latestState ?? initialActionState;
+  const hasUnsupportedActions =
+    !capabilities.canSkip ||
+    !capabilities.canReschedule ||
+    !capabilities.canChangeFrequency ||
+    !capabilities.canSwapProduct ||
+    !capabilities.canChangeQuantity;
 
   return (
     <article
@@ -139,7 +159,7 @@ export function SubscriptionCard({
 
         <div className="flex flex-wrap gap-2">
           {isActive && capabilities.canSkip ? (
-            <form action={skipAction}>
+            <form action={skipAction} onSubmit={() => setLastAction("skip")}>
               <input type="hidden" name="id" value={displayedSubscription.id} />
               <Button
                 type="submit"
@@ -172,7 +192,7 @@ export function SubscriptionCard({
             </Button>
           ) : null}
           {isActive && capabilities.canPause ? (
-            <form action={pauseAction}>
+            <form action={pauseAction} onSubmit={() => setLastAction("pause")}>
               <input type="hidden" name="id" value={displayedSubscription.id} />
               <Button
                 type="submit"
@@ -183,6 +203,33 @@ export function SubscriptionCard({
                 Pause
               </Button>
             </form>
+          ) : null}
+          {isPaused && capabilities.canResume ? (
+            <form
+              action={resumeAction}
+              onSubmit={() => setLastAction("resume")}
+            >
+              <input type="hidden" name="id" value={displayedSubscription.id} />
+              <Button
+                type="submit"
+                variant="secondary"
+                size="sm"
+                disabled={resumePending}
+              >
+                Resume
+              </Button>
+            </form>
+          ) : null}
+          {manageUrl && hasUnsupportedActions ? (
+            <Button
+              href={manageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+              size="sm"
+            >
+              Manage on Shopify
+            </Button>
           ) : null}
         </div>
 

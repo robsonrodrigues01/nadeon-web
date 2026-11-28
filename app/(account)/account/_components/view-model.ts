@@ -57,6 +57,8 @@ export interface AccountDashboardView {
   canSkip: boolean;
   canReschedule: boolean;
   canEditItems: boolean;
+  /** Shopify account link for actions the provider cannot do; null in mock mode. */
+  manageUrl?: string;
 }
 
 export interface BuildAccountDashboardInput {
@@ -65,6 +67,7 @@ export interface BuildAccountDashboardInput {
   orders: Order[];
   capabilities: SubscriptionCapabilities;
   market: Market;
+  manageUrl?: string | null;
 }
 
 function money(value: Money, market: Market): string {
@@ -89,6 +92,7 @@ export function buildAccountDashboard({
   orders,
   capabilities,
   market,
+  manageUrl,
 }: BuildAccountDashboardInput): AccountDashboardView {
   const active = subscriptions
     .filter((s) => s.status === "active")
@@ -143,5 +147,6 @@ export function buildAccountDashboard({
     canSkip: capabilities.canSkip,
     canReschedule: capabilities.canReschedule,
     canEditItems: capabilities.canChangeQuantity || capabilities.canSwapProduct,
+    manageUrl: manageUrl ?? undefined,
   };
 }

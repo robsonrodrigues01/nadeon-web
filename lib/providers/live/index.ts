@@ -23,11 +23,6 @@ import type {
   Session,
 } from "@/lib/contracts/account";
 import type {
-  Subscription,
-  SubscriptionCapabilities,
-  SubscriptionProvider,
-} from "@/lib/contracts/subscription";
-import type {
   Review,
   ReviewSummary,
   ReviewsFilter,
@@ -74,6 +69,7 @@ import {
 } from "./browser";
 import { LiveAccountProvider } from "./account";
 import { LiveCatalogProvider } from "./catalog";
+import { LiveSubscriptionProvider } from "./subscription";
 
 export {
   LiveAccountProvider,
@@ -81,61 +77,8 @@ export {
   liveCartProvider,
   liveGiftCardProvider,
   LiveCatalogProvider,
+  LiveSubscriptionProvider,
 };
-
-export class LiveSubscriptionProvider implements SubscriptionProvider {
-  async list(): Promise<Subscription[]> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async get(_id: string): Promise<Subscription | null> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async capabilities(): Promise<SubscriptionCapabilities> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async skip(_id: string): Promise<Subscription> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async reschedule(
-    _id: string,
-    _nextBillingDate: string
-  ): Promise<Subscription> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async changeFrequency(
-    _id: string,
-    _intervalDays: number
-  ): Promise<Subscription> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async swapProduct(
-    _id: string,
-    _lineId: string,
-    _newVariantId: string
-  ): Promise<Subscription> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async changeQuantity(
-    _id: string,
-    _lineId: string,
-    _quantity: number
-  ): Promise<Subscription> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async pause(_id: string): Promise<Subscription> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async resume(_id: string): Promise<Subscription> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async cancel(
-    _id: string,
-    _reason: string,
-    _feedback?: string
-  ): Promise<Subscription> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-}
 
 export class LiveReviewsProvider implements ReviewsProvider {
   async list(

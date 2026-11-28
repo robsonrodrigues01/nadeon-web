@@ -163,6 +163,18 @@ export function AccountDashboard({ view }: { view: AccountDashboardView }) {
                       Edit items
                     </Button>
                   )}
+                  {view.manageUrl &&
+                    (!view.canReschedule || !view.canEditItems) && (
+                      <Button
+                        href={view.manageUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="secondary"
+                        size="sm"
+                      >
+                        Manage on Shopify
+                      </Button>
+                    )}
                 </div>
               </section>
             )}

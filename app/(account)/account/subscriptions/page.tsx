@@ -12,6 +12,7 @@ import { getDefaultMarket, getMarket } from "@/lib/market/markets";
 import { AccountNav } from "./_components/account-nav";
 import { SubscriptionCard } from "./_components/subscription-card";
 import { listedSubscriptions } from "./_components/format";
+import { manageOnShopifyUrl } from "./_components/manage-url";
 
 export const metadata = buildMetadata({
   title: "Subscriptions | Nadeon Labs",
@@ -36,6 +37,7 @@ export default async function SubscriptionsPage() {
     getMarket((await cookies()).get(MARKET_COOKIE_NAME)?.value) ??
     getDefaultMarket();
 
+  const manageUrl = manageOnShopifyUrl();
   const listed = listedSubscriptions(subscriptions);
   const activeCount = listed.filter((sub) => sub.status === "active").length;
 
@@ -91,6 +93,7 @@ export default async function SubscriptionsPage() {
                         subscription={subscription}
                         capabilities={capabilities}
                         market={market}
+                        manageUrl={manageUrl}
                       />
                     </li>
                   ))}
