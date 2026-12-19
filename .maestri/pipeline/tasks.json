@@ -4980,5 +4980,27 @@
       "pnpm verify verde"
     ],
     "nota": "Autorizado pelo Robson em 19/12, inclusive lib/contracts/catalog.ts (texto alternativo das fotos)."
+  },
+  {
+    "id": "W7-03",
+    "titulo": "Logo original em todo o site e cabeçalho nas páginas sem marca",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Claude Opus 5.5",
+    "depende_de": [
+      "W7-02"
+    ],
+    "status": "entregue",
+    "responsavel": "claude-opus",
+    "lease_ate": null,
+    "branch": null,
+    "pr": null,
+    "criterios": [
+      "símbolo oficial em todos os cabeçalhos, quiz, potes e selos",
+      "favicon da marca",
+      "cabeçalho e rodapé em affiliates, experts, journal e professionals",
+      "pnpm verify verde"
+    ],
+    "nota": "Autorizado pelo Robson em 19/12, inclusive envio ao GitHub."
   }
 ]
