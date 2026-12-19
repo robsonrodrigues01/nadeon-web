@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import React from "react";
 import { renderToString } from "react-dom/server";
@@ -163,17 +164,30 @@ describe("W1-04 Footer Component Suite", () => {
   });
 
   describe("Social Media Links & Payment Badges", () => {
-    it("renders all social links with accessible aria-labels and targets", () => {
-      const html = renderToString(<Footer line="human" />);
-
-      for (const social of SOCIAL_LINKS) {
-        expect(html).toContain(social.label);
-        expect(html).toContain(`href="${social.href}"`);
-        expect(html).toContain(`aria-label="Follow Nadeon on ${social.name}"`);
-        expect(html).toContain('target="_blank"');
-        expect(html).toContain('rel="noopener noreferrer"');
+    it.each(["human", "pet"] as const)(
+      "renders accessible icon-only social links in the %s footer",
+      (line) => {
+        const page = new DOMParser().parseFromString(
+          renderToString(<Footer line={line} />),
+          "text/html"
+        );
+        const links = page.querySelectorAll('[aria-label="Social channels"] a');
+        expect(links).toHaveLength(4);
+        for (const [index, social] of SOCIAL_LINKS.entries()) {
+          const link = links[index];
+          expect(link.getAttribute("href")).toBe(social.href);
+          expect(link.getAttribute("aria-label")).toBe(
+            `Follow Nadeon on ${social.name}`
+          );
+          expect(link.getAttribute("target")).toBe("_blank");
+          expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+          expect(link.textContent).toBe("");
+          expect(
+            link.querySelector('svg[aria-hidden="true"] path')
+          ).toBeTruthy();
+        }
       }
-    });
+    );
 
     it("renders accepted payment badges", () => {
       const html = renderToString(<Footer line="human" />);

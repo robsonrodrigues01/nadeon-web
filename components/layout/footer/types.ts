@@ -20,8 +20,7 @@ export interface CrossLineCardData {
 }
 
 export interface SocialLink {
-  key: string;
-  label: string;
+  key: "ig" | "tt" | "fb" | "yt";
   name: string;
   href: string;
 }

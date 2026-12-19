@@ -1,3 +1,4 @@
+import { SocialIcon } from "./social-icon";
 import { BrandMark } from "@/components/brand/brand-mark";
 import React from "react";
 import Link from "next/link";
@@ -45,9 +46,9 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Follow Nadeon on ${social.name}`}
-                      className="w-11 h-11 rounded-full border border-fg/30 flex items-center justify-center text-xs font-bold text-fg hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                      className="w-11 h-11 rounded-full border border-fg/30 flex items-center justify-center text-fg hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
                     >
-                      {social.label}
+                      <SocialIcon network={social.key} />
                     </a>
                   </li>
                 ))}

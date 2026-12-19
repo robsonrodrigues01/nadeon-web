@@ -121,25 +121,21 @@ export const CROSS_PROMO_CARD: Record<FooterLine, CrossLineCardData> = {
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     key: "ig",
-    label: "IG",
     name: "Instagram",
     href: "https://instagram.com/nadeonlabs",
   },
   {
     key: "tt",
-    label: "TT",
     name: "TikTok",
     href: "https://tiktok.com/@nadeonlabs",
   },
   {
     key: "fb",
-    label: "FB",
     name: "Facebook",
     href: "https://facebook.com/nadeonlabs",
   },
   {
     key: "yt",
-    label: "YT",
     name: "YouTube",
     href: "https://youtube.com/@nadeonlabs",
   },
