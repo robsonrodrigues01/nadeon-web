@@ -18,6 +18,7 @@ import { getAllProducts, getAllKits } from "@/data/products";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 // Mock newsletter server action

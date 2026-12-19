@@ -25,6 +25,7 @@ import type { Product } from "@/lib/contracts/catalog";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 // Páginas de servidor leem o cookie de mercado; o teste não tem requisição.

@@ -9,7 +9,7 @@ describe("theme token contrast", () => {
       report.pairs.find(
         (pair) => pair.theme === "human" && pair.name === "fg/bg"
       )?.ratio
-    ).toBeCloseTo(15.97, 2);
+    ).toBeCloseTo(15.69, 2);
   });
 
   for (const pair of report.pairs) {

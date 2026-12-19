@@ -12,6 +12,11 @@ import { catalogProvider } from "@/lib/providers";
 import { mockContentProvider } from "@/lib/providers/mock/content";
 import type { Ingredient } from "@/lib/contracts/content";
 
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  PENDING_CONTENT_PAGES_ENABLED: true,
+}));
+
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => ({ value: "gb" }) }),
 }));

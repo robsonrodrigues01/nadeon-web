@@ -10,6 +10,7 @@ import type { JournalArticle } from "@/lib/contracts/content";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 afterEach(() => {

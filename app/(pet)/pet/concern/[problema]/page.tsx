@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PENDING_CONTENT_PAGES_ENABLED } from "@/lib/launch";
+
 import Link from "next/link";
 import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import { getVisitorMarket } from "@/lib/market/visitor";
@@ -34,6 +37,7 @@ export default async function ConcernPage({
   params: Promise<{ problema: string }>;
   searchParams: Promise<SearchParams>;
 }) {
+  if (!PENDING_CONTENT_PAGES_ENABLED) notFound();
   const [{ problema }, query, market] = await Promise.all([
     params,
     searchParams,

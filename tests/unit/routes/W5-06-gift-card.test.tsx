@@ -19,6 +19,7 @@ import { DEFAULT_MARKET } from "@/lib/market";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 describe("W5-06 /gift-card Route & Semantic Controls", () => {

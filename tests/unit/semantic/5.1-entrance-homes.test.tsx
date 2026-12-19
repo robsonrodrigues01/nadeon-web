@@ -11,6 +11,7 @@ import { useCartStore } from "@/lib/providers/client";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 describe("5.1 Semantic Elements: Entrada e Homes", () => {

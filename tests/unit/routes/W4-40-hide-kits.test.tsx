@@ -128,11 +128,13 @@ describe("W4-40 pages render without kit or gift-card entry points", () => {
     ["/pet/dogs", () => DogsPage()],
     ["/human/quiz", () => HumanQuizPage()],
     ["/pet/quiz", () => PetQuizPage()],
-    [
-      "/offers/model",
-      () => OfferPage({ params: Promise.resolve({ oferta: "model" }) }),
-    ],
   ];
+
+  it("hides /offers while its content is still to be confirmed", async () => {
+    await expect(
+      OfferPage({ params: Promise.resolve({ oferta: "model" }) })
+    ).rejects.toThrow("NEXT_NOT_FOUND");
+  });
 
   it.each(cases)("%s", async (_route, build) => {
     render(await build());

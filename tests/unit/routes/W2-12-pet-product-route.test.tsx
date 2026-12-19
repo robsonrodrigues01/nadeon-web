@@ -22,6 +22,7 @@ import { PetPurchaseCard } from "@/app/(pet)/pet/products/[slug]/_components/pet
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 // Mock next/navigation notFound

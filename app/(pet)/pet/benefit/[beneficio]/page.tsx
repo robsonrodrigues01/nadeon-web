@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { PetRegulatoryNotice } from "../../_components/pet-regulatory-notice";
 import { buildMetadata } from "@/lib/seo";
-import { KITS_ENABLED } from "@/lib/launch";
+import { KITS_ENABLED, PENDING_CONTENT_PAGES_ENABLED } from "@/lib/launch";
 
 interface PageProps {
   params: Promise<{ beneficio: string }>;
@@ -18,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BenefitCollectionPage({ params }: PageProps) {
+  if (!PENDING_CONTENT_PAGES_ENABLED) notFound();
   await params;
   const label = "To be confirmed";
 

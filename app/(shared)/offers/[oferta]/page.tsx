@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { offersProvider } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
-import { KITS_ENABLED } from "@/lib/launch";
+import { KITS_ENABLED, PENDING_CONTENT_PAGES_ENABLED } from "@/lib/launch";
 import { PetRegulatoryNotice } from "@/app/(pet)/pet/_components/pet-regulatory-notice";
 
 interface PageProps {
@@ -34,6 +35,7 @@ export async function generateStaticParams() {
 }
 
 export default async function OfferPage({ params }: PageProps) {
+  if (!PENDING_CONTENT_PAGES_ENABLED) notFound();
   const { oferta } = await params;
   const offer = await offersProvider.get(oferta);
 

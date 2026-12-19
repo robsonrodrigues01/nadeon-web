@@ -14,6 +14,7 @@ import { CatFilters } from "@/app/(pet)/pet/cats/_components/cat-filters";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 const pushMock = vi.hoisted(() => vi.fn());

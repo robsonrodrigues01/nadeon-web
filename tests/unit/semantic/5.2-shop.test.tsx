@@ -21,6 +21,7 @@ import { cartProvider, useCartStore } from "@/lib/providers/client";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 vi.mock("next/headers", () => ({

@@ -30,6 +30,7 @@ import { mockCatalogProvider } from "@/lib/providers/mock/catalog";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 describe("W2-03 Pet Home Route (/pet)", () => {

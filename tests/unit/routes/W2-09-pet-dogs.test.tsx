@@ -36,6 +36,7 @@ import { formatMoneyWithMarket } from "@/lib/market/formatter";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 // Página de servidor lê o cookie de mercado; o teste não tem requisição.
