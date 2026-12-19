@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useHeroSwipe } from "@/components/hero-swipe";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -101,15 +102,13 @@ export function Hero({
   hasNightShift = false,
 }: HeroProps) {
   const slides = buildSlides(hasDayShift, hasNightShift);
-  const [current, setCurrent] = useState(0);
   const total = slides.length;
+  const { current, move: go, root, touch, playback } = useHeroSwipe(total);
   const slide = slides[current];
-
-  const go = (delta: number) =>
-    setCurrent((prev) => (prev + delta + total) % total);
-
   return (
     <section
+      ref={root}
+      {...touch}
       aria-label="Hero showcase"
       aria-roledescription="carousel"
       className="relative w-full overflow-hidden border-b border-border bg-bg text-fg"
@@ -196,7 +195,7 @@ export function Hero({
                   <li key={s.id}>
                     <button
                       type="button"
-                      onClick={() => setCurrent(i)}
+                      onClick={() => go(i - current)}
                       aria-label={`Go to slide ${i + 1}: ${s.title}`}
                       aria-current={i === current ? "true" : undefined}
                       className="flex h-11 w-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-accent"
@@ -215,6 +214,7 @@ export function Hero({
           </div>
         </div>
       </div>
+      {playback}
     </section>
   );
 }

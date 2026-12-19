@@ -1,26 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useHeroSwipe } from "@/components/hero-swipe";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ShieldCheck, Award } from "lucide-react";
 import { Claim } from "@/components/commerce/product-card/claim";
 import { KITS_ENABLED } from "@/lib/launch";
 
 export function HeroCarousel() {
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  const totalSlides = 3;
-
-  const nextSlide = () => {
-    setActiveSlide((prev) => (prev + 1) % totalSlides);
-  };
-
-  const prevSlide = () => {
-    setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
-  };
-
+  const { current: activeSlide, move, root, touch, playback } = useHeroSwipe(3);
   return (
     <section
+      ref={root}
+      {...touch}
       className="relative w-full overflow-hidden bg-bg text-fg border-b border-border py-12 md:py-20 lg:py-24"
       aria-roledescription="carousel"
       aria-label="Hero Carousel"
@@ -226,7 +218,7 @@ export function HeroCarousel() {
               <button
                 key={idx}
                 type="button"
-                onClick={() => setActiveSlide(idx)}
+                onClick={() => move(idx - activeSlide)}
                 aria-label={`Go to slide ${idx + 1}`}
                 aria-current={activeSlide === idx ? "true" : undefined}
                 className={`w-3 h-3 rounded-full transition-colors ${
@@ -241,7 +233,7 @@ export function HeroCarousel() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={prevSlide}
+              onClick={() => move(-1)}
               aria-label="Previous slide"
               className="min-w-11 min-h-11 inline-flex items-center justify-center rounded border border-border hover:border-accent text-fg hover:text-accent transition-colors"
             >
@@ -249,7 +241,7 @@ export function HeroCarousel() {
             </button>
             <button
               type="button"
-              onClick={nextSlide}
+              onClick={() => move(1)}
               aria-label="Next slide"
               className="min-w-11 min-h-11 inline-flex items-center justify-center rounded border border-border hover:border-accent text-fg hover:text-accent transition-colors"
             >
@@ -258,6 +250,7 @@ export function HeroCarousel() {
           </div>
         </div>
       </div>
+      {playback}
     </section>
   );
 }
