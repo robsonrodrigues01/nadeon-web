@@ -29,7 +29,9 @@ export function Logo({ variant = "human", className, size = "md" }: LogoProps) {
       <span
         className={cn(
           "font-archivo font-extrabold [font-stretch:125%] tracking-tight whitespace-nowrap",
-          size === "sm" ? "text-sm" : "text-[15px] sm:text-lg",
+          size === "sm"
+            ? "text-sm"
+            : "text-[13px] max-[359px]:hidden min-[390px]:text-[15px] sm:text-lg",
           isPet ? "text-fg" : "bg-gradient-gold bg-clip-text text-transparent"
         )}
       >
