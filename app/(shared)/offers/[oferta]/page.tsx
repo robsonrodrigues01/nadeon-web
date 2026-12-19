@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { offersProvider } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
-import { KITS_ENABLED } from "@/lib/launch";
+import { KITS_ENABLED, PENDING_CONTENT_PAGES_ENABLED } from "@/lib/launch";
 import { PetRegulatoryNotice } from "@/app/(pet)/pet/_components/pet-regulatory-notice";
 
 interface PageProps {
@@ -34,6 +35,7 @@ export async function generateStaticParams() {
 }
 
 export default async function OfferPage({ params }: PageProps) {
+  if (!PENDING_CONTENT_PAGES_ENABLED) notFound();
   const { oferta } = await params;
   const offer = await offersProvider.get(oferta);
 
@@ -178,7 +180,7 @@ export default async function OfferPage({ params }: PageProps) {
           </h2>
           <ol className="mt-8 grid gap-6 sm:grid-cols-3">
             <li className="rounded-card border border-border bg-bg-elevated p-6">
-              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-bg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-accent-fg">
                 1
               </span>
               <h3 className="mt-4 font-bold text-fg">Choose products</h3>
@@ -187,7 +189,7 @@ export default async function OfferPage({ params }: PageProps) {
               </p>
             </li>
             <li className="rounded-card border border-border bg-bg-elevated p-6">
-              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-bg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-accent-fg">
                 2
               </span>
               <h3 className="mt-4 font-bold text-fg">Discount details</h3>
@@ -196,7 +198,7 @@ export default async function OfferPage({ params }: PageProps) {
               </p>
             </li>
             <li className="rounded-card border border-border bg-bg-elevated p-6">
-              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-bg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-accent-fg">
                 3
               </span>
               <h3 className="mt-4 font-bold text-fg">Shipping details</h3>

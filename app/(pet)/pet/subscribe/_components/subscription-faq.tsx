@@ -36,10 +36,7 @@ export function SubscriptionFaq({
           <span className="text-xs font-bold uppercase tracking-widest text-accent">
             FAQ
           </span>
-          <h2
-            id="faq-heading"
-            className="mt-3 font-sans text-3xl font-extrabold uppercase tracking-tight text-fg sm:text-4xl lg:text-5xl"
-          >
+          <h2 id="faq-heading" className="mt-3 section-title text-fg">
             Subscription FAQ
           </h2>
           <div className="mt-6">

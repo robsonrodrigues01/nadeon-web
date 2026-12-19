@@ -44,7 +44,7 @@ export function LotBrowser({ lots, lineBySlug }: LotBrowserProps) {
               type="button"
               aria-pressed={filter === item.value}
               onClick={() => setFilter(item.value)}
-              className="min-h-11 rounded-full border-2 border-border px-4 text-sm font-bold uppercase tracking-wider text-fg aria-pressed:border-accent aria-pressed:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="min-h-11 rounded-full border-2 border-border px-4 text-sm font-bold uppercase tracking-wider text-fg aria-pressed:border-accent aria-pressed:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {item.label}
             </button>

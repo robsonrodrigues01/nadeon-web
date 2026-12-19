@@ -80,7 +80,7 @@ export function AddressList({ addresses }: AddressListProps) {
         ))}
       </ul>
 
-      <p className="mt-4 text-sm text-fg/60">
+      <p className="mt-4 text-sm text-fg-muted">
         Changing your default address also updates where active subscriptions
         ship.
       </p>

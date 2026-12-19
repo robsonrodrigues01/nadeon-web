@@ -21,10 +21,7 @@ export function CatsAndHorsesSection({ products }: CatsAndHorsesSectionProps) {
           CATS AND HORSES
         </span>
 
-        <h2
-          id="cats-and-horses-heading"
-          className="title mt-2 text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-fg"
-        >
+        <h2 id="cats-and-horses-heading" className="mt-2 section-title text-fg">
           Not just for dogs
         </h2>
 

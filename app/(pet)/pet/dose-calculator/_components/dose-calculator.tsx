@@ -157,10 +157,7 @@ export function DoseCalculator({
         aria-labelledby="dose-inputs-heading"
         className="space-y-2 lg:col-span-7"
       >
-        <h2
-          id="dose-inputs-heading"
-          className="title mb-4 text-2xl font-extrabold uppercase tracking-tight sm:text-3xl"
-        >
+        <h2 id="dose-inputs-heading" className="mb-4 section-title">
           About your pet
         </h2>
 
@@ -385,10 +382,7 @@ export function DoseCalculator({
             <p className="text-xs font-bold tracking-[0.14em] text-accent">
               QUICK REFERENCE
             </p>
-            <h2
-              id="dose-reference-heading"
-              className="title mt-2 text-2xl font-extrabold uppercase tracking-tight sm:text-3xl"
-            >
+            <h2 id="dose-reference-heading" className="mt-2 section-title">
               Dose by weight
             </h2>
           </div>

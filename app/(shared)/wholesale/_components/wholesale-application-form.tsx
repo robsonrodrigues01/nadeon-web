@@ -249,7 +249,7 @@ export function WholesaleApplicationForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="min-h-11 rounded-pill bg-accent px-7 py-3 text-sm font-bold text-bg hover:brightness-110 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:col-span-2 sm:justify-self-start"
+        className="min-h-11 rounded-pill bg-accent px-7 py-3 text-sm font-bold text-accent-fg hover:brightness-110 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:col-span-2 sm:justify-self-start"
       >
         Submit application
       </button>

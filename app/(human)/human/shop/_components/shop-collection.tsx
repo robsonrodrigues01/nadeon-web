@@ -125,7 +125,7 @@ export function ShopCollection({
               aria-label="Format filter"
               className="flex items-center gap-2 sm:gap-3 flex-wrap"
             >
-              <span className="text-xs font-bold tracking-wider uppercase opacity-60 mr-1 select-none">
+              <span className="text-xs font-bold tracking-wider uppercase text-fg-muted mr-1 select-none">
                 FORMAT
               </span>
               <button
@@ -191,7 +191,7 @@ export function ShopCollection({
               aria-label="Goal filter"
               className="flex items-center gap-2 sm:gap-3 flex-wrap"
             >
-              <span className="text-xs font-bold tracking-wider uppercase opacity-60 mr-1 select-none">
+              <span className="text-xs font-bold tracking-wider uppercase text-fg-muted mr-1 select-none">
                 GOAL
               </span>
               {["Energy", "Healthy aging", "Beauty", "Daily vitamins"].map(
@@ -259,7 +259,7 @@ export function ShopCollection({
         aria-label="Product list"
         className="py-12 lg:py-16 px-5 sm:px-8 lg:px-18"
       >
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {filteredProducts.map((product) => {
             const primaryVariant = product.variants[0];
             const price = primaryVariant?.price ?? {
@@ -281,7 +281,16 @@ export function ShopCollection({
               >
                 <div>
                   {/* Visual image / render container */}
-                  <div className="relative aspect-4/3 w-full overflow-hidden bg-bg/80 flex items-center justify-center p-6">
+                  <div
+                    className="relative aspect-4/3 w-full overflow-hidden bg-bg/80 flex items-center justify-center p-3 sm:p-6"
+                    style={
+                      product.color
+                        ? {
+                            backgroundImage: `linear-gradient(160deg, color-mix(in srgb, ${product.color} 70%, var(--bg-elevated)) 0%, color-mix(in srgb, ${product.color} 35%, var(--bg-elevated)) 100%)`,
+                          }
+                        : undefined
+                    }
+                  >
                     <Link
                       href={`/human/products/${product.slug}`}
                       className="relative flex h-full w-full items-center justify-center transition-transform duration-300 group-hover:scale-105"
@@ -291,7 +300,7 @@ export function ShopCollection({
                         src={product.images[0] || "/renders/placeholder.svg"}
                         alt={`${product.name} - ${product.technicalName}`}
                         fill
-                        sizes="(min-width: 1280px) 272px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        sizes="(min-width: 1280px) 272px, (min-width: 1024px) 25vw, 50vw"
                         className="object-contain"
                       />
                     </Link>
@@ -303,10 +312,10 @@ export function ShopCollection({
                   </div>
 
                   {/* Product Details */}
-                  <div className="p-5 flex flex-col flex-1">
+                  <div className="p-3 sm:p-5 flex flex-col flex-1">
                     <h2
                       id={`product-heading-${product.slug}`}
-                      className="title text-xl font-extrabold uppercase tracking-tight text-fg"
+                      className="font-archivo text-base sm:text-xl font-extrabold uppercase leading-tight tracking-tight text-fg break-words"
                     >
                       <Link
                         href={`/human/products/${product.slug}`}
@@ -333,14 +342,16 @@ export function ShopCollection({
                       >
                         ✓
                       </span>
-                      <span className="opacity-75">Lab-tested every lot</span>
+                      <span className="text-fg-muted">
+                        Lab-tested every lot
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {/* Footer action */}
-                <div className="p-5 pt-0 mt-auto">
-                  <div className="flex items-center justify-between gap-3 pt-3 border-t border-border/40">
+                <div className="p-3 sm:p-5 pt-0 mt-auto">
+                  <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pt-3 border-t border-border/40">
                     <span className="text-lg font-bold text-fg">
                       {formattedPrice}
                     </span>

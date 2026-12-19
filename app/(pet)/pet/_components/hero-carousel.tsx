@@ -82,7 +82,7 @@ export function HeroCarousel() {
                 <span className="text-xs font-mono text-accent uppercase">
                   Senior · NMN 75 mg
                 </span>
-                <p className="text-base font-medium text-fg">More Good Years</p>
+                <p className="text-base font-medium text-fg">More Good Time</p>
               </div>
               <div className="p-4 rounded border border-border bg-bg-elevated shadow-card">
                 <span className="text-xs font-mono text-accent uppercase">
@@ -197,21 +197,21 @@ export function HeroCarousel() {
               <div className="p-4 rounded border border-border bg-bg-elevated shadow-card flex items-center justify-between">
                 <div>
                   <span className="text-xs font-mono text-accent">Day 1</span>
-                  <p className="text-sm font-medium text-fg">More Good Years</p>
+                  <p className="text-sm font-medium text-fg">More Good Time</p>
                 </div>
                 <span className="text-xs text-fg-muted">Delivered</span>
               </div>
               <div className="p-4 rounded border border-border bg-bg-elevated shadow-card flex items-center justify-between">
                 <div>
                   <span className="text-xs font-mono text-accent">Day 30</span>
-                  <p className="text-sm font-medium text-fg">More Good Years</p>
+                  <p className="text-sm font-medium text-fg">More Good Time</p>
                 </div>
                 <span className="text-xs text-fg-muted">Delivered</span>
               </div>
               <div className="p-4 rounded border border-border bg-bg-elevated shadow-card flex items-center justify-between">
                 <div>
                   <span className="text-xs font-mono text-accent">Day 60</span>
-                  <p className="text-sm font-medium text-fg">More Good Years</p>
+                  <p className="text-sm font-medium text-fg">More Good Time</p>
                 </div>
                 <span className="text-xs text-fg-muted">Delivered</span>
               </div>

@@ -86,7 +86,7 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     ).toBeDefined();
 
     // Pet products from catalog
-    expect(screen.getAllByText("More Good Years").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("More Good Time").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Golden Years").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Still Sharp").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Senior · NMN 75 mg").length).toBeGreaterThan(0);

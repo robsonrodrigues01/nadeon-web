@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PENDING_CONTENT_PAGES_ENABLED } from "@/lib/launch";
+
 import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import { getVisitorMarket } from "@/lib/market/visitor";
 import { catalogProvider, contentProvider } from "@/lib/providers";
@@ -12,6 +15,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function IngredientsPage() {
+  if (!PENDING_CONTENT_PAGES_ENABLED) notFound();
   const [glossary, ingredients, products, market] = await Promise.all([
     contentProvider.getIngredientGlossary(),
     contentProvider.listIngredients(),

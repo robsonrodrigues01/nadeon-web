@@ -28,10 +28,7 @@ export function PetInsideSection({
           <span className="text-xs font-extrabold uppercase tracking-widest text-accent block mb-2">
             WHAT IS INSIDE
           </span>
-          <h2
-            id="what-is-inside-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-fg"
-          >
+          <h2 id="what-is-inside-heading" className="section-title text-fg">
             Dose, actives, analysis
           </h2>
         </div>

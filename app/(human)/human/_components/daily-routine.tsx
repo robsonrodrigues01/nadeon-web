@@ -67,7 +67,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="max-w-2xl">
           <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
             THE HUMAN LINE
           </span>
@@ -84,7 +84,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
           role="tablist"
           aria-label="Filter products by format"
           onKeyDown={handleTabKeyDown}
-          className="mt-10 flex flex-wrap justify-center gap-3"
+          className="mt-10 flex flex-wrap gap-3"
         >
           {FORMAT_TABS.map((tab, index) => {
             const isSelected = activeTab === tab;

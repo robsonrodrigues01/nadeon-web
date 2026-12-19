@@ -3,7 +3,6 @@ import { campaignConfig } from "@/lib/providers";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
 import { TrustStrip } from "@/components/brand/trust-strip";
-import { DeferredNewsletter } from "@/components/brand/newsletter/deferred-newsletter";
 import { Footer } from "@/components/layout/footer";
 import { DeferredCartDrawer } from "@/components/commerce/cart-drawer/deferred-cart-drawer";
 import { CookieBanner } from "@/components/layout/cookie-banner";
@@ -29,7 +28,6 @@ export default async function PetLayout({
         <Header variant="pet" />
         <div className="flex-1">{children}</div>
         <TrustStrip line="pet" />
-        <DeferredNewsletter variant="pet" />
         <Footer line="pet" />
         <DeferredCartDrawer theme="pet" />
         <CookieBanner />

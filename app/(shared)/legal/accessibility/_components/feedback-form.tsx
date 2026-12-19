@@ -5,7 +5,7 @@ import { submitAccessibilityFeedback, type FeedbackFormState } from "./actions";
 import { FeedbackInputSchema } from "./schema";
 
 const inputClass =
-  "min-h-11 w-full rounded-field border border-border bg-bg-elevated px-4 py-3 text-fg placeholder:text-fg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  "min-h-11 w-full rounded-field border border-border bg-bg-elevated px-4 py-3 text-fg placeholder:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 export function FeedbackForm() {
   const [customState, setCustomState] = useState<FeedbackFormState>({
@@ -210,7 +210,7 @@ export function FeedbackForm() {
                   ? "feedback-validation-error"
                   : undefined
               }
-              className="w-full rounded-field border border-border bg-bg-elevated px-4 py-3 text-fg placeholder:text-fg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent resize-y min-h-[100px]"
+              className="w-full rounded-field border border-border bg-bg-elevated px-4 py-3 text-fg placeholder:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent resize-y min-h-[100px]"
             />
           </div>
 

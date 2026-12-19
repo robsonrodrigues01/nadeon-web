@@ -57,7 +57,7 @@ const VIEW: AccountDashboardView = {
   },
   activeSubscriptions: [
     { id: "sub_biohack_001", title: "BioHack - 1 Jar", intervalDays: 30 },
-    { id: "sub_mgy_002", title: "More Good Years - 2 Jars", intervalDays: 60 },
+    { id: "sub_mgy_002", title: "More Good Time - 2 Jars", intervalDays: 60 },
   ],
   recentOrder: {
     id: "ord_100234",

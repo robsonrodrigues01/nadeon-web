@@ -11,10 +11,7 @@ export function AndForYouSection() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="p-8 sm:p-12 rounded border border-border bg-bg-elevated shadow-card flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-left max-w-xl">
-            <h2
-              id="and-for-you-heading"
-              className="text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
-            >
+            <h2 id="and-for-you-heading" className="section-title text-fg">
               And for you
             </h2>
             <p className="mt-3 text-base text-fg-muted leading-relaxed">

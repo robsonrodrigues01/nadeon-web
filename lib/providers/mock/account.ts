@@ -66,7 +66,7 @@ const mockOrders: Order[] = [
         productSlug: "biohack",
         quantity: 1,
         price: { amount: 118, currencyCode: "USD" },
-        image: "/renders/biohack.png",
+        image: "/products/biohack.webp",
         variantTitle: "2 Jars",
         variantId: "var_biohack_1",
       },
@@ -75,7 +75,7 @@ const mockOrders: Order[] = [
       {
         variantId: "var_biohack_1",
         quantity: 1,
-        image: "/renders/biohack.png",
+        image: "/products/biohack.webp",
         title: "BioHack - 2 Jars (60 days)",
         price: { amount: 118, currencyCode: "USD" },
       },
@@ -98,11 +98,11 @@ const mockOrders: Order[] = [
     email: "test.alex.morgan@example.com",
     items: [
       {
-        title: "More Good Years Soft Chews - 1 Jar",
+        title: "More Good Time Soft Chews - 1 Jar",
         productSlug: "more-good-years",
         quantity: 1,
         price: { amount: 44, currencyCode: "USD" },
-        image: "/renders/more-good-years.png",
+        image: "/products/more-good-years.webp",
         variantTitle: "1 Jar",
         variantId: "var_mgy_2",
       },
@@ -111,8 +111,8 @@ const mockOrders: Order[] = [
       {
         variantId: "var_mgy_2",
         quantity: 1,
-        image: "/renders/more-good-years.png",
-        title: "More Good Years Soft Chews - 1 Jar",
+        image: "/products/more-good-years.webp",
+        title: "More Good Time Soft Chews - 1 Jar",
         price: { amount: 44, currencyCode: "USD" },
       },
     ],

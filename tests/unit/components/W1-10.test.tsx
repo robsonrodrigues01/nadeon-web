@@ -39,7 +39,7 @@ describe("W1-10 Analytics Section Component", () => {
     expect(productNameInputs).toHaveLength(2);
     expect((productNameInputs[0] as HTMLInputElement).value).toBe("BioHack");
     expect((productNameInputs[1] as HTMLInputElement).value).toBe(
-      "More Good Years"
+      "More Good Time"
     );
 
     // 2 inputs for SKU / Slug

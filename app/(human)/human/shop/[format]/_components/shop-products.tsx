@@ -56,15 +56,15 @@ export function ShopProducts({
         <SortSelect value={sort} goal={activeGoal} />
       </div>
 
-      <ul className="mt-6 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <ul className="mt-6 grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
         {products.map((product) => (
           <li key={product.slug} className="min-w-0">
             <ProductCard product={product} className="h-full" />
           </li>
         ))}
         <li>
-          <div className="flex h-full flex-col justify-center gap-4 rounded-card border border-dashed border-border p-6">
-            <h3 className="title text-xl font-extrabold uppercase leading-tight">
+          <div className="flex h-full flex-col justify-center gap-4 rounded-card border border-dashed border-border p-3 sm:p-6">
+            <h3 className="font-archivo text-base font-extrabold uppercase leading-tight sm:text-xl">
               Compare formulas
             </h3>
             <p className="text-sm text-fg-muted">

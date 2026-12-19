@@ -45,7 +45,7 @@ export function FlexibilitySection({
   const [message, setMessage] = useState<string | null>(null);
 
   const currentProduct = productIndex === 1 && prod2 ? prod2 : prod1;
-  const productName = currentProduct?.name ?? "More Good Years";
+  const productName = currentProduct?.name ?? "More Good Time";
   const productBadge = currentProduct?.technicalName || "Senior · NMN 75 mg";
   const productColor = currentProduct
     ? (PRODUCT_COLORS[currentProduct.slug] ?? "bg-product-mint")
@@ -94,7 +94,7 @@ export function FlexibilitySection({
     } else {
       // Toggle demo name if only 1 product or mock passed
       const nextName =
-        productName === "More Good Years" ? "Golden Years" : "More Good Years";
+        productName === "More Good Time" ? "Golden Years" : "More Good Time";
       setMessage(`Swapped product to ${nextName}.`);
     }
   };
@@ -122,10 +122,7 @@ export function FlexibilitySection({
           <span className="bg-gradient-gold bg-clip-text text-xs font-bold uppercase tracking-widest text-transparent">
             FULL FLEXIBILITY
           </span>
-          <h2
-            id="flexibility-heading"
-            className="mt-3 font-sans text-3xl font-extrabold uppercase leading-[0.95] tracking-tight text-bg sm:text-4xl lg:text-5xl"
-          >
+          <h2 id="flexibility-heading" className="mt-3 section-title text-bg">
             You are always in control
           </h2>
 
@@ -189,7 +186,7 @@ export function FlexibilitySection({
         {/* Right Column: Interactive Subscription Dashboard Simulation Card */}
         <div className="w-full flex-1 max-w-lg rounded-3xl bg-bg p-6 text-fg shadow-2xl sm:p-8">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-fg/60">
+            <span className="text-xs font-bold uppercase tracking-wider text-fg-muted">
               MY SUBSCRIPTION (SIMULATION)
             </span>
             <span

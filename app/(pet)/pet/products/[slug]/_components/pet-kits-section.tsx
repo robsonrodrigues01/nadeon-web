@@ -50,10 +50,7 @@ export function PetKitsSection({
           <span className="text-xs font-extrabold uppercase tracking-widest text-accent block mb-2">
             FEATURED KITS
           </span>
-          <h2
-            id="featured-kits-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-fg"
-          >
+          <h2 id="featured-kits-heading" className="section-title text-fg">
             Better together
           </h2>
         </div>
@@ -77,7 +74,7 @@ export function PetKitsSection({
                     <span className="inline-flex items-center rounded-pill bg-accent/20 text-accent px-3 py-1 text-xs font-extrabold uppercase tracking-wider">
                       {badgeText}
                     </span>
-                    <span className="text-xs font-bold text-fg/60 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-fg-muted uppercase tracking-wider">
                       Kit
                     </span>
                   </div>

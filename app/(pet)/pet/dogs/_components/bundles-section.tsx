@@ -23,9 +23,9 @@ export interface BundleItem {
 export const DOG_BUNDLES: readonly BundleItem[] = [
   {
     id: "bundle-more-good-years",
-    name: "More Good Years chew + oil",
+    name: "More Good Time chew + oil",
     category: "Longevity",
-    chewName: "More Good Years",
+    chewName: "More Good Time",
     chewDesc: "Senior · NMN 75 mg",
     oilName: "More Good Years Oil",
     oilDesc: "Longevity · drops",
@@ -117,10 +117,7 @@ export function BundlesSection({
           BUNDLE &amp; SAVE 15%
         </span>
 
-        <h2
-          id="bundles-heading"
-          className="title mt-2 text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-fg"
-        >
+        <h2 id="bundles-heading" className="mt-2 section-title text-fg">
           Chew + oil, by need
         </h2>
 

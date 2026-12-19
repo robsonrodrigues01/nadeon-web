@@ -11,7 +11,7 @@ const mockDogProduct: Pick<
   "slug" | "name" | "species" | "dosingByWeight"
 > = {
   slug: "more-good-years",
-  name: "More Good Years",
+  name: "More Good Time",
   species: "dog",
   dosingByWeight: [
     {

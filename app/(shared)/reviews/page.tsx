@@ -297,7 +297,7 @@ export default async function ReviewsPage({ searchParams }: ReviewsPageProps) {
               <button
                 type="submit"
                 disabled={!hasMore}
-                className="min-h-11 rounded-pill border border-border px-6 font-bold text-fg enabled:hover:bg-bg-elevated disabled:cursor-not-allowed disabled:text-fg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="min-h-11 rounded-pill border border-border px-6 font-bold text-fg enabled:hover:bg-bg-elevated disabled:cursor-not-allowed disabled:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Load more reviews
               </button>

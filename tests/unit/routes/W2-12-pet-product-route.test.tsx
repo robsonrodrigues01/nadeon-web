@@ -22,6 +22,7 @@ import { PetPurchaseCard } from "@/app/(pet)/pet/products/[slug]/_components/pet
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 // Mock next/navigation notFound
@@ -56,17 +57,17 @@ describe("Route W2-12: /pet/products/[slug]", () => {
     expect(slugs).toContain("long-stride");
   });
 
-  it("generateMetadata generates rich SEO metadata for More Good Years", async () => {
+  it("generateMetadata generates rich SEO metadata for More Good Time", async () => {
     const meta = await generateMetadata({
       params: Promise.resolve({ slug: "more-good-years" }),
     });
 
-    expect(meta.title).toContain("More Good Years");
+    expect(meta.title).toContain("More Good Time");
     expect(meta.title).toContain("Nadeon");
     expect(meta.alternates?.canonical).toContain(
       "/pet/products/more-good-years"
     );
-    expect(meta.openGraph?.title).toContain("More Good Years");
+    expect(meta.openGraph?.title).toContain("More Good Time");
   });
 
   it("calls notFound when product slug does not exist or belongs to human line", async () => {
@@ -108,7 +109,7 @@ describe("Route W2-12: /pet/products/[slug]", () => {
     expect(productScript).toBeTruthy();
     const productJson = JSON.parse(productScript?.textContent || "{}");
     expect(productJson["@type"]).toBe("Product");
-    expect(productJson.name).toBe("More Good Years");
+    expect(productJson.name).toBe("More Good Time");
 
     const breadcrumbScript = container.querySelector("#breadcrumb-jsonld");
     expect(breadcrumbScript).toBeTruthy();
@@ -188,7 +189,7 @@ describe("Route W2-12: /pet/products/[slug]", () => {
 
     // Title and badges
     expect(
-      screen.getByRole("heading", { level: 1, name: /more good years/i })
+      screen.getByRole("heading", { level: 1, name: /more good time/i })
     ).toBeTruthy();
     expect(screen.getAllByText(/soft chews/i).length).toBeGreaterThanOrEqual(1);
 
@@ -322,7 +323,7 @@ describe("Route W2-12: /pet/products/[slug]", () => {
     // Science section
     expect(
       screen.getByRole("heading", {
-        name: /the science behind more good years/i,
+        name: /the science behind more good time/i,
       })
     ).toBeTruthy();
     // Science cards come from product.actives (name and amount)
@@ -425,7 +426,7 @@ describe("Route W2-12: /pet/products/[slug]", () => {
     render(pageJsx);
 
     expect(
-      screen.getByRole("heading", { name: /more good years faq/i })
+      screen.getByRole("heading", { name: /more good time faq/i })
     ).toBeTruthy();
     expect(screen.getByRole("link", { name: /all faqs/i })).toBeTruthy();
     expect(

@@ -202,13 +202,13 @@
         {
           "id": "gid://shopify/Product/1000000002",
           "handle": "more-good-years",
-          "title": "More Good Years",
+          "title": "More Good Time",
           "description": "Canine Cellular Longevity",
           "images": {
             "nodes": [
               {
                 "url": "https://cdn.shopify.com/s/files/1/0000/products/more-good-years.png",
-                "altText": "More Good Years jar"
+                "altText": "More Good Time jar"
               }
             ]
           },

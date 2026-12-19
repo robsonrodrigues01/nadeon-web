@@ -6,7 +6,7 @@ export function ShopByNeedSection() {
   const needs = [
     {
       title: "Longevity",
-      products: "More Good Years chews + oil",
+      products: "More Good Time chews + oil",
       href: "/pet/dogs",
       description:
         "NAD+ replenishment for vitality, mitochondrial energy and cellular repair.",
@@ -44,10 +44,7 @@ export function ShopByNeedSection() {
           <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
             SHOP BY NEED
           </span>
-          <h2
-            id="shop-by-need-heading"
-            className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
-          >
+          <h2 id="shop-by-need-heading" className="mt-2 section-title text-fg">
             What does your dog need?
           </h2>
         </div>
@@ -60,7 +57,7 @@ export function ShopByNeedSection() {
               className="group p-6 rounded border border-border bg-bg-elevated shadow-card hover:border-accent transition-colors flex flex-col justify-between"
             >
               <div>
-                <h3 className="text-xl font-medium text-fg group-hover:text-accent transition-colors">
+                <h3 className="text-xl font-archivo font-extrabold uppercase leading-tight text-fg group-hover:text-accent transition-colors">
                   {need.title}
                 </h3>
                 <p className="mt-2 text-xs font-mono text-accent">

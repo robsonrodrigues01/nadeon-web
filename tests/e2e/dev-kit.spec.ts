@@ -92,7 +92,7 @@ if (!process.env.VITEST) {
 
       // Pet product
       await expect(
-        page.getByRole("heading", { name: "More Good Years" })
+        page.getByRole("heading", { name: "More Good Time" })
       ).toBeVisible();
       await expect(page.getByText("$44.00").first()).toBeVisible();
       await expect(page.getByText(/for animal use only/i)).toBeVisible();

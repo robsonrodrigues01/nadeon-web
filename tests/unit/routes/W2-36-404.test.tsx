@@ -64,7 +64,7 @@ describe("W2-36: 404 route (app/not-found.tsx)", () => {
       // Card 1: Dogs
       expect(html).toContain('href="/pet/dogs"');
       expect(html).toContain("Soft chews, treats and powder");
-      expect(html).toContain("More Good Years");
+      expect(html).toContain("More Good Time");
       expect(html).toContain("Senior · NMN 75 mg");
 
       // Card 2: Cats

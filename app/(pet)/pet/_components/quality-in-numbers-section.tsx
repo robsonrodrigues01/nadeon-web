@@ -37,7 +37,7 @@ export function QualityInNumbersSection() {
           </span>
           <h2
             id="quality-in-numbers-heading"
-            className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
+            className="mt-2 section-title text-fg"
           >
             Release specs for every lot
           </h2>

@@ -41,7 +41,7 @@ describe("CatalogProvider Contract", () => {
     expect(capsuleProducts.every((p) => p.format === "Capsules")).toBe(true);
   });
 
-  it("getProduct returns full details for valid slug (BioHack and More Good Years)", async () => {
+  it("getProduct returns full details for valid slug (BioHack and More Good Time)", async () => {
     const biohack = await mockCatalogProvider.getProduct("biohack");
     expect(biohack).not.toBeNull();
     expect(biohack?.name).toBe("BioHack");
@@ -52,7 +52,7 @@ describe("CatalogProvider Contract", () => {
 
     const mgy = await mockCatalogProvider.getProduct("more-good-years");
     expect(mgy).not.toBeNull();
-    expect(mgy?.name).toBe("More Good Years");
+    expect(mgy?.name).toBe("More Good Time");
     expect(mgy?.line).toBe("pet");
     expect(mgy?.species).toBe("dog");
     expect(mgy?.dosingByWeight.length).toBeGreaterThan(0);

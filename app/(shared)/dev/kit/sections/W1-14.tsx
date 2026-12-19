@@ -59,7 +59,7 @@ const mockPetCart: Cart = {
       sellingPlanTitle: "Delivery every 30 days (15% off)",
       product: {
         id: "more-good-years",
-        title: "More Good Years",
+        title: "More Good Time",
         handle: "more-good-years",
         line: "pet",
       },

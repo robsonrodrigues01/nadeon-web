@@ -1,4 +1,8 @@
-import { GIFT_CARD_ENABLED, KITS_ENABLED } from "@/lib/launch";
+import {
+  GIFT_CARD_ENABLED,
+  KITS_ENABLED,
+  PENDING_CONTENT_PAGES_ENABLED,
+} from "@/lib/launch";
 import type {
   CrossLineCardData,
   FooterLine,
@@ -26,7 +30,9 @@ export const HUMAN_FOOTER_COLUMNS: FooterNavColumn[] = [
     links: [
       { label: "Science", href: "/science" },
       { label: "NMN vs NAD+", href: "/science" },
-      { label: "Ingredients", href: "/ingredients" },
+      ...(PENDING_CONTENT_PAGES_ENABLED
+        ? [{ label: "Ingredients", href: "/ingredients" }]
+        : []),
       { label: "Take the quiz", href: "/human/quiz" },
     ],
   },

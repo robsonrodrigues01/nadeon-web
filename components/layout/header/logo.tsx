@@ -48,8 +48,8 @@ export function Logo({ variant = "human", className, size = "md" }: LogoProps) {
           cy="16"
           r="14"
           stroke={isPet ? "currentColor" : "url(#nadeon-logo-gold-grad)"}
-          strokeWidth="2.5"
           className={isPet ? "text-fg" : ""}
+          strokeWidth="2.5"
         />
         <circle
           cx="16"
@@ -63,9 +63,7 @@ export function Logo({ variant = "human", className, size = "md" }: LogoProps) {
         className={cn(
           "font-archivo font-extrabold tracking-tight whitespace-nowrap",
           size === "sm" ? "text-sm" : "text-lg",
-          isPet
-            ? "text-fg"
-            : "bg-gradient-gold bg-clip-text text-transparent drop-shadow-sm"
+          "text-fg"
         )}
       >
         Nadeon <span className="font-normal">Labs</span>

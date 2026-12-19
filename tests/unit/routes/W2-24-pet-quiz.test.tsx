@@ -7,7 +7,7 @@ import {
   cleanup,
   within,
 } from "@testing-library/react";
-import PetQuizPage, { metadata } from "@/app/(pet)/pet/quiz/page";
+import PetQuizPage, { metadata } from "@/app/(pet-quiz)/pet/quiz/page";
 import { getQuiz } from "@/lib/quiz";
 
 const pushMock = vi.fn();

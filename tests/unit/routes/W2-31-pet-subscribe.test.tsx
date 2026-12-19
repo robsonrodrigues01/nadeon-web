@@ -165,7 +165,7 @@ describe("W2-31 /pet/subscribe semantic structure and headings", () => {
   it("keeps the subscription preview product heading at level three", async () => {
     await renderPetSubscribe();
     expect(
-      screen.getAllByRole("heading", { level: 3, name: "More Good Years" })
+      screen.getAllByRole("heading", { level: 3, name: "More Good Time" })
     ).toHaveLength(2);
   });
 
@@ -254,7 +254,7 @@ describe("W2-31 /pet/subscribe links and buttons (Catalog 5.7)", () => {
 describe("W2-31 /pet/subscribe pricing and savings calculation", () => {
   it("renders products from catalog in the savings table", async () => {
     const body = await renderPetSubscribe();
-    expect(within(body).getAllByText("More Good Years").length).toBeGreaterThan(
+    expect(within(body).getAllByText("More Good Time").length).toBeGreaterThan(
       0
     );
     expect(within(body).getAllByText("Golden Years").length).toBeGreaterThan(0);

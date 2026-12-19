@@ -140,9 +140,9 @@ if (!process.env.VITEST) {
       const adultOption = page.getByRole("radio", { name: /adult/i });
       await adultOption.check();
 
-      // Step 1: Add pet formula (e.g. More Good Years)
+      // Step 1: Add pet formula (e.g. More Good Time)
       const addFormulaButton = page.getByRole("button", {
-        name: /add more good years/i,
+        name: /add more good time/i,
       });
       await expect(addFormulaButton).toBeVisible();
       await addFormulaButton.click();
@@ -157,7 +157,7 @@ if (!process.env.VITEST) {
         name: /review your box/i,
       });
       await expect(reviewSection.getByText(/for max/i)).toBeVisible();
-      await expect(reviewSection.getByText(/more good years/i)).toBeVisible();
+      await expect(reviewSection.getByText(/more good time/i)).toBeVisible();
       await expect(
         reviewSection.getByText(/total per delivery/i)
       ).toBeVisible();
@@ -171,7 +171,7 @@ if (!process.env.VITEST) {
 
       const cartDialog = page.getByRole("dialog", { name: /your cart/i });
       await expect(cartDialog).toBeVisible();
-      await expect(cartDialog.getByText(/more good years/i)).toBeVisible();
+      await expect(cartDialog.getByText(/more good time/i)).toBeVisible();
     });
   });
 }

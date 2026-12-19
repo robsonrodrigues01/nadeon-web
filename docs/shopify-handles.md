@@ -26,7 +26,7 @@
 | **Prime**<br/>_Pure NAD+ powder_                | Product (human) | `prime`               | Powders           | $49.00                           | 1J: $49.00 (NAD-HUM-PRI-1)<br/>2J: $88.00 (NAD-HUM-PRI-2)<br/>3J: $125.00 (NAD-HUM-PRI-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:human, format:powders, brand:nadeon, subscription:eligible`                | **Pendente**          |
 | **Powerhouse**<br/>_Mito Oil_                   | Product (human) | `powerhouse`          | Tinctures         | $45.00                           | 1J: $45.00 (NAD-HUM-POW-1)<br/>2J: $81.00 (NAD-HUM-POW-2)<br/>3J: $115.00 (NAD-HUM-POW-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:human, format:tinctures, brand:nadeon, subscription:eligible`              | `powerhouse.png`      |
 | **Daylight**<br/>_D3 + K2_                      | Product (human) | `daylight`            | Tinctures         | $29.00                           | 1J: $29.00 (NAD-HUM-DAY-1)<br/>2J: $52.00 (NAD-HUM-DAY-2)<br/>3J: $74.00 (NAD-HUM-DAY-3)     | 30d (-15%), 60d (-15%), 90d (-15%) | `line:human, format:tinctures, brand:nadeon, subscription:eligible`              | `daylight.png`        |
-| **More Good Years**<br/>_Senior · NMN 75 mg_    | Product (pet)   | `more-good-years`     | Soft chews (dog)  | $44.00                           | 1J: $44.00 (NAD-PET-MGY-1)<br/>2J: $80.00 (NAD-PET-MGY-2)<br/>3J: $108.00 (NAD-PET-MGY-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`  | `more-good-years.png` |
+| **More Good Time**<br/>_Senior · NMN 75 mg_     | Product (pet)   | `more-good-years`     | Soft chews (dog)  | $44.00                           | 1J: $44.00 (NAD-PET-MGY-1)<br/>2J: $80.00 (NAD-PET-MGY-2)<br/>3J: $108.00 (NAD-PET-MGY-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`  | `more-good-years.png` |
 | **Golden Years**<br/>_Joints · NMN 50 mg_       | Product (pet)   | `golden-years`        | Soft chews (dog)  | $44.00                           | 1J: $44.00 (NAD-PET-GYR-1)<br/>2J: $80.00 (NAD-PET-GYR-2)<br/>3J: $108.00 (NAD-PET-GYR-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`  | `golden-years.png`    |
 | **Still Sharp**<br/>_Calm · NMN 50 mg_          | Product (pet)   | `still-sharp`         | Soft chews (dog)  | $44.00                           | 1J: $44.00 (NAD-PET-STP-1)<br/>2J: $80.00 (NAD-PET-STP-2)<br/>3J: $108.00 (NAD-PET-STP-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`  | `still-sharp.png`     |
 | **Shine On**<br/>_Skin & coat · NMN 50 mg_      | Product (pet)   | `shine-on`            | Soft chews (dog)  | $44.00                           | 1J: $44.00 (NAD-PET-SHN-1)<br/>2J: $80.00 (NAD-PET-SHN-2)<br/>3J: $108.00 (NAD-PET-SHN-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`  | `shine-on.png`        |
@@ -188,7 +188,7 @@
 
 > **Regulatory Notice:** All Pet line products must include _'For animal use only'_. Equine formulas must display _'Not for horses intended for food'_.
 
-### More Good Years (`more-good-years`)
+### More Good Time (`more-good-years`)
 
 - **Technical Name:** Senior · NMN 75 mg
 - **Line:** pet
@@ -517,7 +517,7 @@
 
 #### Chew + Oil (`chew-oil`)
 
-- **Description:** More Good Years + More Good Years Oil. The daily chew plus drops for picky days. Oil: 0.5 mL per 20 lbs.*
+- **Description:** More Good Time + More Good Years Oil. The daily chew plus drops for picky days. Oil: 0.5 mL per 20 lbs.*
 - **Provisional Price:** $75.00 (Compare at: $88.00)
 - **Tags:** `line:pet, type:kit, bundle, brand:nadeon, subscription:ineligible`
 - **Render Artwork:** **Pendente** (Pending kit box render)
@@ -527,7 +527,7 @@
 
 #### Chew + Good Days (`chew-good-days`)
 
-- **Description:** More Good Years + Good Days. The daily chew plus a longevity treat for training and rewards.*
+- **Description:** More Good Time + Good Days. The daily chew plus a longevity treat for training and rewards.*
 - **Provisional Price:** $62.00 (Compare at: $73.00)
 - **Tags:** `line:pet, type:kit, bundle, brand:nadeon, subscription:ineligible`
 - **Render Artwork:** **Pendente** (Pending kit box render)
@@ -537,7 +537,7 @@
 
 #### Senior Starter (`senior-starter`)
 
-- **Description:** More Good Years + Golden Years Oil + Good Days. Everything for a senior dog: NAD+ chew, joint drops and daily treats.*
+- **Description:** More Good Time + Golden Years Oil + Good Days. Everything for a senior dog: NAD+ chew, joint drops and daily treats.*
 - **Provisional Price:** $99.00 (Compare at: $117.00)
 - **Tags:** `line:pet, type:kit, bundle, brand:nadeon, subscription:ineligible`
 - **Render Artwork:** **Pendente** (Pending kit box render)

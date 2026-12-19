@@ -82,7 +82,7 @@ describe("W2-21 /account/subscriptions", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "More Good Years - 2 Jars",
+        name: "More Good Time - 2 Jars",
       })
     ).toBeTruthy();
     expect(screen.queryByText("Powerhouse - 1 Bottle")).toBeNull();

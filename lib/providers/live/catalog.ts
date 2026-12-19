@@ -236,16 +236,30 @@ function parseIntervalDays(
   return 30;
 }
 
+// Real front photos shipped in public/products/<handle>.webp.
 const KNOWN_LOCAL_RENDERS = new Set([
   "biohack",
-  "daylight",
   "full-charge",
-  "golden-years",
-  "more-good-years",
-  "powerhouse",
   "renew",
-  "shine-on",
+  "glow",
+  "prime",
+  "powerhouse",
+  "daylight",
+  "more-good-years",
+  "golden-years",
   "still-sharp",
+  "shine-on",
+  "good-days",
+  "second-wind",
+  "more-good-years-oil",
+  "golden-years-oil",
+  "still-sharp-oil",
+  "shine-on-oil",
+  "high-jump",
+  "purr-mode",
+  "long-stride",
+  "solid-ground",
+  "day-shift",
 ]);
 
 function hasLocalRender(handle: string): boolean {
@@ -348,7 +362,7 @@ function normalizeShopifyProduct(raw: ShopifyRawProduct): Product {
 
   let images: string[] = [];
   if (hasLocalRender(raw.handle)) {
-    images = [`/renders/${raw.handle}.png`];
+    images = [`/products/${raw.handle}.webp`];
   } else if (raw.images?.nodes?.length) {
     images = raw.images.nodes.map((img) => img.url);
   } else {

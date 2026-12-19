@@ -35,10 +35,7 @@ export function PetReviewsSection({
           <span className="text-xs font-extrabold uppercase tracking-widest text-accent block mb-2">
             REVIEWS
           </span>
-          <h2
-            id="pet-reviews-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-fg"
-          >
+          <h2 id="pet-reviews-heading" className="section-title text-fg">
             Pet parent reviews
           </h2>
         </div>
@@ -46,7 +43,7 @@ export function PetReviewsSection({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
           <div className="rounded-card border border-border bg-bg-elevated p-6 shadow-card">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold text-fg/60">
+              <span className="text-xs font-bold text-fg-muted">
                 {total} {total === 1 ? "review" : "reviews"}
               </span>
             </div>
@@ -79,7 +76,7 @@ export function PetReviewsSection({
                         style={{ width: `${bar.pct}%` }}
                       />
                     </div>
-                    <span className="w-8 shrink-0 text-right font-semibold text-fg/60">
+                    <span className="w-8 shrink-0 text-right font-semibold text-fg-muted">
                       {bar.pct}%
                     </span>
                   </div>

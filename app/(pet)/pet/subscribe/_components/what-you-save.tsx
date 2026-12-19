@@ -87,7 +87,7 @@ export function WhatYouSave({ products, market }: WhatYouSaveProps) {
             </span>
             <h2
               id="what-you-save-heading"
-              className="mt-3 font-sans text-3xl font-extrabold uppercase tracking-tight text-fg sm:text-4xl lg:text-5xl"
+              className="mt-3 section-title text-fg"
             >
               What you save
             </h2>
@@ -115,10 +115,7 @@ export function WhatYouSave({ products, market }: WhatYouSaveProps) {
           <span className="text-xs font-bold uppercase tracking-widest text-accent">
             THE MATH
           </span>
-          <h2
-            id="what-you-save-heading"
-            className="mt-3 font-sans text-3xl font-extrabold uppercase tracking-tight text-fg sm:text-4xl lg:text-5xl"
-          >
+          <h2 id="what-you-save-heading" className="mt-3 section-title text-fg">
             What you save
           </h2>
         </div>

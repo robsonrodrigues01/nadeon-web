@@ -105,7 +105,7 @@ describe("W1-20 Dev Kit Section - Shopify Handles & Renders", () => {
     expect(exportPetBtn.getAttribute("type")).toBe("button");
 
     const copyMgyBtn = screen.getByRole("button", {
-      name: /^copy handle for more good years$/i,
+      name: /^copy handle for more good time$/i,
     });
     expect(copyMgyBtn).toBeTruthy();
     expect(copyMgyBtn.getAttribute("type")).toBe("button");
@@ -137,8 +137,8 @@ describe("W1-20 Dev Kit Section - Shopify Handles & Renders", () => {
     const biohackImg = screen.getByAltText(/biohack label render artwork/i);
     expect(biohackImg).toBeTruthy();
 
-    // More Good Years has a render in public/renders/more-good-years.png
-    const mgyImg = screen.getByAltText(/more good years label render artwork/i);
+    // More Good Time has a render in public/renders/more-good-years.png
+    const mgyImg = screen.getByAltText(/more good time label render artwork/i);
     expect(mgyImg).toBeTruthy();
 
     // Pending render badges appear for products without renders (e.g. Glow, Prime, Good Days, etc.)

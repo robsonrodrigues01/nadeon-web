@@ -100,7 +100,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
               setVisibleCount(12);
             }}
             placeholder="Search your breed, e.g. [Breed]"
-            className="flex-1 bg-transparent text-fg text-base focus:outline-none placeholder:text-fg-muted/60 w-full"
+            className="flex-1 bg-transparent text-fg text-base focus:outline-none placeholder:text-fg-muted w-full"
           />
           <button
             type="submit"
@@ -263,7 +263,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
             >
               {/* Photo Area */}
               <div className="aspect-[4/3] bg-bg-elevated flex items-center justify-center border-b border-border/60 relative overflow-hidden">
-                <span className="text-xs font-bold tracking-wider text-fg-muted/60 uppercase">
+                <span className="text-xs font-bold tracking-wider text-fg-muted uppercase">
                   Photo
                 </span>
                 <span className="absolute top-3 right-3 text-[11px] font-bold py-1 px-2.5 rounded-full bg-bg/80 text-fg border border-border/60">
@@ -336,9 +336,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
         className="rounded-3xl border border-border/80 bg-gradient-to-r from-bg-elevated/80 via-bg-elevated/50 to-bg-elevated/80 p-8 sm:p-12 mt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-8"
       >
         <div className="max-w-xl">
-          <h2 className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg">
-            Don&apos;t see your breed?
-          </h2>
+          <h2 className="section-title text-fg">Don&apos;t see your breed?</h2>
           <p className="text-sm sm:text-base text-fg-muted mt-2.5 leading-relaxed">
             To be confirmed.
           </p>

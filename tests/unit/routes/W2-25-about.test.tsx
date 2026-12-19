@@ -49,7 +49,7 @@ describe("W2-25 /about content", () => {
       "Full Charge",
       "Renew",
       "Glow",
-      "More Good Years",
+      "More Good Time",
       "Golden Years",
       "Still Sharp",
       "Shine On",

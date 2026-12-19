@@ -32,7 +32,7 @@ export function WhatToExpect() {
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="max-w-2xl">
           <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
             WHAT TO EXPECT
           </span>
@@ -44,35 +44,34 @@ export function WhatToExpect() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative mt-12 grid grid-cols-1 gap-8 border-l-2 border-border pl-6 lg:grid-cols-4 lg:gap-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-8">
           {timeline.map((item) => (
-            <div
-              key={item.week}
-              className="flex flex-col justify-between rounded-card border border-border bg-bg-elevated p-8 shadow-card text-center sm:text-left"
-            >
-              <div>
-                <span className="font-archivo text-xl font-black uppercase text-accent">
-                  {item.week}
-                </span>
-                <h3 className="mt-4 font-archivo text-xl font-bold uppercase text-fg">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm text-fg-muted leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            </div>
+            <li key={item.week} className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[33px] top-1 h-4 w-4 rounded-full border-4 border-bg bg-accent lg:-top-[42px] lg:left-0"
+              />
+              <span className="font-archivo text-xl font-black uppercase text-accent">
+                {item.week}
+              </span>
+              <h3 className="mt-2 font-archivo text-xl font-bold uppercase text-fg">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-fg-muted">
+                {item.description}
+              </p>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        <div className="mt-10 text-center">
+        <div className="mt-10">
           <Claim>
             Individual results vary. These statements have not been evaluated by
             the FDA.*
           </Claim>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <div className="mt-10 flex flex-wrap gap-4">
           <Link
             href="#daily-routine"
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"

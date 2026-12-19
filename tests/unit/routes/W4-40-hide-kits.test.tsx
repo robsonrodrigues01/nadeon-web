@@ -27,8 +27,8 @@ import PetPage from "@/app/(pet)/pet/page";
 import PetProductPage from "@/app/(pet)/pet/products/[slug]/page";
 import CatsPage from "@/app/(pet)/pet/cats/page";
 import DogsPage from "@/app/(pet)/pet/dogs/page";
-import HumanQuizPage from "@/app/(human)/human/quiz/page";
-import PetQuizPage from "@/app/(pet)/pet/quiz/page";
+import HumanQuizPage from "@/app/(human-quiz)/human/quiz/page";
+import PetQuizPage from "@/app/(pet-quiz)/pet/quiz/page";
 import OfferPage from "@/app/(shared)/offers/[oferta]/page";
 import { Footer } from "@/components/layout/footer";
 import { QuizResultHuman } from "@/components/commerce/quiz/quiz-result-human";
@@ -128,11 +128,13 @@ describe("W4-40 pages render without kit or gift-card entry points", () => {
     ["/pet/dogs", () => DogsPage()],
     ["/human/quiz", () => HumanQuizPage()],
     ["/pet/quiz", () => PetQuizPage()],
-    [
-      "/offers/model",
-      () => OfferPage({ params: Promise.resolve({ oferta: "model" }) }),
-    ],
   ];
+
+  it("hides /offers while its content is still to be confirmed", async () => {
+    await expect(
+      OfferPage({ params: Promise.resolve({ oferta: "model" }) })
+    ).rejects.toThrow("NEXT_NOT_FOUND");
+  });
 
   it.each(cases)("%s", async (_route, build) => {
     render(await build());

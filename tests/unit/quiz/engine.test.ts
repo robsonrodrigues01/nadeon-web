@@ -13,6 +13,7 @@ import { catalogProvider } from "@/lib/providers";
 vi.mock("@/lib/launch", () => ({
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
+  PENDING_CONTENT_PAGES_ENABLED: true,
 }));
 
 describe("Quiz Schema & Data Validation", () => {

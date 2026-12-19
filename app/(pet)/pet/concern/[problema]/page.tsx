@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PENDING_CONTENT_PAGES_ENABLED } from "@/lib/launch";
+
 import Link from "next/link";
 import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import { getVisitorMarket } from "@/lib/market/visitor";
@@ -34,6 +37,7 @@ export default async function ConcernPage({
   params: Promise<{ problema: string }>;
   searchParams: Promise<SearchParams>;
 }) {
+  if (!PENDING_CONTENT_PAGES_ENABLED) notFound();
   const [{ problema }, query, market] = await Promise.all([
     params,
     searchParams,
@@ -137,10 +141,7 @@ export default async function ConcernPage({
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
               WHAT CAUSES IT
             </p>
-            <h2
-              id="causes-heading"
-              className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-            >
+            <h2 id="causes-heading" className="mt-2 section-title text-fg">
               Why To be confirmed happens
             </h2>
             <p className="mt-3 max-w-2xl text-fg-muted">To be confirmed.</p>
@@ -166,10 +167,7 @@ export default async function ConcernPage({
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
               RECOMMENDED ROUTINE
             </p>
-            <h2
-              id="routine-heading"
-              className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-            >
+            <h2 id="routine-heading" className="mt-2 section-title text-fg">
               Your To be confirmed routine
             </h2>
             <p className="mt-3 text-fg-muted">To be confirmed.</p>
@@ -204,7 +202,7 @@ export default async function ConcernPage({
                 </p>
                 <h2
                   id="products-heading"
-                  className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
+                  className="mt-2 section-title text-fg"
                 >
                   All products for To be confirmed
                 </h2>
@@ -271,10 +269,7 @@ export default async function ConcernPage({
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
                   RELATED CONCERNS
                 </p>
-                <h2
-                  id="related-heading"
-                  className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-                >
+                <h2 id="related-heading" className="mt-2 section-title text-fg">
                   Also looking into
                 </h2>
               </div>
@@ -301,10 +296,7 @@ export default async function ConcernPage({
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
               FAQ
             </p>
-            <h2
-              id="faq-heading"
-              className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-            >
+            <h2 id="faq-heading" className="mt-2 section-title text-fg">
               To be confirmed questions
             </h2>
             <div className="mt-5 divide-y divide-border border-y border-border">

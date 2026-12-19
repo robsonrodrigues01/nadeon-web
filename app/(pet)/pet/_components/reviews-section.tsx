@@ -10,10 +10,7 @@ export function ReviewsSection() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <h2
-              id="reviews-heading"
-              className="text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
-            >
+            <h2 id="reviews-heading" className="section-title text-fg">
               Happy tails
             </h2>
             <p className="mt-2 text-sm text-fg-muted">

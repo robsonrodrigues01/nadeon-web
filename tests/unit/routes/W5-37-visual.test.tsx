@@ -6,6 +6,11 @@ import WhereToBuyPage from "@/app/(shared)/where-to-buy/page";
 import { DEFAULT_MARKET } from "@/lib/market";
 import * as visitorMarket from "@/lib/market/visitor";
 
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  PENDING_CONTENT_PAGES_ENABLED: true,
+}));
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();

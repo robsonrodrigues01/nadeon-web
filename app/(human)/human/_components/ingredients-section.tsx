@@ -41,7 +41,7 @@ export function IngredientsSection() {
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="max-w-2xl">
           <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
             INGREDIENTS
           </span>

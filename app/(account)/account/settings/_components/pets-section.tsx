@@ -134,13 +134,13 @@ export function PetsSection({
 
               <dl className="grid grid-cols-3 gap-2 text-sm">
                 <div>
-                  <dt className="text-xs font-bold uppercase tracking-wider text-fg/60">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-fg-muted">
                     Breed
                   </dt>
                   <dd className="font-bold text-fg">{pet.breed}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-bold uppercase tracking-wider text-fg/60">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-fg-muted">
                     Weight
                   </dt>
                   <dd className="font-bold text-fg">
@@ -148,7 +148,7 @@ export function PetsSection({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-bold uppercase tracking-wider text-fg/60">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-fg-muted">
                     Age
                   </dt>
                   <dd className="font-bold text-fg">

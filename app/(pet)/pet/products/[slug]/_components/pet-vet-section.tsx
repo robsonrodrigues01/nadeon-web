@@ -23,7 +23,7 @@ export function PetVetSection({ className = "" }: PetVetSectionProps) {
             </span>
             <h2
               id="vet-reviewed-heading"
-              className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-fg mb-4"
+              className="mb-4 section-title text-fg"
             >
               Formulated with a veterinarian
             </h2>

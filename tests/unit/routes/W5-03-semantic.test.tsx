@@ -11,6 +11,11 @@ import ConcernPage from "@/app/(pet)/pet/concern/[problema]/page";
 import { catalogProvider } from "@/lib/providers";
 import { mockCartProvider } from "@/lib/providers/mock/cart";
 
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  PENDING_CONTENT_PAGES_ENABLED: true,
+}));
+
 const { mockCookies, mockPush } = vi.hoisted(() => ({
   mockCookies: vi.fn(),
   mockPush: vi.fn(),

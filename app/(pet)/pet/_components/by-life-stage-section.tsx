@@ -12,10 +12,7 @@ export function ByLifeStageSection() {
           <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
             BY LIFE STAGE
           </span>
-          <h2
-            id="by-life-stage-heading"
-            className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
-          >
+          <h2 id="by-life-stage-heading" className="mt-2 section-title text-fg">
             Right for their age
           </h2>
         </div>
@@ -27,7 +24,9 @@ export function ByLifeStageSection() {
               <span className="text-xs font-mono uppercase text-accent">
                 1 to 6 years
               </span>
-              <h3 className="text-2xl font-medium mt-1 text-fg">Adult dogs</h3>
+              <h3 className="text-2xl font-archivo font-extrabold uppercase leading-tight mt-1 text-fg">
+                Adult dogs
+              </h3>
               <p className="mt-3 text-sm text-fg-muted">
                 Shine On · Still Sharp · Good Days
               </p>
@@ -52,9 +51,11 @@ export function ByLifeStageSection() {
               <span className="text-xs font-mono uppercase text-accent">
                 7+ years
               </span>
-              <h3 className="text-2xl font-medium mt-1 text-fg">Senior dogs</h3>
+              <h3 className="text-2xl font-archivo font-extrabold uppercase leading-tight mt-1 text-fg">
+                Senior dogs
+              </h3>
               <p className="mt-3 text-sm text-fg-muted">
-                More Good Years · Golden Years · Second Wind
+                More Good Time · Golden Years · Second Wind
               </p>
               <p className="mt-4 text-sm text-fg-muted leading-relaxed">
                 Higher potency NMN with joint and mobility compounds designed

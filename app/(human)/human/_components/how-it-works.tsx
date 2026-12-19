@@ -29,7 +29,7 @@ export function HowItWorks() {
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
             HOW IT WORKS
           </span>
@@ -41,30 +41,36 @@ export function HowItWorks() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {steps.map((s) => (
-            <div
+        <ol className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6">
+          {steps.map((s, i) => (
+            <li
               key={s.step}
-              className="flex flex-col justify-between rounded-card border border-border bg-bg-elevated p-8 shadow-card text-center sm:text-left"
+              className="relative flex flex-col items-center text-center"
             >
-              <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-fg font-black text-base mx-auto sm:mx-0">
-                  {s.step}
-                </span>
-                <h3 className="mt-6 font-archivo text-2xl font-black uppercase text-fg">
+              {i > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-14 right-[calc(50%+4.5rem)] hidden h-px w-[calc(100%-9rem)] bg-border sm:block"
+                />
+              )}
+              <div
+                data-theme="dark"
+                className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-accent-border bg-bg shadow-card"
+              >
+                <h3 className="px-2 font-archivo text-xl font-black leading-tight text-accent">
                   {s.title}
                 </h3>
-                <div className="mt-3 text-sm sm:text-base text-fg-muted leading-relaxed">
-                  {s.isClaim ? (
-                    <Claim>{s.description}</Claim>
-                  ) : (
-                    <p>{s.description}</p>
-                  )}
-                </div>
               </div>
-            </div>
+              <div className="mt-5 max-w-xs text-sm leading-relaxed text-fg-muted sm:text-base">
+                {s.isClaim ? (
+                  <Claim>{s.description}</Claim>
+                ) : (
+                  <p>{s.description}</p>
+                )}
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
 
         <div className="mt-12 text-center">
           <Link

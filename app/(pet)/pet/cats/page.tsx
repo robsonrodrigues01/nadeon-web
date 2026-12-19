@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Product } from "@/lib/contracts/catalog";
 import { KITS_ENABLED } from "@/lib/launch";
@@ -147,14 +148,34 @@ export default async function CatsPage({
         </ol>
       </nav>
 
-      <header className="mb-8 flex flex-col gap-2">
-        <p className="label text-xs font-bold uppercase tracking-wider text-accent">
-          Nadeon Pet
-        </p>
-        <h1 className="title text-4xl font-extrabold uppercase tracking-tight text-fg sm:text-5xl">
-          Shop for cats
-        </h1>
-        <p className="text-base text-fg-muted">Small doses for small bodies.</p>
+      <header className="relative mb-8 overflow-hidden rounded-card bg-bg-elevated md:min-h-[420px]">
+        <Image
+          src="/heroes/purr-mode-d.webp"
+          alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
+          fill
+          sizes="(min-width: 1200px) 1200px, 100vw"
+          className="hidden object-cover md:block"
+        />
+        <div className="relative flex flex-col gap-2 p-6 sm:p-10 md:max-w-md md:py-16">
+          <p className="label text-xs font-bold uppercase tracking-wider text-accent">
+            Nadeon Pet
+          </p>
+          <h1 className="title text-4xl font-extrabold uppercase tracking-tight text-fg sm:text-5xl">
+            Shop for cats
+          </h1>
+          <p className="text-base text-fg-muted">
+            Small doses for small bodies.
+          </p>
+        </div>
+        <div className="relative aspect-9/16 max-h-[480px] w-full md:hidden">
+          <Image
+            src="/heroes/purr-mode-m.webp"
+            alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
       </header>
 
       <nav aria-label="Species" className="mb-6 flex flex-wrap gap-2">
@@ -197,10 +218,7 @@ export default async function CatsPage({
         className="mt-12 flex flex-col gap-4 rounded-card border border-border bg-bg-elevated p-6 sm:flex-row sm:items-center sm:justify-between"
       >
         <div>
-          <h2
-            id="cat-quiz-banner-title"
-            className="title text-2xl font-extrabold uppercase tracking-tight text-fg"
-          >
+          <h2 id="cat-quiz-banner-title" className="section-title text-fg">
             Which one for my cat?
           </h2>
           <p className="text-sm text-fg-muted">A few questions. One match.</p>
@@ -216,10 +234,7 @@ export default async function CatsPage({
           className="mt-6 flex flex-col gap-4 rounded-card border border-border bg-bg-elevated p-6 sm:flex-row sm:items-center sm:justify-between"
         >
           <div>
-            <h2
-              id="cat-kit-banner-title"
-              className="title text-2xl font-extrabold uppercase tracking-tight text-fg"
-            >
+            <h2 id="cat-kit-banner-title" className="section-title text-fg">
               {featuredKit.name} kits
             </h2>
             {featuredKit.savePercent !== null &&
@@ -244,10 +259,7 @@ export default async function CatsPage({
           <p className="label text-xs font-bold uppercase tracking-wider text-accent">
             Kits · Bundle &amp; save
           </p>
-          <h2
-            id="cat-kits-title"
-            className="title mb-6 text-3xl font-extrabold uppercase tracking-tight text-fg"
-          >
+          <h2 id="cat-kits-title" className="mb-6 section-title text-fg">
             Cat kits
           </h2>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -264,10 +276,7 @@ export default async function CatsPage({
         <p className="label text-xs font-bold uppercase tracking-wider text-accent">
           Cat science
         </p>
-        <h2
-          id="cat-science-title"
-          className="title mb-6 text-3xl font-extrabold uppercase tracking-tight text-fg"
-        >
+        <h2 id="cat-science-title" className="mb-6 section-title text-fg">
           Why cats are different
         </h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -318,10 +327,7 @@ export default async function CatsPage({
           <p className="label text-xs font-bold uppercase tracking-wider text-accent">
             Pet quiz
           </p>
-          <h2
-            id="cat-pet-quiz-title"
-            className="title text-2xl font-extrabold uppercase tracking-tight text-fg"
-          >
+          <h2 id="cat-pet-quiz-title" className="section-title text-fg">
             Not sure what your cat needs?
           </h2>
           <p className="text-sm text-fg-muted">
@@ -337,10 +343,7 @@ export default async function CatsPage({
         <p className="label text-xs font-bold uppercase tracking-wider text-accent">
           FAQ
         </p>
-        <h2
-          id="cat-faq-title"
-          className="title mb-6 text-3xl font-extrabold uppercase tracking-tight text-fg"
-        >
+        <h2 id="cat-faq-title" className="mb-6 section-title text-fg">
           Cat questions
         </h2>
         <ul className="flex flex-col gap-3">

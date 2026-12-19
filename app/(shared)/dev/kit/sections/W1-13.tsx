@@ -72,7 +72,7 @@ export default async function W1_13Section() {
                 Product Detail Component
               </span>
               <h4 className="text-lg font-black uppercase text-fg">
-                {moreGoodYears?.name || "More Good Years"} · Weight Selector
+                {moreGoodYears?.name || "More Good Time"} · Weight Selector
               </h4>
               <p className="text-xs text-fg-muted">
                 {moreGoodYears?.format || "Soft chews"} · Dosed by weight,

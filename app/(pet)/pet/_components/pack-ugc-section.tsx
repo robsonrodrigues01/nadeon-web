@@ -14,10 +14,7 @@ export function PackUgcSection() {
             <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
               THE NADEON PACK
             </span>
-            <h2
-              id="pack-ugc-heading"
-              className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
-            >
+            <h2 id="pack-ugc-heading" className="mt-2 section-title text-fg">
               Share your pack
             </h2>
             <p className="mt-2 text-sm text-fg-muted">

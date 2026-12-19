@@ -165,7 +165,7 @@ describe("W2-15: /pet/dose-calculator Route Suite", () => {
       expect(within(result).getByText("2 chews daily")).toBeTruthy();
       expect(within(result).getByText("21 to 50 lbs")).toBeTruthy();
       expect(
-        screen.getByRole("heading", { name: /more good years/i })
+        screen.getByRole("heading", { name: /more good time/i })
       ).toBeTruthy();
     });
 
@@ -282,7 +282,7 @@ describe("W2-15: /pet/dose-calculator Route Suite", () => {
       enterWeight("35");
       fireEvent.click(screen.getByRole("button", { name: "Calculate dose" }));
 
-      const img = screen.getByRole("img", { name: "More Good Years" });
+      const img = screen.getByRole("img", { name: "More Good Time" });
       expect(img.getAttribute("src")).toContain("more-good-years-front");
     });
 

@@ -33,10 +33,7 @@ export function TasteTestSection() {
               />
               TASTE TEST
             </span>
-            <h2
-              id="taste-test-heading"
-              className="mt-2 text-3xl sm:text-4xl font-normal font-sans tracking-tight text-fg"
-            >
+            <h2 id="taste-test-heading" className="mt-2 section-title text-fg">
               A chew they actually want
             </h2>
             <p className="mt-4 text-base text-fg-muted leading-relaxed">
@@ -67,7 +64,7 @@ export function TasteTestSection() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-base font-medium text-fg">
+                  <h3 className="text-base font-archivo font-extrabold uppercase leading-tight text-fg">
                     {item.title}
                   </h3>
                   <p className="text-xs text-fg-muted mt-0.5">

@@ -37,7 +37,7 @@ export function DoseByWeightSection() {
           </span>
           <h2
             id="dose-by-weight-heading"
-            className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
+            className="mt-2 section-title text-fg"
           >
             How many chews a day?
           </h2>

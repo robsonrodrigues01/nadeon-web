@@ -51,10 +51,7 @@ export function HowItWorks({
         <span className="text-xs font-bold uppercase tracking-widest text-accent">
           HOW IT WORKS
         </span>
-        <h2
-          id="how-it-works-heading"
-          className="mt-3 font-sans text-3xl font-extrabold uppercase tracking-tight text-fg sm:text-4xl lg:text-5xl"
-        >
+        <h2 id="how-it-works-heading" className="mt-3 section-title text-fg">
           Three steps, then relax
         </h2>
 

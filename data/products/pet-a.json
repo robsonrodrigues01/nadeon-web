@@ -2,13 +2,13 @@
   {
     "slug": "more-good-years",
     "handle": "more-good-years",
-    "name": "More Good Years",
+    "name": "More Good Time",
     "technicalName": "Senior · NMN 75 mg",
     "line": "pet",
     "species": "dog",
     "format": "Soft chews",
     "color": "#ffc35a",
-    "images": ["/renders/more-good-years.png"],
+    "images": ["/products/more-good-years.webp"],
     "actives": [
       {
         "name": "NMN",
@@ -165,7 +165,7 @@
     "species": "dog",
     "format": "Soft chews",
     "color": "#ff6b6b",
-    "images": ["/renders/golden-years.png"],
+    "images": ["/products/golden-years.webp"],
     "actives": [
       {
         "name": "NMN",
@@ -263,7 +263,7 @@
         "answer": "Chews are dosed by weight: 1 chew daily for dogs up to 20 lbs, 2 chews for 21 to 50 lbs, 3 chews for 51 to 90 lbs, and 4 chews for dogs over 90 lbs."
       },
       {
-        "question": "Can I give Golden Years and More Good Years together?",
+        "question": "Can I give Golden Years and More Good Time together?",
         "answer": "Yes, you can pair the joint chews with daily longevity drops or alternate routines."
       },
       {
@@ -322,7 +322,7 @@
     "species": "dog",
     "format": "Soft chews",
     "color": "#b892ff",
-    "images": ["/renders/still-sharp.png"],
+    "images": ["/products/still-sharp.webp"],
     "actives": [
       {
         "name": "NMN",
@@ -479,7 +479,7 @@
     "species": "dog",
     "format": "Soft chews",
     "color": "#ff8fc0",
-    "images": ["/renders/shine-on.png"],
+    "images": ["/products/shine-on.webp"],
     "actives": [
       {
         "name": "NMN",
@@ -636,7 +636,7 @@
     "species": "dog",
     "format": "Treats",
     "color": "#7cc4ff",
-    "images": ["/renders/placeholder.svg"],
+    "images": ["/products/good-days.webp"],
     "actives": [
       {
         "name": "NMN",
@@ -781,7 +781,7 @@
     "species": "dog",
     "format": "Powder",
     "color": "#7fe0b0",
-    "images": ["/renders/placeholder.svg"],
+    "images": ["/products/second-wind.webp"],
     "actives": [
       {
         "name": "NMN",
@@ -926,7 +926,7 @@
     "species": "dog",
     "format": "Oils",
     "color": "#ffc35a",
-    "images": ["/renders/placeholder.svg"],
+    "images": ["/products/more-good-years-oil.webp"],
     "actives": [
       {
         "name": "NMN",
@@ -1071,7 +1071,7 @@
     "species": "dog",
     "format": "Oils",
     "color": "#ff6b6b",
-    "images": ["/renders/placeholder.svg"],
+    "images": ["/products/golden-years-oil.webp"],
     "actives": [
       {
         "name": "NMN",
@@ -1216,7 +1216,7 @@
     "species": "dog",
     "format": "Oils",
     "color": "#b892ff",
-    "images": ["/renders/placeholder.svg"],
+    "images": ["/products/still-sharp-oil.webp"],
     "actives": [
       {
         "name": "NMN",
@@ -1361,7 +1361,7 @@
     "species": "dog",
     "format": "Oils",
     "color": "#ff8fc0",
-    "images": ["/renders/placeholder.svg"],
+    "images": ["/products/shine-on-oil.webp"],
     "actives": [
       {
         "name": "NMN",

@@ -16,30 +16,16 @@ describe("W3-72 responsive image loading", () => {
     expect(browser).not.toContain("preload");
   });
 
-  it("preloads only the primary above-the-fold image in the Human hero", () => {
+  it("preloads only the first Human hero slide photo", () => {
     const hero = source("app/(human)/human/_components/hero.tsx");
     const heroImages = hero.match(/<Image[\s\S]*?\/>/g) ?? [];
-    const preloadedImages = heroImages.filter((image) =>
-      image.includes("preload")
-    );
 
-    expect(preloadedImages).toHaveLength(1);
-    expect(preloadedImages[0]).toContain('src="/renders/biohack.png"');
-    expect(preloadedImages[0]).toContain(
-      'sizes="(max-width: 639px) 96px, 128px"'
-    );
-    expect(preloadedImages[0]).not.toContain('loading="eager"');
-
-    const fullCharge = heroImages.find((image) =>
-      image.includes('src="/renders/full-charge.png"')
-    );
-    expect(fullCharge).toBeDefined();
-    expect(fullCharge).toContain('sizes="(max-width: 639px) 96px, 128px"');
-
-    const renew = heroImages.find((image) =>
-      image.includes('src="/renders/renew.png"')
-    );
-    expect(renew).toBeDefined();
-    expect(renew).toContain('sizes="(max-width: 639px) 96px, 128px"');
+    const preloaded = heroImages.filter((image) => image.includes("preload"));
+    expect(preloaded).toHaveLength(1);
+    expect(preloaded[0]).toContain("preload={current === 0}");
+    for (const image of heroImages) {
+      expect(image).toContain('sizes="100vw"');
+      expect(image).not.toContain('loading="eager"');
+    }
   });
 });

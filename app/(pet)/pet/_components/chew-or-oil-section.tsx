@@ -14,10 +14,7 @@ export function ChewOrOilSection() {
           <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
             CHEW OR OIL?
           </span>
-          <h2
-            id="chew-or-oil-heading"
-            className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
-          >
+          <h2 id="chew-or-oil-heading" className="mt-2 section-title text-fg">
             Pick the format that fits
           </h2>
         </div>
@@ -29,7 +26,9 @@ export function ChewOrOilSection() {
               <span className="text-xs font-mono text-accent uppercase">
                 Senior · NMN 75 mg
               </span>
-              <h3 className="text-2xl font-medium mt-1 text-fg">Soft chews</h3>
+              <h3 className="text-2xl font-archivo font-extrabold uppercase leading-tight mt-1 text-fg">
+                Soft chews
+              </h3>
               <p className="mt-2 text-sm text-fg-muted">Daily, like a treat</p>
 
               <ul className="mt-6 space-y-3 text-sm text-fg">
@@ -64,7 +63,9 @@ export function ChewOrOilSection() {
               <span className="text-xs font-mono text-accent uppercase">
                 Drops on food
               </span>
-              <h3 className="text-2xl font-medium mt-1 text-fg">Oils</h3>
+              <h3 className="text-2xl font-archivo font-extrabold uppercase leading-tight mt-1 text-fg">
+                Oils
+              </h3>
               <p className="mt-2 text-sm text-fg-muted">Golden Years Oil</p>
 
               <ul className="mt-6 space-y-3 text-sm text-fg">

@@ -56,7 +56,10 @@ export default async function HumanPage() {
       <JsonLd data={{ ...breadcrumbsLd }} id="breadcrumb-jsonld" />
       <JsonLd data={{ ...faqLd }} id="faq-jsonld" />
       <main id="main-content" className="flex-1" tabIndex={-1}>
-        <Hero energyDuoKit={energyDuoKit} kitLines={kitLines} />
+        <Hero
+          hasDayShift={products.some((p) => p.slug === "day-shift")}
+          hasNightShift={products.some((p) => p.slug === "night-shift")}
+        />
         <DailyRoutine products={products.map(toProductCardData)} />
         <AgeBands />
         <HowItWorks />

@@ -45,7 +45,7 @@ export function BestSellersSection({ products }: BestSellersSectionProps) {
             </span>
             <h2
               id="best-sellers-heading"
-              className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
+              className="mt-2 section-title text-fg"
             >
               Daily NMN soft chews
             </h2>

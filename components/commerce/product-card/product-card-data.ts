@@ -8,6 +8,8 @@ export type ProductCardData = Pick<
   variants: Pick<Product["variants"][number], "id" | "price">[];
   sellingPlans: Pick<Product["sellingPlans"][number], "discountPercentage">[];
   benefits: string[];
+  /** Product accent from the catalog; tints the photo area. */
+  color?: string;
 };
 
 export function toProductCardData(product: Product): ProductCardData {
@@ -28,5 +30,6 @@ export function toProductCardData(product: Product): ProductCardData {
       .map(({ discountPercentage }) => ({ discountPercentage })),
     benefits: product.benefits.slice(0, 1),
     claims: product.claims.filter(({ isClaim }) => isClaim),
+    color: product.color,
   };
 }

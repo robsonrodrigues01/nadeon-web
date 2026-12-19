@@ -19,7 +19,7 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
 
   return (
     <footer
-      data-theme="human"
+      data-theme="dark"
       role="contentinfo"
       className={`w-full bg-bg text-fg border-t border-border transition-colors ${className}`}
     >
@@ -81,7 +81,7 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
         </div>
 
         {/* Bottom Legal, Regulatory & Payment Badges */}
-        <div className="border-t border-fg/15 pt-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-xs text-fg/60">
+        <div className="border-t border-fg/15 pt-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-xs text-fg-muted">
           <div className="max-w-3xl space-y-2">
             <p className="leading-relaxed">{regulatoryText}</p>
             <p className="leading-normal flex flex-wrap items-center gap-x-2 gap-y-1">
