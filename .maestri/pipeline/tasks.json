@@ -5292,5 +5292,23 @@
     "criterios": [
       "components/commerce/product-photo e product-gallery e testes"
     ]
+  },
+  {
+    "id": "W7-20",
+    "titulo": "Swipe de banners Human e Pet",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-19"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w720",
+    "lease_ate": null,
+    "branch": "agy/W7-20",
+    "pr": null,
+    "criterios": [
+      "Heroes Human Pet, components/hero-swipe e testes"
+    ]
   }
 ]
