@@ -32,3 +32,39 @@ it("advances every three seconds, loops and respects a manual photo selection", 
   fireEvent.click(tabs[2]);
   advance(3000, 2);
 });
+
+import {
+  PhotoPlayback,
+  ProductPhoto,
+} from "@/components/commerce/product-photo";
+it("pauses and resumes the visible cards and gallery together", () => {
+  vi.useFakeTimers();
+  render(
+    <>
+      <ProductPhoto
+        images={product.images}
+        src="/a.png"
+        width={100}
+        height={100}
+        sizes="100px"
+        alt="Card"
+      />
+      <ProductGallery product={product} />
+      <PhotoPlayback />
+    </>
+  );
+  const card = screen.getByAltText("Card");
+  const first = card.getAttribute("src");
+  fireEvent.click(screen.getByText("Pause product photos"));
+  act(() => vi.advanceTimersByTime(3000));
+  expect(card.getAttribute("src")).toBe(first);
+  expect(screen.getAllByRole("tab")[0].getAttribute("aria-selected")).toBe(
+    "true"
+  );
+  fireEvent.click(screen.getByText("Resume product photos"));
+  act(() => vi.advanceTimersByTime(3000));
+  expect(card.getAttribute("src")).not.toBe(first);
+  expect(screen.getAllByRole("tab")[1].getAttribute("aria-selected")).toBe(
+    "true"
+  );
+});

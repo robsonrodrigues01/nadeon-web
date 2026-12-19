@@ -1,3 +1,4 @@
+import { PhotoPlayback } from "@/components/commerce/product-photo";
 import { SocialIcon } from "./social-icon";
 import { BrandMark } from "@/components/brand/brand-mark";
 import React from "react";
@@ -96,7 +97,7 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
                 </React.Fragment>
               ))}
               <span aria-hidden="true">·</span>
-              <CookieSettingsButton />
+              <CookieSettingsButton /> <PhotoPlayback />
             </p>
           </div>
 

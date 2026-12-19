@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 import {
   cartProvider,
   type CartLineItem as CartLine,
@@ -41,7 +41,8 @@ export function CartLineItem({
     <li className="flex gap-4 border-b border-border/40 py-5">
       <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-card border border-border/30 bg-bg-elevated">
         {line.product.image && (
-          <Image
+          <ProductPhoto
+            images={product?.images}
             src={line.product.image}
             alt={line.product.title}
             width={96}

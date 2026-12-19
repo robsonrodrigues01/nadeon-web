@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 import { cartProvider } from "@/lib/providers/client";
 import { useMarket } from "@/lib/market";
 import type { CartCatalogProduct, RunCartAction } from "./types";
@@ -54,7 +54,8 @@ export function FrequentlyBought({
           >
             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-card bg-bg">
               {product.image && (
-                <Image
+                <ProductPhoto
+                  images={product?.images}
                   src={product.image}
                   alt={product.name}
                   width={64}

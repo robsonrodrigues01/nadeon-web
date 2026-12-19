@@ -1,16 +1,66 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+let paused = false;
+let galleries = 0;
+const listeners = new Set<() => void>();
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  return () => {
+    listeners.delete(callback);
+  };
+}
+function toggle() {
+  paused = !paused;
+  listeners.forEach((callback) => callback());
+}
+export function PhotoPlayback() {
+  const stopped = useSyncExternalStore(
+    subscribe,
+    () => paused,
+    () => false
+  );
+  const available = useSyncExternalStore(
+    subscribe,
+    () => galleries > 0,
+    () => false
+  );
+  if (!available) return null;
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      className="motion-reduce:hidden min-h-11 px-2 underline underline-offset-2 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      {stopped ? "Resume" : "Pause"} product photos
+    </button>
+  );
+}
 
 export function useProductPhotos<T extends HTMLElement>(images: string[]) {
   const ref = useRef<T>(null);
   const [index, setIndex] = useState(0);
   const [manual, setManual] = useState(false);
   const count = images.length;
+  const stopped = useSyncExternalStore(
+    subscribe,
+    () => paused,
+    () => false
+  );
+  useEffect(() => {
+    if (count < 2) return;
+    galleries++;
+    listeners.forEach((callback) => callback());
+    return () => {
+      galleries--;
+      listeners.forEach((callback) => callback());
+    };
+  }, [count]);
   useEffect(() => {
     const element = ref.current;
-    if (!element || manual || count < 2) return;
+    if (!element || stopped || manual || count < 2) return;
     const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const target = element.closest("a") ?? element;
     let visible = typeof IntersectionObserver === "undefined";
@@ -38,7 +88,7 @@ export function useProductPhotos<T extends HTMLElement>(images: string[]) {
       motion?.removeEventListener?.("change", update);
       document.removeEventListener("visibilitychange", update);
     };
-  }, [count, manual, images[0]]);
+  }, [count, manual, stopped]);
   function select(i: number) {
     setManual(true);
     setIndex(i);
@@ -54,6 +104,15 @@ export function ProductPhoto({
 }: ImageProps & { images?: string[] }) {
   const { ref, activeIndex } = useProductPhotos<HTMLImageElement>(images);
   return (
-    <Image {...props} ref={ref} src={images[activeIndex] || src} alt={alt} />
+    <Image
+      {...props}
+      ref={ref}
+      fill={props.fill}
+      width={props.width}
+      height={props.height}
+      sizes={props.sizes}
+      src={images[activeIndex] || src}
+      alt={alt}
+    />
   );
 }

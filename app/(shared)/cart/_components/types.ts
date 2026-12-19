@@ -11,6 +11,7 @@ export interface CartCatalogProduct {
   format: string;
   servingsPerJar?: number;
   image?: string;
+  images?: string[];
   variants: { id: string; price: Money }[];
   sellingPlans: {
     id: string;
@@ -29,6 +30,7 @@ export function toCartCatalogProduct(product: Product): CartCatalogProduct {
     format: product.format,
     servingsPerJar: product.servingsPerJar,
     image: product.images[0],
+    images: product.images,
     variants: product.variants.map((v) => ({ id: v.id, price: v.price })),
     sellingPlans: product.sellingPlans.map((p) => ({
       id: p.id,

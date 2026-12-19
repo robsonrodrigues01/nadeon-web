@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 import { useMarket } from "@/lib/market";
 import type { CartCatalogProduct } from "./types";
 
@@ -84,7 +84,8 @@ export function CartEmpty({
                 >
                   <div className="relative aspect-square bg-bg-elevated">
                     {product.image && (
-                      <Image
+                      <ProductPhoto
+                        images={product?.images}
                         src={product.image}
                         alt={product.name}
                         fill
