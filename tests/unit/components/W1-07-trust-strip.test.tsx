@@ -26,7 +26,7 @@ describe("W1-07: TrustStrip Component", () => {
     expect(items).toHaveLength(4);
   });
 
-  it("renders Human variant with $75 free shipping threshold and exact catalog copy", () => {
+  it("renders Human variant with $65 free shipping threshold and exact catalog copy", () => {
     render(<TrustStrip line="human" />);
 
     expect(screen.getByText("Made in Clifton, NJ")).toBeTruthy();
@@ -36,13 +36,13 @@ describe("W1-07: TrustStrip Component", () => {
     expect(screen.getByText("Public lab reports")).toBeTruthy();
 
     expect(screen.getByText("Free shipping")).toBeTruthy();
-    expect(screen.getByText("Over $75")).toBeTruthy();
+    expect(screen.getByText("Over $65")).toBeTruthy();
 
     expect(screen.getByText("60-day guarantee")).toBeTruthy();
     expect(screen.getByText("Love it or refund")).toBeTruthy();
   });
 
-  it("renders Pet variant with $49 free shipping threshold and exact catalog copy", () => {
+  it("renders Pet variant with $65 free shipping threshold and exact catalog copy", () => {
     render(<TrustStrip line="pet" />);
 
     expect(screen.getByText("Made in Clifton, NJ")).toBeTruthy();
@@ -52,7 +52,7 @@ describe("W1-07: TrustStrip Component", () => {
     expect(screen.getByText("Public lab reports")).toBeTruthy();
 
     expect(screen.getByText("Free shipping")).toBeTruthy();
-    expect(screen.getByText("Over $49")).toBeTruthy();
+    expect(screen.getByText("Over $65")).toBeTruthy();
 
     expect(screen.getByText("60-day guarantee")).toBeTruthy();
     expect(screen.getByText("Love it or refund")).toBeTruthy();
@@ -119,14 +119,14 @@ describe("W1-07: TrustStrip Component", () => {
     expect(screen.getByText("Preserved potency")).toBeTruthy();
   });
 
-  it("builds Human and Pet items from the market threshold ($75 / $49 in the US)", () => {
+  it("builds Human and Pet items from the market threshold ($65 / $65 in the US)", () => {
     const human = getTrustItems("human", DEFAULT_MARKET);
     const pet = getTrustItems("pet", DEFAULT_MARKET);
 
     expect(human).toHaveLength(4);
     expect(pet).toHaveLength(4);
-    expect(human[2].description).toBe("Over $75");
-    expect(pet[2].description).toBe("Over $49");
+    expect(human[2].description).toBe("Over $65");
+    expect(pet[2].description).toBe("Over $65");
   });
 
   it("drops the free shipping item in a market that advertises none", () => {
@@ -156,7 +156,6 @@ describe("W1-07: DevKit Section (TrustStripSection)", () => {
     expect(screen.getByText("Pet Storefront Variant")).toBeTruthy();
 
     // Verify both shipping copy are rendered within the vitrine
-    expect(screen.getByText("Over $75")).toBeTruthy();
-    expect(screen.getByText("Over $49")).toBeTruthy();
+    expect(screen.getAllByText("Over $65")).toHaveLength(2);
   });
 });

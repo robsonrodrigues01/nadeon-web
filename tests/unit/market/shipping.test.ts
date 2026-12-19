@@ -11,8 +11,8 @@ const US = getMarket("us")!;
 const GB = getMarket("gb")!;
 
 describe("W1-26: free shipping thresholds per market", () => {
-  it("keeps the design thresholds for the US market: Human $75, Pet $49", () => {
-    expect(US.freeShipping).toEqual({ human: 75, pet: 49 });
+  it("keeps the design thresholds for the US market: Human $65, Pet $65", () => {
+    expect(US.freeShipping).toEqual({ human: 65, pet: 65 });
   });
 
   it("advertises no free shipping in the other markets", () => {
@@ -25,11 +25,11 @@ describe("W1-26: free shipping thresholds per market", () => {
 
   it("returns the threshold as Money in the market currency", () => {
     expect(getFreeShippingThreshold(US, "human")).toEqual({
-      amount: 75,
+      amount: 65,
       currencyCode: "USD",
     });
     expect(getFreeShippingThreshold(US, "pet")).toEqual({
-      amount: 49,
+      amount: 65,
       currencyCode: "USD",
     });
   });
@@ -40,14 +40,14 @@ describe("W1-26: free shipping thresholds per market", () => {
   });
 
   it("formats the threshold price with the market formatter", () => {
-    expect(formatFreeShippingThreshold(US, "human")).toBe("$75");
-    expect(formatFreeShippingThreshold(US, "pet")).toBe("$49");
+    expect(formatFreeShippingThreshold(US, "human")).toBe("$65");
+    expect(formatFreeShippingThreshold(US, "pet")).toBe("$65");
     expect(formatFreeShippingThreshold(GB, "human")).toBeNull();
   });
 
   it("builds the announcement label 'Free shipping over <price>'", () => {
-    expect(formatFreeShippingLabel(US, "human")).toBe("Free shipping over $75");
-    expect(formatFreeShippingLabel(US, "pet")).toBe("Free shipping over $49");
+    expect(formatFreeShippingLabel(US, "human")).toBe("Free shipping over $65");
+    expect(formatFreeShippingLabel(US, "pet")).toBe("Free shipping over $65");
   });
 
   it("returns null label where no free shipping is advertised", () => {

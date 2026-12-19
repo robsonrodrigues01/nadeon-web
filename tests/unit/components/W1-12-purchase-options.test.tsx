@@ -236,7 +236,7 @@ describe("PurchaseOptions component (W1-12)", () => {
     const biohack = await mockCatalogProvider.getProduct("biohack");
     expect(biohack).not.toBeNull();
 
-    // Default US market (threshold 75 for human line)
+    // Default US market (threshold 65 for human line)
     const { unmount } = render(
       <PurchaseOptions
         product={biohack!}
@@ -245,14 +245,12 @@ describe("PurchaseOptions component (W1-12)", () => {
       />
     );
 
-    // 1 jar ($65) is below $75 threshold -> "Free shipping over $75"
-    expect(screen.getByText("Free shipping over $75")).toBeTruthy();
-    // 2 jars ($118) and 3 jars ($165) meet threshold -> "Free shipping"
-    expect(screen.getAllByText("Free shipping").length).toBe(2);
+    // The single jar meets the US threshold exactly.
+    expect(screen.getAllByText("Free shipping")).toHaveLength(3);
 
     unmount();
 
-    // Pet product in US market (threshold 49 for pet line)
+    // Pet product in US market (threshold 65 for pet line)
     const moreGoodYears =
       await mockCatalogProvider.getProduct("more-good-years");
     expect(moreGoodYears).not.toBeNull();
@@ -265,9 +263,9 @@ describe("PurchaseOptions component (W1-12)", () => {
       />
     );
 
-    // 1 jar ($44) is below $49 threshold -> "Free shipping over $49"
+    // 1 jar ($44) is below $65 threshold -> "Free shipping over $65"
     expect(
-      screen.getAllByText("Free shipping over $49").length
+      screen.getAllByText("Free shipping over $65").length
     ).toBeGreaterThanOrEqual(1);
     // 2 jars ($80) and 3 jars ($108) meet threshold -> "Free shipping"
     expect(screen.getAllByText("Free shipping").length).toBeGreaterThanOrEqual(

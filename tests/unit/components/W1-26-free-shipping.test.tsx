@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import React from "react";
+import { CartDrawerShippingBar } from "@/components/commerce/cart-drawer/cart-drawer-shipping-bar";
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, within, cleanup } from "@testing-library/react";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
@@ -12,6 +13,14 @@ describe("W1-26: announcement bar uses the market free shipping threshold", () =
     cleanup();
   });
 
+  it("omits cart progress when the market has no shipping offer", () => {
+    render(
+      <MarketProvider initialMarket="gb">
+        <CartDrawerShippingBar subtotal={80} />
+      </MarketProvider>
+    );
+    expect(screen.queryByRole("progressbar")).toBeNull();
+  });
   it("Human bar links the threshold, subscription and quiz as semantic links", () => {
     render(<AnnouncementBar line="human" />);
 
@@ -20,9 +29,9 @@ describe("W1-26: announcement bar uses the market free shipping threshold", () =
     });
     expect(
       within(nav)
-        .getByRole("link", { name: /free shipping over \$75/i })
+        .getByRole("link", { name: /free shipping over \$65/i })
         .getAttribute("href")
-    ).toBe("/faq");
+    ).toBe("/shipping-returns");
     expect(
       within(nav).getByRole("link", { name: /subscribe & save 15%/i })
     ).toBeTruthy();
@@ -33,14 +42,14 @@ describe("W1-26: announcement bar uses the market free shipping threshold", () =
     ).toBe("/human/quiz");
   });
 
-  it("Pet bar uses the Pet threshold ($49) and the Pet quiz", () => {
+  it("Pet bar uses the Pet threshold ($65) and the Pet quiz", () => {
     render(<AnnouncementBar line="pet" />);
 
     const nav = screen.getByRole("navigation", {
       name: /announcement notices/i,
     });
     expect(
-      within(nav).getByRole("link", { name: /free shipping over \$49/i })
+      within(nav).getByRole("link", { name: /free shipping over \$65/i })
     ).toBeTruthy();
     expect(
       within(nav)
@@ -77,13 +86,13 @@ describe("W1-26: trust strip uses the market free shipping threshold", () => {
     cleanup();
   });
 
-  it("shows Over $75 for Human and Over $49 for Pet in the US", () => {
+  it("shows Over $65 for Human and Over $65 for Pet in the US", () => {
     const { unmount } = render(<TrustStrip line="human" />);
-    expect(screen.getByText("Over $75")).toBeTruthy();
+    expect(screen.getByText("Over $65")).toBeTruthy();
     unmount();
 
     render(<TrustStrip line="pet" />);
-    expect(screen.getByText("Over $49")).toBeTruthy();
+    expect(screen.getByText("Over $65")).toBeTruthy();
   });
 
   it("drops the Free shipping item in a market without free shipping", () => {
@@ -117,11 +126,8 @@ describe("W1-26: DevKit vitrine section", () => {
     expect(screen.getByText("Human storefront variant")).toBeTruthy();
     expect(screen.getByText("Pet storefront variant")).toBeTruthy();
     expect(
-      screen.getByRole("link", { name: /free shipping over \$75/i })
-    ).toBeTruthy();
-    expect(
-      screen.getByRole("link", { name: /free shipping over \$49/i })
-    ).toBeTruthy();
+      screen.getAllByRole("link", { name: /free shipping over \$65/i })
+    ).toHaveLength(2);
     expect(screen.getByText("Threshold by market")).toBeTruthy();
     expect(screen.getAllByText(/no free shipping/i).length).toBeGreaterThan(0);
   });

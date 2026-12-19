@@ -64,7 +64,7 @@ export function NewsletterForm({
   }
 
   return (
-    <div className={`flex flex-col ${className}`}>
+    <div id="newsletter" className={`flex flex-col ${className}`}>
       <h2 className="font-heading font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-fg leading-none">
         {heading}
       </h2>

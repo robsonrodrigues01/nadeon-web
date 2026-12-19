@@ -63,13 +63,7 @@ describe("W1-22 DevKit Showcase Section", () => {
     expect(humanShell).not.toBeNull();
     expect(petShell).not.toBeNull();
 
-    // Announcement bar content
-    expect(
-      screen.getAllByText(/FREE SHIPPING OVER \$75/i).length
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      screen.getAllByText(/FREE SHIPPING OVER \$49/i).length
-    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/FREE SHIPPING OVER \$65/i)).toHaveLength(2);
 
     // Headings and line slots
     expect(screen.getByText(/Cellular Longevity for Humans/i)).toBeDefined();

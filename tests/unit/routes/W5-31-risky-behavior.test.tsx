@@ -78,7 +78,7 @@ describe("W5-31 high-risk behavior gaps", () => {
 
   it("reports the exact remaining shipping amount and unlocks at the Pet threshold", () => {
     const { rerender } = render(
-      <CartDrawerShippingBar subtotal={74.99} theme="human" />
+      <CartDrawerShippingBar subtotal={64.99} theme="human" />
     );
 
     expect(
@@ -89,16 +89,16 @@ describe("W5-31 high-risk behavior gaps", () => {
       )
     ).toBeTruthy();
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe(
-      "74.99"
+      "64.99"
     );
 
-    rerender(<CartDrawerShippingBar subtotal={49} theme="pet" />);
+    rerender(<CartDrawerShippingBar subtotal={65} theme="pet" />);
 
     expect(screen.getByText(/you unlocked/i)).toBeTruthy();
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe(
-      "49"
+      "65"
     );
-    expect(screen.getByText("Free shipping at $49.00")).toBeTruthy();
+    expect(screen.getByText("Free shipping at $65.00")).toBeTruthy();
   });
 
   it("shows the FDA notice only when a claim requires its disclaimer", () => {

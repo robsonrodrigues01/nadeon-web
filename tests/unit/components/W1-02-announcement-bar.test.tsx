@@ -44,9 +44,23 @@ describe("AnnouncementBar (W1-02)", () => {
       expect(nav).toBeDefined();
 
       // Verify the three distinct messages
-      expect(screen.getByText(/FREE SHIPPING OVER \$75/i)).toBeDefined();
+      expect(screen.getByText(/FREE SHIPPING OVER \$65/i)).toBeDefined();
       expect(screen.getByText(/SUBSCRIBE & SAVE 15%/i)).toBeDefined();
-      expect(screen.getByText(/SAVE 15% ON SUBSCRIPTIONS/i)).toBeDefined();
+      expect(
+        screen
+          .getByRole("link", { name: "GET 10% OFF YOUR FIRST ORDER" })
+          .getAttribute("href")
+      ).toBe("/human#newsletter");
+      expect(
+        screen
+          .getByRole("link", { name: "EXPLORE OUR FORMULAS" })
+          .getAttribute("href")
+      ).toBe("/human/shop");
+      expect(
+        screen
+          .getByRole("link", { name: "DISCOVER THE SCIENCE" })
+          .getAttribute("href")
+      ).toBe("/science");
       expect(screen.getByText(/TAKE THE QUIZ/i)).toBeDefined();
 
       // Verify links exist as semantic <a> elements
@@ -57,14 +71,14 @@ describe("AnnouncementBar (W1-02)", () => {
       expect(quizLink.getAttribute("href")).toBe("/human/quiz");
 
       const shippingLink = screen.getByRole("link", {
-        name: /FREE SHIPPING OVER \$75/i,
+        name: /FREE SHIPPING OVER \$65/i,
       });
-      expect(shippingLink.getAttribute("href")).toBe("/faq");
+      expect(shippingLink.getAttribute("href")).toBe("/shipping-returns");
 
       const subscribeLink = screen.getByRole("link", {
         name: /SUBSCRIBE & SAVE 15%/i,
       });
-      expect(subscribeLink.getAttribute("href")).toBe("/account/subscriptions");
+      expect(subscribeLink.getAttribute("href")).toBe("/human/subscribe");
     });
 
     it("supports custom href overrides", () => {
@@ -81,7 +95,7 @@ describe("AnnouncementBar (W1-02)", () => {
       expect(quizLink.getAttribute("href")).toBe("/custom-quiz");
 
       const shippingLink = screen.getByRole("link", {
-        name: /FREE SHIPPING OVER \$75/i,
+        name: /FREE SHIPPING OVER \$65/i,
       });
       expect(shippingLink.getAttribute("href")).toBe("/custom-shipping");
 
@@ -96,9 +110,21 @@ describe("AnnouncementBar (W1-02)", () => {
     it("renders default Pet announcement bar with correct copy and links", () => {
       render(<AnnouncementBar line="pet" />);
 
-      expect(screen.getByText(/FREE SHIPPING OVER \$49/i)).toBeDefined();
+      expect(screen.getByText(/FREE SHIPPING OVER \$65/i)).toBeDefined();
       expect(screen.getByText(/SUBSCRIBE & SAVE 15%/i)).toBeDefined();
-      expect(screen.getByText(/SAVE 15% ON SUBSCRIPTIONS/i)).toBeDefined();
+      expect(
+        screen
+          .getByRole("link", { name: "GET 10% OFF YOUR FIRST ORDER" })
+          .getAttribute("href")
+      ).toBe("/pet#newsletter");
+      expect(
+        screen
+          .getByRole("link", { name: "CALCULATE YOUR PET'S DOSE" })
+          .getAttribute("href")
+      ).toBe("/pet/dose-calculator");
+      expect(
+        screen.getByRole("link", { name: "SHOP BY BREED" }).getAttribute("href")
+      ).toBe("/pet/breeds");
       expect(screen.getByText(/FIND THE RIGHT FORMULA/i)).toBeDefined();
 
       const formulaLink = screen.getByRole("link", {
@@ -107,9 +133,9 @@ describe("AnnouncementBar (W1-02)", () => {
       expect(formulaLink.getAttribute("href")).toBe("/pet/quiz");
 
       const shippingLink = screen.getByRole("link", {
-        name: /FREE SHIPPING OVER \$49/i,
+        name: /FREE SHIPPING OVER \$65/i,
       });
-      expect(shippingLink.getAttribute("href")).toBe("/faq");
+      expect(shippingLink.getAttribute("href")).toBe("/shipping-returns");
     });
   });
 
@@ -196,7 +222,7 @@ describe("AnnouncementBar (W1-02)", () => {
       });
 
       expect(screen.queryByText(/BLACK FRIDAY · UP TO 25% OFF/i)).toBeNull();
-      expect(screen.getByText(/FREE SHIPPING OVER \$75/i)).toBeDefined();
+      expect(screen.getByText(/FREE SHIPPING OVER \$65/i)).toBeDefined();
     });
   });
 

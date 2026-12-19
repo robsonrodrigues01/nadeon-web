@@ -1,7 +1,13 @@
+"use client";
+
+import { useMarket } from "@/lib/market/context";
+import { formatFreeShippingLabel } from "@/lib/market/shipping";
 import React from "react";
 import Link from "next/link";
 
 export function BottomCtaBanner() {
+  const { market } = useMarket();
+  const shipping = formatFreeShippingLabel(market, "pet");
   return (
     <section
       className="w-full bg-bg text-fg py-16 sm:py-24 border-b border-border"
@@ -16,7 +22,7 @@ export function BottomCtaBanner() {
             Give them more good years.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-fg-muted">
-            Free shipping over $49 · Vet-reviewed · Cancel anytime
+            {shipping && `${shipping} · `}Vet-reviewed · Cancel anytime
           </p>
 
           <div className="mt-4 text-xs font-mono text-fg-muted">

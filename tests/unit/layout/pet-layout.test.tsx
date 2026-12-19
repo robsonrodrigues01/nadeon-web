@@ -34,7 +34,7 @@ describe("Pet Layout (W1-22)", () => {
     expect(shell).not.toBeNull();
 
     // Announcement bar (Pet text)
-    expect(screen.getByText(/FREE SHIPPING OVER \$49/i)).toBeDefined();
+    expect(screen.getByText(/FREE SHIPPING OVER \$65/i)).toBeDefined();
 
     // Header with banner role and Pet navigation
     const header = screen.getByRole("banner");

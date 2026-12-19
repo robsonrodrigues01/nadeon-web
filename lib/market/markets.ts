@@ -19,7 +19,7 @@ export const SUPPORTED_MARKETS: Market[] = [
     locale: USD_LOCALE,
     rate: 1.0,
     flag: "🇺🇸",
-    freeShipping: { human: 75, pet: 49 },
+    freeShipping: { human: 65, pet: 65 },
     taxNotice: "Sales tax calculated at checkout where applicable.",
   },
   {

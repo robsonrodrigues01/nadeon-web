@@ -302,7 +302,7 @@ describe("W4-35: single USD currency, no selector, international notices", () =>
       expect(gbNotice.textContent).toMatch(/import duties and taxes/i);
       expect(gbNotice.textContent).toMatch(/on delivery/i);
       expect(gbNotice.textContent).toMatch(/calculated at checkout/i);
-      expect(screen.queryByText(/Free shipping over \$75/i)).toBeNull();
+      expect(screen.queryByText(/Free shipping over \$65/i)).toBeNull();
 
       unmount();
 
@@ -313,7 +313,7 @@ describe("W4-35: single USD currency, no selector, international notices", () =>
         screen.queryByRole("note", { name: /international shipping/i })
       ).toBeNull();
       expect(
-        screen.getAllByText(/Free shipping over \$75/i).length
+        screen.getAllByText(/Free shipping over \$65/i).length
       ).toBeGreaterThan(0);
       expect(
         screen.getByText("Sales tax calculated at checkout where applicable.")

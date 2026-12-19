@@ -63,8 +63,8 @@ export function AnnouncementBar({
 
   // Default routes according to catalog
   const isHuman = line === "human";
-  const defaultShippingHref = "/faq";
-  const defaultSubscribeHref = "/account/subscriptions";
+  const defaultShippingHref = "/shipping-returns";
+  const defaultSubscribeHref = `/${line}/subscribe`;
   const defaultQuizHref = isHuman ? "/human/quiz" : "/pet/quiz";
   const defaultSaleHref = isHuman ? "/human" : "/pet";
 
@@ -158,18 +158,21 @@ export function AnnouncementBar({
                 },
               ]
             : []),
+          { href: targetSubscribeHref, label: "SUBSCRIBE & SAVE 15%" },
           {
-            href: targetSubscribeHref,
-            label: (
-              <>
-                <span className="hidden md:inline">
-                  SUBSCRIBE &amp; SAVE 15%
-                </span>
-                <span className="md:hidden">SAVE 15% ON SUBSCRIPTIONS</span>
-              </>
-            ),
+            href: `/${line}#newsletter`,
+            label: "GET 10% OFF YOUR FIRST ORDER",
           },
           { href: targetQuizHref, label: quizText },
+          isHuman
+            ? { href: "/human/shop", label: "EXPLORE OUR FORMULAS" }
+            : {
+                href: "/pet/dose-calculator",
+                label: "CALCULATE YOUR PET'S DOSE",
+              },
+          isHuman
+            ? { href: "/science", label: "DISCOVER THE SCIENCE" }
+            : { href: "/pet/breeds", label: "SHOP BY BREED" },
         ]}
       />
     </aside>

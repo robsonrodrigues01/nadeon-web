@@ -331,7 +331,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       const { unmount } = render(await HumanPage());
       expect(
         screen.getByText(
-          /free shipping over \$75 · 60-day guarantee · cancel anytime/i
+          /free shipping over \$65 · 60-day guarantee · cancel anytime/i
         )
       ).toBeDefined();
 

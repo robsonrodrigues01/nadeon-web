@@ -269,7 +269,7 @@ describe("CartDrawer Component (W1-14)", () => {
     });
   });
 
-  it("renders Pet variant with $49 threshold, Golden Years Oil upsell and animal use disclaimer", async () => {
+  it("renders Pet variant with $65 threshold, Golden Years Oil upsell and animal use disclaimer", async () => {
     const petCart: Cart = {
       ...mockCart,
       lines: [
@@ -304,8 +304,8 @@ describe("CartDrawer Component (W1-14)", () => {
       />
     );
 
-    // Threshold Pet check ($49)
-    expect(screen.getByText(/free shipping at \$49\.00/i)).toBeDefined();
+    // Threshold Pet check ($65)
+    expect(screen.getByText(/free shipping at \$65\.00/i)).toBeDefined();
 
     // Upsell Pet check
     expect(screen.getByText("Golden Years Oil")).toBeDefined();
@@ -328,7 +328,7 @@ describe("CartDrawer Component (W1-14)", () => {
       <CartDrawer
         isOpen={true}
         theme="human"
-        cart={mockCart} // subtotal is 115.15 > 75
+        cart={mockCart} // subtotal is 115.15 > 65
         cartProvider={mockCartProvider}
       />
     );
@@ -338,7 +338,7 @@ describe("CartDrawer Component (W1-14)", () => {
       2
     );
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe(
-      "75"
+      "65"
     );
   });
 

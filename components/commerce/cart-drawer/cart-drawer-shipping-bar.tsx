@@ -1,5 +1,7 @@
 "use client";
 
+import { useMarket } from "@/lib/market/context";
+import { getFreeShippingThreshold } from "@/lib/market/shipping";
 import React from "react";
 import { formatMoney } from "./money";
 
@@ -14,7 +16,10 @@ export function CartDrawerShippingBar({
   currencyCode = "USD",
   theme = "human",
 }: CartDrawerShippingBarProps) {
-  const threshold = theme === "pet" ? 49 : 75;
+  const { market } = useMarket();
+  const offer = getFreeShippingThreshold(market, theme);
+  if (!offer || offer.currencyCode !== currencyCode) return null;
+  const threshold = offer.amount;
   const isUnlocked = subtotal >= threshold;
   const progressPercent = Math.min(
     100,

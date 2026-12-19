@@ -36,7 +36,7 @@ describe("Human Layout (W1-22)", () => {
     expect(shell).not.toBeNull();
 
     // Announcement bar (Human text)
-    expect(screen.getByText(/FREE SHIPPING OVER \$75/i)).toBeDefined();
+    expect(screen.getByText(/FREE SHIPPING OVER \$65/i)).toBeDefined();
 
     // Header with banner role and Human navigation
     const header = screen.getByRole("banner");
