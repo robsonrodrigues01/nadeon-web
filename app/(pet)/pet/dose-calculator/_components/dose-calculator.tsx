@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 import Link from "next/link";
 import type { DosingRange, Product } from "@/lib/contracts/catalog";
 import type { AddCartLineInput } from "@/lib/contracts/cart";
@@ -24,7 +24,7 @@ export interface DoseCalculatorProps {
   products: Product[];
   market: Market;
   /** Product image paths that exist in /public, keyed by product slug. */
-  productImages: Record<string, string>;
+  productImages: Record<string, string | string[]>;
 }
 
 interface CalculationResult {
@@ -505,7 +505,7 @@ function RecommendedProduct({
   product: Product;
   species: PetSpecies;
   market: Market;
-  imageSrc: string | null;
+  imageSrc: string | string[] | null;
   onAddToCart: (product: Product) => void;
   cartStatus: string | null;
 }) {
@@ -520,8 +520,9 @@ function RecommendedProduct({
       className="flex gap-4 rounded-card border border-border bg-bg-elevated p-5 sm:p-6"
     >
       {imageSrc && (
-        <Image
-          src={imageSrc}
+        <ProductPhoto
+          images={Array.isArray(imageSrc) ? imageSrc : undefined}
+          src={Array.isArray(imageSrc) ? imageSrc[0] : imageSrc}
           alt={product.name}
           width={96}
           height={96}

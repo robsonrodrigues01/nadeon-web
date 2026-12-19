@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 import type { Kit } from "@/lib/contracts/catalog";
 import { cartProvider } from "@/lib/providers/client";
 import { Claim } from "@/components/commerce/product-card/claim";
@@ -9,11 +9,16 @@ import { useMarket } from "@/lib/market";
 import type { KitCartLine } from "./kit-lines";
 
 export interface BundleSectionProps {
+  photos?: Record<string, string[]>;
   kit?: Kit | null;
   kitLines?: KitCartLine[];
 }
 
-export function BundleSection({ kit, kitLines = [] }: BundleSectionProps) {
+export function BundleSection({
+  photos = {},
+  kit,
+  kitLines = [],
+}: BundleSectionProps) {
   const { formatMoney } = useMarket();
   const [isAdding, setIsAdding] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -106,7 +111,8 @@ export function BundleSection({ kit, kitLines = [] }: BundleSectionProps) {
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
               <div className="flex min-w-0 flex-col items-center rounded-card border border-border bg-bg p-4 sm:p-6 shadow-card">
                 <div className="h-24 w-24 sm:h-36 sm:w-36 relative flex items-center justify-center">
-                  <Image
+                  <ProductPhoto
+                    images={photos["biohack"]}
                     src="/products/biohack.webp"
                     alt="BioHack NMN 500 mg"
                     width={144}
@@ -125,7 +131,8 @@ export function BundleSection({ kit, kitLines = [] }: BundleSectionProps) {
               <span className="text-3xl font-black text-accent">+</span>
               <div className="flex min-w-0 flex-col items-center rounded-card border border-border bg-bg p-4 sm:p-6 shadow-card">
                 <div className="h-24 w-24 sm:h-36 sm:w-36 relative flex items-center justify-center">
-                  <Image
+                  <ProductPhoto
+                    images={photos["renew"]}
                     src="/products/renew.webp"
                     alt="Renew NAD+ and Resveratrol"
                     width={144}

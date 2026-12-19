@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 import Link from "next/link";
 import type { Product } from "@/lib/contracts/catalog";
 import { extraFormats } from "@/lib/catalog/formats";
@@ -264,7 +264,8 @@ export function ShopCollection({
                       className="relative flex h-full w-full items-center justify-center transition-transform duration-300 group-hover:scale-105"
                       aria-label={`View ${product.name} details`}
                     >
-                      <Image
+                      <ProductPhoto
+                        images={product.images}
                         src={product.images[0] || "/renders/placeholder.svg"}
                         alt={`${product.name} - ${product.technicalName}`}
                         fill

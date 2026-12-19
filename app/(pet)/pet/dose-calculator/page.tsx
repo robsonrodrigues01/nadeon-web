@@ -26,11 +26,13 @@ export default async function DoseCalculatorPage() {
     getMarket(cookieStore.get(MARKET_COOKIE_NAME)?.value) ?? getDefaultMarket();
 
   // Only images that exist in /public are passed on; missing files are not rendered.
-  const productImages: Record<string, string> = {};
+  const productImages: Record<string, string[]> = {};
   for (const product of petProducts) {
-    const src = product.images[0];
-    if (src && existsSync(path.join(process.cwd(), "public", src))) {
-      productImages[product.slug] = src;
+    const photos = product.images.filter(
+      (src) => src && existsSync(path.join(process.cwd(), "public", src))
+    );
+    if (photos.length) {
+      productImages[product.slug] = photos;
     }
   }
 

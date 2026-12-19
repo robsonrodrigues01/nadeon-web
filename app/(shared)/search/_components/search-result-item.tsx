@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 import Link from "next/link";
 import type { Product } from "@/lib/contracts/catalog";
 import { cartProvider } from "@/lib/providers/client";
@@ -49,7 +49,8 @@ export function SearchResultItem({
       aria-labelledby={`search-product-${product.slug}`}
       className="flex flex-col gap-4 border-b border-border/40 py-6 sm:flex-row sm:items-center sm:gap-6"
     >
-      <Image
+      <ProductPhoto
+        images={product.images}
         src={imageSrc}
         alt={`${product.name} - ${product.technicalName}`}
         width={120}

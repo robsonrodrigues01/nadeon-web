@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 import Link from "next/link";
 import type { Cart, CartProvider } from "@/lib/contracts/cart";
 import { cartProvider as defaultCartProvider } from "@/lib/providers/client";
@@ -95,7 +95,8 @@ export function ProductCard({
             className="relative flex h-full w-full items-center justify-center transition-transform duration-300 group-hover:scale-105"
             aria-label={`View details for ${product.name}`}
           >
-            <Image
+            <ProductPhoto
+              images={product.images}
               src={imageSrc}
               alt={`${product.name} - ${product.technicalName}`}
               fill

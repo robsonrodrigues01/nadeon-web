@@ -20,7 +20,7 @@ export function toProductCardData(product: Product): ProductCardData {
     line: product.line,
     species: product.species,
     format: product.format,
-    images: product.images.slice(0, 1),
+    images: product.images,
     variants: product.variants.slice(0, 1).map(({ id, price }) => ({
       id,
       price,

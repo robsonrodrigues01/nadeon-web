@@ -1,8 +1,10 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 
-export function AgeBands() {
+export function AgeBands({
+  photos = {},
+}: { photos?: Record<string, string[]> } = {}) {
   const bands = [
     {
       range: "25 to 34",
@@ -63,7 +65,8 @@ export function AgeBands() {
                 </p>
                 <div className="mt-6 flex items-center justify-center py-4">
                   <div className="relative h-32 w-32">
-                    <Image
+                    <ProductPhoto
+                      images={photos[band.href.split("/").pop()!]}
                       src={band.image}
                       alt={`${band.product} - ${band.formula}`}
                       fill

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useProductPhotos } from "./product-photo";
 import Image from "next/image";
 import type { Product } from "@/lib/contracts/catalog";
 
@@ -19,8 +20,8 @@ export function ProductGallery({
   badge,
   className = "",
 }: ProductGalleryProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
   const images = product.images.length > 0 ? product.images : [PLACEHOLDER];
+  const { ref, activeIndex, select } = useProductPhotos<HTMLElement>(images);
   const altFor = (index: number) =>
     product.imageAlts?.[index] ||
     `${product.name}, photo ${index + 1} of ${images.length}`;
@@ -31,7 +32,7 @@ export function ProductGallery({
     if (!step) return;
     event.preventDefault();
     const next = (activeIndex + step + images.length) % images.length;
-    setActiveIndex(next);
+    select(next);
     event.currentTarget
       .querySelectorAll<HTMLButtonElement>('[role="tab"]')
       [next]?.focus();
@@ -39,6 +40,7 @@ export function ProductGallery({
 
   return (
     <section
+      ref={ref}
       aria-label="Product image gallery"
       className={`flex min-w-0 flex-col gap-4 ${className}`}
     >
@@ -51,7 +53,6 @@ export function ProductGallery({
         className="relative aspect-square w-full overflow-hidden rounded-card border border-border bg-bg-elevated shadow-card"
       >
         <Image
-          key={images[activeIndex]}
           src={images[activeIndex]}
           alt={altFor(activeIndex)}
           fill
@@ -66,7 +67,7 @@ export function ProductGallery({
         )}
         {images.length > 1 && (
           <span
-            aria-live="polite"
+            aria-live="off"
             className="absolute bottom-4 right-4 z-10 rounded-pill border border-border bg-bg px-3 py-1 text-xs font-bold text-fg"
           >
             {activeIndex + 1} / {images.length}
@@ -93,7 +94,7 @@ export function ProductGallery({
                 aria-selected={isSelected}
                 aria-controls={PANEL_ID}
                 tabIndex={isSelected ? 0 : -1}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => select(index)}
                 className={`relative aspect-square min-h-11 overflow-hidden rounded-field border-2 bg-bg-elevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isSelected
                     ? "border-accent"

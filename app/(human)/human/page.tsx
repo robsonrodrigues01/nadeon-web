@@ -44,6 +44,7 @@ export default async function HumanPage() {
     KITS_ENABLED ? catalogProvider.getKit("energy-duo") : null,
   ]);
 
+  const photos = Object.fromEntries(products.map((p) => [p.slug, p.images]));
   const kitLines = buildKitLines(energyDuoKit, products);
   const breadcrumbsLd = buildBreadcrumbJsonLd([
     { name: "Home", url: "/" },
@@ -61,13 +62,17 @@ export default async function HumanPage() {
           hasNightShift={products.some((p) => p.slug === "night-shift")}
         />
         <DailyRoutine products={products.map(toProductCardData)} />
-        <AgeBands />
+        <AgeBands photos={photos} />
         <HowItWorks />
         <IngredientsSection />
         <LabelComparison />
         <WhatToExpect />
         {KITS_ENABLED && (
-          <BundleSection kit={energyDuoKit} kitLines={kitLines} />
+          <BundleSection
+            photos={photos}
+            kit={energyDuoKit}
+            kitLines={kitLines}
+          />
         )}
         <SubscribeSection />
         <LabResultsSection />
