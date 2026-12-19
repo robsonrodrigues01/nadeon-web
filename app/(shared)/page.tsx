@@ -18,7 +18,7 @@ export default function EntrancePage() {
     <>
       <JsonLd data={organizationJsonLd as unknown as Record<string, unknown>} />
       <main
-        className="relative w-full min-h-screen overflow-hidden flex flex-col lg:flex-row bg-fg text-white font-sans"
+        className="relative w-full min-h-svh overflow-hidden flex flex-col lg:flex-row bg-fg text-white font-sans"
         id="main-content"
         tabIndex={-1}
       >
@@ -27,7 +27,7 @@ export default function EntrancePage() {
         {/* Human Side (Left / Top on mobile) */}
         <section
           aria-labelledby="human-section-title"
-          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen p-[22px] lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
+          className="relative w-full lg:w-1/2 min-h-[max(300px,50svh)] lg:h-auto lg:min-h-screen p-[22px] lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
         >
           {/* Category Tag */}
           <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase">
@@ -72,7 +72,7 @@ export default function EntrancePage() {
         {/* Pet Side (Right / Bottom on mobile) */}
         <section
           aria-labelledby="pet-section-title"
-          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen p-[22px] lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
+          className="relative w-full lg:w-1/2 min-h-[max(300px,50svh)] lg:h-auto lg:min-h-screen p-[22px] lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
         >
           {/* Category Tag */}
           <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase">
