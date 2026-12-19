@@ -81,7 +81,7 @@ export function ProductCard({
       <div>
         {/* Top media container with format badge */}
         <div
-          className="relative aspect-4/3 w-full overflow-hidden bg-bg flex items-center justify-center p-3 sm:p-6"
+          className="relative aspect-square w-full overflow-hidden bg-bg flex items-center justify-center"
           style={
             product.color
               ? {
@@ -96,6 +96,7 @@ export function ProductCard({
             aria-label={`View details for ${product.name}`}
           >
             <ProductPhoto
+              insetCover
               images={product.images}
               src={imageSrc}
               alt={`${product.name} - ${product.technicalName}`}

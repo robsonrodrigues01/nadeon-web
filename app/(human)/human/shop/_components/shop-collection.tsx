@@ -250,7 +250,7 @@ export function ShopCollection({
                 <div>
                   {/* Visual image / render container */}
                   <div
-                    className="relative aspect-4/3 w-full overflow-hidden bg-bg/80 flex items-center justify-center p-3 sm:p-6"
+                    className="relative aspect-square w-full overflow-hidden bg-bg/80 flex items-center justify-center"
                     style={
                       product.color
                         ? {
@@ -265,6 +265,7 @@ export function ShopCollection({
                       aria-label={`View ${product.name} details`}
                     >
                       <ProductPhoto
+                        insetCover
                         images={product.images}
                         src={product.images[0] || "/renders/placeholder.svg"}
                         alt={`${product.name} - ${product.technicalName}`}

@@ -97,15 +97,21 @@ export function useProductPhotos<T extends HTMLElement>(images: string[]) {
 }
 
 export function ProductPhoto({
+  insetCover = false,
   images = [],
   src,
   alt,
   ...props
-}: ImageProps & { images?: string[] }) {
+}: ImageProps & { images?: string[]; insetCover?: boolean }) {
   const { ref, activeIndex } = useProductPhotos<HTMLImageElement>(images);
   return (
     <Image
       {...props}
+      className={
+        insetCover && activeIndex === 0
+          ? `${props.className ?? ""} p-4 sm:p-8`
+          : props.className
+      }
       ref={ref}
       fill={props.fill}
       width={props.width}

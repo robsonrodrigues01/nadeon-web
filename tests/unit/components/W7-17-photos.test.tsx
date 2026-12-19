@@ -68,3 +68,22 @@ it("pauses and resumes the visible cards and gallery together", () => {
     "true"
   );
 });
+
+it("reserves card padding for the isolated pack shot", () => {
+  vi.useFakeTimers();
+  render(
+    <ProductPhoto
+      images={product.images}
+      src="/a.png"
+      width={100}
+      height={100}
+      sizes="100px"
+      alt="Pack"
+      insetCover
+    />
+  );
+  const image = screen.getByAltText("Pack");
+  expect(image.classList.contains("p-4")).toBe(true);
+  act(() => vi.advanceTimersByTime(3000));
+  expect(image.classList.contains("p-4")).toBe(false);
+});
