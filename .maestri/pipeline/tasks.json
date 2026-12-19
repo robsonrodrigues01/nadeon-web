@@ -5074,5 +5074,23 @@
     "criterios": [
       "Vídeo único na entrada, app/(shared)/page.tsx e componente local, public/videos e testes W2-01"
     ]
+  },
+  {
+    "id": "W7-08",
+    "titulo": "Entrada sem selo superior e sem faixa branca",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-07"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w708",
+    "lease_ate": null,
+    "branch": "agy/W7-08",
+    "pr": null,
+    "criterios": [
+      "Remover cabeçalho e aviso da entrada, preservar símbolo central em app/(shared)/page.tsx e ajustar testes da entrada"
+    ]
   }
 ]
