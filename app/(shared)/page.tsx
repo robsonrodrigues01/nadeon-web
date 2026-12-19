@@ -275,7 +275,7 @@ export default async function EntrancePage() {
           </div>
 
           {/* Category Tag */}
-          <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase text-[rgb(185,122,34)]">
+          <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase text-accent-text">
             FOR YOUR PACK
           </p>
 

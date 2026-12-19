@@ -125,7 +125,7 @@ export function ShopCollection({
               aria-label="Format filter"
               className="flex items-center gap-2 sm:gap-3 flex-wrap"
             >
-              <span className="text-xs font-bold tracking-wider uppercase opacity-60 mr-1 select-none">
+              <span className="text-xs font-bold tracking-wider uppercase text-fg-muted mr-1 select-none">
                 FORMAT
               </span>
               <button
@@ -191,7 +191,7 @@ export function ShopCollection({
               aria-label="Goal filter"
               className="flex items-center gap-2 sm:gap-3 flex-wrap"
             >
-              <span className="text-xs font-bold tracking-wider uppercase opacity-60 mr-1 select-none">
+              <span className="text-xs font-bold tracking-wider uppercase text-fg-muted mr-1 select-none">
                 GOAL
               </span>
               {["Energy", "Healthy aging", "Beauty", "Daily vitamins"].map(
@@ -342,7 +342,9 @@ export function ShopCollection({
                       >
                         ✓
                       </span>
-                      <span className="opacity-75">Lab-tested every lot</span>
+                      <span className="text-fg-muted">
+                        Lab-tested every lot
+                      </span>
                     </div>
                   </div>
                 </div>

@@ -41,7 +41,7 @@ export function PetLabSearch({ className = "" }: PetLabSearchProps) {
                   type="text"
                   disabled
                   aria-disabled="true"
-                  className="w-full min-h-11 rounded-field border border-border bg-bg px-4 py-2 text-sm text-fg placeholder:text-fg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full min-h-11 rounded-field border border-border bg-bg px-4 py-2 text-sm text-fg placeholder:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 

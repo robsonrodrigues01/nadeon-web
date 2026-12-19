@@ -118,7 +118,7 @@ export function NewsletterForm({
               }
               disabled={status === "loading"}
               required
-              className="w-full min-h-11 rounded-full border border-accent/40 bg-white/10 px-5 py-2.5 text-sm text-fg placeholder:text-fg/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-transparent transition-all"
+              className="w-full min-h-11 rounded-full border border-accent/40 bg-white/10 px-5 py-2.5 text-sm text-fg placeholder:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-transparent transition-all"
             />
           </div>
 
@@ -149,7 +149,7 @@ export function NewsletterForm({
         </p>
       )}
 
-      <p className="text-xs text-fg/60 mt-2.5 leading-normal">
+      <p className="text-xs text-fg-muted mt-2.5 leading-normal">
         By signing up you agree to our{" "}
         <Link
           href="/legal/terms"

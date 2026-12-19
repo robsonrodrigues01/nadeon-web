@@ -116,7 +116,7 @@ export function CartDrawerFooter({
       </div>
 
       {/* Regulatory FDA & Pet Disclaimers */}
-      <div className="text-[10px] text-fg-muted/60 leading-normal mt-4 text-center">
+      <div className="text-[10px] text-fg-muted leading-normal mt-4 text-center">
         <p>
           *These statements have not been evaluated by the Food and Drug
           Administration. These products are not intended to diagnose, treat,

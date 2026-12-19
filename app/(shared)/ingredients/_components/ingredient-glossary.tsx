@@ -174,7 +174,7 @@ export function IngredientGlossary({
           ].map((item) => (
             <label
               key={item}
-              className="inline-flex min-h-11 items-center rounded-pill border border-border px-4 has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-bg has-[:disabled]:cursor-not-allowed has-[:disabled]:text-fg-muted/60"
+              className="inline-flex min-h-11 items-center rounded-pill border border-border px-4 has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-bg has-[:disabled]:cursor-not-allowed has-[:disabled]:text-fg-muted"
             >
               <input
                 type="radio"
@@ -375,7 +375,7 @@ export function IngredientGlossary({
           type="button"
           disabled={visibleCount >= filteredEntries.length}
           onClick={() => setVisibleCount((count) => count + initialBatchSize)}
-          className="mt-8 min-h-11 rounded-pill border border-border px-6 font-bold text-fg enabled:hover:bg-bg-elevated disabled:cursor-not-allowed disabled:text-fg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="mt-8 min-h-11 rounded-pill border border-border px-6 font-bold text-fg enabled:hover:bg-bg-elevated disabled:cursor-not-allowed disabled:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Load more ingredients
         </button>

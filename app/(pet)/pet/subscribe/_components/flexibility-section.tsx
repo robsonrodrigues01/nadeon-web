@@ -186,7 +186,7 @@ export function FlexibilitySection({
         {/* Right Column: Interactive Subscription Dashboard Simulation Card */}
         <div className="w-full flex-1 max-w-lg rounded-3xl bg-bg p-6 text-fg shadow-2xl sm:p-8">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-fg/60">
+            <span className="text-xs font-bold uppercase tracking-wider text-fg-muted">
               MY SUBSCRIPTION (SIMULATION)
             </span>
             <span

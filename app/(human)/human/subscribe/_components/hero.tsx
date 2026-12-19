@@ -63,10 +63,10 @@ export function Hero({ discountPercentage = null }: HeroProps = {}) {
             <div className="flex flex-col items-center">
               <div className="h-6 w-24 rounded-t-md bg-[var(--product-rose)] shadow-sm" />
               <div className="flex h-36 w-32 flex-col items-center justify-center rounded-2xl bg-bg p-3 text-center shadow-card border border-border">
-                <span className="font-archivo text-base font-black text-[var(--product-rose)]">
+                <span className="font-archivo text-base font-black text-fg">
                   Renew
                 </span>
-                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-[var(--product-rose)] opacity-80">
+                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-fg-muted">
                   NAD+ + Resveratrol
                 </span>
               </div>
@@ -76,7 +76,7 @@ export function Hero({ discountPercentage = null }: HeroProps = {}) {
             <div className="flex flex-col items-center -translate-y-4">
               <div className="h-7 w-28 rounded-t-md bg-fg shadow-sm" />
               <div className="flex h-44 w-36 flex-col items-center justify-center rounded-2xl bg-bg p-3 text-center shadow-elevated border border-accent">
-                <span className="inline-block rounded-full bg-accent/20 px-2 py-0.5 text-[8px] font-bold uppercase text-accent">
+                <span className="inline-block rounded-full bg-accent/20 px-2 py-0.5 text-[8px] font-bold uppercase text-accent-text">
                   Hero
                 </span>
                 <span className="mt-1 font-archivo text-lg font-black text-fg">
@@ -92,10 +92,10 @@ export function Hero({ discountPercentage = null }: HeroProps = {}) {
             <div className="flex flex-col items-center">
               <div className="h-6 w-24 rounded-t-md bg-[var(--product-amber)] shadow-sm" />
               <div className="flex h-36 w-32 flex-col items-center justify-center rounded-2xl bg-bg p-3 text-center shadow-card border border-border">
-                <span className="font-archivo text-base font-black text-[var(--product-amber)]">
+                <span className="font-archivo text-base font-black text-fg">
                   Full Charge
                 </span>
-                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-[var(--product-amber)] opacity-80">
+                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-fg-muted">
                   NMN 4-in-1
                 </span>
               </div>

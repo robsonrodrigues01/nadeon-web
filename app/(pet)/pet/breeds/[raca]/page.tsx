@@ -161,7 +161,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             aria-labelledby="breed-facts-heading"
             className="rounded-3xl border border-border/80 bg-bg-elevated/40 p-6 sm:p-7 flex flex-col gap-5 shadow-xs"
           >
-            <div className="aspect-[4/3] rounded-2xl bg-bg-elevated border border-border/60 flex items-center justify-center text-xs font-bold text-fg-muted/60 uppercase tracking-widest">
+            <div className="aspect-[4/3] rounded-2xl bg-bg-elevated border border-border/60 flex items-center justify-center text-xs font-bold text-fg-muted uppercase tracking-widest">
               Labrador photo
             </div>
 
@@ -383,9 +383,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
                 <div className="font-archivo font-extrabold text-lg text-fg mt-1">
                   To be confirmed
                 </div>
-                <div className="text-[10px] text-fg-muted opacity-75">
-                  To be confirmed
-                </div>
+                <div className="text-[10px] text-fg-muted">To be confirmed</div>
               </div>
               <div className="p-4 rounded-xl border border-border/70 bg-bg-elevated/30 text-center">
                 <div className="text-xs font-medium text-fg-muted">
@@ -394,9 +392,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
                 <div className="font-archivo font-extrabold text-lg text-fg mt-1">
                   To be confirmed
                 </div>
-                <div className="text-[10px] text-fg-muted opacity-75">
-                  To be confirmed
-                </div>
+                <div className="text-[10px] text-fg-muted">To be confirmed</div>
               </div>
               <div className="p-4 rounded-xl border border-border/70 bg-bg-elevated/30 text-center">
                 <div className="text-xs font-medium text-fg-muted">
@@ -405,9 +401,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
                 <div className="font-archivo font-extrabold text-lg text-fg mt-1">
                   To be confirmed
                 </div>
-                <div className="text-[10px] text-fg-muted opacity-75">
-                  To be confirmed
-                </div>
+                <div className="text-[10px] text-fg-muted">To be confirmed</div>
               </div>
               <div className="p-4 rounded-xl border border-border/70 bg-bg-elevated/30 text-center">
                 <div className="text-xs font-medium text-fg-muted">
@@ -416,9 +410,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
                 <div className="font-archivo font-extrabold text-lg text-fg mt-1">
                   To be confirmed
                 </div>
-                <div className="text-[10px] text-fg-muted opacity-75">
-                  To be confirmed
-                </div>
+                <div className="text-[10px] text-fg-muted">To be confirmed</div>
               </div>
             </div>
           </section>
@@ -521,7 +513,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
                   key={item.name}
                   className="p-4 rounded-2xl border border-border/80 bg-bg-elevated/40 flex flex-col justify-between gap-3"
                 >
-                  <div className="aspect-[4/3] rounded-xl bg-bg-elevated flex items-center justify-center text-xs font-bold text-fg-muted/60 uppercase">
+                  <div className="aspect-[4/3] rounded-xl bg-bg-elevated flex items-center justify-center text-xs font-bold text-fg-muted uppercase">
                     Photo
                   </div>
                   <div>

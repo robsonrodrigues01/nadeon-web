@@ -100,7 +100,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
               setVisibleCount(12);
             }}
             placeholder="Search your breed, e.g. [Breed]"
-            className="flex-1 bg-transparent text-fg text-base focus:outline-none placeholder:text-fg-muted/60 w-full"
+            className="flex-1 bg-transparent text-fg text-base focus:outline-none placeholder:text-fg-muted w-full"
           />
           <button
             type="submit"
@@ -263,7 +263,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
             >
               {/* Photo Area */}
               <div className="aspect-[4/3] bg-bg-elevated flex items-center justify-center border-b border-border/60 relative overflow-hidden">
-                <span className="text-xs font-bold tracking-wider text-fg-muted/60 uppercase">
+                <span className="text-xs font-bold tracking-wider text-fg-muted uppercase">
                   Photo
                 </span>
                 <span className="absolute top-3 right-3 text-[11px] font-bold py-1 px-2.5 rounded-full bg-bg/80 text-fg border border-border/60">

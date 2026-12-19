@@ -180,7 +180,7 @@ export default async function OfferPage({ params }: PageProps) {
           </h2>
           <ol className="mt-8 grid gap-6 sm:grid-cols-3">
             <li className="rounded-card border border-border bg-bg-elevated p-6">
-              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-bg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-accent-fg">
                 1
               </span>
               <h3 className="mt-4 font-bold text-fg">Choose products</h3>
@@ -189,7 +189,7 @@ export default async function OfferPage({ params }: PageProps) {
               </p>
             </li>
             <li className="rounded-card border border-border bg-bg-elevated p-6">
-              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-bg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-accent-fg">
                 2
               </span>
               <h3 className="mt-4 font-bold text-fg">Discount details</h3>
@@ -198,7 +198,7 @@ export default async function OfferPage({ params }: PageProps) {
               </p>
             </li>
             <li className="rounded-card border border-border bg-bg-elevated p-6">
-              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-bg">
+              <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-accent font-archivo text-sm font-bold text-accent-fg">
                 3
               </span>
               <h3 className="mt-4 font-bold text-fg">Shipping details</h3>

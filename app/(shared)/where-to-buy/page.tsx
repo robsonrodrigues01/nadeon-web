@@ -90,7 +90,7 @@ export default async function WhereToBuyPage({
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link
                 href="/human/shop"
-                className="inline-flex min-h-11 items-center justify-center rounded-pill bg-accent px-6 py-3 text-sm font-bold text-bg hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center justify-center rounded-pill bg-accent px-6 py-3 text-sm font-bold text-accent-fg hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 Shop Human
               </Link>
@@ -140,7 +140,7 @@ export default async function WhereToBuyPage({
                   <Link
                     href="/human/shop"
                     aria-label="Shop Human online"
-                    className="inline-flex min-h-11 items-center rounded-pill bg-accent px-4 py-2 text-sm font-bold text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="inline-flex min-h-11 items-center rounded-pill bg-accent px-4 py-2 text-sm font-bold text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     Shop Human
                   </Link>
@@ -238,7 +238,7 @@ export default async function WhereToBuyPage({
                     aria-pressed={line === option.value}
                     className={`min-h-11 rounded-pill border px-5 py-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       line === option.value
-                        ? "border-accent bg-accent text-bg"
+                        ? "border-accent bg-accent text-accent-fg"
                         : "border-border bg-bg text-fg hover:border-accent"
                     }`}
                   >
@@ -332,7 +332,7 @@ export default async function WhereToBuyPage({
                 type="button"
                 disabled
                 aria-describedby="retailer-actions-note"
-                className="min-h-11 cursor-not-allowed rounded-pill bg-accent px-6 py-3 text-sm font-bold text-bg opacity-60"
+                className="min-h-11 cursor-not-allowed rounded-pill bg-accent px-6 py-3 text-sm font-bold text-accent-fg opacity-60"
               >
                 Apply for wholesale
               </button>

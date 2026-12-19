@@ -273,7 +273,7 @@ export default function NotFound() {
           className="bg-bg text-fg px-5 sm:px-8 lg:px-[72px] py-11 sm:py-16 lg:py-[90px]"
         >
           <div className="max-w-7xl mx-auto">
-            <p className="text-[13px] font-bold tracking-[0.14em] uppercase text-[rgb(185,122,34)]">
+            <p className="text-[13px] font-bold tracking-[0.14em] uppercase text-accent-text">
               TRY ONE OF THESE
             </p>
             <h2

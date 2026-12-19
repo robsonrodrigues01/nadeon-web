@@ -74,7 +74,7 @@ export function PetKitsSection({
                     <span className="inline-flex items-center rounded-pill bg-accent/20 text-accent px-3 py-1 text-xs font-extrabold uppercase tracking-wider">
                       {badgeText}
                     </span>
-                    <span className="text-xs font-bold text-fg/60 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-fg-muted uppercase tracking-wider">
                       Kit
                     </span>
                   </div>
