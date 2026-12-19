@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export function PawIcon({
   className = "w-5 h-5",
@@ -28,12 +29,15 @@ export function Hero() {
   return (
     <section
       aria-label="Collection Hero"
-      className="relative overflow-hidden bg-gradient-to-br from-product-amber/25 via-product-coral/15 to-product-mint/20 px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20"
+      className="relative overflow-hidden bg-gradient-to-br from-product-amber/25 via-product-coral/15 to-product-mint/20 px-6 py-12 sm:px-12 sm:py-16 md:min-h-[520px] lg:px-16 lg:py-20"
     >
-      {/* Subtle decorative paw watermark */}
-      <div className="pointer-events-none absolute right-40 top-0 hidden lg:block opacity-5">
-        <PawIcon className="h-72 w-72 text-fg" />
-      </div>
+      <Image
+        src="/heroes/golden-years-d.webp"
+        alt="Golden retriever lying next to a bag of Golden Years soft chews"
+        fill
+        sizes="100vw"
+        className="hidden object-cover md:block"
+      />
 
       <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-10 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
@@ -113,52 +117,14 @@ export function Hero() {
           </nav>
         </div>
 
-        {/* Decorative jar visuals on desktop */}
-        <div
-          className="hidden lg:flex items-end gap-4 select-none pointer-events-none"
-          aria-hidden="true"
-        >
-          {/* Golden Years mock render visual */}
-          <div className="flex flex-col items-center">
-            <div className="h-5 w-24 rounded-t-sm bg-fg opacity-90 shadow-sm" />
-            <div className="flex h-28 w-32 flex-col items-center justify-center rounded-xl bg-bg-elevated p-3 shadow-card border border-border">
-              <span className="text-[10px] font-bold text-accent uppercase tracking-wider">
-                Joints
-              </span>
-              <span className="font-extrabold text-xs uppercase text-fg text-center mt-0.5 leading-tight">
-                Golden Years
-              </span>
-              <span className="text-[9px] text-fg-muted mt-0.5">NMN 50 mg</span>
-            </div>
-          </div>
-
-          {/* More Good Time (elevated center) */}
-          <div className="flex flex-col items-center pb-3">
-            <div className="h-6 w-28 rounded-t-sm bg-fg shadow-sm" />
-            <div className="flex h-36 w-36 flex-col items-center justify-center rounded-xl bg-bg-elevated p-3 shadow-elevated border border-border">
-              <span className="text-[11px] font-bold text-accent uppercase tracking-wider">
-                Senior
-              </span>
-              <span className="font-extrabold text-sm uppercase text-fg text-center mt-1 leading-tight">
-                More Good Time
-              </span>
-              <span className="text-[9px] text-fg-muted mt-0.5">NMN 75 mg</span>
-            </div>
-          </div>
-
-          {/* Still Sharp mock render visual */}
-          <div className="flex flex-col items-center">
-            <div className="h-5 w-24 rounded-t-sm bg-fg opacity-90 shadow-sm" />
-            <div className="flex h-28 w-32 flex-col items-center justify-center rounded-xl bg-bg-elevated p-3 shadow-card border border-border">
-              <span className="text-[10px] font-bold text-accent uppercase tracking-wider">
-                Calm
-              </span>
-              <span className="font-extrabold text-xs uppercase text-fg text-center mt-0.5 leading-tight">
-                Still Sharp
-              </span>
-              <span className="text-[9px] text-fg-muted mt-0.5">NMN 50 mg</span>
-            </div>
-          </div>
+        <div className="relative aspect-9/16 max-h-[480px] w-full overflow-hidden rounded-card md:hidden">
+          <Image
+            src="/heroes/golden-years-m.webp"
+            alt="Golden retriever lying next to a bag of Golden Years soft chews"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
         </div>
       </div>
     </section>

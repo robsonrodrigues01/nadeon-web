@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Product } from "@/lib/contracts/catalog";
 import { KITS_ENABLED } from "@/lib/launch";
@@ -147,14 +148,34 @@ export default async function CatsPage({
         </ol>
       </nav>
 
-      <header className="mb-8 flex flex-col gap-2">
-        <p className="label text-xs font-bold uppercase tracking-wider text-accent">
-          Nadeon Pet
-        </p>
-        <h1 className="title text-4xl font-extrabold uppercase tracking-tight text-fg sm:text-5xl">
-          Shop for cats
-        </h1>
-        <p className="text-base text-fg-muted">Small doses for small bodies.</p>
+      <header className="relative mb-8 overflow-hidden rounded-card bg-bg-elevated md:min-h-[420px]">
+        <Image
+          src="/heroes/purr-mode-d.webp"
+          alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
+          fill
+          sizes="(min-width: 1200px) 1200px, 100vw"
+          className="hidden object-cover md:block"
+        />
+        <div className="relative flex flex-col gap-2 p-6 sm:p-10 md:max-w-md md:py-16">
+          <p className="label text-xs font-bold uppercase tracking-wider text-accent">
+            Nadeon Pet
+          </p>
+          <h1 className="title text-4xl font-extrabold uppercase tracking-tight text-fg sm:text-5xl">
+            Shop for cats
+          </h1>
+          <p className="text-base text-fg-muted">
+            Small doses for small bodies.
+          </p>
+        </div>
+        <div className="relative aspect-9/16 max-h-[480px] w-full md:hidden">
+          <Image
+            src="/heroes/purr-mode-m.webp"
+            alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
       </header>
 
       <nav aria-label="Species" className="mb-6 flex flex-wrap gap-2">

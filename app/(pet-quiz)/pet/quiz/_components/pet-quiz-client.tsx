@@ -25,7 +25,7 @@ export function PetQuizClient({
     <div className="min-h-screen flex flex-col bg-bg text-fg">
       <QuizHeader line="pet" exitHref="/pet" />
       <main
-        className="flex-1 mx-auto w-full max-w-4xl px-4 py-6 sm:px-8 sm:py-12"
+        className="flex-1 mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 sm:py-12"
         id="main-content"
         tabIndex={-1}
       >
