@@ -6,16 +6,11 @@ import EntrancePage from "@/app/(shared)/page";
 afterEach(cleanup);
 
 describe("W3-56 home landmark", () => {
-  it("places the home link in a named navigation landmark", async () => {
-    render(await EntrancePage());
-    const navigation = screen.getByRole("navigation", {
-      name: "Home",
-    });
-
+  it("offers both destinations directly in the main landmark", () => {
+    render(<EntrancePage />);
+    const main = within(screen.getByRole("main"));
     expect(
-      within(navigation)
-        .getByRole("link", { name: "Nadeon Labs Homepage" })
-        .getAttribute("href")
-    ).toBe("/");
+      main.getAllByRole("link").map((link) => link.getAttribute("href"))
+    ).toEqual(["/human", "/pet"]);
   });
 });

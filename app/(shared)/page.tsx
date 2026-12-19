@@ -1,8 +1,6 @@
 import React from "react";
 import { EntranceVideo } from "./_components/entrance-video";
-import Link from "next/link";
 import { buildMetadata, buildOrganizationJsonLd, JsonLd } from "@/lib/seo";
-import { Claim } from "@/components/commerce/product-card/claim";
 import { LineChoiceButton } from "./_components/line-choice-button";
 import { BrandMark } from "@/components/brand/brand-mark";
 
@@ -25,29 +23,11 @@ export default function EntrancePage() {
         tabIndex={-1}
       >
         <EntranceVideo />
-        {/* Floating Top Center Brand Badge */}
-        <header
-          role="banner"
-          className="absolute left-1/2 top-6 lg:top-[34px] -translate-x-1/2 z-20 bg-[rgba(22,16,12,0.92)] border border-[rgb(217,164,67)] rounded-full px-3.5 py-2 lg:px-[22px] lg:py-3 shadow-lg pointer-events-auto"
-        >
-          <nav aria-label="Home" className="flex">
-            <Link
-              href="/"
-              aria-label="Nadeon Labs Homepage"
-              className="flex items-center gap-1.5 lg:gap-2.25 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(217,164,67)] rounded-full"
-            >
-              <BrandMark className="size-[22px] lg:size-[30px]" />
-              <span className="font-archivo font-extrabold [font-stretch:125%] text-[13px] lg:text-[18px] leading-none whitespace-nowrap bg-gradient-gold bg-clip-text text-transparent">
-                Nadeon <span className="font-normal">Labs</span>
-              </span>
-            </Link>
-          </nav>
-        </header>
 
         {/* Human Side (Left / Top on mobile) */}
         <section
           aria-labelledby="human-section-title"
-          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen p-[22px] pt-20 lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
+          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen p-[22px] lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
         >
           {/* Category Tag */}
           <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase">
@@ -62,12 +42,9 @@ export default function EntrancePage() {
             Human
           </h1>
 
-          {/* Description with <Claim> */}
           <div className="relative text-[13px] lg:text-[18px] leading-[1.4] max-w-[300px] lg:max-w-[440px]">
-            <Claim>
-              NMN and NAD<sup>+</sup> for cellular energy, focus and healthy
-              aging.*
-            </Claim>
+            NMN and NAD<sup>+</sup> supplements in capsules, powders and
+            tinctures.
           </div>
 
           {/* Action / Navigation Button */}
@@ -95,7 +72,7 @@ export default function EntrancePage() {
         {/* Pet Side (Right / Bottom on mobile) */}
         <section
           aria-labelledby="pet-section-title"
-          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen p-[22px] pb-[58px] lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
+          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen p-[22px] lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
         >
           {/* Category Tag */}
           <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase">
@@ -110,11 +87,8 @@ export default function EntrancePage() {
             Pet
           </h2>
 
-          {/* Description with <Claim> */}
           <div className="relative text-[13px] lg:text-[18px] leading-[1.4] max-w-[300px] lg:max-w-[440px]">
-            <Claim>
-              NMN soft chews, oils and drops for dogs, cats and horses.*
-            </Claim>
+            NMN soft chews, oils and drops for dogs, cats and horses.
           </div>
 
           {/* Action / Navigation Button */}
@@ -129,16 +103,6 @@ export default function EntrancePage() {
             </LineChoiceButton>
           </div>
         </section>
-
-        {/* Global FDA Disclaimer Footer Bar */}
-        <footer
-          role="contentinfo"
-          className="absolute left-0 right-0 bottom-0 z-20 px-3 py-1.5 lg:px-6 lg:py-2.5 text-[8px] lg:text-[10px] leading-[1.35] text-[rgb(42,23,16)] bg-[rgba(255,246,234,0.85)] text-center backdrop-blur-xs"
-        >
-          *These statements have not been evaluated by the Food and Drug
-          Administration. These products are not intended to diagnose, treat,
-          cure or prevent any disease.
-        </footer>
       </main>
     </>
   );

@@ -59,28 +59,14 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     });
   });
 
-  it("renders the entrance page structure and brand header", async () => {
-    const pageJsx = await EntrancePage();
-    render(pageJsx);
-
-    // Banner / Logo header
-    const header = screen.getByRole("banner");
-    expect(header).toBeDefined();
-    const homeLink = screen.getByRole("link", {
-      name: /nadeon labs homepage/i,
-    });
-    expect(homeLink).toBeDefined();
-    expect(homeLink.getAttribute("href")).toBe("/");
-
-    // Global FDA disclaimer footer
-    const footer = screen.getByRole("contentinfo");
-    expect(footer).toBeDefined();
-    expect(footer.textContent).toContain(
-      "*These statements have not been evaluated by the Food and Drug Administration"
-    );
+  it("keeps the entrance free of header and disclaimer bars", () => {
+    render(<EntrancePage />);
+    expect(screen.queryByRole("banner")).toBeNull();
+    expect(screen.queryByRole("contentinfo")).toBeNull();
+    expect(screen.queryByText(/Food and Drug Administration/i)).toBeNull();
   });
 
-  it("renders the Human section with heading, tag, claim and no jars", async () => {
+  it("renders the Human section with heading, tag, description and no jars", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);
 
@@ -92,13 +78,12 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     });
     expect(humanHeading).toBeDefined();
 
-    // Benefit claim
     expect(screen.getByText(/NMN and NAD/i)).toBeDefined();
 
     expect(screen.queryByText(/^(BioHack|Full Charge|Renew)$/)).toBeNull();
   });
 
-  it("renders the Pet section with heading, tag, claim and no jars", async () => {
+  it("renders the Pet section with heading, tag, description and no jars", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);
 
@@ -107,10 +92,9 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     const petHeading = screen.getByRole("heading", { level: 2, name: "Pet" });
     expect(petHeading).toBeDefined();
 
-    // Benefit claim
     expect(
       screen.getByText(
-        /NMN soft chews, oils and drops for dogs, cats and horses\.\*/i
+        /NMN soft chews, oils and drops for dogs, cats and horses\./i
       )
     ).toBeDefined();
 
