@@ -88,7 +88,7 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     render(pageJsx);
 
     // Headings and tags
-    expect(screen.getByText("FOR YOUR PACK")).toBeDefined();
+    expect(screen.getByText("FOR YOUR PETS")).toBeDefined();
     const petHeading = screen.getByRole("heading", { level: 2, name: "Pet" });
     expect(petHeading).toBeDefined();
 

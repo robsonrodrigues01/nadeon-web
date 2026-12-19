@@ -76,7 +76,7 @@ export default function EntrancePage() {
         >
           {/* Category Tag */}
           <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase">
-            FOR YOUR PACK
+            FOR YOUR PETS
           </p>
 
           {/* Heading */}
