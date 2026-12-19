@@ -237,7 +237,7 @@ export function DogProductsSection({
       {/* Products Grid */}
       <div className="px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
         <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {displayedProducts.map((product) => (
               <ProductCard
                 key={product.slug}

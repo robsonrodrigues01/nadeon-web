@@ -80,7 +80,7 @@ export function ProductCard({
     >
       <div>
         {/* Top media container with format badge */}
-        <div className="relative aspect-4/3 w-full overflow-hidden bg-bg flex items-center justify-center p-6">
+        <div className="relative aspect-4/3 w-full overflow-hidden bg-bg flex items-center justify-center p-3 sm:p-6">
           <Link
             href={productHref}
             className="relative flex h-full w-full items-center justify-center transition-transform duration-300 group-hover:scale-105"
@@ -90,7 +90,7 @@ export function ProductCard({
               src={imageSrc}
               alt={`${product.name} - ${product.technicalName}`}
               fill
-              sizes="(min-width: 1280px) 272px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 272px, (min-width: 1024px) 25vw, 50vw"
               className="object-contain"
             />
           </Link>
@@ -102,11 +102,11 @@ export function ProductCard({
         </div>
 
         {/* Content details */}
-        <div className="min-w-0 p-5 sm:p-6">
+        <div className="min-w-0 p-3 sm:p-6">
           <div className="mb-1 flex min-w-0 items-baseline justify-between gap-2">
             <ProductHeading
               id={`product-heading-${product.slug}`}
-              className="title min-w-0 break-words text-xl font-extrabold uppercase tracking-tight text-fg sm:text-2xl [overflow-wrap:anywhere]"
+              className="font-archivo leading-tight min-w-0 break-words text-base font-extrabold uppercase tracking-tight text-fg sm:text-2xl [overflow-wrap:anywhere]"
             >
               <Link
                 href={productHref}
@@ -165,8 +165,8 @@ export function ProductCard({
       </div>
 
       {/* Footer with price and Add to Cart action */}
-      <div className="p-5 sm:p-6 pt-0 border-t border-border/40 mt-2">
-        <div className="flex items-center justify-between gap-3 mb-2 pt-4">
+      <div className="p-3 sm:p-6 pt-0 border-t border-border/40 mt-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-2 pt-4">
           <div>
             <div className="text-lg sm:text-xl font-extrabold text-fg">
               {formattedPrice}
