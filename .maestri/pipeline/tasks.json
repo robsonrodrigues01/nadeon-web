@@ -5220,5 +5220,23 @@
     "criterios": [
       "components/layout/footer/footer.tsx e testes do rodapé"
     ]
+  },
+  {
+    "id": "W7-16",
+    "titulo": "Ícones de redes sociais no rodapé",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-15"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w716",
+    "lease_ate": null,
+    "branch": "agy/W7-16",
+    "pr": null,
+    "criterios": [
+      "components/layout/footer/ e testes do rodapé. Trocar siglas pelos quatro ícones nas duas linhas."
+    ]
   }
 ]
