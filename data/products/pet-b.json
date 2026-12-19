@@ -9,7 +9,7 @@
       "species": "cat",
       "format": "Drops",
       "color": "#A592D8",
-      "images": ["/renders/placeholder.svg"],
+      "images": ["/products/high-jump.webp"],
       "actives": [
         {
           "name": "NMN",
@@ -120,7 +120,7 @@
       "species": "cat",
       "format": "Drops",
       "color": "#A3CCEF",
-      "images": ["/renders/placeholder.svg"],
+      "images": ["/products/purr-mode.webp"],
       "actives": [
         {
           "name": "NMN",
@@ -231,7 +231,7 @@
       "species": "horse",
       "format": "Top-dress",
       "color": "#D49A5E",
-      "images": ["/renders/placeholder.svg"],
+      "images": ["/products/long-stride.webp"],
       "actives": [
         {
           "name": "NMN",
@@ -342,7 +342,7 @@
       "species": "horse",
       "format": "Top-dress",
       "color": "#A9CC8E",
-      "images": ["/renders/placeholder.svg"],
+      "images": ["/products/solid-ground.webp"],
       "actives": [
         {
           "name": "Biotin",

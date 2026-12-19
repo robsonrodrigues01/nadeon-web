@@ -161,11 +161,11 @@ describe("W4-00: Contract & Mock (Pre-Wave 4)", () => {
         title: "BioHack - 2 Jars (60 days)",
         quantity: 1,
         price: { amount: 118, currencyCode: "USD" },
-        image: "/renders/biohack.png",
+        image: "/products/biohack.webp",
         variantTitle: "2 Jars",
         variantId: "var_biohack_1",
       });
-      expect(item.image).toBe("/renders/biohack.png");
+      expect(item.image).toBe("/products/biohack.webp");
     });
 
     it("every item in mock account orders contains a valid thumbnail image pointing to public/", async () => {
@@ -302,7 +302,7 @@ describe("W4-00: Contract & Mock (Pre-Wave 4)", () => {
             title: "TEST Product Item",
             quantity: 1,
             price: { amount: 59, currencyCode: "USD" },
-            image: "/renders/biohack.png",
+            image: "/products/biohack.webp",
           },
         ],
         total: { amount: 59, currencyCode: "USD" },
@@ -314,7 +314,7 @@ describe("W4-00: Contract & Mock (Pre-Wave 4)", () => {
       expect(testOrder.orderNumber).toBe("TEST-NL-999999");
       expect(testOrder.fulfillmentStatus).toBe("processing");
       expect(testOrder.copyLink).toBe("/account/orders/ord_TEST_0001");
-      expect(testOrder.items[0].image).toBe("/renders/biohack.png");
+      expect(testOrder.items[0].image).toBe("/products/biohack.webp");
     });
   });
 });

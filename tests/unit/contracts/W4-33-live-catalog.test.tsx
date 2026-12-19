@@ -154,7 +154,7 @@ describe("W4-33 LiveCatalogProvider", () => {
     expect(product?.actives).toEqual([
       { name: "NMN (β-nicotinamide mononucleotide)", amount: "500 mg" },
     ]);
-    expect(product?.images).toEqual(["/renders/biohack.png"]);
+    expect(product?.images).toEqual(["/products/biohack.webp"]);
   });
 
   it("handles missing size fields without inventing data", async () => {
@@ -291,9 +291,9 @@ describe("W4-33 LiveCatalogProvider", () => {
       fetchImpl: mockFetch,
     });
 
-    // biohack has public/renders/biohack.png
+    // biohack has public/products/biohack.webp
     const biohack = await provider.getProduct("biohack");
-    expect(biohack?.images).toEqual(["/renders/biohack.png"]);
+    expect(biohack?.images).toEqual(["/products/biohack.webp"]);
 
     // sample-no-size has no local render, but has Shopify image
     const sampleNoSize = await provider.getProduct("sample-no-size");

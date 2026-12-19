@@ -48,7 +48,7 @@ export function ProductCard({
   // Primary image fallback or first image
   const imageSrc =
     product.images[0] ||
-    (isPet ? "/renders/more-good-years.png" : "/renders/biohack.png");
+    (isPet ? "/products/more-good-years.webp" : "/products/biohack.webp");
 
   const handleAddToCart = async () => {
     if (!primaryVariant) return;

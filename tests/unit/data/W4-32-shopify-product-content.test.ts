@@ -13,7 +13,7 @@ const product = {
   species: "dog",
   format: "Soft chews",
   color: "#ffc35a",
-  images: ["/renders/sample.png"],
+  images: ["/products/sample.webp"],
   actives: [{ name: "NMN", amount: "75 mg" }],
   serving: "1 to 4 soft chews depending on weight",
   servingsPerJar: 60,

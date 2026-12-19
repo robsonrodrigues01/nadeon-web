@@ -50,7 +50,7 @@ describe("JSON-LD Helpers", () => {
       name: "Nadeon",
     });
     expect(jsonLd.image).toEqual([
-      "https://nadeonlabs.com/renders/biohack.png",
+      "https://nadeonlabs.com/products/biohack.webp",
     ]);
 
     // Offers verification

@@ -8,7 +8,7 @@
     "species": null,
     "format": "Capsules",
     "color": "#1A0A2C",
-    "images": ["/renders/biohack.png"],
+    "images": ["/products/biohack.webp"],
     "actives": [
       {
         "name": "NMN (β-nicotinamide mononucleotide)",
@@ -137,7 +137,7 @@
     "species": null,
     "format": "Capsules",
     "color": "#16100C",
-    "images": ["/renders/full-charge.png"],
+    "images": ["/products/full-charge.webp"],
     "actives": [
       {
         "name": "NMN (β-nicotinamide mononucleotide)",
@@ -266,7 +266,7 @@
     "species": null,
     "format": "Capsules",
     "color": "#2E0716",
-    "images": ["/renders/renew.png"],
+    "images": ["/products/renew.webp"],
     "actives": [
       {
         "name": "Direct NAD+ (Nicotinamide Adenine Dinucleotide)",
@@ -386,7 +386,7 @@
     "species": null,
     "format": "Powders",
     "color": "#3A1608",
-    "images": ["/renders/placeholder.svg"],
+    "images": ["/products/glow.webp"],
     "actives": [
       {
         "name": "Hydrolyzed Collagen Peptides",
@@ -515,7 +515,7 @@
     "species": null,
     "format": "Powders",
     "color": "#1C3A27",
-    "images": ["/renders/placeholder.svg"],
+    "images": ["/products/prime.webp"],
     "actives": [
       {
         "name": "Pure Nicotinamide Adenine Dinucleotide (NAD+)",

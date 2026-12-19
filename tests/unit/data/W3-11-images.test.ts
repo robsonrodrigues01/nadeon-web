@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const productsDirectory = path.resolve(process.cwd(), "data/products");
-const rendersDirectory = path.resolve(process.cwd(), "public/renders");
+const photosDirectory = path.resolve(process.cwd(), "public/products");
 
 function productsFrom(file: string) {
   const data = JSON.parse(
@@ -13,23 +13,16 @@ function productsFrom(file: string) {
 }
 
 describe("W3-11 product images", () => {
-  it("points every product to its render or the shared neutral placeholder", () => {
+  it("points every product to its real front photo", () => {
     for (const file of fs
       .readdirSync(productsDirectory)
       .filter((name) => name.endsWith(".json"))) {
       for (const product of productsFrom(file)) {
-        const hasRender = fs.existsSync(
-          path.join(rendersDirectory, `${product.slug}.png`)
-        );
-        expect(product.images).toEqual([
-          hasRender
-            ? `/renders/${product.slug}.png`
-            : "/renders/placeholder.svg",
-        ]);
+        expect(product.images).toEqual([`/products/${product.slug}.webp`]);
+        expect(
+          fs.existsSync(path.join(photosDirectory, `${product.slug}.webp`))
+        ).toBe(true);
       }
     }
-    expect(fs.existsSync(path.join(rendersDirectory, "placeholder.svg"))).toBe(
-      true
-    );
   });
 });

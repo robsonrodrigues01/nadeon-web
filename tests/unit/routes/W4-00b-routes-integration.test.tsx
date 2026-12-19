@@ -89,7 +89,7 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
           title: "BioHack - 2 Jars (60 days)",
           quantity: 1,
           price: { amount: 118, currencyCode: "USD" },
-          image: "/renders/biohack.png",
+          image: "/products/biohack.webp",
           variantTitle: "2 Jars",
           variantId: "var_biohack_1",
         },
@@ -98,7 +98,7 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
         {
           variantId: "var_biohack_1",
           quantity: 1,
-          image: "/renders/biohack.png",
+          image: "/products/biohack.webp",
           title: "BioHack - 2 Jars (60 days)",
           price: { amount: 118, currencyCode: "USD" },
         },
@@ -139,7 +139,7 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
           name: "BioHack - 2 Jars (60 days)",
         });
         expect(thumbnail).toBeDefined();
-        expect(thumbnail.getAttribute("src")).toContain("biohack.png");
+        expect(thumbnail.getAttribute("src")).toContain("biohack.webp");
 
         expect(
           screen.getByRole("button", { name: "Copy number" })
@@ -281,7 +281,7 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
             title: "More Good Years Soft Chews - 1 Jar",
             quantity: 1,
             price: { amount: 44, currencyCode: "USD" },
-            image: "/renders/more-good-years.png",
+            image: "/products/more-good-years.webp",
           },
         ],
       });
@@ -348,7 +348,7 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
           title: "BioHack - 2 Jars (60 days)",
           quantity: 2,
           price: { amount: 118, currencyCode: "USD" },
-          image: "/renders/biohack.png",
+          image: "/products/biohack.webp",
           variantTitle: "2 Jars",
           variantId: "var_biohack_1",
         },
@@ -357,7 +357,7 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
         {
           variantId: "var_biohack_1",
           quantity: 2,
-          image: "/renders/biohack.png",
+          image: "/products/biohack.webp",
           title: "BioHack - 2 Jars (60 days)",
           price: { amount: 118, currencyCode: "USD" },
         },
@@ -380,12 +380,12 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
       const rowView = toOrderRowView(testOrder, formatters);
       expect(rowView.copyLink).toBe("/account/orders/ord_TEST_0001");
       expect(rowView.canReorder).toBe(true);
-      expect(rowView.items?.[0]?.image).toBe("/renders/biohack.png");
+      expect(rowView.items?.[0]?.image).toBe("/products/biohack.webp");
 
       const detailView = toOrderDetailView(testOrder, formatters);
       expect(detailView.copyLink).toBe("/account/orders/ord_TEST_0001");
       expect(detailView.canReorder).toBe(true);
-      expect(detailView.items[0]?.image).toBe("/renders/biohack.png");
+      expect(detailView.items[0]?.image).toBe("/products/biohack.webp");
     });
 
     it("OrderCard renderiza miniatura do produto, botão Copy link e botão Buy again", async () => {
@@ -397,7 +397,7 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
         name: "BioHack - 2 Jars (60 days)",
       });
       expect(img).toBeDefined();
-      expect(img.getAttribute("src")).toContain("biohack.png");
+      expect(img.getAttribute("src")).toContain("biohack.webp");
 
       // Botão Copy link presente
       expect(screen.getByRole("button", { name: "Copy link" })).toBeDefined();
@@ -414,7 +414,7 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
         name: "BioHack - 2 Jars (60 days)",
       });
       expect(img).toBeDefined();
-      expect(img.getAttribute("src")).toContain("biohack.png");
+      expect(img.getAttribute("src")).toContain("biohack.webp");
       expect(screen.getByRole("button", { name: "Copy link" })).toBeDefined();
       expect(screen.getByRole("button", { name: "Buy again" })).toBeDefined();
     });

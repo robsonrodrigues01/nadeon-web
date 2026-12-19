@@ -9,7 +9,7 @@
       "species": null,
       "format": "Tinctures",
       "color": "#FF9A5C",
-      "images": ["/renders/powerhouse.png"],
+      "images": ["/products/powerhouse.webp"],
       "actives": [
         {
           "name": "Ubiquinol CoQ10",
@@ -120,7 +120,7 @@
       "species": null,
       "format": "Tinctures",
       "color": "#F3CC62",
-      "images": ["/renders/daylight.png"],
+      "images": ["/products/daylight.webp"],
       "actives": [
         {
           "name": "Vitamin D3 (Cholecalciferol)",

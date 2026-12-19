@@ -9,7 +9,7 @@ export function AgeBands() {
       tagline: "Build the habit early",
       product: "BioHack",
       formula: "NMN 500 mg",
-      image: "/renders/biohack.png",
+      image: "/products/biohack.webp",
       href: "/human/products/biohack",
     },
     {
@@ -17,7 +17,7 @@ export function AgeBands() {
       tagline: "Go beyond NMN alone",
       product: "Full Charge",
       formula: "NMN 4-in-1",
-      image: "/renders/full-charge.png",
+      image: "/products/full-charge.webp",
       href: "/human/products/full-charge",
     },
     {
@@ -25,7 +25,7 @@ export function AgeBands() {
       tagline: "Add direct NAD⁺",
       product: "Renew",
       formula: "NAD+ + Resveratrol",
-      image: "/renders/renew.png",
+      image: "/products/renew.webp",
       href: "/human/products/renew",
     },
   ];

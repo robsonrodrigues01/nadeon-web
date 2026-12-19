@@ -125,7 +125,7 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
               <div className="flex min-w-0 flex-col items-center rounded-card border border-border bg-bg-elevated p-3 shadow-card sm:p-6">
                 <div className="relative flex h-24 w-24 items-center justify-center sm:h-32 sm:w-32">
                   <Image
-                    src="/renders/biohack.png"
+                    src="/products/biohack.webp"
                     alt="BioHack NMN 500 mg"
                     sizes="(max-width: 639px) 96px, 128px"
                     preload
@@ -143,7 +143,7 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
               <div className="flex min-w-0 flex-col items-center rounded-card border border-border bg-bg-elevated p-3 shadow-card sm:p-6">
                 <div className="relative flex h-24 w-24 items-center justify-center sm:h-32 sm:w-32">
                   <Image
-                    src="/renders/full-charge.png"
+                    src="/products/full-charge.webp"
                     alt="Full Charge NMN 4-in-1"
                     sizes="(max-width: 639px) 96px, 128px"
                     fill
@@ -160,7 +160,7 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
               <div className="hidden sm:flex flex-col items-center rounded-card border border-border bg-bg-elevated p-6 shadow-card">
                 <div className="h-32 w-32 relative flex items-center justify-center">
                   <Image
-                    src="/renders/renew.png"
+                    src="/products/renew.webp"
                     alt="Renew NAD+ and Resveratrol"
                     sizes="(max-width: 639px) 96px, 128px"
                     fill
@@ -226,7 +226,7 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
               <div className="flex flex-col items-center rounded-card border border-border bg-bg-elevated p-6 shadow-card">
                 <div className="h-36 w-36 relative flex items-center justify-center">
                   <Image
-                    src="/renders/biohack.png"
+                    src="/products/biohack.webp"
                     alt="BioHack NMN 500 mg"
                     sizes="144px"
                     fill
@@ -244,7 +244,7 @@ export function Hero({ energyDuoKit, kitLines = [] }: HeroProps) {
               <div className="flex flex-col items-center rounded-card border border-border bg-bg-elevated p-6 shadow-card">
                 <div className="h-36 w-36 relative flex items-center justify-center">
                   <Image
-                    src="/renders/renew.png"
+                    src="/products/renew.webp"
                     alt="Renew NAD+ and Resveratrol"
                     sizes="144px"
                     fill
