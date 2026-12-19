@@ -14,6 +14,7 @@ import type {
   SellingPlan,
   Species,
 } from "@/lib/contracts/catalog";
+import { canonicalFormat } from "@/lib/catalog/formats";
 
 const STOREFRONT_API_VERSION = "2026-10";
 
@@ -76,6 +77,8 @@ interface ShopifyRawProduct {
   handle: string;
   title: string;
   description?: string | null;
+  productType?: string | null;
+  tags?: string[];
   images?: {
     nodes?: ShopifyImageNode[];
   };
@@ -94,6 +97,8 @@ fragment ProductFields on Product {
   handle
   title
   description
+  productType
+  tags
   images(first: 20) {
     nodes {
       url
@@ -236,34 +241,11 @@ function parseIntervalDays(
   return 30;
 }
 
-// Real front photos shipped in public/products/<handle>.webp.
-const KNOWN_LOCAL_RENDERS = new Set([
-  "biohack",
-  "full-charge",
-  "renew",
-  "glow",
-  "prime",
-  "powerhouse",
-  "daylight",
-  "more-good-years",
-  "golden-years",
-  "still-sharp",
-  "shine-on",
-  "good-days",
-  "second-wind",
-  "more-good-years-oil",
-  "golden-years-oil",
-  "still-sharp-oil",
-  "shine-on-oil",
-  "high-jump",
-  "purr-mode",
-  "long-stride",
-  "solid-ground",
-  "day-shift",
-]);
-
-function hasLocalRender(handle: string): boolean {
-  return KNOWN_LOCAL_RENDERS.has(handle);
+function parseSpecies(text: string): Species {
+  if (/\b(dogs?|canine)\b/i.test(text)) return "dog";
+  if (/\b(cats?|feline)\b/i.test(text)) return "cat";
+  if (/\b(horses?|equine)\b/i.test(text)) return "horse";
+  return null;
 }
 
 function normalizeShopifyProduct(raw: ShopifyRawProduct): Product {
@@ -276,14 +258,33 @@ function normalizeShopifyProduct(raw: ShopifyRawProduct): Product {
     }
   }
 
-  const line: ProductLine =
-    metaMap.get("line")?.toLowerCase() === "pet" ? "pet" : "human";
+  // A product created in Shopify may only carry tags ("species:dog") or a
+  // product type ("Dog Treat"); the metafield wins when it is filled in.
+  const classify = (key: string): string =>
+    metaMap.get(key)?.trim() ||
+    raw.tags
+      ?.find((tag) => tag.toLowerCase().startsWith(`${key}:`))
+      ?.slice(key.length + 1)
+      .trim() ||
+    "";
 
-  const rawSpecies = metaMap.get("species")?.toLowerCase();
-  const species: Species =
-    rawSpecies === "dog" || rawSpecies === "cat" || rawSpecies === "horse"
-      ? rawSpecies
-      : null;
+  const productType = raw.productType ?? "";
+  const speciesText = classify("species");
+  const namedSpecies = parseSpecies(speciesText) ?? parseSpecies(productType);
+  // "all" or "rabbit" has no page of its own, but it is still an animal.
+  const otherAnimal =
+    speciesText !== "" && !/^(humans?|people|none|n\/a)$/i.test(speciesText);
+  const isPet = /\b(pets?|petcare|animals?)\b/i;
+  const lineText = classify("line");
+  const line: ProductLine = (
+    lineText
+      ? isPet.test(lineText)
+      : namedSpecies || otherAnimal || isPet.test(productType)
+  )
+    ? "pet"
+    : "human";
+  // An explicit human line wins over a species left in another field.
+  const species = line === "pet" ? namedSpecies : null;
 
   const rawBenefits = parseJsonList(metaMap.get("benefits"));
   const benefits = rawBenefits.map(ensureAsterisk);
@@ -360,14 +361,12 @@ function normalizeShopifyProduct(raw: ShopifyRawProduct): Product {
     }
   }
 
-  let images: string[] = [];
-  if (hasLocalRender(raw.handle)) {
-    images = [`/products/${raw.handle}.webp`];
-  } else if (raw.images?.nodes?.length) {
-    images = raw.images.nodes.map((img) => img.url);
-  } else {
-    images = ["/renders/placeholder.svg"];
-  }
+  // Shopify is the source: the first photo goes on cards, all go in the gallery.
+  const photos = raw.images?.nodes ?? [];
+  const images =
+    photos.length > 0
+      ? photos.map((img) => img.url)
+      : ["/renders/placeholder.svg"];
 
   const variants: ProductVariant[] = (raw.variants?.nodes ?? []).map((v) => {
     const quantityOpt = v.selectedOptions?.find((o) =>
@@ -442,9 +441,10 @@ function normalizeShopifyProduct(raw: ShopifyRawProduct): Product {
     technicalName: metaMap.get("technical_name") ?? "",
     line,
     species,
-    format: metaMap.get("format") ?? "",
-    color: metaMap.get("color") ?? "#000000",
+    format: canonicalFormat(classify("format"), line, productType),
+    color: metaMap.get("color") ?? "",
     images,
+    imageAlts: photos.map((img) => img.altText ?? ""),
     actives,
     serving: metaMap.get("serving") || undefined,
     servingsPerJar,

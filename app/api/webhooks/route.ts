@@ -154,6 +154,8 @@ export async function POST(request: Request): Promise<Response> {
       break;
     }
 
+    case "products/create":
+    case "products/delete":
     case "products/update": {
       if (payload.id == null && payload.handle == null) {
         return new Response("Bad Request: missing product id or handle", {
@@ -177,7 +179,7 @@ export async function POST(request: Request): Promise<Response> {
       revalidateTag("catalog", "max");
 
       console.info(
-        `[webhook] topic=products/update status=revalidated id=${productId}`
+        `[webhook] topic=${topic} status=revalidated id=${productId}`
       );
       break;
     }

@@ -16,8 +16,8 @@ import {
 // Header, announcement bar, trust strip, newsletter and footer come from
 // app/(pet)/pet/layout.tsx. This page must not render them again.
 
+import { ProductGallery } from "@/components/commerce/product-gallery";
 import { PetBreadcrumbs } from "./_components/pet-breadcrumbs";
-import { PetGallery } from "./_components/pet-gallery";
 import { PetPurchaseCard } from "./_components/pet-purchase-card";
 import { PetInsideSection } from "./_components/pet-inside-section";
 import { PetScienceSection } from "./_components/pet-science-section";
@@ -141,7 +141,15 @@ export default async function PetProductDetailPage(props: PageProps) {
 
           <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             <div className="lg:col-span-6 xl:col-span-6">
-              <PetGallery product={product} />
+              <ProductGallery
+                key={product.slug}
+                product={product}
+                badge={
+                  product.species
+                    ? `FOR ${product.species.toUpperCase()}S`
+                    : "FOR PETS"
+                }
+              />
             </div>
 
             <div className="min-w-0 lg:col-span-6 xl:col-span-6">

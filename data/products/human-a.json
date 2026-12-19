@@ -8,7 +8,26 @@
     "species": null,
     "format": "Capsules",
     "color": "#1A0A2C",
-    "images": ["/products/biohack.webp"],
+    "images": [
+      "/products/biohack.webp",
+      "/products/biohack-1.webp",
+      "/products/biohack-2.webp",
+      "/products/biohack-3.webp",
+      "/products/biohack-4.webp",
+      "/products/biohack-5.webp",
+      "/products/biohack-6.webp",
+      "/products/biohack-7.webp"
+    ],
+    "imageAlts": [
+      "BioHack pack",
+      "Front of the BioHack pack",
+      "BioHack pack with capsules",
+      "BioHack benefits at a glance",
+      "BioHack active ingredients and amounts",
+      "BioHack powder and capsules compared",
+      "BioHack as part of a daily routine",
+      "BioHack label panels"
+    ],
     "actives": [
       {
         "name": "NMN (β-nicotinamide mononucleotide)",
@@ -137,7 +156,26 @@
     "species": null,
     "format": "Capsules",
     "color": "#16100C",
-    "images": ["/products/full-charge.webp"],
+    "images": [
+      "/products/full-charge.webp",
+      "/products/full-charge-1.webp",
+      "/products/full-charge-2.webp",
+      "/products/full-charge-3.webp",
+      "/products/full-charge-4.webp",
+      "/products/full-charge-5.webp",
+      "/products/full-charge-6.webp",
+      "/products/full-charge-7.webp"
+    ],
+    "imageAlts": [
+      "Full Charge pack",
+      "Front of the Full Charge pack",
+      "Full Charge pack with capsules",
+      "Full Charge benefits at a glance",
+      "Full Charge active ingredients and amounts",
+      "Full Charge powder and capsules compared",
+      "Full Charge as part of a daily routine",
+      "Full Charge label panels"
+    ],
     "actives": [
       {
         "name": "NMN (β-nicotinamide mononucleotide)",
@@ -266,7 +304,26 @@
     "species": null,
     "format": "Capsules",
     "color": "#2E0716",
-    "images": ["/products/renew.webp"],
+    "images": [
+      "/products/renew.webp",
+      "/products/renew-1.webp",
+      "/products/renew-2.webp",
+      "/products/renew-3.webp",
+      "/products/renew-4.webp",
+      "/products/renew-5.webp",
+      "/products/renew-6.webp",
+      "/products/renew-7.webp"
+    ],
+    "imageAlts": [
+      "Renew pack",
+      "Front of the Renew pack",
+      "Renew pack with capsules",
+      "Renew benefits at a glance",
+      "Renew active ingredients and amounts",
+      "Renew powder and capsules compared",
+      "Renew as part of a daily routine",
+      "Renew label panels"
+    ],
     "actives": [
       {
         "name": "Direct NAD+ (Nicotinamide Adenine Dinucleotide)",
@@ -386,7 +443,26 @@
     "species": null,
     "format": "Powders",
     "color": "#3A1608",
-    "images": ["/products/glow.webp"],
+    "images": [
+      "/products/glow.webp",
+      "/products/glow-1.webp",
+      "/products/glow-2.webp",
+      "/products/glow-3.webp",
+      "/products/glow-4.webp",
+      "/products/glow-5.webp",
+      "/products/glow-6.webp",
+      "/products/glow-7.webp"
+    ],
+    "imageAlts": [
+      "Glow pack",
+      "Front of the Glow pack",
+      "Glow pack with a scoop of powder",
+      "Glow benefits at a glance",
+      "Glow active ingredients and amounts",
+      "How to use Glow",
+      "Glow as part of a daily routine",
+      "Glow label panels"
+    ],
     "actives": [
       {
         "name": "Hydrolyzed Collagen Peptides",
@@ -515,7 +591,26 @@
     "species": null,
     "format": "Powders",
     "color": "#1C3A27",
-    "images": ["/products/prime.webp"],
+    "images": [
+      "/products/prime.webp",
+      "/products/prime-1.webp",
+      "/products/prime-2.webp",
+      "/products/prime-3.webp",
+      "/products/prime-4.webp",
+      "/products/prime-5.webp",
+      "/products/prime-6.webp",
+      "/products/prime-7.webp"
+    ],
+    "imageAlts": [
+      "Prime pack",
+      "Front of the Prime pack",
+      "Prime pack with a scoop of powder",
+      "Prime benefits at a glance",
+      "Prime active ingredients and amounts",
+      "How to use Prime",
+      "Prime as part of a daily routine",
+      "Prime label panels"
+    ],
     "actives": [
       {
         "name": "Pure Nicotinamide Adenine Dinucleotide (NAD+)",

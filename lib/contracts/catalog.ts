@@ -66,6 +66,8 @@ export const ProductSchema = z.object({
   format: z.string(),
   color: z.string(),
   images: z.array(z.string()),
+  /** Alt text for each entry of `images`, same order. */
+  imageAlts: z.array(z.string()).optional(),
   actives: z.array(ActiveIngredientSchema),
   serving: z.string().optional(),
   servingsPerJar: z.number().int().positive().optional(),

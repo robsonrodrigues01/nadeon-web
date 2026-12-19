@@ -333,44 +333,63 @@ describe("POST /api/webhooks", () => {
     expect(allLogs).not.toContain("test.customer@example.com");
   });
 
-  it("processes products/update and revalidates product and catalog routes", async () => {
-    const payload = {
-      id: 7701,
-      handle: "TEST-super-blend",
-      title: "TEST Super Blend",
-    };
-    const body = JSON.stringify(payload);
-    const signature = signPayload(body, TEST_SECRET);
+  it.each(["products/create", "products/update"])(
+    "processes %s and revalidates product and catalog routes",
+    async (topic) => {
+      const payload = {
+        id: 7701,
+        handle: "TEST-super-blend",
+        title: "TEST Super Blend",
+      };
+      const body = JSON.stringify(payload);
+      const signature = signPayload(body, TEST_SECRET);
 
-    const request = new Request("http://localhost:3000/api/webhooks", {
-      method: "POST",
-      headers: {
-        "x-shopify-hmac-sha256": signature,
-        "x-shopify-topic": "products/update",
-      },
-      body,
-    });
+      const request = new Request("http://localhost:3000/api/webhooks", {
+        method: "POST",
+        headers: {
+          "x-shopify-hmac-sha256": signature,
+          "x-shopify-topic": topic,
+        },
+        body,
+      });
 
-    const response = await POST(request);
+      const response = await POST(request);
+      expect(response.status).toBe(200);
+      const data = await response.json();
+      expect(data).toEqual({ received: true });
+
+      expect(revalidatePathMock).toHaveBeenCalledWith(
+        "/human/products/TEST-super-blend"
+      );
+      expect(revalidatePathMock).toHaveBeenCalledWith(
+        "/pet/products/TEST-super-blend"
+      );
+      expect(revalidatePathMock).toHaveBeenCalledWith("/human/shop");
+      expect(revalidatePathMock).toHaveBeenCalledWith("/pet/dogs");
+      expect(revalidatePathMock).toHaveBeenCalledWith("/pet/cats");
+      expect(revalidatePathMock).toHaveBeenCalledWith("/pet/horses");
+      expect(revalidatePathMock).toHaveBeenCalledWith("/");
+      expect(revalidateTagMock).toHaveBeenCalledWith(
+        "product-TEST-super-blend",
+        "max"
+      );
+      expect(revalidateTagMock).toHaveBeenCalledWith("catalog", "max");
+    }
+  );
+
+  it("refreshes the catalog on products/delete, which carries only the id", async () => {
+    const body = JSON.stringify({ id: 7701 });
+    const response = await POST(
+      new Request("http://localhost:3000/api/webhooks", {
+        method: "POST",
+        headers: {
+          "x-shopify-hmac-sha256": signPayload(body, TEST_SECRET),
+          "x-shopify-topic": "products/delete",
+        },
+        body,
+      })
+    );
     expect(response.status).toBe(200);
-    const data = await response.json();
-    expect(data).toEqual({ received: true });
-
-    expect(revalidatePathMock).toHaveBeenCalledWith(
-      "/human/products/TEST-super-blend"
-    );
-    expect(revalidatePathMock).toHaveBeenCalledWith(
-      "/pet/products/TEST-super-blend"
-    );
-    expect(revalidatePathMock).toHaveBeenCalledWith("/human/shop");
-    expect(revalidatePathMock).toHaveBeenCalledWith("/pet/dogs");
-    expect(revalidatePathMock).toHaveBeenCalledWith("/pet/cats");
-    expect(revalidatePathMock).toHaveBeenCalledWith("/pet/horses");
-    expect(revalidatePathMock).toHaveBeenCalledWith("/");
-    expect(revalidateTagMock).toHaveBeenCalledWith(
-      "product-TEST-super-blend",
-      "max"
-    );
     expect(revalidateTagMock).toHaveBeenCalledWith("catalog", "max");
   });
 

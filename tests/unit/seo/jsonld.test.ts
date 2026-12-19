@@ -51,6 +51,9 @@ describe("JSON-LD Helpers", () => {
     });
     expect(jsonLd.image).toEqual([
       "https://nadeonlabs.com/products/biohack.webp",
+      ...[1, 2, 3, 4, 5, 6, 7].map(
+        (n) => `https://nadeonlabs.com/products/biohack-${n}.webp`
+      ),
     ]);
 
     // Offers verification

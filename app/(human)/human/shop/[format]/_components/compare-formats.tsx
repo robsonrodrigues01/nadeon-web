@@ -7,6 +7,10 @@ export interface CompareFormatsProps {
 }
 
 export function CompareFormats({ current, formats }: CompareFormatsProps) {
+  const labels = formats.map((f, i) =>
+    i === 0 ? f.label : f.label.toLowerCase()
+  );
+
   return (
     <section
       id="compare-formats"
@@ -20,7 +24,7 @@ export function CompareFormats({ current, formats }: CompareFormatsProps) {
         id="compare-formats-heading"
         className="title mt-2 text-3xl font-extrabold uppercase leading-none tracking-tight sm:text-5xl"
       >
-        Capsules, powders or tinctures?
+        {`${labels.slice(0, -1).join(", ")} or ${labels.at(-1)}?`}
       </h2>
 
       <ul className="mt-8 grid gap-4 md:grid-cols-3">

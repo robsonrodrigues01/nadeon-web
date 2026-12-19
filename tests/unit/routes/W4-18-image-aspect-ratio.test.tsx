@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { Hero } from "@/app/(human)/human/_components/hero";
 import { AgeBands } from "@/app/(human)/human/_components/age-bands";
-import { PetGallery } from "@/app/(pet)/pet/products/[slug]/_components/pet-gallery";
+import { ProductGallery } from "@/components/commerce/product-gallery";
 import { mockCatalogProvider } from "@/lib/providers/mock/catalog";
 
 afterEach(cleanup);
@@ -42,13 +42,13 @@ describe("W4-18 image aspect ratios", () => {
   it("renders the Pet product gallery art in a sized aspect-ratio box", async () => {
     const product = await mockCatalogProvider.getProduct("more-good-years");
     expect(product).not.toBeNull();
-    render(<PetGallery product={product!} />);
+    render(<ProductGallery product={product!} />);
     const image = screen.getByRole("img", {
-      name: "More Good Time - Jar",
+      name: "More Good Time pack",
     });
 
     expectContainedFillImage(image);
     expect(image.getAttribute("sizes")).toContain("100vw");
-    expect(image.parentElement?.className).toContain("aspect-4/3");
+    expect(image.parentElement?.className).toContain("aspect-square");
   });
 });

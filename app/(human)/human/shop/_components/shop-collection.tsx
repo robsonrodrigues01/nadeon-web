@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/contracts/catalog";
+import { extraFormats } from "@/lib/catalog/formats";
 import { cartProvider } from "@/lib/providers/client";
 import { Claim } from "@/components/commerce/product-card/claim";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,8 @@ export interface ShopCollectionProps {
   products: Product[];
   locale?: string;
 }
+
+const KNOWN_FORMATS = ["Capsules", "Powders", "Tinctures"];
 
 const PRODUCT_GOALS: Record<string, string[]> = {
   biohack: ["Energy", "Healthy aging"],
@@ -34,17 +37,21 @@ export function ShopCollection({
   const [addingSlug, setAddingSlug] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
 
-  // Compute format counts dynamically from products
-  const counts = useMemo(() => {
-    return {
-      all: products.length,
-      capsules: products.filter((p) => p.format.toLowerCase() === "capsules")
-        .length,
-      powders: products.filter((p) => p.format.toLowerCase() === "powders")
-        .length,
-      tinctures: products.filter((p) => p.format.toLowerCase() === "tinctures")
-        .length,
-    };
+  // Known formats first, then any new one the catalog brings
+  const formatFilters = useMemo(() => {
+    const isKnown = (format: string) =>
+      KNOWN_FORMATS.some((f) => f.toLowerCase() === format.toLowerCase());
+    return [
+      { label: "All", count: products.length },
+      ...[...KNOWN_FORMATS, ...extraFormats(products, isKnown)].map(
+        (label) => ({
+          label,
+          count: products.filter(
+            (p) => p.format.toLowerCase() === label.toLowerCase()
+          ).length,
+        })
+      ),
+    ];
   }, [products]);
 
   // Filter and sort products
@@ -128,61 +135,22 @@ export function ShopCollection({
               <span className="text-xs font-bold tracking-wider uppercase text-fg-muted mr-1 select-none">
                 FORMAT
               </span>
-              <button
-                type="button"
-                onClick={() => setSelectedFormat("All")}
-                aria-pressed={selectedFormat === "All"}
-                className={`min-h-[44px] px-4 py-2 rounded-full font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  selectedFormat === "All"
-                    ? "bg-gradient-gold text-accent-fg shadow-xs"
-                    : "border border-border/60 text-fg hover:border-border hover:bg-border/20"
-                }`}
-              >
-                All <span className="opacity-60 font-medium">{counts.all}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedFormat("Capsules")}
-                aria-pressed={selectedFormat === "Capsules"}
-                className={`min-h-[44px] px-4 py-2 rounded-full font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  selectedFormat === "Capsules"
-                    ? "bg-gradient-gold text-accent-fg shadow-xs"
-                    : "border border-border/60 text-fg hover:border-border hover:bg-border/20"
-                }`}
-              >
-                Capsules{" "}
-                <span className="opacity-60 font-medium">
-                  {counts.capsules}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedFormat("Powders")}
-                aria-pressed={selectedFormat === "Powders"}
-                className={`min-h-[44px] px-4 py-2 rounded-full font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  selectedFormat === "Powders"
-                    ? "bg-gradient-gold text-accent-fg shadow-xs"
-                    : "border border-border/60 text-fg hover:border-border hover:bg-border/20"
-                }`}
-              >
-                Powders{" "}
-                <span className="opacity-60 font-medium">{counts.powders}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedFormat("Tinctures")}
-                aria-pressed={selectedFormat === "Tinctures"}
-                className={`min-h-[44px] px-4 py-2 rounded-full font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  selectedFormat === "Tinctures"
-                    ? "bg-gradient-gold text-accent-fg shadow-xs"
-                    : "border border-border/60 text-fg hover:border-border hover:bg-border/20"
-                }`}
-              >
-                Tinctures{" "}
-                <span className="opacity-60 font-medium">
-                  {counts.tinctures}
-                </span>
-              </button>
+              {formatFilters.map(({ label, count }) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setSelectedFormat(label)}
+                  aria-pressed={selectedFormat === label}
+                  className={`min-h-[44px] px-4 py-2 rounded-full font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    selectedFormat === label
+                      ? "bg-gradient-gold text-accent-fg shadow-xs"
+                      : "border border-border/60 text-fg hover:border-border hover:bg-border/20"
+                  }`}
+                >
+                  {label}{" "}
+                  <span className="opacity-60 font-medium">{count}</span>
+                </button>
+              ))}
             </div>
 
             {/* Goal filters */}

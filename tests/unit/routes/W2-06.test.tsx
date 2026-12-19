@@ -115,7 +115,7 @@ describe("Route /human/products/[slug] (W2-06)", () => {
 
       const product = await catalogProvider.getProduct("powerhouse");
       expect(product).toBeTruthy();
-      const image = screen.getByRole("img", { name: "Powerhouse, Jar view" });
+      const image = screen.getByRole("img", { name: "Powerhouse pack" });
       expect(
         new URL(
           image.getAttribute("src")!,
@@ -134,18 +134,11 @@ describe("Route /human/products/[slug] (W2-06)", () => {
         screen.getByRole("navigation", { name: /breadcrumb/i })
       ).toBeTruthy();
 
-      const expectedTabs = [
-        "Jar",
-        "Capsules",
-        "Label",
-        "How to take",
-        "Supplement facts",
-        "Routine",
-        "Lab report",
-        "▶ Video",
-      ];
-      for (const tabName of expectedTabs)
-        expect(screen.getByRole("tab", { name: tabName })).toBeTruthy();
+      expect(
+        within(
+          screen.getByRole("tablist", { name: "Product photos" })
+        ).getAllByRole("tab")
+      ).toHaveLength(8);
     });
 
     it("uses a descriptive product alt text for the placeholder image", async () => {
@@ -154,7 +147,7 @@ describe("Route /human/products/[slug] (W2-06)", () => {
       });
       render(jsx);
 
-      const image = screen.getByRole("img", { name: "Glow, Jar view" });
+      const image = screen.getByRole("img", { name: "Glow pack" });
       expect(image.getAttribute("src")).toContain("glow.webp");
     });
 
@@ -171,26 +164,12 @@ describe("Route /human/products/[slug] (W2-06)", () => {
         screen.getByRole("navigation", { name: /breadcrumb/i })
       ).toBeTruthy();
 
-      // 2. Gallery interactive buttons (Jar, Capsules, Label, How to take, Supplement facts, Routine, Lab report, ▶ Video)
-      const expectedTabs = [
-        "Jar",
-        "Capsules",
-        "Label",
-        "How to take",
-        "Supplement facts",
-        "Routine",
-        "Lab report",
-        "▶ Video",
-      ];
-      for (const tabName of expectedTabs) {
-        const tabButton = screen.getByRole("tab", { name: tabName });
-        expect(tabButton).toBeTruthy();
-      }
-
-      // Test gallery interaction: clicking another tab changes active selection
-      const capsulesTab = screen.getByRole("tab", { name: "Capsules" });
-      fireEvent.click(capsulesTab);
-      expect(capsulesTab.getAttribute("aria-selected")).toBe("true");
+      // 2. Gallery: one thumbnail per photo, clicking changes the selection
+      const benefitsTab = screen.getByRole("tab", {
+        name: "BioHack benefits at a glance",
+      });
+      fireEvent.click(benefitsTab);
+      expect(benefitsTab.getAttribute("aria-selected")).toBe("true");
 
       // 3. Link "See Supplement Facts"
       const supplementFactsLink = screen.getByRole("link", {

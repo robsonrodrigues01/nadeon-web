@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { extraFormats, formatSlug } from "@/lib/catalog/formats";
 import { ProductCard } from "@/components/commerce/product-card";
 import type { ProductCardData } from "@/components/commerce/product-card/product-card-data";
 
@@ -8,29 +9,38 @@ export interface BestSellersSectionProps {
   products: ProductCardData[];
 }
 
-type TabType = "Chews" | "Treats" | "Oils" | "Powder";
+const BASE_TABS = ["Chews", "Treats", "Oils", "Powder"];
+
+function matchesTab(rawFormat: string, tab: string): boolean {
+  const format = rawFormat.toLowerCase();
+  switch (tab) {
+    case "Chews":
+      return format.includes("chew");
+    case "Treats":
+      return format.includes("treat");
+    case "Oils":
+      return format.includes("oil") || format.includes("drop");
+    case "Powder":
+      return format.includes("powder") || format.includes("top-dress");
+    default:
+      return format === tab.toLowerCase();
+  }
+}
 
 export function BestSellersSection({ products }: BestSellersSectionProps) {
-  const [activeTab, setActiveTab] = useState<TabType>("Chews");
+  const [activeTab, setActiveTab] = useState("Chews");
 
-  const tabs: TabType[] = ["Chews", "Treats", "Oils", "Powder"];
+  // Known formats first, then any new one the catalog brings
+  const tabs = [
+    ...BASE_TABS,
+    ...extraFormats(products, (format) =>
+      BASE_TABS.some((tab) => matchesTab(format, tab))
+    ),
+  ];
 
-  // Filter products by active tab format
-  const filteredProducts = products.filter((product) => {
-    const format = product.format.toLowerCase();
-    switch (activeTab) {
-      case "Chews":
-        return format.includes("chew");
-      case "Treats":
-        return format.includes("treat");
-      case "Oils":
-        return format.includes("oil") || format.includes("drop");
-      case "Powder":
-        return format.includes("powder") || format.includes("top-dress");
-      default:
-        return true;
-    }
-  });
+  const filteredProducts = products.filter((p) =>
+    matchesTab(p.format, activeTab)
+  );
 
   return (
     <section
@@ -64,9 +74,9 @@ export function BestSellersSection({ products }: BestSellersSectionProps) {
                   key={tab}
                   type="button"
                   role="tab"
-                  id={`tab-${tab.toLowerCase()}`}
+                  id={`tab-${formatSlug(tab)}`}
                   aria-selected={isSelected}
-                  aria-controls={`panel-${tab.toLowerCase()}`}
+                  aria-controls={`panel-${formatSlug(tab)}`}
                   onClick={() => setActiveTab(tab)}
                   className={`min-h-11 px-5 py-2 text-sm font-medium rounded transition-colors whitespace-nowrap ${
                     isSelected
@@ -84,8 +94,8 @@ export function BestSellersSection({ products }: BestSellersSectionProps) {
         {/* Tab Panel */}
         <div
           role="tabpanel"
-          id={`panel-${activeTab.toLowerCase()}`}
-          aria-labelledby={`tab-${activeTab.toLowerCase()}`}
+          id={`panel-${formatSlug(activeTab)}`}
+          aria-labelledby={`tab-${formatSlug(activeTab)}`}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {filteredProducts.map((product) => (
