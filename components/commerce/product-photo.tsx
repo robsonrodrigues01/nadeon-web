@@ -141,14 +141,14 @@ export function SwipePhoto({
     <>
       {slides.map((slide, i) => {
         const outgoing = moving && i === 0;
+        const loading =
+          moving && !outgoing && !props.preload ? "eager" : props.loading;
         const offset = i - (moving && ready === src ? 1 : 0);
         return (
           <Image
             key={typeof slide.src === "string" ? slide.src : i}
             {...props}
-            loading={
-              moving && !outgoing && !props.preload ? "eager" : props.loading
-            }
+            loading={loading}
             aria-hidden={outgoing || undefined}
             fill={props.fill}
             width={props.width}
