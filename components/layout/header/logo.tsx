@@ -18,7 +18,7 @@ export function Logo({ variant = "human", className, size = "md" }: LogoProps) {
       href={homeHref}
       aria-label={`Nadeon Labs ${isPet ? "Pet" : "Human"} Home`}
       className={cn(
-        "inline-flex items-center gap-2 group transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm min-h-11 py-1",
+        "inline-flex items-center gap-2 group transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm min-h-11 min-w-11 py-1",
         className
       )}
     >
@@ -31,7 +31,7 @@ export function Logo({ variant = "human", className, size = "md" }: LogoProps) {
           "font-archivo font-extrabold [font-stretch:125%] tracking-tight whitespace-nowrap",
           size === "sm"
             ? "text-sm"
-            : "text-[13px] max-[359px]:hidden min-[390px]:text-[15px] sm:text-lg",
+            : "text-[13px] max-[360px]:hidden min-[390px]:text-[15px] sm:text-lg",
           isPet ? "text-fg" : "bg-gradient-gold bg-clip-text text-transparent"
         )}
       >
