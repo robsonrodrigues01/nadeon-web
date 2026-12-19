@@ -40,7 +40,7 @@ describe("W3-84 Visual Fixes (Headings hierarchy, Unique Newsletter, Settings Pa
   });
 
   describe("Hierarquia de títulos (Pet hero e Track H1)", () => {
-    it("renders Pet Hero title with uppercase display scale matching the board (92px desktop / 44px mobile)", () => {
+    it("renders Pet Hero title with uppercase display scale (92px desktop / compact mobile)", () => {
       render(<HeroCarousel />);
 
       const heading = screen.getByRole("heading", {
@@ -50,7 +50,8 @@ describe("W3-84 Visual Fixes (Headings hierarchy, Unique Newsletter, Settings Pa
       expect(heading).toBeDefined();
       expect(heading.className).toContain("font-archivo");
       expect(heading.className).toContain("uppercase");
-      expect(heading.className).toContain("text-[44px]");
+      expect(heading.className).toContain("text-3xl");
+      expect(heading.className).toContain("max-[350px]:text-2xl");
       expect(heading.className).toContain("lg:text-[92px]");
       expect(heading.className).toContain("font-extrabold");
       expect(heading.className).toContain("leading-[0.95]");
