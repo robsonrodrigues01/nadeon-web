@@ -1,0 +1,54 @@
+.viewport {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: clip;
+}
+.group {
+  display: flex;
+  flex: none;
+  white-space: nowrap;
+  animation: scroll var(--period, 0s) linear infinite;
+}
+.group a {
+  position: relative;
+}
+.group a::after {
+  content: "·";
+  position: absolute;
+  right: 0;
+  opacity: 0.6;
+}
+.viewport[data-paused="true"] .group {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .viewport:hover .group {
+    animation-play-state: paused;
+  }
+}
+@keyframes scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.viewport:has(:focus-visible) .group {
+  animation: none;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.viewport:has(:focus-visible) .group[aria-hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .group {
+    animation: none;
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .group[aria-hidden] {
+    display: none;
+  }
+}
