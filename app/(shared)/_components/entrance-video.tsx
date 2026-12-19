@@ -15,9 +15,23 @@ export function EntranceVideo() {
       if (motion.matches) video.pause();
       else video.play().catch(() => setPlaying(false));
     };
-    sync();
+    const portrait = window.matchMedia("(orientation: portrait)");
+    const selectVideo = () => {
+      const paused = video.hasAttribute("src") && video.paused;
+      const base = portrait.matches
+        ? "/videos/entrance-mobile"
+        : "/videos/entrance";
+      video.poster = base + ".jpg";
+      video.src = base + ".mp4";
+      if (!paused) sync();
+    };
+    selectVideo();
+    portrait.addEventListener("change", selectVideo);
     motion.addEventListener("change", sync);
-    return () => motion.removeEventListener("change", sync);
+    return () => {
+      portrait.removeEventListener("change", selectVideo);
+      motion.removeEventListener("change", sync);
+    };
   }, []);
 
   const Icon = playing ? Pause : Play;
@@ -27,8 +41,6 @@ export function EntranceVideo() {
         ref={ref}
         aria-hidden="true"
         className="absolute inset-0 size-full object-cover pointer-events-none"
-        src="/videos/entrance.mp4"
-        poster="/videos/entrance.jpg"
         preload="none"
         muted
         loop

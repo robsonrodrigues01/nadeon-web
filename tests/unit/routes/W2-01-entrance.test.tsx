@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import EntrancePage, { metadata } from "@/app/(shared)/page";
 
@@ -15,6 +15,7 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
 
   afterEach(() => {
     cleanup();
+    vi.unstubAllGlobals();
   });
 
   it("exports valid SEO metadata with canonical path `/`", () => {
@@ -22,6 +23,20 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     expect(metadata.title).toMatch(/Nadeon Labs/i);
     expect(metadata.description).toBeDefined();
     expect(metadata.alternates?.canonical).toBe("https://nadeonlabs.com/");
+  });
+
+  it.each(["mobile", "desktop"])("loads only the %s video", async (mode) => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("reduced-motion") || mode === "mobile",
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    const { container } = render(await EntrancePage());
+    const video = container.querySelector("video");
+    const base =
+      mode === "mobile" ? "/videos/entrance-mobile" : "/videos/entrance";
+    expect(video?.getAttribute("src")).toBe(base + ".mp4");
+    expect(video?.getAttribute("poster")).toBe(base + ".jpg");
   });
 
   it("shares one silent looping video across both choices", async () => {
