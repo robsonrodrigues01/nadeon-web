@@ -122,7 +122,7 @@ export function Hero({
       >
         <BannerArt src={slide.desktop} alt="" />
         <div
-          className={`relative order-2 w-full lg:hidden ${slide.id === "quiz" ? "aspect-video" : "aspect-3/4 sm:aspect-square"}`}
+          className={`relative order-2 w-full lg:hidden ${slide.id === "quiz" ? "aspect-video" : "aspect-3/4"}`}
         >
           <Image
             src={slide.mobile}

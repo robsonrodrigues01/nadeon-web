@@ -5,18 +5,18 @@
 }
 .subject {
   position: absolute;
-  inset: 0;
+  inset: 0 max(0px, 50% - 780px) 0 auto;
+  width: max(100%, 177.78cqh);
   max-width: 1560px;
-  margin-inline: auto;
-  mask-image: linear-gradient(to right, transparent 38%, black 53%);
+  mask-image: linear-gradient(to right, transparent 38%, black 51%);
 }
 @media (min-width: 1561px) {
   .subject {
     mask-image: linear-gradient(
       to right,
       transparent 38%,
-      black 53%,
-      black 97%,
+      black 51%,
+      black 95%,
       transparent
     );
   }

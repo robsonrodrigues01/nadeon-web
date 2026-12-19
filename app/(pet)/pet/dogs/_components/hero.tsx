@@ -115,7 +115,7 @@ export function Hero() {
           </nav>
         </div>
 
-        <div className="relative aspect-3/4 sm:aspect-square w-full overflow-hidden rounded-card lg:hidden">
+        <div className="relative aspect-3/4 w-full overflow-hidden rounded-card lg:hidden">
           <Image
             src="/heroes/golden-years-m.webp"
             alt="Golden retriever lying next to a bag of Golden Years soft chews"

@@ -165,7 +165,7 @@ export default async function CatsPage({
             Small doses for small bodies.
           </p>
         </div>
-        <div className="relative aspect-3/4 sm:aspect-square w-full lg:hidden">
+        <div className="relative aspect-3/4 w-full lg:hidden">
           <Image
             src="/heroes/purr-mode-m.webp"
             alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
