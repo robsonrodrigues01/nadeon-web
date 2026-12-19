@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrustStrip } from "@/components/brand/trust-strip";
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { buildMetadata } from "@/lib/seo";
@@ -52,6 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AffiliatesPage() {
   return (
     <>
+      <AnnouncementBar line="human" />
       <Header variant="human" />
       <main id="main-content" className="flex-1" tabIndex={-1}>
         <section className="border-b border-border bg-bg px-5 py-14 text-fg sm:px-8 sm:py-20">
@@ -236,6 +239,7 @@ export default function AffiliatesPage() {
           </section>
         </div>
       </main>
+      <TrustStrip line="human" />
       <Footer line="human" />
     </>
   );

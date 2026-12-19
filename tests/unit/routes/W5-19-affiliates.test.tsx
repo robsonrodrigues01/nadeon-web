@@ -29,6 +29,8 @@ function validAffiliateForm() {
 describe("W5-19 /affiliates", () => {
   it("renders the creator program and semantic application controls", async () => {
     render(await AffiliatesPage());
+    expect(screen.getByLabelText("Store Announcement")).toBeTruthy();
+    expect(screen.getByLabelText("Trust highlights")).toBeTruthy();
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Share what you take." })
