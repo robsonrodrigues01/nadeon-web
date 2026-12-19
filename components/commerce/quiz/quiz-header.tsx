@@ -1,5 +1,7 @@
 "use client";
 
+import { BrandMark } from "@/components/brand/brand-mark";
+import { cn } from "@/lib/utils";
 import React from "react";
 import Link from "next/link";
 
@@ -28,14 +30,19 @@ export function QuizHeader({
           aria-label={`Nadeon ${label} Home`}
         >
           <div className="flex items-center gap-2">
+            <BrandMark
+              tone={line === "pet" ? "current" : "gold"}
+              className="size-7 sm:size-8"
+            />
             <span
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-xs border border-accent/40 bg-accent/20 text-accent shrink-0"
-              aria-hidden="true"
+              className={cn(
+                "font-archivo font-extrabold [font-stretch:125%] text-lg sm:text-xl tracking-tight whitespace-nowrap",
+                line === "pet"
+                  ? "text-fg"
+                  : "bg-gradient-gold bg-clip-text text-transparent"
+              )}
             >
-              N
-            </span>
-            <span className="font-extrabold text-lg sm:text-xl tracking-tight text-fg">
-              Nadeon <span className="font-normal text-fg-muted">Labs</span>
+              Nadeon <span className="font-normal">Labs</span>
             </span>
           </div>
         </Link>

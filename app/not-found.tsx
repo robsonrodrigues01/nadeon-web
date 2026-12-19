@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -27,35 +28,6 @@ function PawIcon({ className = "" }: { className?: string }) {
       <ellipse cx="61" cy="24" rx="9.5" ry="13" transform="rotate(8 61 24)" />
       <ellipse cx="78" cy="42" rx="9" ry="12" transform="rotate(25 78 42)" />
       <path d="M50 48 C 38 48 28 60 24 70 C 20 80 26 90 36 89 C 42 88 46 85 50 85 C 54 85 58 88 64 89 C 74 90 80 80 76 70 C 72 60 62 48 50 48 Z" />
-    </svg>
-  );
-}
-
-function NadeonLeafIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="leaf-grad-404" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="rgb(248, 220, 134)" />
-          <stop offset="50%" stopColor="rgb(224, 166, 60)" />
-          <stop offset="100%" stopColor="rgb(185, 122, 34)" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M16 2 C8 6 4 14 6 22 C8 28 14 30 16 30 C18 30 24 28 26 22 C28 14 24 6 16 2 Z"
-        fill="url(#leaf-grad-404)"
-      />
-      <path
-        d="M16 4 V28"
-        stroke="rgb(22, 16, 12)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
     </svg>
   );
 }
@@ -353,11 +325,11 @@ export default function NotFound() {
         >
           <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-[60px]">
             <div className="flex items-center gap-4.5">
-              <NadeonLeafIcon className="w-12 h-12 lg:w-[72px] lg:h-[72px] shrink-0" />
+              <BrandMark className="size-12 lg:size-[72px]" />
               <div>
                 <h2
                   id="human-crossline-title"
-                  className="font-heading font-extrabold text-[24px] sm:text-[32px] lg:text-[38px] leading-[0.95] tracking-[-0.01em] uppercase text-fg"
+                  className="font-heading font-extrabold text-[24px] sm:text-[32px] lg:text-[38px] leading-[0.95] tracking-[-0.01em] uppercase text-inherit"
                 >
                   Looking for Nadeon Human?
                 </h2>

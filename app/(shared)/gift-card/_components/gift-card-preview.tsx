@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { BrandMark } from "@/components/brand/brand-mark";
 import type { GiftCardDesign } from "@/lib/contracts/gift-card";
 
 interface GiftCardPreviewProps {
@@ -71,6 +72,7 @@ export function GiftCardPreview({
           {/* Card Top Row */}
           <div className="flex justify-between items-start relative z-10">
             <div className="flex items-center gap-2.5">
+              <BrandMark tone="current" className="size-7 sm:size-8" />
               <span className="font-archivo font-extrabold text-xl sm:text-2xl tracking-tight">
                 Nadeon <span className="font-normal">Labs</span>
               </span>
@@ -126,8 +128,11 @@ export function GiftCardPreview({
                   aria-hidden="true"
                   className={`w-full aspect-[1.586] rounded-lg p-2.5 flex flex-col justify-between shadow-sm border ${item.bgStyle}`}
                 >
-                  <div className="text-[9px] font-archivo font-extrabold leading-tight">
-                    Nadeon <span className="font-normal">Labs</span>
+                  <div className="flex items-center gap-1 text-[9px] font-archivo font-extrabold leading-tight">
+                    <BrandMark tone="current" className="size-3" />
+                    <span>
+                      Nadeon <span className="font-normal">Labs</span>
+                    </span>
                   </div>
                   <div className="text-xs font-archivo font-extrabold leading-none">
                     $$$

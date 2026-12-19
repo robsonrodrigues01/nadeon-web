@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { CROSS_PROMO_CARD } from "./footer-data";
 import type { FooterLine } from "./types";
 
@@ -29,23 +30,7 @@ export function CrossLineCard({
         <div className="flex items-center gap-3.5 min-w-0">
           {/* Brand line iconography */}
           {isPet ? (
-            <div
-              className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0 text-accent"
-              aria-hidden="true"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-              </svg>
-            </div>
+            <BrandMark className="size-[34px]" />
           ) : (
             <div
               className="w-9 h-9 flex items-center justify-center shrink-0 opacity-80"

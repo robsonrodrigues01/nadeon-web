@@ -158,6 +158,7 @@ describe("W1-04 Footer Component Suite", () => {
       expect(html).toContain(
         'aria-label="Switch to Nadeon Human: Capsules, powders and tinctures"'
       );
+      expect(html).toContain('data-brand-mark="gold"');
     });
   });
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandMark } from "@/components/brand/brand-mark";
 import React, { useEffect, useState } from "react";
 import type { QuizDefinition, QuizAnswers } from "@/lib/quiz";
 import { Check, Loader2, Sparkles } from "lucide-react";
@@ -57,6 +58,10 @@ export function QuizAnalyzing({
             Almost there
           </span>
         </div>
+
+        {isHuman && (
+          <BrandMark className="mx-auto size-[46px] sm:mx-0 sm:size-[60px]" />
+        )}
 
         {/* Headline */}
         <div className="space-y-2">

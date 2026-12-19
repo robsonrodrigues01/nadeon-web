@@ -88,7 +88,7 @@ describe("W1-07: TrustStrip Component", () => {
 
     iconContainers.forEach((iconDiv) => {
       expect(iconDiv.getAttribute("aria-hidden")).toBe("true");
-      expect(iconDiv.querySelector("svg")).not.toBeNull();
+      expect(iconDiv.querySelector('[data-brand-mark="gold"]')).not.toBeNull();
     });
   });
 

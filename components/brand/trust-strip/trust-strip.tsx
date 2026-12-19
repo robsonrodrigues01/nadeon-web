@@ -4,7 +4,8 @@ import React from "react";
 import { useMarket } from "@/lib/market/context";
 import type { Market } from "@/lib/market/types";
 import { formatFreeShippingThreshold } from "@/lib/market/shipping";
-import { BrandMarkIcon, PawIcon } from "./icons";
+import { BrandMark } from "../brand-mark";
+import { PawIcon } from "./icons";
 
 export interface TrustItem {
   id?: string;
@@ -97,7 +98,7 @@ export function TrustStrip({
             const defaultIcon = isPet ? (
               <PawIcon className="h-5 w-5" />
             ) : (
-              <BrandMarkIcon className="h-5 w-5" />
+              <BrandMark className="size-6" />
             );
             const icon = item.icon ?? defaultIcon;
 
