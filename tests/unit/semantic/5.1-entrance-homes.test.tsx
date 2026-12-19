@@ -25,17 +25,17 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
   });
 
   describe("Entrada `/`", () => {
-    it("renders semantic navigation buttons/links for Buy Human and Buy Pet", async () => {
+    it("renders semantic navigation buttons/links for Shop Human and Shop Pet", async () => {
       const page = await EntrancePage();
       render(page);
 
-      const buyHuman = screen.getByRole("link", { name: /buy human/i });
-      expect(buyHuman).toBeDefined();
-      expect(buyHuman.getAttribute("href")).toBe("/human");
+      const shopHuman = screen.getByRole("link", { name: /shop human/i });
+      expect(shopHuman).toBeDefined();
+      expect(shopHuman.getAttribute("href")).toBe("/human");
 
-      const buyPet = screen.getByRole("link", { name: /buy pet/i });
-      expect(buyPet).toBeDefined();
-      expect(buyPet.getAttribute("href")).toBe("/pet");
+      const shopPet = screen.getByRole("link", { name: /shop pet/i });
+      expect(shopPet).toBeDefined();
+      expect(shopPet.getAttribute("href")).toBe("/pet");
     });
   });
 

@@ -103,31 +103,31 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     ).toBeNull();
   });
 
-  it("renders semantic navigation links for Buy Human and Buy Pet with min 44px touch targets", async () => {
+  it("renders semantic navigation links for Shop Human and Shop Pet with min 44px touch targets", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);
 
     // Semantic HTML navigation element <a> (Rule 5)
-    const buyHumanLink = screen.getByRole("link", { name: /buy human/i });
-    expect(buyHumanLink).toBeDefined();
-    expect(buyHumanLink.getAttribute("href")).toBe("/human");
-    expect(buyHumanLink.className).toContain("min-h-[44px]");
-    expect(buyHumanLink.className).toContain("min-w-[44px]");
+    const shopHumanLink = screen.getByRole("link", { name: /shop human/i });
+    expect(shopHumanLink).toBeDefined();
+    expect(shopHumanLink.getAttribute("href")).toBe("/human");
+    expect(shopHumanLink.className).toContain("min-h-[44px]");
+    expect(shopHumanLink.className).toContain("min-w-[44px]");
 
-    const buyPetLink = screen.getByRole("link", { name: /buy pet/i });
-    expect(buyPetLink).toBeDefined();
-    expect(buyPetLink.getAttribute("href")).toBe("/pet");
-    expect(buyPetLink.className).toContain("min-h-[44px]");
-    expect(buyPetLink.className).toContain("min-w-[44px]");
+    const shopPetLink = screen.getByRole("link", { name: /shop pet/i });
+    expect(shopPetLink).toBeDefined();
+    expect(shopPetLink.getAttribute("href")).toBe("/pet");
+    expect(shopPetLink.className).toContain("min-h-[44px]");
+    expect(shopPetLink.className).toContain("min-w-[44px]");
   });
 
-  it("sets line cookies when Buy Human is clicked", async () => {
+  it("sets line cookies when Shop Human is clicked", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);
 
-    const buyHumanLink = screen.getByRole("link", { name: /buy human/i });
+    const shopHumanLink = screen.getByRole("link", { name: /shop human/i });
     fireEvent(
-      buyHumanLink,
+      shopHumanLink,
       new MouseEvent("click", { bubbles: true, cancelable: true })
     );
 
@@ -135,13 +135,13 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     expect(document.cookie).toContain("theme=human");
   });
 
-  it("sets line cookies when Buy Pet is clicked", async () => {
+  it("sets line cookies when Shop Pet is clicked", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);
 
-    const buyPetLink = screen.getByRole("link", { name: /buy pet/i });
+    const shopPetLink = screen.getByRole("link", { name: /shop pet/i });
     fireEvent(
-      buyPetLink,
+      shopPetLink,
       new MouseEvent("click", { bubbles: true, cancelable: true })
     );
 

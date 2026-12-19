@@ -52,10 +52,10 @@ export default function EntrancePage() {
             <LineChoiceButton
               line="human"
               href="/human"
-              aria-label="Buy Human"
+              aria-label="Shop Human"
               className="bg-white text-fg px-[22px] py-[11px] lg:px-[30px] lg:py-4 text-[14px] lg:text-[16px] shadow-md focus-visible:ring-[rgb(248,220,134)]"
             >
-              Buy Human →
+              Shop Human →
             </LineChoiceButton>
           </div>
         </section>
@@ -96,10 +96,10 @@ export default function EntrancePage() {
             <LineChoiceButton
               line="pet"
               href="/pet"
-              aria-label="Buy Pet"
+              aria-label="Shop Pet"
               className="bg-white text-fg px-[22px] py-[11px] lg:px-[30px] lg:py-4 text-[14px] lg:text-[16px] shadow-md focus-visible:ring-[rgb(42,23,16)]"
             >
-              Buy Pet →
+              Shop Pet →
             </LineChoiceButton>
           </div>
         </section>
