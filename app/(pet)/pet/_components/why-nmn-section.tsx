@@ -30,10 +30,7 @@ export function WhyNmnSection() {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="mb-10 text-left">
-          <h2
-            id="why-nmn-heading"
-            className="text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
-          >
+          <h2 id="why-nmn-heading" className="section-title text-fg">
             Why NMN for pets?
           </h2>
         </div>
@@ -45,7 +42,7 @@ export function WhyNmnSection() {
               className="p-6 sm:p-8 rounded border border-border bg-bg-elevated shadow-card"
             >
               <span className="text-xs font-mono text-accent">0{idx + 1}</span>
-              <h3 className="text-xl font-medium mt-2 text-fg">
+              <h3 className="text-xl font-archivo font-extrabold uppercase leading-tight mt-2 text-fg">
                 {pillar.title}
               </h3>
               <div className="mt-3 text-sm text-fg-muted leading-relaxed">

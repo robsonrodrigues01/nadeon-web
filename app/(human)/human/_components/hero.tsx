@@ -135,7 +135,7 @@ export function Hero({
             alt=""
             fill
             sizes="100vw"
-            preload={current === 0}
+
             className="hidden object-cover md:block"
           />
         </div>

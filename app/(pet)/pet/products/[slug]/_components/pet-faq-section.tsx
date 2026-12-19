@@ -24,10 +24,7 @@ export function PetFaqSection({ product, className = "" }: PetFaqSectionProps) {
             <span className="text-xs font-extrabold uppercase tracking-widest text-accent block mb-2">
               FAQ
             </span>
-            <h2
-              id="faq-section-heading"
-              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-fg"
-            >
+            <h2 id="faq-section-heading" className="section-title text-fg">
               {product.name} FAQ
             </h2>
           </div>

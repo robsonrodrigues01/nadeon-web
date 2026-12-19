@@ -80,7 +80,16 @@ export function ProductCard({
     >
       <div>
         {/* Top media container with format badge */}
-        <div className="relative aspect-4/3 w-full overflow-hidden bg-bg flex items-center justify-center p-3 sm:p-6">
+        <div
+          className="relative aspect-4/3 w-full overflow-hidden bg-bg flex items-center justify-center p-3 sm:p-6"
+          style={
+            product.color
+              ? {
+                  backgroundImage: `linear-gradient(160deg, color-mix(in srgb, ${product.color} 70%, var(--bg-elevated)) 0%, color-mix(in srgb, ${product.color} 35%, var(--bg-elevated)) 100%)`,
+                }
+              : undefined
+          }
+        >
           <Link
             href={productHref}
             className="relative flex h-full w-full items-center justify-center transition-transform duration-300 group-hover:scale-105"

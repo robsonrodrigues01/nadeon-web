@@ -101,10 +101,7 @@ export default async function BenefitCollectionPage({ params }: PageProps) {
           <p className="text-sm font-bold uppercase tracking-wider text-fg-muted">
             Signs to watch
           </p>
-          <h2
-            id="signs-title"
-            className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-          >
+          <h2 id="signs-title" className="mt-2 section-title text-fg">
             Is your dog showing these?
           </h2>
           <p className="mt-3 text-fg-muted">
@@ -133,10 +130,7 @@ export default async function BenefitCollectionPage({ params }: PageProps) {
             <p className="text-sm font-bold uppercase tracking-wider text-fg-muted">
               The hero formula
             </p>
-            <h2
-              id="hero-formula-title"
-              className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-            >
+            <h2 id="hero-formula-title" className="mt-2 section-title text-fg">
               Start here for {label}
             </h2>
             <fieldset
@@ -214,10 +208,7 @@ export default async function BenefitCollectionPage({ params }: PageProps) {
             <p className="text-sm font-bold uppercase tracking-wider text-fg-muted">
               Kits for {label}
             </p>
-            <h2
-              id="routine-title"
-              className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-            >
+            <h2 id="routine-title" className="mt-2 section-title text-fg">
               Build the routine
             </h2>
             <p className="mt-3 text-fg-muted">To be confirmed</p>
@@ -250,10 +241,7 @@ export default async function BenefitCollectionPage({ params }: PageProps) {
           <p className="text-sm font-bold uppercase tracking-wider text-fg-muted">
             How it works
           </p>
-          <h2
-            id="inside-title"
-            className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-          >
+          <h2 id="inside-title" className="mt-2 section-title text-fg">
             Inside the formula
           </h2>
           <p className="mt-4 text-fg-muted">To be confirmed</p>
@@ -286,10 +274,7 @@ export default async function BenefitCollectionPage({ params }: PageProps) {
           <p className="text-sm font-bold uppercase tracking-wider text-fg-muted">
             Learn
           </p>
-          <h2
-            id="learn-title"
-            className="mt-2 font-archivo text-3xl font-extrabold uppercase text-fg"
-          >
+          <h2 id="learn-title" className="mt-2 section-title text-fg">
             Read up on {label}
           </h2>
           <Link
@@ -316,10 +301,7 @@ export default async function BenefitCollectionPage({ params }: PageProps) {
           className="border-t border-border py-12"
           aria-labelledby="faq-title"
         >
-          <h2
-            id="faq-title"
-            className="font-archivo text-3xl font-extrabold uppercase text-fg"
-          >
+          <h2 id="faq-title" className="section-title text-fg">
             {label} questions
           </h2>
           <ul className="mt-5 divide-y divide-border">

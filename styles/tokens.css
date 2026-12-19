@@ -193,6 +193,17 @@ a.text-accent {
   }
 }
 
+/* Título de seção dos boards: Archivo largo, pesado, caixa alta */
+.section-title {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: clamp(28px, 4.2vw, 46px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
 .lead,
 .text-lead {
   font-family: var(--font-dm-sans), sans-serif;

@@ -310,9 +310,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             <span className="text-xs font-bold tracking-widest text-accent uppercase">
               01
             </span>
-            <h2 className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg">
-              About the breed
-            </h2>
+            <h2 className="section-title text-fg">About the breed</h2>
             <div className="text-base text-fg-muted leading-relaxed flex flex-col gap-3">
               <p>To be confirmed.</p>
             </div>
@@ -326,7 +324,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             <span className="text-xs font-bold tracking-widest text-accent uppercase">
               02
             </span>
-            <h2 className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg">
+            <h2 className="section-title text-fg">
               Common health topics by life stage
             </h2>
             <p className="text-sm text-fg-muted">To be confirmed.</p>
@@ -372,9 +370,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             <span className="text-xs font-bold tracking-widest text-accent uppercase">
               03
             </span>
-            <h2 className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg">
-              Weight & exercise
-            </h2>
+            <h2 className="section-title text-fg">Weight & exercise</h2>
             <p className="text-sm text-fg-muted leading-relaxed">
               To be confirmed.
             </p>
@@ -435,9 +431,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             <span className="text-xs font-bold tracking-widest text-accent uppercase">
               04
             </span>
-            <h2 className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg">
-              Nutrition notes
-            </h2>
+            <h2 className="section-title text-fg">Nutrition notes</h2>
             <p className="text-sm text-fg-muted leading-relaxed">
               To be confirmed.
             </p>
@@ -451,7 +445,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             <span className="text-xs font-bold tracking-widest text-accent uppercase">
               05
             </span>
-            <h2 className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg">
+            <h2 className="section-title text-fg">
               Supplement guide for Labradors
             </h2>
             <p className="text-sm text-fg-muted">To be confirmed.</p>
@@ -478,9 +472,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             <span className="text-xs font-bold tracking-widest text-accent uppercase">
               06
             </span>
-            <h2 className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg">
-              When to see your vet
-            </h2>
+            <h2 className="section-title text-fg">When to see your vet</h2>
             <p className="text-sm text-fg-muted leading-relaxed">
               To be confirmed.
             </p>
@@ -505,7 +497,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
                 </span>
                 <h2
                   id="related-breeds-heading"
-                  className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg"
+                  className="section-title text-fg"
                 >
                   More breed guides
                 </h2>
@@ -562,10 +554,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
                   <span className="text-xs font-bold tracking-widest uppercase text-fg-muted">
                     RECOMMENDED FOR LABS
                   </span>
-                  <h2
-                    id="shop-breed-heading"
-                    className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg"
-                  >
+                  <h2 id="shop-breed-heading" className="section-title text-fg">
                     Shop for {breed.title}
                   </h2>
                 </div>
@@ -602,10 +591,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             className="p-8 sm:p-10 rounded-3xl border border-accent/40 bg-gradient-to-r from-accent/15 via-bg-elevated to-accent/15 flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
           >
             <div className="max-w-xl">
-              <h2
-                id="quiz-cta-heading"
-                className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg"
-              >
+              <h2 id="quiz-cta-heading" className="section-title text-fg">
                 Find the right formula for your Lab
               </h2>
               <p className="text-sm text-fg-muted mt-2 leading-relaxed">

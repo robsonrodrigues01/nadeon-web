@@ -27,10 +27,7 @@ export function DoseByWeightSection() {
             <PawIcon className="h-8 w-8 sm:h-10 sm:w-10 text-fg" />
           </div>
           <div>
-            <h2
-              id="dose-by-weight-heading"
-              className="title text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-fg"
-            >
+            <h2 id="dose-by-weight-heading" className="section-title text-fg">
               Dose by weight
             </h2>
             <p className="body text-sm sm:text-base text-fg/80 mt-1">

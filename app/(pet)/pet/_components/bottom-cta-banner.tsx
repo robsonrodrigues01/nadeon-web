@@ -12,10 +12,7 @@ export function BottomCtaBanner() {
           <span className="text-xs uppercase tracking-widest font-mono text-accent">
             10% OFF THEIR FIRST JAR
           </span>
-          <h2
-            id="bottom-cta-heading"
-            className="mt-3 text-3xl sm:text-5xl font-normal font-sans tracking-tight text-fg"
-          >
+          <h2 id="bottom-cta-heading" className="mt-3 section-title text-fg">
             Give them more good years.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-fg-muted">

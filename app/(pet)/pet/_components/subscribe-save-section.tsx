@@ -33,7 +33,7 @@ export function SubscribeSaveSection() {
           </span>
           <h2
             id="subscribe-save-heading"
-            className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
+            className="mt-2 section-title text-fg"
           >
             Never run out
           </h2>
@@ -46,7 +46,9 @@ export function SubscribeSaveSection() {
               className="p-6 sm:p-8 rounded border border-border bg-bg-elevated shadow-card"
             >
               <span className="text-xs font-mono text-accent">0{step.num}</span>
-              <h3 className="text-xl font-medium mt-2 text-fg">{step.title}</h3>
+              <h3 className="text-xl font-archivo font-extrabold uppercase leading-tight mt-2 text-fg">
+                {step.title}
+              </h3>
               <p className="mt-3 text-sm text-fg-muted leading-relaxed">
                 {step.description}
               </p>

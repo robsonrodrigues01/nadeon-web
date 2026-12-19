@@ -109,10 +109,7 @@ export function KitCatalog({ kits }: { kits: KitView[] }) {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <h2
-                    id={`kit-${kit.slug}`}
-                    className="font-archivo text-3xl font-extrabold uppercase leading-none tracking-tight text-fg"
-                  >
+                  <h2 id={`kit-${kit.slug}`} className="section-title text-fg">
                     {kit.name}
                   </h2>
                   <p className="text-sm font-bold text-fg-muted">

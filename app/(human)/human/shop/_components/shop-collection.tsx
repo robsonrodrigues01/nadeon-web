@@ -281,7 +281,16 @@ export function ShopCollection({
               >
                 <div>
                   {/* Visual image / render container */}
-                  <div className="relative aspect-4/3 w-full overflow-hidden bg-bg/80 flex items-center justify-center p-3 sm:p-6">
+                  <div
+                    className="relative aspect-4/3 w-full overflow-hidden bg-bg/80 flex items-center justify-center p-3 sm:p-6"
+                    style={
+                      product.color
+                        ? {
+                            backgroundImage: `linear-gradient(160deg, color-mix(in srgb, ${product.color} 70%, var(--bg-elevated)) 0%, color-mix(in srgb, ${product.color} 35%, var(--bg-elevated)) 100%)`,
+                          }
+                        : undefined
+                    }
+                  >
                     <Link
                       href={`/human/products/${product.slug}`}
                       className="relative flex h-full w-full items-center justify-center transition-transform duration-300 group-hover:scale-105"

@@ -40,10 +40,7 @@ export function GuideFaq({ breedTitle }: GuideFaqProps) {
         <span className="text-xs font-bold tracking-widest uppercase text-fg-muted">
           FAQ
         </span>
-        <h2
-          id="guide-faq-heading"
-          className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg"
-        >
+        <h2 id="guide-faq-heading" className="section-title text-fg">
           {breedTitle.includes("Labrador")
             ? "Labrador questions"
             : `${breedTitle} questions`}

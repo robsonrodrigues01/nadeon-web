@@ -38,7 +38,7 @@ export function WhatToExpectSection() {
           </span>
           <h2
             id="what-to-expect-heading"
-            className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
+            className="mt-2 section-title text-fg"
           >
             Good things take a few weeks
           </h2>
@@ -54,7 +54,7 @@ export function WhatToExpectSection() {
                 <span className="text-xs font-mono uppercase text-accent">
                   {step.timeframe}
                 </span>
-                <h3 className="text-lg font-medium mt-1 text-fg">
+                <h3 className="text-lg font-archivo font-extrabold uppercase leading-tight mt-1 text-fg">
                   {step.title}
                 </h3>
                 <p className="mt-3 text-sm text-fg-muted leading-relaxed">

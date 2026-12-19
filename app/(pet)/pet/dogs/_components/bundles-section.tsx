@@ -117,10 +117,7 @@ export function BundlesSection({
           BUNDLE &amp; SAVE 15%
         </span>
 
-        <h2
-          id="bundles-heading"
-          className="title mt-2 text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-fg"
-        >
+        <h2 id="bundles-heading" className="mt-2 section-title text-fg">
           Chew + oil, by need
         </h2>
 

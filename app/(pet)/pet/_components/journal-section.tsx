@@ -39,10 +39,7 @@ export function JournalSection() {
             <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
               JOURNAL
             </span>
-            <h2
-              id="journal-heading"
-              className="mt-2 text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
-            >
+            <h2 id="journal-heading" className="mt-2 section-title text-fg">
               For pet parents
             </h2>
           </div>
@@ -58,7 +55,7 @@ export function JournalSection() {
                 <span className="text-xs font-mono text-accent uppercase">
                   {article.category} · {article.readTime}
                 </span>
-                <h3 className="text-lg font-medium mt-2 text-fg group-hover:text-accent transition-colors leading-snug">
+                <h3 className="text-lg font-archivo font-extrabold uppercase leading-tight mt-2 text-fg group-hover:text-accent transition-colors">
                   {article.title}
                 </h3>
                 <p className="mt-3 text-sm text-fg-muted leading-relaxed">

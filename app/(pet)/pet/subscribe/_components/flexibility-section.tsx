@@ -122,10 +122,7 @@ export function FlexibilitySection({
           <span className="bg-gradient-gold bg-clip-text text-xs font-bold uppercase tracking-widest text-transparent">
             FULL FLEXIBILITY
           </span>
-          <h2
-            id="flexibility-heading"
-            className="mt-3 font-sans text-3xl font-extrabold uppercase leading-[0.95] tracking-tight text-bg sm:text-4xl lg:text-5xl"
-          >
+          <h2 id="flexibility-heading" className="mt-3 section-title text-bg">
             You are always in control
           </h2>
 

@@ -37,10 +37,7 @@ export function WhoForSection() {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="text-left mb-10">
-          <h2
-            id="who-for-heading"
-            className="text-2xl sm:text-3xl font-normal font-sans tracking-tight text-fg"
-          >
+          <h2 id="who-for-heading" className="section-title text-fg">
             Who are we shopping for?
           </h2>
         </div>
@@ -55,7 +52,7 @@ export function WhoForSection() {
                 <span className="text-xs font-mono uppercase text-accent">
                   {card.subtitle}
                 </span>
-                <h3 className="text-2xl font-medium mt-1 text-fg">
+                <h3 className="text-2xl font-archivo font-extrabold uppercase leading-tight mt-1 text-fg">
                   {card.species}
                 </h3>
                 <p className="mt-3 text-sm text-fg-muted leading-relaxed">

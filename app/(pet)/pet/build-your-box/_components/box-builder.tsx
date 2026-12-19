@@ -178,7 +178,7 @@ export function BoxBuilder({
           <p className="text-xs font-bold uppercase tracking-wider text-accent">
             Step 0
           </p>
-          <h2 id="step-0-title" className="text-2xl font-normal text-fg">
+          <h2 id="step-0-title" className="section-title text-fg">
             Tell us about your pet
           </h2>
         </div>
@@ -261,7 +261,7 @@ export function BoxBuilder({
             <p className="text-xs font-bold uppercase tracking-wider text-accent">
               Step 1
             </p>
-            <h2 id="step-1-title" className="text-2xl font-normal text-fg">
+            <h2 id="step-1-title" className="section-title text-fg">
               Choose formulas{name ? ` for ${name}` : ""}
             </h2>
           </div>
@@ -393,7 +393,7 @@ export function BoxBuilder({
           <p className="text-xs font-bold uppercase tracking-wider text-accent">
             Step 3
           </p>
-          <h2 id="step-3-title" className="text-2xl font-normal text-fg">
+          <h2 id="step-3-title" className="section-title text-fg">
             Review your box
           </h2>
         </div>
@@ -499,7 +499,7 @@ export function BoxBuilder({
 
       {/* Subscription FAQ: only the answered question from the design */}
       <section aria-labelledby="faq-title" className="space-y-4 max-w-2xl">
-        <h2 id="faq-title" className="text-2xl font-normal text-fg">
+        <h2 id="faq-title" className="section-title text-fg">
           Subscription questions
         </h2>
         <details className="rounded-card border border-border bg-bg-elevated p-4">

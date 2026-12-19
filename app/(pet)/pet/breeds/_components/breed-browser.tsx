@@ -336,9 +336,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
         className="rounded-3xl border border-border/80 bg-gradient-to-r from-bg-elevated/80 via-bg-elevated/50 to-bg-elevated/80 p-8 sm:p-12 mt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-8"
       >
         <div className="max-w-xl">
-          <h2 className="font-archivo font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-fg">
-            Don&apos;t see your breed?
-          </h2>
+          <h2 className="section-title text-fg">Don&apos;t see your breed?</h2>
           <p className="text-sm sm:text-base text-fg-muted mt-2.5 leading-relaxed">
             To be confirmed.
           </p>

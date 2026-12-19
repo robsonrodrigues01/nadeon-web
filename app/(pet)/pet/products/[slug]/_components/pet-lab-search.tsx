@@ -20,10 +20,7 @@ export function PetLabSearch({ className = "" }: PetLabSearchProps) {
             <span className="text-xs font-extrabold uppercase tracking-widest text-accent block mb-2">
               LAB RESULTS
             </span>
-            <h2
-              id="lab-report-heading"
-              className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-fg mb-3"
-            >
+            <h2 id="lab-report-heading" className="mb-3 section-title text-fg">
               Lab report
             </h2>
 

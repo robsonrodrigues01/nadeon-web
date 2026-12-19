@@ -154,7 +154,7 @@ describe("Route /human/products/[slug] (W2-06)", () => {
       render(jsx);
 
       const image = screen.getByRole("img", { name: "Glow, Jar view" });
-      expect(image.getAttribute("src")).toBe("/renders/placeholder.svg");
+      expect(image.getAttribute("src")).toContain("glow.webp");
     });
 
     it("renders page with all buttons and fields mandated by catalog section 5.2", async () => {

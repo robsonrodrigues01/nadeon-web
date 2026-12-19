@@ -34,10 +34,7 @@ export function PetScienceSection({
           <span className="text-xs font-extrabold uppercase tracking-widest text-accent block mb-2">
             THE SCIENCE
           </span>
-          <h2
-            id="science-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-fg"
-          >
+          <h2 id="science-heading" className="section-title text-fg">
             The science behind {product.name}
           </h2>
         </div>

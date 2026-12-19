@@ -20,9 +20,10 @@ describe("W3-72 responsive image loading", () => {
     const hero = source("app/(human)/human/_components/hero.tsx");
     const heroImages = hero.match(/<Image[\s\S]*?\/>/g) ?? [];
 
-    expect(heroImages.length).toBeGreaterThan(0);
+    const preloaded = heroImages.filter((image) => image.includes("preload"));
+    expect(preloaded).toHaveLength(1);
+    expect(preloaded[0]).toContain("preload={current === 0}");
     for (const image of heroImages) {
-      expect(image).toContain("preload={current === 0}");
       expect(image).toContain('sizes="100vw"');
       expect(image).not.toContain('loading="eager"');
     }
