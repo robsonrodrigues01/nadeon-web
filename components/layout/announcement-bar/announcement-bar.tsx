@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import styles from "./ticker.module.css";
 import Link from "next/link";
 import type { Campaign } from "@/lib/contracts/campaign";
 import { useMarket } from "@/lib/market/context";
@@ -144,49 +146,97 @@ export function AnnouncementBar({
     <aside
       data-theme={isHuman ? "dark" : undefined}
       aria-label="Store Announcement"
-      className={`w-full min-h-[44px] flex items-center justify-center text-[11px] md:text-[13px] font-bold tracking-wider py-2 px-4 ${standardThemeStyles} ${className}`}
+      className={`flex items-center w-full text-[11px] md:text-[13px] font-bold tracking-wider ${standardThemeStyles} ${className}`}
     >
-      <nav
-        aria-label="Announcement notices"
-        className="flex items-center justify-center flex-wrap gap-2 md:gap-3"
-      >
-        {freeShippingText && (
-          <>
-            <Link
-              href={targetShippingHref}
-              className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-0.5 px-1"
-            >
-              {freeShippingText.toUpperCase()}
-            </Link>
-
-            <span className="opacity-50 select-none" aria-hidden="true">
-              ·
-            </span>
-          </>
-        )}
-
-        <Link
-          href={targetSubscribeHref}
-          className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-0.5 px-1"
-        >
-          <span className="hidden md:inline">SUBSCRIBE &amp; SAVE 15%</span>
-          <span className="md:hidden">SAVE 15% ON SUBSCRIPTIONS</span>
-        </Link>
-
-        <span
-          className="opacity-50 hidden md:inline select-none"
-          aria-hidden="true"
-        >
-          ·
-        </span>
-
-        <Link
-          href={targetQuizHref}
-          className="hidden md:inline-flex hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-0.5 px-1"
-        >
-          {quizText}
-        </Link>
-      </nav>
+      <Ticker
+        notices={[
+          ...(freeShippingText
+            ? [
+                {
+                  href: targetShippingHref,
+                  label: freeShippingText.toUpperCase(),
+                },
+              ]
+            : []),
+          {
+            href: targetSubscribeHref,
+            label: (
+              <>
+                <span className="hidden md:inline">
+                  SUBSCRIBE &amp; SAVE 15%
+                </span>
+                <span className="md:hidden">SAVE 15% ON SUBSCRIPTIONS</span>
+              </>
+            ),
+          },
+          { href: targetQuizHref, label: quizText },
+        ]}
+      />
     </aside>
+  );
+}
+
+function Ticker({
+  notices,
+}: {
+  notices: { href: string; label: React.ReactNode }[];
+}) {
+  const [paused, setPaused] = useState(false);
+  const [copies, setCopies] = useState(1);
+  const viewport = React.useRef<HTMLElement>(null);
+  const group = React.useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const container = viewport.current;
+    const first = group.current;
+    if (!container || !first || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      const width = first.offsetWidth;
+      if (!width) return;
+      container.style.setProperty("--period", width / 36 + "s");
+      setCopies(Math.ceil(container.clientWidth / width) + 1);
+    });
+    observer.observe(container);
+    observer.observe(first);
+    return () => observer.disconnect();
+  }, []);
+  const Icon = paused ? Play : Pause;
+  return (
+    <>
+      <nav
+        ref={viewport}
+        aria-label="Announcement notices"
+        className={styles.viewport}
+        data-paused={paused}
+      >
+        {Array.from({ length: copies }, (_, i) => (
+          <div
+            key={i}
+            ref={i === 0 ? group : null}
+            aria-hidden={i > 0 || undefined}
+            className={styles.group}
+          >
+            {notices.map(({ href, label }, index) => (
+              <Link
+                key={index}
+                href={href}
+                tabIndex={i ? -1 : undefined}
+                prefetch={false}
+                className="inline-flex items-center justify-center min-h-11 px-6 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2"
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+        ))}
+      </nav>
+      <button
+        type="button"
+        aria-label={paused ? "Resume announcements" : "Pause announcements"}
+        onClick={() => setPaused(!paused)}
+        className="grid size-11 shrink-0 place-items-center motion-reduce:hidden focus-visible:outline-2 focus-visible:-outline-offset-2"
+      >
+        <Icon size={16} aria-hidden="true" />
+      </button>
+    </>
   );
 }

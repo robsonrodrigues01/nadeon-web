@@ -16,6 +16,18 @@ describe("AnnouncementBar (W1-02)", () => {
   });
 
   describe("Human standard mode", () => {
+    it("lets visitors pause and resume notices", () => {
+      render(<AnnouncementBar />);
+      act(() =>
+        screen.getByRole("button", { name: "Pause announcements" }).click()
+      );
+      act(() =>
+        screen.getByRole("button", { name: "Resume announcements" }).click()
+      );
+      expect(
+        screen.getByRole("button", { name: "Pause announcements" })
+      ).toBeDefined();
+    });
     it("renders default Human announcement bar with semantic container and navigation", () => {
       render(<AnnouncementBar line="human" />);
 
