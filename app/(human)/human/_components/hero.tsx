@@ -3,6 +3,7 @@
 import React from "react";
 import { useHeroSwipe } from "@/components/hero-swipe";
 import Link from "next/link";
+import { BannerArt } from "@/components/banner-art";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -117,39 +118,33 @@ export function Hero({
         data-theme={slide.tone}
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${total}`}
-        className="relative flex flex-col bg-bg text-fg md:block md:min-h-[600px]"
+        className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[600px]"
       >
-        {/* Mobile: text on top, photo below. Desktop: photo fills the slide. */}
-        <div className="relative order-2 aspect-9/16 max-h-[560px] w-full md:absolute md:inset-0 md:aspect-auto md:max-h-none">
+        <BannerArt src={slide.desktop} alt="" />
+        <div
+          className={`relative order-2 w-full lg:hidden ${slide.id === "quiz" ? "aspect-video" : "aspect-3/4 sm:aspect-square"}`}
+        >
           <Image
             src={slide.mobile}
             alt={slide.alt}
             fill
             sizes="100vw"
             preload={current === 0}
-            className="object-cover md:hidden"
-          />
-          <Image
-            src={slide.desktop}
-            alt=""
-            fill
-            sizes="100vw"
-
-            className="hidden object-cover md:block"
+            className="object-cover object-bottom"
           />
         </div>
 
-        <div className="relative order-1 mx-auto w-full max-w-7xl px-5 pt-10 pb-8 sm:px-8 md:py-24 lg:px-12">
-          <div className="max-w-lg">
+        <div className="relative order-1 mx-auto w-full max-w-7xl px-5 pt-10 pb-8 sm:px-8 lg:py-20 lg:px-12">
+          <div className="max-w-lg lg:w-[46%]">
             <span className="inline-block rounded-full border border-border bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent">
               {slide.eyebrow}
             </span>
             {current === 0 ? (
-              <h1 className="mt-6 font-archivo text-4xl font-black uppercase leading-none tracking-tight text-fg sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 font-archivo text-4xl font-black uppercase leading-none tracking-tight text-fg sm:text-5xl xl:text-6xl">
                 {slide.title}
               </h1>
             ) : (
-              <h2 className="mt-6 font-archivo text-4xl font-black uppercase leading-none tracking-tight text-fg sm:text-5xl lg:text-6xl">
+              <h2 className="mt-6 font-archivo text-4xl font-black uppercase leading-none tracking-tight text-fg sm:text-5xl xl:text-6xl">
                 {slide.title}
               </h2>
             )}

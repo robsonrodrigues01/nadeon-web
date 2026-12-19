@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { BannerArt } from "@/components/banner-art";
 import Image from "next/image";
 
 export function PawIcon({
@@ -31,16 +32,13 @@ export function Hero() {
       aria-label="Collection Hero"
       className="relative overflow-hidden bg-gradient-to-br from-product-amber/25 via-product-coral/15 to-product-mint/20 px-6 py-12 sm:px-12 sm:py-16 md:min-h-[520px] lg:px-16 lg:py-20"
     >
-      <Image
+      <BannerArt
         src="/heroes/golden-years-d.webp"
         alt="Golden retriever lying next to a bag of Golden Years soft chews"
-        fill
-        sizes="100vw"
-        className="hidden object-cover md:block"
       />
 
       <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-10 lg:flex-row lg:items-center">
-        <div className="max-w-2xl">
+        <div className="max-w-2xl lg:w-[46%]">
           {/* Semantic Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex items-center gap-2 text-xs font-semibold text-fg-muted">
@@ -117,13 +115,13 @@ export function Hero() {
           </nav>
         </div>
 
-        <div className="relative aspect-9/16 max-h-[480px] w-full overflow-hidden rounded-card md:hidden">
+        <div className="relative aspect-3/4 sm:aspect-square w-full overflow-hidden rounded-card lg:hidden">
           <Image
             src="/heroes/golden-years-m.webp"
             alt="Golden retriever lying next to a bag of Golden Years soft chews"
             fill
             sizes="100vw"
-            className="object-cover"
+            className="object-cover object-bottom"
           />
         </div>
       </div>

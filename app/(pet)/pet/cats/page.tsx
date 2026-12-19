@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BannerArt } from "@/components/banner-art";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Product } from "@/lib/contracts/catalog";
@@ -148,15 +149,12 @@ export default async function CatsPage({
         </ol>
       </nav>
 
-      <header className="relative mb-8 overflow-hidden rounded-card bg-bg-elevated md:min-h-[420px]">
-        <Image
+      <header className="relative mb-8 overflow-hidden rounded-card bg-bg-elevated lg:min-h-[480px]">
+        <BannerArt
           src="/heroes/purr-mode-d.webp"
           alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
-          fill
-          sizes="(min-width: 1200px) 1200px, 100vw"
-          className="hidden object-cover md:block"
         />
-        <div className="relative flex flex-col gap-2 p-6 sm:p-10 md:max-w-md md:py-16">
+        <div className="relative flex flex-col gap-2 p-6 sm:p-10 lg:max-w-md lg:py-16">
           <p className="label text-xs font-bold uppercase tracking-wider text-accent">
             Nadeon Pet
           </p>
@@ -167,13 +165,13 @@ export default async function CatsPage({
             Small doses for small bodies.
           </p>
         </div>
-        <div className="relative aspect-9/16 max-h-[480px] w-full md:hidden">
+        <div className="relative aspect-3/4 sm:aspect-square w-full lg:hidden">
           <Image
             src="/heroes/purr-mode-m.webp"
             alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
             fill
             sizes="100vw"
-            className="object-cover"
+            className="object-cover object-bottom"
           />
         </div>
       </header>
