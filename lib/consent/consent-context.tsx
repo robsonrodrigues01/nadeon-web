@@ -7,6 +7,7 @@ import React, {
   useEffect,
   useCallback,
   useMemo,
+  useSyncExternalStore,
 } from "react";
 import {
   type ConsentCategory,
@@ -74,6 +75,8 @@ export interface ConsentProviderProps {
   forceBannerOpen?: boolean;
 }
 
+const noSubscription = () => () => {};
+
 export function ConsentProvider({
   children,
   initialRecord,
@@ -85,18 +88,27 @@ export function ConsentProvider({
   const [userBannerOpen, setUserBannerOpen] = useState<boolean | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
 
+  // Cookies only exist on the client: the server snapshot keeps hydration identical to the SSR HTML.
+  const cookieCountry = useSyncExternalStore(
+    noSubscription,
+    () => getCountryFromCookies(),
+    () => ""
+  );
+  const rawConsentCookie = useSyncExternalStore(
+    noSubscription,
+    () => readCookie("nadeon_consent"),
+    () => null
+  );
+
   // Derive country: prop > cookie > empty (treated as outside US)
-  const country = useMemo(() => {
-    if (initialCountry !== undefined && initialCountry !== null) {
-      return initialCountry;
-    }
-    return getCountryFromCookies();
-  }, [initialCountry]);
+  const country =
+    initialCountry !== undefined && initialCountry !== null
+      ? initialCountry
+      : cookieCountry;
 
   const isUs = useMemo(() => isUsCountry(country), [country]);
 
   // Derive record: user override > prop > cookie
-  const rawConsentCookie = readCookie("nadeon_consent");
   const cookieRecord = useMemo(
     () => parseConsentCookie(rawConsentCookie),
     [rawConsentCookie]

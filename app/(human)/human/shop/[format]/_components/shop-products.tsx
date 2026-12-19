@@ -63,8 +63,8 @@ export function ShopProducts({
           </li>
         ))}
         <li>
-          <div className="flex h-full flex-col justify-center gap-4 rounded-card border border-dashed border-border p-6">
-            <h3 className="title text-xl font-extrabold uppercase leading-tight">
+          <div className="flex h-full flex-col justify-center gap-4 rounded-card border border-dashed border-border p-3 sm:p-6">
+            <h3 className="font-archivo text-base font-extrabold uppercase leading-tight sm:text-xl">
               Compare formulas
             </h3>
             <p className="text-sm text-fg-muted">
