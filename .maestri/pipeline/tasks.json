@@ -5092,5 +5092,24 @@
     "criterios": [
       "Remover cabeçalho e aviso da entrada, preservar símbolo central em app/(shared)/page.tsx e ajustar testes da entrada"
     ]
+  },
+  {
+    "id": "W7-09",
+    "titulo": "Cookies após a entrada",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-08"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w709",
+    "lease_ate": null,
+    "branch": "agy/W7-09",
+    "pr": null,
+    "criterios": [
+      "Excluir entrada de banner e medição no app/(shared)/layout.tsx e testes de rota",
+      "Manter Buy Pet visível em 375x667 em app/(shared)/page.tsx"
+    ]
   }
 ]
