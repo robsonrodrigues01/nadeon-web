@@ -30,7 +30,7 @@ export function BrandMark({ tone = "gold", className }: BrandMarkProps) {
       alt=""
       width={30}
       height={30}
-      sizes="72px"
+      sizes="80px"
       unoptimized
       data-brand-mark="gold"
       className={cn("shrink-0", className)}
