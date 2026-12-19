@@ -4960,5 +4960,25 @@
       "revisão antes do merge"
     ],
     "nota": "Autorizado pelo Robson em 19/12 (\"arruma tudo isso\"), inclusive tokens/layouts compartilhados necessários. 19/12: revisão do Robson; hidratação do ConsentProvider corrigida, jsdom em devDependencies, contraste AA do tema claro; e2e local 27/89 (main 26/89, mesmas falhas anteriores); merge 19558aa enviado ao GitHub."
+  },
+  {
+    "id": "W7-02",
+    "titulo": "Galeria com as fotos do Shopify e produto novo na categoria certa",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Claude Opus 5.5",
+    "depende_de": [],
+    "status": "entregue",
+    "responsavel": "claude-opus",
+    "lease_ate": "2026-12-19T17:59:25.719Z",
+    "branch": null,
+    "pr": null,
+    "criterios": [
+      "galeria mostra todas as fotos do produto",
+      "catálogo live usa as fotos do Shopify",
+      "produto novo entra na categoria certa",
+      "pnpm verify verde"
+    ],
+    "nota": "Autorizado pelo Robson em 19/12, inclusive lib/contracts/catalog.ts (texto alternativo das fotos)."
   }
 ]
