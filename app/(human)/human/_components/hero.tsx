@@ -143,7 +143,7 @@ export function Hero({
 
         <div className="relative order-1 mx-auto w-full max-w-7xl px-4 pt-4 max-[350px]:pt-2 max-[350px]:pb-0 pb-2 sm:px-8 lg:py-20 lg:px-12">
           <div className="max-w-lg lg:w-[46%]">
-            <span className="inline-block rounded-full border border-border bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent">
+            <span className="inline-block rounded-full border border-border bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest max-[350px]:tracking-normal max-[350px]:px-2 text-accent">
               {slide.eyebrow}
             </span>
             {current === 0 ? (
