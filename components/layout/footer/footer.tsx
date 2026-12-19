@@ -64,9 +64,10 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
         </div>
 
         {/* Big Brand Wordmark */}
-        <div
-          className="overflow-hidden py-10 sm:py-12 select-none"
-          aria-hidden="true"
+        <Link
+          className="block focus-visible:outline-2 focus-visible:outline-offset-[-2px] overflow-hidden py-10 sm:py-12 select-none"
+          href={`/${line}#top`}
+          aria-label={`Nadeon Labs ${isPet ? "Pet" : "Human"} Home`}
         >
           <div
             className={`font-heading font-black tracking-tighter text-center uppercase whitespace-nowrap leading-none ${
@@ -78,7 +79,7 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
             <span className="inline sm:hidden">Nadeon</span>
             <span className="hidden sm:inline">Nadeon Labs</span>
           </div>
-        </div>
+        </Link>
 
         {/* Bottom Legal, Regulatory & Payment Badges */}
         <div className="border-t border-fg/15 pt-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-xs text-fg-muted">

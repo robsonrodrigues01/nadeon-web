@@ -11,7 +11,7 @@ export interface LogoProps {
 
 export function Logo({ variant = "human", className, size = "md" }: LogoProps) {
   const isPet = variant === "pet";
-  const homeHref = isPet ? "/pet" : "/human";
+  const homeHref = `/${variant}#top`;
 
   return (
     <Link
