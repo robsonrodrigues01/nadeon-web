@@ -5111,5 +5111,23 @@
       "Excluir entrada de banner e medição no app/(shared)/layout.tsx e testes de rota",
       "Manter Buy Pet visível em 375x667 em app/(shared)/page.tsx"
     ]
+  },
+  {
+    "id": "W7-10",
+    "titulo": "Alinhamento Pet na entrada",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-09"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w710",
+    "lease_ate": null,
+    "branch": "agy/W7-10",
+    "pr": null,
+    "criterios": [
+      "Alinhar Pet à direita no desktop e conferir centralização vertical no celular em app/(shared)/page.tsx"
+    ]
   }
 ]
