@@ -192,12 +192,6 @@ describe("W1-04 Footer Component Suite", () => {
         expect(html).toContain(`href="${legal.href}"`);
       }
     });
-
-    it("renders big brand display wordmark for desktop and mobile", () => {
-      const html = renderToString(<Footer line="human" />);
-      expect(html).toContain("Nadeon Labs");
-      expect(html).toContain("Nadeon");
-    });
   });
 
   describe("Forms Provider Integration", () => {

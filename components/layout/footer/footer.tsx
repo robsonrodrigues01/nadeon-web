@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/brand/brand-mark";
 import React from "react";
 import Link from "next/link";
 import { NewsletterForm } from "./newsletter-form";
@@ -63,22 +64,12 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
           </div>
         </div>
 
-        {/* Big Brand Wordmark */}
         <Link
-          className="block focus-visible:outline-2 focus-visible:outline-offset-[-2px] overflow-hidden py-10 sm:py-12 select-none"
+          className="mx-auto my-5 flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
           href={`/${line}#top`}
           aria-label={`Nadeon Labs ${isPet ? "Pet" : "Human"} Home`}
         >
-          <div
-            className={`font-heading font-black tracking-tighter text-center uppercase whitespace-nowrap leading-none ${
-              isPet
-                ? "text-accent opacity-90"
-                : "bg-gradient-gold bg-clip-text text-transparent opacity-95"
-            } text-[58px] sm:text-[90px] md:text-[120px] lg:text-[150px]`}
-          >
-            <span className="inline sm:hidden">Nadeon</span>
-            <span className="hidden sm:inline">Nadeon Labs</span>
-          </div>
+          <BrandMark className="size-9" />
         </Link>
 
         {/* Bottom Legal, Regulatory & Payment Badges */}
