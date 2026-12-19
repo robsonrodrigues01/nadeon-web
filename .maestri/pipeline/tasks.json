@@ -5202,5 +5202,23 @@
     "criterios": [
       "components/layout/header/logo.tsx, components/layout/footer/footer.tsx e testes dos links Human e Pet"
     ]
+  },
+  {
+    "id": "W7-15",
+    "titulo": "Símbolo pequeno dourado no rodapé",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-14"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w715",
+    "lease_ate": null,
+    "branch": "agy/W7-15",
+    "pr": null,
+    "criterios": [
+      "components/layout/footer/footer.tsx e testes do rodapé"
+    ]
   }
 ]
