@@ -31,7 +31,7 @@ describe("W1-03 Header Component", () => {
 
       // Logo returns to Human home
       const logoLink = screen.getByRole("link", { name: /nadeon labs/i });
-      expect(logoLink.getAttribute("href")).toBe("/human");
+      expect(logoLink.getAttribute("href")).toBe("/human#top");
 
       // Navigation links
       expect(
@@ -70,7 +70,7 @@ describe("W1-03 Header Component", () => {
 
       // Logo returns to Pet home
       const logoLink = screen.getByRole("link", { name: /nadeon labs/i });
-      expect(logoLink.getAttribute("href")).toBe("/pet");
+      expect(logoLink.getAttribute("href")).toBe("/pet#top");
 
       // Pet navigation links
       expect(
