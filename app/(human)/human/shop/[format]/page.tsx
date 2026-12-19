@@ -15,7 +15,7 @@ import {
 } from "@/lib/seo";
 import {
   SHOP_FORMATS,
-  getShopFormat,
+  getShopFormats,
   type ShopFormat,
 } from "./_components/format-config";
 import { getHumanShopGoals } from "./_components/format-goals";
@@ -44,7 +44,9 @@ export async function generateMetadata({
   params: Promise<RouteParams>;
 }): Promise<Metadata> {
   const { format } = await params;
-  const shopFormat = getShopFormat(format);
+  const shopFormat = getShopFormats(
+    await catalogProvider.getProducts({ line: "human" })
+  ).find((f) => f.slug === format);
   if (!shopFormat) return {};
   return buildMetadata({
     title: `Shop ${shopFormat.label.toLowerCase()}`,
@@ -81,20 +83,19 @@ export default async function ShopByFormatPage({
   searchParams,
 }: PageProps) {
   const { format: formatSlug } = await params;
-  const current = getShopFormat(formatSlug);
+  const humanProducts = await catalogProvider.getProducts({ line: "human" });
+  const formats = getShopFormats(humanProducts);
+  const current = formats.find((f) => f.slug === formatSlug);
   if (!current) notFound();
 
   const query = await searchParams;
   const sort = parseSort(query.sort);
 
-  const [collection, humanProducts] = await Promise.all([
-    catalogProvider.getCollection(
-      "human",
-      { line: "human", format: current.catalogFormat },
-      sort === "featured" ? undefined : sort
-    ),
-    catalogProvider.getProducts({ line: "human" }),
-  ]);
+  const collection = await catalogProvider.getCollection(
+    "human",
+    { line: "human", format: current.catalogFormat },
+    sort === "featured" ? undefined : sort
+  );
   if (!collection) notFound();
 
   const products = collection.products;
@@ -109,7 +110,7 @@ export default async function ShopByFormatPage({
   const shownProducts = activeGoal
     ? products.filter((p) => activeGoal.productSlugs.has(p.slug))
     : products;
-  const tabs = SHOP_FORMATS.map((format) => ({
+  const tabs = formats.map((format) => ({
     format,
     count: countFor(humanProducts, format),
   }));
@@ -146,7 +147,7 @@ export default async function ShopByFormatPage({
         goals={goals.map(({ id, label }) => ({ id, label }))}
         activeGoal={activeGoal?.id ?? null}
       />
-      <CompareFormats current={current} formats={SHOP_FORMATS} />
+      <CompareFormats current={current} formats={formats} />
       <QuizTeaser />
       <FormatFaq title={current.faqTitle} faqs={faqs} />
     </main>

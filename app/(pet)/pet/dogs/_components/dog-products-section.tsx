@@ -3,13 +3,14 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/contracts/catalog";
+import { extraFormats } from "@/lib/catalog/formats";
 import { ProductCard } from "@/components/commerce/product-card";
 import { KITS_ENABLED } from "@/lib/launch";
 import { PawIcon } from "./hero";
 
 export type NeedFilter =
   "All" | "Longevity" | "Joints" | "Calm" | "Skin & coat";
-export type FormatFilter = "All" | "Chews" | "Treats" | "Oils" | "Powder";
+export type FormatFilter = string;
 export type SortOption =
   "best-selling" | "featured" | "price-asc" | "price-desc" | "title-asc";
 
@@ -20,13 +21,7 @@ const NEEDS: readonly NeedFilter[] = [
   "Skin & coat",
 ] as const;
 
-const FORMATS: readonly { label: FormatFilter; key: FormatFilter }[] = [
-  { label: "All", key: "All" },
-  { label: "Chews", key: "Chews" },
-  { label: "Treats", key: "Treats" },
-  { label: "Oils", key: "Oils" },
-  { label: "Powder", key: "Powder" },
-] as const;
+const BASE_FORMATS = ["All", "Chews", "Treats", "Oils", "Powder"];
 
 export function getProductNeed(product: Product): NeedFilter {
   const combined =
@@ -55,14 +50,17 @@ export function getProductNeed(product: Product): NeedFilter {
   return "Longevity";
 }
 
-export function matchesFormat(product: Product, format: FormatFilter): boolean {
+export function matchesFormat(
+  product: Pick<Product, "format">,
+  format: FormatFilter
+): boolean {
   if (format === "All") return true;
   const f = product.format.toLowerCase();
   if (format === "Chews") return f.includes("chew");
   if (format === "Treats") return f.includes("treat");
   if (format === "Oils") return f.includes("oil");
   if (format === "Powder") return f.includes("powder");
-  return true;
+  return f === format.toLowerCase();
 }
 
 export interface DogProductsSectionProps {
@@ -76,23 +74,20 @@ export function DogProductsSection({
   const [selectedFormat, setSelectedFormat] = useState<FormatFilter>("All");
   const [sortOption, setSortOption] = useState<SortOption>("best-selling");
 
-  // Calculate counts for each format filter based on initial products
-  const formatCounts = useMemo(() => {
-    const counts: Record<FormatFilter, number> = {
-      All: initialProducts.length,
-      Chews: 0,
-      Treats: 0,
-      Oils: 0,
-      Powder: 0,
-    };
-    for (const p of initialProducts) {
-      if (matchesFormat(p, "Chews")) counts.Chews++;
-      if (matchesFormat(p, "Treats")) counts.Treats++;
-      if (matchesFormat(p, "Oils")) counts.Oils++;
-      if (matchesFormat(p, "Powder")) counts.Powder++;
-    }
-    return counts;
-  }, [initialProducts]);
+  // Known formats first, then any new one the catalog brings
+  const formats = useMemo(
+    () =>
+      [
+        ...BASE_FORMATS,
+        ...extraFormats(initialProducts, (format) =>
+          BASE_FORMATS.slice(1).some((base) => matchesFormat({ format }, base))
+        ),
+      ].map((key) => ({
+        key,
+        count: initialProducts.filter((p) => matchesFormat(p, key)).length,
+      })),
+    [initialProducts]
+  );
 
   // Filter and sort products
   const displayedProducts = useMemo(() => {
@@ -171,9 +166,8 @@ export function DogProductsSection({
               <span className="label mr-2 text-xs font-bold text-fg-muted tracking-wider uppercase select-none">
                 FORMAT
               </span>
-              {FORMATS.map(({ label, key }) => {
+              {formats.map(({ key, count }) => {
                 const isActive = selectedFormat === key;
-                const count = formatCounts[key];
                 return (
                   <button
                     key={key}
@@ -186,7 +180,7 @@ export function DogProductsSection({
                         : "bg-bg-elevated text-fg border border-border hover:border-fg/40"
                     }`}
                   >
-                    <span>{label}</span>
+                    <span>{key}</span>
                     <span
                       className={`text-xs ${
                         isActive ? "text-bg/80 font-medium" : "text-fg-muted"

@@ -154,7 +154,10 @@ describe("W4-33 LiveCatalogProvider", () => {
     expect(product?.actives).toEqual([
       { name: "NMN (β-nicotinamide mononucleotide)", amount: "500 mg" },
     ]);
-    expect(product?.images).toEqual(["/products/biohack.webp"]);
+    expect(product?.images).toEqual([
+      "https://cdn.shopify.com/s/files/1/0000/products/biohack.png",
+    ]);
+    expect(product?.imageAlts).toEqual(["BioHack bottle"]);
   });
 
   it("handles missing size fields without inventing data", async () => {
@@ -284,26 +287,77 @@ describe("W4-33 LiveCatalogProvider", () => {
     ).toBe(2);
   });
 
-  it("preserves local 3D renders when present, otherwise uses Shopify images or placeholder", async () => {
+  it("uses the Shopify photos, or a placeholder when there are none", async () => {
     const mockFetch = createMockFetch(productsFixture);
     const provider = new LiveCatalogProvider({
       ...credentials,
       fetchImpl: mockFetch,
     });
 
-    // biohack has public/products/biohack.webp
     const biohack = await provider.getProduct("biohack");
-    expect(biohack?.images).toEqual(["/products/biohack.webp"]);
+    expect(biohack?.images).toEqual([
+      "https://cdn.shopify.com/s/files/1/0000/products/biohack.png",
+    ]);
 
-    // sample-no-size has no local render, but has Shopify image
     const sampleNoSize = await provider.getProduct("sample-no-size");
     expect(sampleNoSize?.images).toEqual([
       "https://cdn.shopify.com/s/files/1/0000/products/sample-no-size.png",
     ]);
 
-    // sample-no-asterisk has neither local render nor Shopify images -> placeholder.svg
+    // sample-no-asterisk has no Shopify images
     const sampleNoImages = await provider.getProduct("sample-no-asterisk");
     expect(sampleNoImages?.images).toEqual(["/renders/placeholder.svg"]);
+  });
+
+  it("shows every photo in store order and classifies a new product by metafield, tag or type", async () => {
+    const base = productBiohackFixture.data.product;
+    const load = async (overrides: Record<string, unknown>) =>
+      new LiveCatalogProvider({
+        ...credentials,
+        fetchImpl: createMockFetch({
+          data: { product: { ...base, metafields: [], ...overrides } },
+        }),
+      }).getProduct("biohack");
+
+    const tagged = await load({
+      tags: ["species:dog", "format:soft-chews"],
+      images: {
+        nodes: [
+          { url: "https://cdn.shopify.com/1.png", altText: "Front" },
+          { url: "https://cdn.shopify.com/2.png", altText: null },
+        ],
+      },
+    });
+    expect(tagged).toMatchObject({
+      line: "pet",
+      species: "dog",
+      format: "Soft chews",
+      color: "",
+      images: [
+        "https://cdn.shopify.com/1.png",
+        "https://cdn.shopify.com/2.png",
+      ],
+      imageAlts: ["Front", ""],
+    });
+
+    expect(await load({ productType: "Equine Supplement" })).toMatchObject({
+      line: "pet",
+      species: "horse",
+    });
+    expect(
+      await load({
+        metafields: [{ key: "format", value: "Powder" }],
+        tags: ["format:capsules"],
+      })
+    ).toMatchObject({ line: "human", species: null, format: "Powders" });
+    expect(await load({ productType: "Uncategorized" })).toMatchObject({
+      line: "human",
+      species: null,
+    });
+    expect(await load({ tags: ["format:gummies"] })).toMatchObject({
+      line: "human",
+      format: "Gummies",
+    });
   });
 
   it("filters products by line, species, and format", async () => {

@@ -5,13 +5,13 @@ import { notFound } from "next/navigation";
 import { KITS_ENABLED } from "@/lib/launch";
 import { catalogProvider } from "@/lib/providers";
 import { buildMetadata, buildProductJsonLd, JsonLd } from "@/lib/seo";
+import { ProductGallery } from "@/components/commerce/product-gallery";
 import { PurchaseOptions } from "@/components/commerce/purchase-options";
 import { Claim } from "@/components/commerce/product-card/claim";
 import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import { getVisitorMarket } from "@/lib/market/visitor";
 import { MarketProvider } from "@/lib/market/context";
 
-import { Gallery } from "./_components/gallery";
 import { DetailsTabs } from "./_components/details-tabs";
 import { ScienceSection } from "./_components/science-section";
 import { AudienceComparison } from "./_components/audience-comparison";
@@ -165,7 +165,11 @@ export default async function ProductPage({ params }: PageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             {/* Gallery Column */}
             <div className="lg:col-span-7">
-              <Gallery product={product} />
+              <ProductGallery
+                key={product.slug}
+                product={product}
+                badge="BEST SELLER"
+              />
             </div>
 
             {/* Buying & Description Column */}

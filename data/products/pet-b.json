@@ -9,7 +9,26 @@
       "species": "cat",
       "format": "Drops",
       "color": "#A592D8",
-      "images": ["/products/high-jump.webp"],
+      "images": [
+        "/products/high-jump.webp",
+        "/products/high-jump-1.webp",
+        "/products/high-jump-2.webp",
+        "/products/high-jump-3.webp",
+        "/products/high-jump-4.webp",
+        "/products/high-jump-5.webp",
+        "/products/high-jump-6.webp",
+        "/products/high-jump-7.webp"
+      ],
+      "imageAlts": [
+        "High Jump pack",
+        "Front of the High Jump pack",
+        "High Jump pack next to cat food",
+        "High Jump benefits at a glance",
+        "High Jump active ingredients and amounts",
+        "High Jump daily serving guide",
+        "High Jump as part of a daily routine",
+        "High Jump label panels"
+      ],
       "actives": [
         {
           "name": "NMN",
@@ -120,7 +139,26 @@
       "species": "cat",
       "format": "Drops",
       "color": "#A3CCEF",
-      "images": ["/products/purr-mode.webp"],
+      "images": [
+        "/products/purr-mode.webp",
+        "/products/purr-mode-1.webp",
+        "/products/purr-mode-2.webp",
+        "/products/purr-mode-3.webp",
+        "/products/purr-mode-4.webp",
+        "/products/purr-mode-5.webp",
+        "/products/purr-mode-6.webp",
+        "/products/purr-mode-7.webp"
+      ],
+      "imageAlts": [
+        "Purr Mode pack",
+        "Front of the Purr Mode pack",
+        "Purr Mode pack next to cat food",
+        "Purr Mode benefits at a glance",
+        "Purr Mode active ingredients and amounts",
+        "Purr Mode daily serving guide",
+        "Purr Mode as part of a daily routine",
+        "Purr Mode label panels"
+      ],
       "actives": [
         {
           "name": "NMN",
@@ -231,7 +269,26 @@
       "species": "horse",
       "format": "Top-dress",
       "color": "#D49A5E",
-      "images": ["/products/long-stride.webp"],
+      "images": [
+        "/products/long-stride.webp",
+        "/products/long-stride-1.webp",
+        "/products/long-stride-2.webp",
+        "/products/long-stride-3.webp",
+        "/products/long-stride-4.webp",
+        "/products/long-stride-5.webp",
+        "/products/long-stride-6.webp",
+        "/products/long-stride-7.webp"
+      ],
+      "imageAlts": [
+        "Long Stride pack",
+        "Front of the Long Stride pack",
+        "Long Stride pack next to horse feed",
+        "Long Stride benefits at a glance",
+        "Long Stride active ingredients and amounts",
+        "Long Stride daily serving guide",
+        "Long Stride in the barn",
+        "Long Stride label panels"
+      ],
       "actives": [
         {
           "name": "NMN",
@@ -342,7 +399,26 @@
       "species": "horse",
       "format": "Top-dress",
       "color": "#A9CC8E",
-      "images": ["/products/solid-ground.webp"],
+      "images": [
+        "/products/solid-ground.webp",
+        "/products/solid-ground-1.webp",
+        "/products/solid-ground-2.webp",
+        "/products/solid-ground-3.webp",
+        "/products/solid-ground-4.webp",
+        "/products/solid-ground-5.webp",
+        "/products/solid-ground-6.webp",
+        "/products/solid-ground-7.webp"
+      ],
+      "imageAlts": [
+        "Solid Ground pack",
+        "Front of the Solid Ground pack",
+        "Solid Ground pack next to horse feed",
+        "Solid Ground benefits at a glance",
+        "Solid Ground active ingredients and amounts",
+        "Solid Ground daily serving guide",
+        "Solid Ground in the barn",
+        "Solid Ground label panels"
+      ],
       "actives": [
         {
           "name": "Biotin",

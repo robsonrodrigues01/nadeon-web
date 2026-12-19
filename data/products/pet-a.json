@@ -8,7 +8,26 @@
     "species": "dog",
     "format": "Soft chews",
     "color": "#ffc35a",
-    "images": ["/products/more-good-years.webp"],
+    "images": [
+      "/products/more-good-years.webp",
+      "/products/more-good-years-1.webp",
+      "/products/more-good-years-2.webp",
+      "/products/more-good-years-3.webp",
+      "/products/more-good-years-4.webp",
+      "/products/more-good-years-5.webp",
+      "/products/more-good-years-6.webp",
+      "/products/more-good-years-7.webp"
+    ],
+    "imageAlts": [
+      "More Good Time pack",
+      "Front of the More Good Time pack",
+      "More Good Time pack with soft chews",
+      "More Good Time benefits at a glance",
+      "More Good Time active ingredients and amounts",
+      "More Good Time daily serving guide",
+      "A dog with the More Good Time pack",
+      "Front and back of the More Good Time pack"
+    ],
     "actives": [
       {
         "name": "NMN",
@@ -165,7 +184,26 @@
     "species": "dog",
     "format": "Soft chews",
     "color": "#ff6b6b",
-    "images": ["/products/golden-years.webp"],
+    "images": [
+      "/products/golden-years.webp",
+      "/products/golden-years-1.webp",
+      "/products/golden-years-2.webp",
+      "/products/golden-years-3.webp",
+      "/products/golden-years-4.webp",
+      "/products/golden-years-5.webp",
+      "/products/golden-years-6.webp",
+      "/products/golden-years-7.webp"
+    ],
+    "imageAlts": [
+      "Golden Years pack",
+      "Front of the Golden Years pack",
+      "Golden Years pack with soft chews",
+      "Golden Years benefits at a glance",
+      "Golden Years active ingredients and amounts",
+      "Golden Years daily serving guide",
+      "A dog with the Golden Years pack",
+      "Front and back of the Golden Years pack"
+    ],
     "actives": [
       {
         "name": "NMN",
@@ -322,7 +360,26 @@
     "species": "dog",
     "format": "Soft chews",
     "color": "#b892ff",
-    "images": ["/products/still-sharp.webp"],
+    "images": [
+      "/products/still-sharp.webp",
+      "/products/still-sharp-1.webp",
+      "/products/still-sharp-2.webp",
+      "/products/still-sharp-3.webp",
+      "/products/still-sharp-4.webp",
+      "/products/still-sharp-5.webp",
+      "/products/still-sharp-6.webp",
+      "/products/still-sharp-7.webp"
+    ],
+    "imageAlts": [
+      "Still Sharp pack",
+      "Front of the Still Sharp pack",
+      "Still Sharp pack with soft chews",
+      "Still Sharp benefits at a glance",
+      "Still Sharp active ingredients and amounts",
+      "Still Sharp daily serving guide",
+      "A dog with the Still Sharp pack",
+      "Front and back of the Still Sharp pack"
+    ],
     "actives": [
       {
         "name": "NMN",
@@ -479,7 +536,26 @@
     "species": "dog",
     "format": "Soft chews",
     "color": "#ff8fc0",
-    "images": ["/products/shine-on.webp"],
+    "images": [
+      "/products/shine-on.webp",
+      "/products/shine-on-1.webp",
+      "/products/shine-on-2.webp",
+      "/products/shine-on-3.webp",
+      "/products/shine-on-4.webp",
+      "/products/shine-on-5.webp",
+      "/products/shine-on-6.webp",
+      "/products/shine-on-7.webp"
+    ],
+    "imageAlts": [
+      "Shine On pack",
+      "Front of the Shine On pack",
+      "Shine On pack with soft chews",
+      "Shine On benefits at a glance",
+      "Shine On active ingredients and amounts",
+      "Shine On daily serving guide",
+      "A dog with the Shine On pack",
+      "Front and back of the Shine On pack"
+    ],
     "actives": [
       {
         "name": "NMN",
@@ -636,7 +712,26 @@
     "species": "dog",
     "format": "Treats",
     "color": "#7cc4ff",
-    "images": ["/products/good-days.webp"],
+    "images": [
+      "/products/good-days.webp",
+      "/products/good-days-1.webp",
+      "/products/good-days-2.webp",
+      "/products/good-days-3.webp",
+      "/products/good-days-4.webp",
+      "/products/good-days-5.webp",
+      "/products/good-days-6.webp",
+      "/products/good-days-7.webp"
+    ],
+    "imageAlts": [
+      "Good Days pack",
+      "Front of the Good Days pack",
+      "Good Days pack on a branded background",
+      "Good Days benefits at a glance",
+      "Good Days active ingredients and amounts",
+      "Good Days daily serving guide",
+      "Good Days in use",
+      "Front and back of the Good Days pack"
+    ],
     "actives": [
       {
         "name": "NMN",
@@ -781,7 +876,26 @@
     "species": "dog",
     "format": "Powder",
     "color": "#7fe0b0",
-    "images": ["/products/second-wind.webp"],
+    "images": [
+      "/products/second-wind.webp",
+      "/products/second-wind-1.webp",
+      "/products/second-wind-2.webp",
+      "/products/second-wind-3.webp",
+      "/products/second-wind-4.webp",
+      "/products/second-wind-5.webp",
+      "/products/second-wind-6.webp",
+      "/products/second-wind-7.webp"
+    ],
+    "imageAlts": [
+      "Second Wind pack",
+      "Front of the Second Wind pack",
+      "Second Wind pack next to a prepared serving",
+      "Second Wind benefits at a glance",
+      "Second Wind active ingredients and amounts",
+      "Second Wind daily serving guide",
+      "Second Wind at mealtime",
+      "Second Wind label panels"
+    ],
     "actives": [
       {
         "name": "NMN",
@@ -926,7 +1040,26 @@
     "species": "dog",
     "format": "Oils",
     "color": "#ffc35a",
-    "images": ["/products/more-good-years-oil.webp"],
+    "images": [
+      "/products/more-good-years-oil.webp",
+      "/products/more-good-years-oil-1.webp",
+      "/products/more-good-years-oil-2.webp",
+      "/products/more-good-years-oil-3.webp",
+      "/products/more-good-years-oil-4.webp",
+      "/products/more-good-years-oil-5.webp",
+      "/products/more-good-years-oil-6.webp",
+      "/products/more-good-years-oil-7.webp"
+    ],
+    "imageAlts": [
+      "More Good Years Oil pack",
+      "Front of the More Good Years Oil pack",
+      "More Good Years Oil bottle next to a pet bowl",
+      "More Good Years Oil benefits at a glance",
+      "More Good Years Oil active ingredients and amounts",
+      "More Good Years Oil daily serving guide",
+      "More Good Years Oil at mealtime",
+      "More Good Years Oil label panels"
+    ],
     "actives": [
       {
         "name": "NMN",
@@ -1071,7 +1204,26 @@
     "species": "dog",
     "format": "Oils",
     "color": "#ff6b6b",
-    "images": ["/products/golden-years-oil.webp"],
+    "images": [
+      "/products/golden-years-oil.webp",
+      "/products/golden-years-oil-1.webp",
+      "/products/golden-years-oil-2.webp",
+      "/products/golden-years-oil-3.webp",
+      "/products/golden-years-oil-4.webp",
+      "/products/golden-years-oil-5.webp",
+      "/products/golden-years-oil-6.webp",
+      "/products/golden-years-oil-7.webp"
+    ],
+    "imageAlts": [
+      "Golden Years Oil pack",
+      "Front of the Golden Years Oil pack",
+      "Golden Years Oil bottle next to a pet bowl",
+      "Golden Years Oil benefits at a glance",
+      "Golden Years Oil active ingredients and amounts",
+      "Golden Years Oil daily serving guide",
+      "Golden Years Oil at mealtime",
+      "Golden Years Oil label panels"
+    ],
     "actives": [
       {
         "name": "NMN",
@@ -1216,7 +1368,26 @@
     "species": "dog",
     "format": "Oils",
     "color": "#b892ff",
-    "images": ["/products/still-sharp-oil.webp"],
+    "images": [
+      "/products/still-sharp-oil.webp",
+      "/products/still-sharp-oil-1.webp",
+      "/products/still-sharp-oil-2.webp",
+      "/products/still-sharp-oil-3.webp",
+      "/products/still-sharp-oil-4.webp",
+      "/products/still-sharp-oil-5.webp",
+      "/products/still-sharp-oil-6.webp",
+      "/products/still-sharp-oil-7.webp"
+    ],
+    "imageAlts": [
+      "Still Sharp Oil pack",
+      "Front of the Still Sharp Oil pack",
+      "Still Sharp Oil bottle next to a pet bowl",
+      "Still Sharp Oil benefits at a glance",
+      "Still Sharp Oil active ingredients and amounts",
+      "Still Sharp Oil daily serving guide",
+      "Still Sharp Oil at mealtime",
+      "Still Sharp Oil label panels"
+    ],
     "actives": [
       {
         "name": "NMN",
@@ -1361,7 +1532,26 @@
     "species": "dog",
     "format": "Oils",
     "color": "#ff8fc0",
-    "images": ["/products/shine-on-oil.webp"],
+    "images": [
+      "/products/shine-on-oil.webp",
+      "/products/shine-on-oil-1.webp",
+      "/products/shine-on-oil-2.webp",
+      "/products/shine-on-oil-3.webp",
+      "/products/shine-on-oil-4.webp",
+      "/products/shine-on-oil-5.webp",
+      "/products/shine-on-oil-6.webp",
+      "/products/shine-on-oil-7.webp"
+    ],
+    "imageAlts": [
+      "Shine On Oil pack",
+      "Front of the Shine On Oil pack",
+      "Shine On Oil bottle next to a pet bowl",
+      "Shine On Oil benefits at a glance",
+      "Shine On Oil active ingredients and amounts",
+      "Shine On Oil daily serving guide",
+      "Shine On Oil at mealtime",
+      "Shine On Oil label panels"
+    ],
     "actives": [
       {
         "name": "NMN",

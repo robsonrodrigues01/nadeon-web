@@ -9,7 +9,26 @@
       "species": null,
       "format": "Tinctures",
       "color": "#FF9A5C",
-      "images": ["/products/powerhouse.webp"],
+      "images": [
+        "/products/powerhouse.webp",
+        "/products/powerhouse-1.webp",
+        "/products/powerhouse-2.webp",
+        "/products/powerhouse-3.webp",
+        "/products/powerhouse-4.webp",
+        "/products/powerhouse-5.webp",
+        "/products/powerhouse-6.webp",
+        "/products/powerhouse-7.webp"
+      ],
+      "imageAlts": [
+        "Powerhouse pack",
+        "Front of the Powerhouse pack",
+        "Powerhouse pack in an everyday setting",
+        "Powerhouse benefits at a glance",
+        "Powerhouse active ingredients and amounts",
+        "Powerhouse daily serving guide",
+        "Powerhouse as part of a daily routine",
+        "Powerhouse label panels"
+      ],
       "actives": [
         {
           "name": "Ubiquinol CoQ10",
@@ -120,7 +139,26 @@
       "species": null,
       "format": "Tinctures",
       "color": "#F3CC62",
-      "images": ["/products/daylight.webp"],
+      "images": [
+        "/products/daylight.webp",
+        "/products/daylight-1.webp",
+        "/products/daylight-2.webp",
+        "/products/daylight-3.webp",
+        "/products/daylight-4.webp",
+        "/products/daylight-5.webp",
+        "/products/daylight-6.webp",
+        "/products/daylight-7.webp"
+      ],
+      "imageAlts": [
+        "Daylight pack",
+        "Front of the Daylight pack",
+        "Daylight pack in an everyday setting",
+        "Daylight benefits at a glance",
+        "Daylight active ingredients and amounts",
+        "Daylight daily serving guide",
+        "Daylight as part of a daily routine",
+        "Daylight label panels"
+      ],
       "actives": [
         {
           "name": "Vitamin D3 (Cholecalciferol)",

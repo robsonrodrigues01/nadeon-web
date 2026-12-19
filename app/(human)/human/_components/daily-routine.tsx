@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { extraFormats, formatSlug } from "@/lib/catalog/formats";
 import { ProductCard } from "@/components/commerce/product-card";
 import type { ProductCardData } from "@/components/commerce/product-card/product-card-data";
 
@@ -9,8 +10,7 @@ export interface DailyRoutineProps {
   products: ProductCardData[];
 }
 
-const FORMAT_TABS = ["All", "Capsules", "Powders", "Tinctures"] as const;
-type TabType = (typeof FORMAT_TABS)[number];
+const BASE_TABS = ["All", "Capsules", "Powders", "Tinctures"];
 const PANEL_ID = "daily-routine-panel";
 
 // Neutral placeholder from public/renders/ used for products without dedicated pack renders (Glow, Prime)
@@ -23,7 +23,7 @@ const ROUTINE_RENDER_OVERRIDES: Record<string, string> = {
 };
 
 export function DailyRoutine({ products }: DailyRoutineProps) {
-  const [activeTab, setActiveTab] = useState<TabType>("All");
+  const [activeTab, setActiveTab] = useState("All");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const resolvedProducts = products.map((p) => {
@@ -37,18 +37,25 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
     return p;
   });
 
+  const formatTabs = [
+    ...BASE_TABS,
+    ...extraFormats(products, (format) =>
+      BASE_TABS.some((tab) => tab.toLowerCase() === format.toLowerCase())
+    ),
+  ];
+
   // WAI-ARIA tabs: arrows move and select, Home/End jump to the ends.
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    const current = FORMAT_TABS.indexOf(activeTab);
+    const current = formatTabs.indexOf(activeTab);
     let next: number | null = null;
-    if (e.key === "ArrowRight") next = (current + 1) % FORMAT_TABS.length;
+    if (e.key === "ArrowRight") next = (current + 1) % formatTabs.length;
     else if (e.key === "ArrowLeft")
-      next = (current - 1 + FORMAT_TABS.length) % FORMAT_TABS.length;
+      next = (current - 1 + formatTabs.length) % formatTabs.length;
     else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = FORMAT_TABS.length - 1;
+    else if (e.key === "End") next = formatTabs.length - 1;
     if (next === null) return;
     e.preventDefault();
-    setActiveTab(FORMAT_TABS[next]);
+    setActiveTab(formatTabs[next]);
     tabRefs.current[next]?.focus();
   };
 
@@ -86,7 +93,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
           onKeyDown={handleTabKeyDown}
           className="mt-10 flex flex-wrap gap-3"
         >
-          {FORMAT_TABS.map((tab, index) => {
+          {formatTabs.map((tab, index) => {
             const isSelected = activeTab === tab;
             return (
               <button
@@ -96,7 +103,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
                 }}
                 type="button"
                 role="tab"
-                id={`tab-${tab.toLowerCase()}`}
+                id={`tab-${formatSlug(tab)}`}
                 aria-selected={isSelected}
                 aria-controls={PANEL_ID}
                 tabIndex={isSelected ? 0 : -1}
@@ -117,7 +124,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
         <div
           id={PANEL_ID}
           role="tabpanel"
-          aria-labelledby={`tab-${activeTab.toLowerCase()}`}
+          aria-labelledby={`tab-${formatSlug(activeTab)}`}
           className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           {filteredProducts.map((product) => (

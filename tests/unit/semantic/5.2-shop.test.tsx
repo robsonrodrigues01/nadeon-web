@@ -266,7 +266,7 @@ describe("5.2 Semantic Elements: Loja", () => {
       render(page);
 
       // Gallery tabs
-      expect(screen.getByRole("tab", { name: "Capsules" })).toBeDefined();
+      expect(screen.getByRole("tab", { name: "BioHack pack" })).toBeDefined();
 
       // Supplement facts link
       expect(

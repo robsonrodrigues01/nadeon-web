@@ -132,35 +132,17 @@ describe("Route W2-12: /pet/products/[slug]", () => {
     expect(screen.getByText("FOR DOGS")).toBeTruthy();
     expect(screen.getByText("1 / 8")).toBeTruthy();
 
-    // Semantic buttons in gallery
-    const jarBtn = screen.getByRole("button", { name: /view jar/i });
-    const chewBtn = screen.getByRole("button", { name: /view the chew/i });
-    const labelBtn = screen.getByRole("button", { name: /view label/i });
-    const doseBtn = screen.getByRole("button", {
-      name: /view dose by weight/i,
-    });
-    const suppBtn = screen.getByRole("button", {
-      name: /view supplement facts/i,
-    });
-    const photoBtn = screen.getByRole("button", { name: /view dog photo/i });
-    const labBtn = screen.getByRole("button", { name: /view lab report/i });
-    const videoBtn = screen.getByRole("button", { name: /view ▶ video/i });
+    const thumbnails = within(
+      screen.getByRole("tablist", { name: "Product photos" })
+    ).getAllByRole("tab");
+    expect(thumbnails).toHaveLength(8);
 
-    expect(jarBtn).toBeTruthy();
-    expect(chewBtn).toBeTruthy();
-    expect(labelBtn).toBeTruthy();
-    expect(doseBtn).toBeTruthy();
-    expect(suppBtn).toBeTruthy();
-    expect(photoBtn).toBeTruthy();
-    expect(labBtn).toBeTruthy();
-    expect(videoBtn).toBeTruthy();
-
-    // Click on video
-    fireEvent.click(videoBtn);
+    fireEvent.click(thumbnails[7]);
     expect(screen.getByText("8 / 8")).toBeTruthy();
+    // The badge stays off the artwork photos so it never covers their text
+    expect(screen.queryByText("FOR DOGS")).toBeNull();
 
-    // Click on label
-    fireEvent.click(labelBtn);
+    fireEvent.click(thumbnails[2]);
     expect(screen.getByText("3 / 8")).toBeTruthy();
   });
 
