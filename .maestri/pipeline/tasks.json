@@ -5238,5 +5238,23 @@
     "criterios": [
       "components/layout/footer/ e testes do rodapé. Trocar siglas pelos quatro ícones nas duas linhas."
     ]
+  },
+  {
+    "id": "W7-17",
+    "titulo": "Rotação de fotos a cada 3 segundos",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-16"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w717",
+    "lease_ate": null,
+    "branch": "agy/W7-17",
+    "pr": null,
+    "criterios": [
+      "Fotos de produtos em app, components/commerce e testes relacionados"
+    ]
   }
 ]
