@@ -5274,5 +5274,23 @@
     "criterios": [
       "Cartões ProductCard e ShopCollection e testes de enquadramento"
     ]
+  },
+  {
+    "id": "W7-19",
+    "titulo": "Transição suave nas fotos",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-18"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w719",
+    "lease_ate": null,
+    "branch": "agy/W7-19",
+    "pr": null,
+    "criterios": [
+      "components/commerce/product-photo e product-gallery e testes"
+    ]
   }
 ]
