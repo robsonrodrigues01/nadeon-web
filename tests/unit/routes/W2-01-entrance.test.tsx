@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import EntrancePage, { metadata } from "@/app/(shared)/page";
 
@@ -15,6 +15,7 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
 
   afterEach(() => {
     cleanup();
+    vi.unstubAllGlobals();
   });
 
   it("exports valid SEO metadata with canonical path `/`", () => {
@@ -22,6 +23,40 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     expect(metadata.title).toMatch(/Nadeon Labs/i);
     expect(metadata.description).toBeDefined();
     expect(metadata.alternates?.canonical).toBe("https://nadeonlabs.com/");
+  });
+
+  it.each(["mobile", "desktop"])("loads only the %s video", async (mode) => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("reduced-motion") || mode === "mobile",
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    const { container } = render(await EntrancePage());
+    const video = container.querySelector("video");
+    const base =
+      mode === "mobile" ? "/videos/entrance-mobile" : "/videos/entrance";
+    expect(video?.getAttribute("src")).toBe(base + ".mp4");
+    expect(video?.getAttribute("poster")).toBe(base + ".jpg");
+  });
+
+  it("separates the two choices with the decorative gold mark", () => {
+    const { container } = render(<EntrancePage />);
+    expect(
+      container.querySelector(
+        'main > section + [aria-hidden="true"] [data-brand-mark="gold"]'
+      )
+    ).toBeTruthy();
+  });
+
+  it("shares one silent looping video across both choices", async () => {
+    const { container } = render(await EntrancePage());
+    const videos = container.querySelectorAll("main > video");
+    expect(videos).toHaveLength(1);
+    expect(videos[0]).toMatchObject({
+      muted: true,
+      loop: true,
+      playsInline: true,
+    });
   });
 
   it("renders the entrance page structure and brand header", async () => {
@@ -45,7 +80,7 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     );
   });
 
-  it("renders the Human section with heading, tag, claim, and products", async () => {
+  it("renders the Human section with heading, tag, claim and no jars", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);
 
@@ -60,16 +95,10 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     // Benefit claim
     expect(screen.getByText(/NMN and NAD/i)).toBeDefined();
 
-    // Human products from catalog
-    expect(screen.getAllByText("BioHack").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Full Charge").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Renew").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("NMN 500 mg").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("NMN 4-in-1").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("NAD+ + Resveratrol").length).toBeGreaterThan(0);
+    expect(screen.queryByText(/^(BioHack|Full Charge|Renew)$/)).toBeNull();
   });
 
-  it("renders the Pet section with heading, tag, claim, and products", async () => {
+  it("renders the Pet section with heading, tag, claim and no jars", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);
 
@@ -85,13 +114,9 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
       )
     ).toBeDefined();
 
-    // Pet products from catalog
-    expect(screen.getAllByText("More Good Time").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Golden Years").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Still Sharp").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Senior · NMN 75 mg").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Joints · NMN 50 mg").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Calm · NMN 50 mg").length).toBeGreaterThan(0);
+    expect(
+      screen.queryByText(/^(More Good Time|Golden Years|Still Sharp)$/)
+    ).toBeNull();
   });
 
   it("renders semantic navigation links for Buy Human and Buy Pet with min 44px touch targets", async () => {
