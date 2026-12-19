@@ -329,7 +329,7 @@ export default function NotFound() {
               <div>
                 <h2
                   id="human-crossline-title"
-                  className="font-heading font-extrabold text-[24px] sm:text-[32px] lg:text-[38px] leading-[0.95] tracking-[-0.01em] uppercase text-fg"
+                  className="font-heading font-extrabold text-[24px] sm:text-[32px] lg:text-[38px] leading-[0.95] tracking-[-0.01em] uppercase text-inherit"
                 >
                   Looking for Nadeon Human?
                 </h2>
