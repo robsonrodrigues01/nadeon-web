@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import type { QuizDefinition } from "@/lib/quiz";
 import type { Product, Kit } from "@/lib/contracts/catalog";
 import { QuizWizard } from "@/components/commerce/quiz/quiz-wizard";
-import { QuizHeader } from "./quiz-header";
-import { QuizFooter } from "./quiz-footer";
+import { QuizHeader } from "@/components/commerce/quiz/quiz-header";
+import { QuizFooter } from "@/components/commerce/quiz/quiz-footer";
 
 export interface HumanQuizClientProps {
   quiz: QuizDefinition;

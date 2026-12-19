@@ -6,12 +6,15 @@ import Link from "next/link";
 export interface QuizHeaderProps {
   statusText?: string;
   exitHref?: string;
+  line?: "human" | "pet";
 }
 
 export function QuizHeader({
   statusText = "Takes about 1 minute · 10% off at the end",
   exitHref = "/human",
+  line = "human",
 }: QuizHeaderProps) {
+  const label = line === "pet" ? "Pet" : "Human";
   return (
     <header
       className="border-b border-border/40 px-5 sm:px-16 py-4 sm:py-5 flex items-center justify-between text-fg bg-bg-elevated/95 backdrop-blur-sm sticky top-0 z-30"
@@ -22,7 +25,7 @@ export function QuizHeader({
         <Link
           href={exitHref}
           className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-field py-1"
-          aria-label="Nadeon Human Home"
+          aria-label={`Nadeon ${label} Home`}
         >
           <div className="flex items-center gap-2">
             <span
@@ -38,9 +41,9 @@ export function QuizHeader({
         </Link>
         <span
           className="rounded-pill px-2.5 py-0.5 text-[11px] font-bold tracking-wider bg-bg text-accent border border-border inline-flex items-center"
-          aria-label="Line: Human"
+          aria-label={`Line: ${label}`}
         >
-          HUMAN
+          {label.toUpperCase()}
         </span>
       </div>
 

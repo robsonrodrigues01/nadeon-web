@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import PetQuizPage from "@/app/(pet)/pet/quiz/page";
-import { HumanQuizClient } from "@/app/(human)/human/quiz/_components/human-quiz-client";
+import PetQuizPage from "@/app/(pet-quiz)/pet/quiz/page";
+import { HumanQuizClient } from "@/app/(human-quiz)/human/quiz/_components/human-quiz-client";
 import { QuizAnalyzing } from "@/components/commerce/quiz";
 import { getQuiz } from "@/lib/quiz";
 

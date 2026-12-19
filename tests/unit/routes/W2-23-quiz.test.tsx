@@ -2,10 +2,10 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import HumanQuizPage, { metadata } from "@/app/(human)/human/quiz/page";
-import { HumanQuizClient } from "@/app/(human)/human/quiz/_components/human-quiz-client";
-import { QuizHeader } from "@/app/(human)/human/quiz/_components/quiz-header";
-import { QuizFooter } from "@/app/(human)/human/quiz/_components/quiz-footer";
+import HumanQuizPage, { metadata } from "@/app/(human-quiz)/human/quiz/page";
+import { HumanQuizClient } from "@/app/(human-quiz)/human/quiz/_components/human-quiz-client";
+import { QuizHeader } from "@/components/commerce/quiz/quiz-header";
+import { QuizFooter } from "@/components/commerce/quiz/quiz-footer";
 import { QuizAnalyzing, QuizResultHuman } from "@/components/commerce/quiz";
 import { getQuiz, evaluateQuizRecommendation } from "@/lib/quiz";
 import { catalogProvider } from "@/lib/providers";
