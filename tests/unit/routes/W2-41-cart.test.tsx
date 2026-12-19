@@ -38,7 +38,7 @@ describe("W2-41 cart", () => {
     expect(
       screen.getByRole("link", { name: "Shop horses" }).getAttribute("href")
     ).toBe("/pet/horses");
-    expect(screen.getByText("More Good Years")).toBeTruthy();
+    expect(screen.getByText("More Good Time")).toBeTruthy();
     expect(
       screen.getByRole("link", { name: "Take the quiz" }).getAttribute("href")
     ).toBe("/human/quiz");
@@ -66,7 +66,7 @@ describe("W2-41 cart", () => {
             product: {
               id: "more-good-years",
               handle: "more-good-years",
-              title: "More Good Years",
+              title: "More Good Time",
               image: "/images/more-good-years.webp",
               line,
             },

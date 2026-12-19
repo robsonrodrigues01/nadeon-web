@@ -82,7 +82,7 @@ export default async function W1_12Section() {
         </div>
       )}
 
-      {/* Pet Line Showcase: More Good Years */}
+      {/* Pet Line Showcase: More Good Time */}
       {moreGoodYears && (
         <div
           data-theme="pet"
@@ -94,7 +94,7 @@ export default async function W1_12Section() {
                 Pet Line (Canine)
               </span>
               <h3 className="title text-2xl font-bold uppercase text-fg mt-1">
-                More Good Years Chews
+                More Good Time Chews
               </h3>
             </div>
             <span className="text-xs text-fg-muted font-medium">

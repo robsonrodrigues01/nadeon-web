@@ -37,7 +37,7 @@ describe("W1-12 Dev Kit Section", () => {
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: /more good years chews/i,
+        name: /more good time chews/i,
       })
     ).toBeTruthy();
 

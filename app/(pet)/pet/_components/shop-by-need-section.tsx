@@ -6,7 +6,7 @@ export function ShopByNeedSection() {
   const needs = [
     {
       title: "Longevity",
-      products: "More Good Years chews + oil",
+      products: "More Good Time chews + oil",
       href: "/pet/dogs",
       description:
         "NAD+ replenishment for vitality, mitochondrial energy and cellular repair.",

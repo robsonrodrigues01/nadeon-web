@@ -24,13 +24,13 @@ describe("ProductCardMin component", () => {
     expect(html).toContain("Add to cart");
   });
 
-  it("renders More Good Years (Pet product) with animal compliance notice", async () => {
+  it("renders More Good Time (Pet product) with animal compliance notice", async () => {
     const mgy = await mockCatalogProvider.getProduct("more-good-years");
     expect(mgy).not.toBeNull();
 
     const html = renderToString(<ProductCardMin product={mgy!} />);
 
-    expect(html).toContain("More Good Years");
+    expect(html).toContain("More Good Time");
     expect(html).toContain("For animal use only");
     expect(html).toContain("$44.00");
   });

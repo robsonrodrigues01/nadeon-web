@@ -122,7 +122,7 @@ describe("/dev/kit Page", () => {
 
     // Products from mock CatalogProvider
     expect(html).toContain("BioHack");
-    expect(html).toContain("More Good Years");
+    expect(html).toContain("More Good Time");
     expect(html).toContain("$65.00");
     expect(html).toContain("$44.00");
   });

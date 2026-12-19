@@ -631,7 +631,7 @@ describe("W4-34 LiveCartProvider", () => {
 
       // Verify line items are visible
       expect(screen.getByText(/BioHack/i)).toBeDefined();
-      expect(screen.getByText(/More Good Years Dog/i)).toBeDefined();
+      expect(screen.getByText(/More Good Time Dog/i)).toBeDefined();
 
       // Verify checkout button is present with correct total
       const checkoutBtn = screen.getByRole("button", {

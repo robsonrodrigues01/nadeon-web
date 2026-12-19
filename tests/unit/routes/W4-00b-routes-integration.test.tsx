@@ -278,7 +278,7 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
         trackingUrl: "https://www.ups.com/track?tracknum=1Z8888888888888888",
         items: [
           {
-            title: "More Good Years Soft Chews - 1 Jar",
+            title: "More Good Time Soft Chews - 1 Jar",
             quantity: 1,
             price: { amount: 44, currencyCode: "USD" },
             image: "/products/more-good-years.webp",

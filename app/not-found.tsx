@@ -70,7 +70,7 @@ const POPULAR_CARDS = [
     preview: {
       type: "jar",
       labelBg: "bg-[rgb(169,204,142)]",
-      name: "More Good Years",
+      name: "More Good Time",
       technical: "Senior · NMN 75 mg",
     },
   },

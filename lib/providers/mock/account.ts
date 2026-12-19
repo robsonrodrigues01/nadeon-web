@@ -98,7 +98,7 @@ const mockOrders: Order[] = [
     email: "test.alex.morgan@example.com",
     items: [
       {
-        title: "More Good Years Soft Chews - 1 Jar",
+        title: "More Good Time Soft Chews - 1 Jar",
         productSlug: "more-good-years",
         quantity: 1,
         price: { amount: 44, currencyCode: "USD" },
@@ -112,7 +112,7 @@ const mockOrders: Order[] = [
         variantId: "var_mgy_2",
         quantity: 1,
         image: "/products/more-good-years.webp",
-        title: "More Good Years Soft Chews - 1 Jar",
+        title: "More Good Time Soft Chews - 1 Jar",
         price: { amount: 44, currencyCode: "USD" },
       },
     ],

@@ -23,9 +23,9 @@ export interface BundleItem {
 export const DOG_BUNDLES: readonly BundleItem[] = [
   {
     id: "bundle-more-good-years",
-    name: "More Good Years chew + oil",
+    name: "More Good Time chew + oil",
     category: "Longevity",
-    chewName: "More Good Years",
+    chewName: "More Good Time",
     chewDesc: "Senior · NMN 75 mg",
     oilName: "More Good Years Oil",
     oilDesc: "Longevity · drops",

@@ -66,7 +66,7 @@ const mockSubscriptions: Subscription[] = [
       {
         id: "sub_line_mgy",
         variantId: "var_mgy_2",
-        productTitle: "More Good Years - 2 Jars",
+        productTitle: "More Good Time - 2 Jars",
         quantity: 1,
         price: { amount: 68, currencyCode: "USD" },
         image: "/products/more-good-years.webp",

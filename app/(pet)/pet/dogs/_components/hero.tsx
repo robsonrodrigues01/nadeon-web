@@ -132,7 +132,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* More Good Years (elevated center) */}
+          {/* More Good Time (elevated center) */}
           <div className="flex flex-col items-center pb-3">
             <div className="h-6 w-28 rounded-t-sm bg-fg shadow-sm" />
             <div className="flex h-36 w-36 flex-col items-center justify-center rounded-xl bg-bg-elevated p-3 shadow-elevated border border-border">
@@ -140,7 +140,7 @@ export function Hero() {
                 Senior
               </span>
               <span className="font-extrabold text-sm uppercase text-fg text-center mt-1 leading-tight">
-                More Good Years
+                More Good Time
               </span>
               <span className="text-[9px] text-fg-muted mt-0.5">NMN 75 mg</span>
             </div>

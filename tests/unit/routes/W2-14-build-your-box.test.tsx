@@ -174,19 +174,19 @@ describe("W2-14: /pet/build-your-box route", { timeout: 30000 }, () => {
 
   it("covers the catalog formula buttons: Add, Added and Remove", async () => {
     await renderPage();
-    const add = screen.getByRole("button", { name: "Add More Good Years" });
+    const add = screen.getByRole("button", { name: "Add More Good Time" });
     expect(add.tagName).toBe("BUTTON");
     expect(add.getAttribute("type")).toBe("button");
     fireEvent.click(add);
     expect(screen.getByText("Added")).toBeTruthy();
     expect(
-      screen.getByRole("button", { name: "Remove More Good Years" })
+      screen.getByRole("button", { name: "Remove More Good Time" })
     ).toBeTruthy();
     fireEvent.click(
-      screen.getByRole("button", { name: "Remove More Good Years" })
+      screen.getByRole("button", { name: "Remove More Good Time" })
     );
     expect(
-      screen.queryByRole("button", { name: "Remove More Good Years" })
+      screen.queryByRole("button", { name: "Remove More Good Time" })
     ).toBeNull();
   });
 
@@ -205,7 +205,7 @@ describe("W2-14: /pet/build-your-box route", { timeout: 30000 }, () => {
   it("disables 120 and 180 days once a formula without those plans is picked", async () => {
     await renderPage();
     fireEvent.click(
-      screen.getByRole("button", { name: "Add More Good Years" })
+      screen.getByRole("button", { name: "Add More Good Time" })
     );
     expect(
       (screen.getByRole("radio", { name: /120 days/ }) as HTMLInputElement)
@@ -224,7 +224,7 @@ describe("W2-14: /pet/build-your-box route", { timeout: 30000 }, () => {
     expect((start as HTMLButtonElement).disabled).toBe(true);
 
     fireEvent.click(
-      screen.getByRole("button", { name: "Add More Good Years" })
+      screen.getByRole("button", { name: "Add More Good Time" })
     );
     expect((start as HTMLButtonElement).disabled).toBe(false);
     expect(
@@ -235,7 +235,7 @@ describe("W2-14: /pet/build-your-box route", { timeout: 30000 }, () => {
   it("sends the picked lines to the cart with their selling plans and opens the drawer", async () => {
     await renderPage();
     fireEvent.click(
-      screen.getByRole("button", { name: "Add More Good Years" })
+      screen.getByRole("button", { name: "Add More Good Time" })
     );
     fireEvent.click(
       screen.getByRole("button", { name: "Start my subscription" })
@@ -253,22 +253,22 @@ describe("W2-14: /pet/build-your-box route", { timeout: 30000 }, () => {
   it("resets the pet step with the add another pet button", async () => {
     await renderPage();
     fireEvent.click(
-      screen.getByRole("button", { name: "Add More Good Years" })
+      screen.getByRole("button", { name: "Add More Good Time" })
     );
     fireEvent.click(screen.getByRole("button", { name: "+ Add another pet" }));
     expect(
-      screen.queryByRole("button", { name: "Remove More Good Years" })
+      screen.queryByRole("button", { name: "Remove More Good Time" })
     ).toBeNull();
   });
 
   it("clears the picked formulas when the species changes", async () => {
     await renderPage();
     fireEvent.click(
-      screen.getByRole("button", { name: "Add More Good Years" })
+      screen.getByRole("button", { name: "Add More Good Time" })
     );
     fireEvent.click(screen.getByRole("radio", { name: "Cat" }));
     expect(
-      screen.queryByRole("button", { name: "Remove More Good Years" })
+      screen.queryByRole("button", { name: "Remove More Good Time" })
     ).toBeNull();
     expect(screen.getByRole("button", { name: "Add High Jump" })).toBeTruthy();
   });

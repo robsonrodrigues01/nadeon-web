@@ -282,7 +282,7 @@ describe("CartDrawer Component (W1-14)", () => {
           subscriptionDiscountPercentage: 15,
           product: {
             id: "more-good-years",
-            title: "More Good Years",
+            title: "More Good Time",
             handle: "more-good-years",
             line: "pet",
           },

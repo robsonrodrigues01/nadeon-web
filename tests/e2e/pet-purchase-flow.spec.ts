@@ -29,7 +29,7 @@ if (!process.env.VITEST) {
 
       // Verify product heading and info
       await expect(
-        page.getByRole("heading", { level: 1, name: /more good years/i })
+        page.getByRole("heading", { level: 1, name: /more good time/i })
       ).toBeVisible();
 
       // Verify compliance disclaimer for pet products
@@ -84,7 +84,7 @@ if (!process.env.VITEST) {
       await expect(
         page.getByRole("heading", { level: 1, name: /your cart/i })
       ).toBeVisible();
-      await expect(page.getByText(/more good years/i)).toBeVisible();
+      await expect(page.getByText(/more good time/i)).toBeVisible();
       await expect(page.getByRole("link", { name: /checkout/i })).toBeVisible();
     });
 
@@ -113,7 +113,7 @@ if (!process.env.VITEST) {
       await expect(page.getByText(/added .* to cart/i)).toBeVisible();
 
       await page.goto("/cart");
-      await expect(page.getByText(/more good years/i)).toBeVisible();
+      await expect(page.getByText(/more good time/i)).toBeVisible();
       await expect(page.getByText(/every 30 days/i)).toBeVisible();
     });
   });

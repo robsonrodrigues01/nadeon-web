@@ -41,7 +41,7 @@ describe("W4-18 image aspect ratios", () => {
     expect(product).not.toBeNull();
     render(<PetGallery product={product!} />);
     const image = screen.getByRole("img", {
-      name: "More Good Years - Jar",
+      name: "More Good Time - Jar",
     });
 
     expectContainedFillImage(image);

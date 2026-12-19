@@ -54,7 +54,7 @@ export function ByLifeStageSection() {
               </span>
               <h3 className="text-2xl font-medium mt-1 text-fg">Senior dogs</h3>
               <p className="mt-3 text-sm text-fg-muted">
-                More Good Years · Golden Years · Second Wind
+                More Good Time · Golden Years · Second Wind
               </p>
               <p className="mt-4 text-sm text-fg-muted leading-relaxed">
                 Higher potency NMN with joint and mobility compounds designed

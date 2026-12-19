@@ -62,7 +62,7 @@ function getCatalogProducts(): Product[] {
       };
     }
 
-    // Preserve Onda 0 test expectations for More Good Years variants while reading from aggregator
+    // Preserve Onda 0 test expectations for More Good Time variants while reading from aggregator
     if (product.slug === "more-good-years") {
       const existingIds = new Set(product.variants.map((v) => v.id));
       const compatVariants = [

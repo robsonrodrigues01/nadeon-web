@@ -45,7 +45,7 @@ export function FlexibilitySection({
   const [message, setMessage] = useState<string | null>(null);
 
   const currentProduct = productIndex === 1 && prod2 ? prod2 : prod1;
-  const productName = currentProduct?.name ?? "More Good Years";
+  const productName = currentProduct?.name ?? "More Good Time";
   const productBadge = currentProduct?.technicalName || "Senior · NMN 75 mg";
   const productColor = currentProduct
     ? (PRODUCT_COLORS[currentProduct.slug] ?? "bg-product-mint")
@@ -94,7 +94,7 @@ export function FlexibilitySection({
     } else {
       // Toggle demo name if only 1 product or mock passed
       const nextName =
-        productName === "More Good Years" ? "Golden Years" : "More Good Years";
+        productName === "More Good Time" ? "Golden Years" : "More Good Time";
       setMessage(`Swapped product to ${nextName}.`);
     }
   };

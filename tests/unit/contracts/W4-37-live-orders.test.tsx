@@ -453,7 +453,7 @@ describe("W4-37 live orders and addresses", () => {
           variantId: "gid://shopify/ProductVariant/777003",
           quantity: 2,
           image: "https://cdn.shopify.com/s/files/TEST/biohack.png",
-          title: "TEST More Good Years",
+          title: "TEST More Good Time",
           price: { amount: 22, currencyCode: "USD" },
         },
       ]);

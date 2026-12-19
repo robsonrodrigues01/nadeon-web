@@ -45,7 +45,7 @@ describe("W3-84 Visual Fixes (Headings hierarchy, Unique Newsletter, Settings Pa
 
       const heading = screen.getByRole("heading", {
         level: 1,
-        name: /more good years together/i,
+        name: /more good time together/i,
       });
       expect(heading).toBeDefined();
       expect(heading.className).toContain("font-archivo");

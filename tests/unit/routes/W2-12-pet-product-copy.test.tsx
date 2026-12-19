@@ -32,7 +32,7 @@ describe("Route W2-12: copy and price rules", () => {
     });
     const { container } = render(jsx);
 
-    // Mock selling plans for More Good Years carry 15% off
+    // Mock selling plans for More Good Time carry 15% off
     expect(container.textContent).toMatch(/Subscribe & save\s*15%/);
   });
 
@@ -63,14 +63,14 @@ describe("Route W2-12: copy and price rules", () => {
     expect(text).not.toMatch(/\[X\]|\$XX|\(example\)/);
   });
 
-  it("renders another pet product with its own copy, not More Good Years text", async () => {
+  it("renders another pet product with its own copy, not More Good Time text", async () => {
     const jsx = await PetProductDetailPage({
       params: Promise.resolve({ slug: "golden-years" }),
     });
     const { container } = render(jsx);
     const text = container.textContent ?? "";
 
-    // Golden Years' own FAQ may name More Good Years (catalog data), so check
+    // Golden Years' own FAQ may name More Good Time (catalog data), so check
     // the headings that the page builds from the product instead.
     expect(
       screen.getByRole("heading", { name: /the science behind golden years/i })
@@ -79,7 +79,7 @@ describe("Route W2-12: copy and price rules", () => {
       screen.getByRole("heading", { name: /golden years faq/i })
     ).toBeTruthy();
     expect(text).not.toMatch(/Senior dogs 7\+/);
-    expect(text).not.toMatch(/Is More Good Years right/);
+    expect(text).not.toMatch(/Is More Good Time right/);
   });
 
   it("formats prices in USD even when the cookie market is non-US", async () => {
@@ -104,7 +104,7 @@ describe("Route W2-12: copy and price rules", () => {
     });
 
     expect(meta.title).toContain("Golden Years");
-    expect(meta.title).not.toContain("More Good Years");
+    expect(meta.title).not.toContain("More Good Time");
     expect(meta.alternates?.canonical).toContain("/pet/products/golden-years");
   });
 

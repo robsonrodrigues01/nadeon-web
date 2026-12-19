@@ -459,7 +459,7 @@ export default function W1_10Section() {
           title="Theme: Pet (Light, Warm)"
           subtitle="Canine, feline and equine longevity supplements. Dispatches pet line analytics."
           defaultSku="more-good-years"
-          defaultName="More Good Years"
+          defaultName="More Good Time"
           defaultPrice={44}
         />
       </div>

@@ -64,7 +64,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
     expect(screen.getByText("For pet parents")).toBeDefined();
     expect(screen.getByText("Pet parent FAQ")).toBeDefined();
     expect(screen.getByText("And for you")).toBeDefined();
-    expect(screen.getByText("Give them more good years.")).toBeDefined();
+    expect(screen.getByText("Give them more good time.")).toBeDefined();
 
     // Regulatory notice check
     expect(

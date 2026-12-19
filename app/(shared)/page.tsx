@@ -68,7 +68,7 @@ export default async function EntrancePage() {
   const petJars: JarData[] = [
     {
       slug: "more-good-years",
-      name: moreGoodYears?.name ?? "More Good Years",
+      name: moreGoodYears?.name ?? "More Good Time",
       technicalName: moreGoodYears?.technicalName ?? "Senior · NMN 75 mg",
       capColor: "bg-[rgb(42,23,16)]",
       bodyColor: "bg-white",

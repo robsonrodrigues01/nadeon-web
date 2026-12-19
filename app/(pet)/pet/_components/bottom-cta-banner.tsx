@@ -23,7 +23,7 @@ export function BottomCtaBanner() {
           </p>
 
           <div className="mt-4 text-xs font-mono text-fg-muted">
-            More Good Years · Golden Years · Still Sharp · Shine On
+            More Good Time · Golden Years · Still Sharp · Shine On
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

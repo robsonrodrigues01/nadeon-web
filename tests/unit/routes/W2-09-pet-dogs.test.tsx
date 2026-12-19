@@ -98,7 +98,7 @@ describe("W2-09: /pet/dogs Route Suite", () => {
       render(await DogsPage());
 
       expect(
-        screen.getByRole("heading", { level: 2, name: "More Good Years" })
+        screen.getByRole("heading", { level: 2, name: "More Good Time" })
       ).toBeTruthy();
     });
 
@@ -234,7 +234,7 @@ describe("W2-09: /pet/dogs Route Suite", () => {
       fireEvent.click(chewsBtn);
       expect(chewsBtn.getAttribute("aria-pressed")).toBe("true");
       expect(screen.getByText("4 products for dogs")).toBeTruthy();
-      expect(screen.getByText("More Good Years")).toBeTruthy();
+      expect(screen.getByText("More Good Time")).toBeTruthy();
       expect(screen.getByText("Golden Years")).toBeTruthy();
       expect(screen.getByText("Still Sharp")).toBeTruthy();
       expect(screen.getByText("Shine On")).toBeTruthy();
@@ -280,11 +280,11 @@ describe("W2-09: /pet/dogs Route Suite", () => {
       fireEvent.change(sortSelect, { target: { value: "price-asc" } });
       expect(sortSelect.value).toBe("price-asc");
 
-      // Verify Good Days ($29) appears before More Good Years ($44)
+      // Verify Good Days ($29) appears before More Good Time ($44)
       const headings = screen.getAllByRole("heading", { level: 2 });
       const names = headings.map((h) => h.textContent);
       const goodDaysIdx = names.findIndex((n) => n?.includes("Good Days"));
-      const mgyIdx = names.findIndex((n) => n?.includes("More Good Years"));
+      const mgyIdx = names.findIndex((n) => n?.includes("More Good Time"));
       expect(goodDaysIdx).toBeLessThan(mgyIdx);
     });
 
@@ -375,7 +375,7 @@ describe("W2-09: /pet/dogs Route Suite", () => {
 
       const mgyBundle = DOG_BUNDLES[0];
       const button = screen.getByRole("button", {
-        name: /add more good years chew \+ oil/i,
+        name: /add more good time chew \+ oil/i,
       });
 
       fireEvent.click(button);
