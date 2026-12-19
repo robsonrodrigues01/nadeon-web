@@ -5002,5 +5002,77 @@
       "pnpm verify verde"
     ],
     "nota": "Autorizado pelo Robson em 19/12, inclusive envio ao GitHub."
+  },
+  {
+    "id": "W7-04",
+    "titulo": "Barra e selos nas páginas compartilhadas",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-03"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w704",
+    "lease_ate": null,
+    "branch": "agy/W7-04",
+    "pr": null,
+    "criterios": [
+      "Affiliates, Experts, Journal, artigos e Professionals com barra e selos da linha e testes de rota"
+    ]
+  },
+  {
+    "id": "W7-05",
+    "titulo": "Barra de anúncios contínua",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-03"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w705",
+    "lease_ate": null,
+    "branch": "agy/W7-05",
+    "pr": null,
+    "criterios": [
+      "Movimento contínuo Human e Pet, pausa e acessibilidade em components/layout/announcement-bar e testes W1-02"
+    ]
+  },
+  {
+    "id": "W7-06",
+    "titulo": "Favicon transparente",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-03"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w706",
+    "lease_ate": null,
+    "branch": "agy/W7-06",
+    "pr": null,
+    "criterios": [
+      "Gerar app/favicon.ico pelo SVG oficial, transparente em todos os tamanhos"
+    ]
+  },
+  {
+    "id": "W7-07",
+    "titulo": "Vídeo na entrada Human e Pet",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-03"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w707",
+    "lease_ate": null,
+    "branch": "agy/W7-07",
+    "pr": null,
+    "criterios": [
+      "Vídeo único na entrada, app/(shared)/page.tsx e componente local, public/videos e testes W2-01"
+    ]
   }
 ]
