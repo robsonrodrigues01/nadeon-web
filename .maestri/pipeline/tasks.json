@@ -5184,5 +5184,23 @@
       "Barras Human e Pet, destino newsletter, lib/market/markets.ts, referências de frete Pet e testes afetados",
       "Alinhar components/commerce/cart-drawer/cart-drawer-shipping-bar.tsx ao mercado"
     ]
+  },
+  {
+    "id": "W7-14",
+    "titulo": "Logos voltam ao topo da home da linha",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-13"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w714",
+    "lease_ate": null,
+    "branch": "agy/W7-14",
+    "pr": null,
+    "criterios": [
+      "components/layout/header/logo.tsx, components/layout/footer/footer.tsx e testes dos links Human e Pet"
+    ]
   }
 ]
