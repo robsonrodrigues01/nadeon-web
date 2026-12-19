@@ -5147,5 +5147,23 @@
     "criterios": [
       "Trocar texto em app/(shared)/page.tsx e teste W2-01. Publicação autorizada."
     ]
+  },
+  {
+    "id": "W7-12",
+    "titulo": "Shop Human e Shop Pet",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-11"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w712",
+    "lease_ate": null,
+    "branch": "agy/W7-12",
+    "pr": null,
+    "criterios": [
+      "Trocar botões em app/(shared)/page.tsx e testes W2-01 e 5.1. Publicação autorizada."
+    ]
   }
 ]
