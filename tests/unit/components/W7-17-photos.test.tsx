@@ -16,6 +16,7 @@ const product = {
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 it("advances every three seconds, loops and respects a manual photo selection", () => {
@@ -103,5 +104,31 @@ it("keeps the last photo as a decorative layer until the next one loads", () => 
   expect(
     container.querySelector('img[aria-hidden="true"]')?.getAttribute("src")
   ).toContain("a.png");
-  expect(screen.getByAltText("Bottle").getAttribute("src")).toContain("b.png");
+  expect(screen.getByAltText("Bottle").getAttribute("src")).not.toContain(
+    "a.png"
+  );
+});
+it("staggers cards and shuffles without repeating before the cycle ends", () => {
+  vi.useFakeTimers();
+  vi.spyOn(Math, "random").mockReturnValue(0.99).mockReturnValueOnce(0);
+  render(
+    <>
+      {["One", "Two"].map((alt) => (
+        <ProductPhoto
+          key={alt}
+          images={product.images}
+          src="/a.png"
+          fill
+          sizes="50vw"
+          alt={alt}
+        />
+      ))}
+    </>
+  );
+  const photo = (name: string) => screen.getByAltText(name).getAttribute("src");
+  act(() => vi.advanceTimersByTime(1600));
+  expect(photo("One")).toContain("c.png");
+  expect(photo("Two")).toContain("a.png");
+  act(() => vi.advanceTimersByTime(3000));
+  expect(photo("One")).toContain("b.png");
 });

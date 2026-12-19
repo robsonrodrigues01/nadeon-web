@@ -39,11 +39,21 @@ export function PhotoPlayback() {
   );
 }
 
-export function useProductPhotos<T extends HTMLElement>(images: string[]) {
+export function useProductPhotos<T extends HTMLElement>(
+  images: string[],
+  shuffle = false
+) {
   const ref = useRef<T>(null);
   const [index, setIndex] = useState(0);
   const [manual, setManual] = useState(false);
   const count = images.length;
+  const queue = useRef<number[]>([]);
+  const last = useRef(0);
+  const cover = images[0];
+  useEffect(() => {
+    last.current = 0;
+    queue.current = Array.from({ length: count - 1 }, (_, i) => i + 1);
+  }, [count, cover]);
   const stopped = useSyncExternalStore(
     subscribe,
     () => paused,
@@ -65,12 +75,34 @@ export function useProductPhotos<T extends HTMLElement>(images: string[]) {
     const target = element.closest("a") ?? element;
     let visible = typeof IntersectionObserver === "undefined";
     let timer: number | undefined;
+    function advance() {
+      if (target.matches(":focus-within")) return;
+      if (!shuffle) {
+        setIndex((i) => (i + 1) % count);
+        return;
+      }
+      const remaining = queue.current;
+      if (!remaining.length) {
+        // Keep the previous photo out of the first draw of the new cycle.
+        for (let i = 0; i < count; i++)
+          if (i !== last.current) remaining.push(i);
+        remaining.push(last.current);
+      }
+      const choices = remaining.length === count ? count - 1 : remaining.length;
+      const [next] = remaining.splice(Math.floor(Math.random() * choices), 1);
+      last.current = next;
+      setIndex(next);
+    }
     function update() {
-      window.clearInterval(timer);
+      window.clearTimeout(timer);
       if (!visible || document.hidden || motion?.matches) return;
-      timer = window.setInterval(() => {
-        if (!target.matches(":focus-within")) setIndex((i) => (i + 1) % count);
-      }, 3000);
+      timer = window.setTimeout(
+        function tick() {
+          advance();
+          timer = window.setTimeout(tick, 3000);
+        },
+        shuffle ? 1500 + Math.random() * 1500 : 3000
+      );
     }
     const observer = visible
       ? null
@@ -84,11 +116,11 @@ export function useProductPhotos<T extends HTMLElement>(images: string[]) {
     update();
     return () => {
       observer?.disconnect();
-      window.clearInterval(timer);
+      window.clearTimeout(timer);
       motion?.removeEventListener?.("change", update);
       document.removeEventListener("visibilitychange", update);
     };
-  }, [count, manual, stopped]);
+  }, [count, manual, stopped, shuffle]);
   function select(i: number) {
     setManual(true);
     setIndex(i);
@@ -103,7 +135,7 @@ export function ProductPhoto({
   alt,
   ...props
 }: ImageProps & { images?: string[]; insetCover?: boolean }) {
-  const { ref, activeIndex } = useProductPhotos<HTMLSpanElement>(images);
+  const { ref, activeIndex } = useProductPhotos<HTMLSpanElement>(images, true);
   const photo = (
     <SwipePhoto
       {...props}
