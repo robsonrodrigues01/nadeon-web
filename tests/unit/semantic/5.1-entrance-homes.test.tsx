@@ -46,49 +46,75 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       const prevBtn = screen.getByRole("button", { name: /previous slide/i });
       const nextBtn = screen.getByRole("button", { name: /next slide/i });
       expect(prevBtn).toBeDefined();
-      expect(nextBtn).toBeDefined();
 
-      const shopBestSellers = screen.getByRole("link", {
-        name: /shop best sellers/i,
-      });
-      expect(shopBestSellers.getAttribute("href")).toBe("#daily-routine");
+      // Slide 1: BioHack
+      expect(
+        screen.getByRole("heading", {
+          level: 1,
+          name: /feed your cells first/i,
+        })
+      ).toBeDefined();
+      expect(
+        screen
+          .getAllByRole("link", { name: /shop biohack/i })[0]
+          .getAttribute("href")
+      ).toBe("/human/products/biohack");
+      expect(
+        screen
+          .getAllByRole("link", { name: /find my formula/i })[0]
+          .getAttribute("href")
+      ).toBe("/human/quiz");
 
-      const takeQuiz = screen.getAllByRole("link", {
-        name: /take the quiz/i,
-      })[0];
-      expect(takeQuiz.getAttribute("href")).toBe("/human/quiz");
-
-      // Slide 2
+      // Slide 2: Full Charge
       fireEvent.click(nextBtn);
-      const addEnergyDuo = screen.getByRole("button", {
-        name: /add the energy duo/i,
-      });
-      expect(addEnergyDuo).toBeDefined();
+      expect(
+        screen.getByRole("heading", { name: /four in one/i })
+      ).toBeDefined();
+      expect(
+        screen
+          .getByRole("link", { name: /shop full charge/i })
+          .getAttribute("href")
+      ).toBe("/human/products/full-charge");
+      expect(
+        screen.getByRole("link", { name: /see ingredients/i })
+      ).toBeDefined();
 
-      const compareFormulas = screen.getByRole("link", {
-        name: /compare formulas/i,
-      });
-      expect(compareFormulas.getAttribute("href")).toBe("#daily-routine");
-
-      // Slide 3
+      // Slide 3: Day Shift
       fireEvent.click(nextBtn);
-      const take60SecQuiz = screen.getAllByRole("link", {
-        name: /take the 60-second quiz/i,
-      })[0];
-      expect(take60SecQuiz).toBeDefined();
+      expect(
+        screen.getByRole("heading", { name: /skin care for your morning/i })
+      ).toBeDefined();
+      expect(
+        screen.getByRole("link", { name: /shop day shift/i })
+      ).toBeDefined();
+      expect(
+        screen.getByRole("link", { name: /pair with night shift/i })
+      ).toBeDefined();
 
-      const shopAll = screen.getAllByRole("link", {
-        name: /shop all formulas/i,
-      })[0];
-      expect(shopAll).toBeDefined();
-
-      // Slide 4: Black Friday
+      // Slide 4: Quiz
       fireEvent.click(nextBtn);
-      const shopSale = screen.getByRole("link", { name: /shop the sale/i });
-      expect(shopSale.getAttribute("href")).toBe("/human/shop");
+      expect(
+        screen.getByRole("heading", { name: /find your formula/i })
+      ).toBeDefined();
+      expect(
+        screen
+          .getAllByRole("link", { name: /take the 60-second quiz/i })[0]
+          .getAttribute("href")
+      ).toBe("/human/quiz");
+      expect(
+        screen
+          .getAllByRole("link", { name: /shop all formulas/i })[0]
+          .getAttribute("href")
+      ).toBe("/human/shop");
 
-      const seeKits = screen.getByRole("link", { name: /see the kits/i });
-      expect(seeKits.getAttribute("href")).toBe("#bundles");
+      // Wraps back to slide 1
+      fireEvent.click(nextBtn);
+      expect(
+        screen.getByRole("heading", {
+          level: 1,
+          name: /feed your cells first/i,
+        })
+      ).toBeDefined();
     });
 
     it("renders daily routine format tabs and Add to cart buttons", async () => {
@@ -115,9 +141,11 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       const page = await HumanPage();
       render(page);
 
-      const findMyFormula = screen.getByRole("link", {
-        name: /find my formula/i,
-      });
+      const findMyFormula = screen
+        .getAllByRole("link", {
+          name: /find my formula/i,
+        })
+        .at(-1)!;
       expect(findMyFormula.getAttribute("href")).toBe("/human/quiz");
 
       const compareAll = screen.getByRole("link", {
@@ -135,7 +163,9 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       });
       expect(shopByIngredient.getAttribute("href")).toBe("/human/shop");
 
-      const shopBioHack = screen.getByRole("link", { name: /shop biohack/i });
+      const shopBioHack = screen
+        .getAllByRole("link", { name: /shop biohack/i })
+        .at(-1)!;
       expect(shopBioHack.getAttribute("href")).toBe("/human/products/biohack");
 
       const startRoutine = screen.getByRole("link", {

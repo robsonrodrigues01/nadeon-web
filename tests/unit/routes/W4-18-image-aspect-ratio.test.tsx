@@ -20,12 +20,15 @@ function expectContainedFillImage(image: HTMLElement) {
 }
 
 describe("W4-18 image aspect ratios", () => {
-  it("renders Human hero product art into a ratio-preserving box", () => {
+  it("renders the Human hero photo as a full-bleed cover image", () => {
     render(<Hero />);
 
-    expectContainedFillImage(
-      screen.getByRole("img", { name: "Full Charge NMN 4-in-1" })
-    );
+    const photo = screen.getByRole("img", {
+      name: "BioHack jar surrounded by a ring of glowing particles",
+    });
+    expect(photo.dataset.nimg).toBe("fill");
+    expect(photo.className).toContain("object-cover");
+    expect(photo.getAttribute("sizes")).toBe("100vw");
   });
 
   it("renders the Human age-band product art into a ratio-preserving box", () => {

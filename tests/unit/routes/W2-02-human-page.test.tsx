@@ -43,52 +43,78 @@ describe("W2-02 Route: /human (Home Human)", () => {
       const PageComponent = await HumanPage();
       render(PageComponent);
 
-      // Hero Carousel controls & Slide 1
       const prevBtn = screen.getByRole("button", { name: /previous slide/i });
       const nextBtn = screen.getByRole("button", { name: /next slide/i });
       expect(prevBtn).toBeDefined();
-      expect(nextBtn).toBeDefined();
 
-      const shopBestSellersLink = screen.getByRole("link", {
-        name: /shop best sellers/i,
-      });
-      expect(shopBestSellersLink.getAttribute("href")).toBe("#daily-routine");
-
-      const takeQuizLinks = screen.getAllByRole("link", {
-        name: /take the quiz/i,
-      });
-      expect(takeQuizLinks[0].getAttribute("href")).toBe("/human/quiz");
-
-      // Slide 2: Bundle & Save
-      fireEvent.click(nextBtn);
+      // Slide 1: BioHack
       expect(
-        screen.getByRole("button", { name: /add the energy duo/i })
+        screen.getByRole("heading", {
+          level: 1,
+          name: /feed your cells first/i,
+        })
       ).toBeDefined();
       expect(
         screen
-          .getByRole("link", { name: /compare formulas/i })
+          .getAllByRole("link", { name: /shop biohack/i })[0]
           .getAttribute("href")
-      ).toBe("#daily-routine");
-
-      // Slide 3: Quiz preview
-      fireEvent.click(nextBtn);
-      expect(
-        screen.getAllByRole("link", { name: /take the 60-second quiz/i })[0]
-      ).toBeDefined();
-      expect(
-        screen.getAllByRole("link", { name: /shop all formulas/i })[0]
-      ).toBeDefined();
-
-      // Slide 4: Black Friday campaign template
-      fireEvent.click(nextBtn);
+      ).toBe("/human/products/biohack");
       expect(
         screen
-          .getByRole("link", { name: /shop the sale/i })
+          .getAllByRole("link", { name: /find my formula/i })[0]
+          .getAttribute("href")
+      ).toBe("/human/quiz");
+
+      // Slide 2: Full Charge
+      fireEvent.click(nextBtn);
+      expect(
+        screen.getByRole("heading", { name: /four in one/i })
+      ).toBeDefined();
+      expect(
+        screen
+          .getByRole("link", { name: /shop full charge/i })
+          .getAttribute("href")
+      ).toBe("/human/products/full-charge");
+      expect(
+        screen.getByRole("link", { name: /see ingredients/i })
+      ).toBeDefined();
+
+      // Slide 3: Day Shift
+      fireEvent.click(nextBtn);
+      expect(
+        screen.getByRole("heading", { name: /skin care for your morning/i })
+      ).toBeDefined();
+      expect(
+        screen.getByRole("link", { name: /shop day shift/i })
+      ).toBeDefined();
+      expect(
+        screen.getByRole("link", { name: /pair with night shift/i })
+      ).toBeDefined();
+
+      // Slide 4: Quiz
+      fireEvent.click(nextBtn);
+      expect(
+        screen.getByRole("heading", { name: /find your formula/i })
+      ).toBeDefined();
+      expect(
+        screen
+          .getAllByRole("link", { name: /take the 60-second quiz/i })[0]
+          .getAttribute("href")
+      ).toBe("/human/quiz");
+      expect(
+        screen
+          .getAllByRole("link", { name: /shop all formulas/i })[0]
           .getAttribute("href")
       ).toBe("/human/shop");
+
+      // Wraps back to slide 1
+      fireEvent.click(nextBtn);
       expect(
-        screen.getByRole("link", { name: /see the kits/i }).getAttribute("href")
-      ).toBe("#bundles");
+        screen.getByRole("heading", {
+          level: 1,
+          name: /feed your cells first/i,
+        })
+      ).toBeDefined();
     }, 15000);
 
     it("renders daily routine format tabs and product cards with add-to-cart", async () => {
@@ -123,7 +149,8 @@ describe("W2-02 Route: /human (Home Human)", () => {
 
       expect(
         screen
-          .getByRole("link", { name: /find my formula/i })
+          .getAllByRole("link", { name: /find my formula/i })
+          .at(-1)!
           .getAttribute("href")
       ).toBe("/human/quiz");
       expect(
@@ -143,7 +170,10 @@ describe("W2-02 Route: /human (Home Human)", () => {
         screen.getByRole("link", { name: /shop by ingredient/i })
       ).toBeDefined();
       expect(
-        screen.getByRole("link", { name: /shop biohack/i }).getAttribute("href")
+        screen
+          .getAllByRole("link", { name: /shop biohack/i })
+          .at(-1)!
+          .getAttribute("href")
       ).toBe("/human/products/biohack");
       expect(
         screen

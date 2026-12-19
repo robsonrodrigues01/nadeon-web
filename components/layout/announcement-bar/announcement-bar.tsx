@@ -89,6 +89,7 @@ export function AnnouncementBar({
 
     return (
       <aside
+        data-theme={isHuman ? "dark" : undefined}
         aria-label="Black Friday Announcement"
         style={customPetInlineStyle}
         className={`w-full min-h-[44px] flex items-center justify-center transition-colors text-[11px] md:text-[13px] font-bold tracking-wider py-2 px-4 ${barThemeStyles} ${className}`}
@@ -141,6 +142,7 @@ export function AnnouncementBar({
 
   return (
     <aside
+      data-theme={isHuman ? "dark" : undefined}
       aria-label="Store Announcement"
       className={`w-full min-h-[44px] flex items-center justify-center text-[11px] md:text-[13px] font-bold tracking-wider py-2 px-4 ${standardThemeStyles} ${className}`}
     >

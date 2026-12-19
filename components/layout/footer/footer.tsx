@@ -19,7 +19,7 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
 
   return (
     <footer
-      data-theme="human"
+      data-theme="dark"
       role="contentinfo"
       className={`w-full bg-bg text-fg border-t border-border transition-colors ${className}`}
     >

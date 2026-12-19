@@ -6,7 +6,25 @@
 :root,
 :root[data-theme="human"],
 [data-theme="human"] {
-  /* Cores estruturais (Tema Human: escuro, quente) */
+  /* Cores estruturais (Tema Human: claro, fundo cinza claro e cards brancos) */
+  --bg: #f6f5f3;
+  --bg-elevated: #ffffff;
+  --fg: #2a1710;
+  --fg-muted: rgba(42, 23, 16, 0.7);
+  --border: rgba(42, 23, 16, 0.12);
+  --accent: #e0a63c;
+  --accent-fg: #2a1710;
+  --accent-text: #8a5200;
+  --accent-border: #b97a22;
+  --accent-ui: #b97a22;
+
+  /* Sombras */
+  --shadow-card: 0 22px 36px rgba(42, 23, 16, 0.08);
+  --shadow-elevated: 0 24px 50px rgba(42, 23, 16, 0.12);
+}
+
+[data-theme="dark"] {
+  /* Faixas escuras fixas (rodapé, banners): marrom quente da marca */
   --bg: #2a1710;
   --bg-elevated: #16100c;
   --fg: #fff6ea;
