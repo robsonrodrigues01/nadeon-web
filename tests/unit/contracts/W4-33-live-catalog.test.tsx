@@ -372,6 +372,17 @@ describe("W4-33 LiveCatalogProvider", () => {
     expect(
       await load({ tags: ["line:human"], productType: "Dog Treat" })
     ).toMatchObject({ line: "human", species: null });
+    for (const [tags, productType, line, species] of [
+      [["species:all"], "Dog Treat", "pet", "dog"],
+      [["species:rabbit"], "", "pet", null],
+      [["species:human"], "Capsules", "human", null],
+      [["line:petcare"], "", "pet", null],
+      [[], "Pet Supplement", "pet", null],
+    ] as const)
+      expect(
+        await load({ tags: [...tags], productType }),
+        `${tags} ${productType}`
+      ).toMatchObject({ line, species });
     for (const spelling of ["Soft gels", "soft-gels", "SOFT_GELS"])
       expect((await load({ tags: [`format:${spelling}`] }))?.format).toBe(
         "Soft gels"

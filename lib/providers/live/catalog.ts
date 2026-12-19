@@ -269,11 +269,17 @@ function normalizeShopifyProduct(raw: ShopifyRawProduct): Product {
     "";
 
   const productType = raw.productType ?? "";
-  const namedSpecies = parseSpecies(classify("species") || productType);
-  const isPet = /\b(pets?|animals?)\b/i;
+  const speciesText = classify("species");
+  const namedSpecies = parseSpecies(speciesText) ?? parseSpecies(productType);
+  // "all" or "rabbit" has no page of its own, but it is still an animal.
+  const otherAnimal =
+    speciesText !== "" && !/^(humans?|people|none|n\/a)$/i.test(speciesText);
+  const isPet = /\b(pets?|petcare|animals?)\b/i;
   const lineText = classify("line");
   const line: ProductLine = (
-    lineText ? isPet.test(lineText) : namedSpecies || isPet.test(productType)
+    lineText
+      ? isPet.test(lineText)
+      : namedSpecies || otherAnimal || isPet.test(productType)
   )
     ? "pet"
     : "human";
