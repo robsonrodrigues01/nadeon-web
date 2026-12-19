@@ -83,6 +83,15 @@ export default function EntrancePage() {
           </div>
         </section>
 
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 flex w-[88%] -translate-x-1/2 -translate-y-1/2 items-center gap-2 lg:h-[68%] lg:w-auto lg:flex-col"
+        >
+          <span className="h-px flex-1 bg-linear-to-r from-transparent to-product-amber lg:w-px lg:bg-linear-to-b" />
+          <BrandMark className="size-[34px] lg:size-[46px]" />
+          <span className="h-px flex-1 bg-linear-to-r from-product-amber to-transparent lg:w-px lg:bg-linear-to-b" />
+        </div>
+
         {/* Pet Side (Right / Bottom on mobile) */}
         <section
           aria-labelledby="pet-section-title"

@@ -39,6 +39,15 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     expect(video?.getAttribute("poster")).toBe(base + ".jpg");
   });
 
+  it("separates the two choices with the decorative gold mark", () => {
+    const { container } = render(<EntrancePage />);
+    expect(
+      container.querySelector(
+        'main > section + [aria-hidden="true"] [data-brand-mark="gold"]'
+      )
+    ).toBeTruthy();
+  });
+
   it("shares one silent looping video across both choices", async () => {
     const { container } = render(await EntrancePage());
     const videos = container.querySelectorAll("main > video");
