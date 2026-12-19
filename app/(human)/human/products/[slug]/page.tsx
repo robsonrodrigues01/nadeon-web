@@ -165,11 +165,7 @@ export default async function ProductPage({ params }: PageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             {/* Gallery Column */}
             <div className="lg:col-span-7">
-              <ProductGallery
-                key={product.slug}
-                product={product}
-                badge="BEST SELLER"
-              />
+              <ProductGallery key={product.slug} product={product} />
             </div>
 
             {/* Buying & Description Column */}
@@ -177,7 +173,7 @@ export default async function ProductPage({ params }: PageProps) {
               {/* Format Badge */}
               <div className="flex items-center gap-2">
                 <span className="rounded-pill bg-bg-elevated border border-border px-3 py-1 text-xs font-bold uppercase tracking-wider text-product-amber">
-                  {product.format} · PURE NMN
+                  {product.format}
                 </span>
               </div>
 

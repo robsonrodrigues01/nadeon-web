@@ -354,6 +354,28 @@ describe("W4-33 LiveCatalogProvider", () => {
       line: "human",
       species: null,
     });
+    // Type alone, as in a product created by hand in the Shopify admin
+    for (const [productType, line, species, format] of [
+      ["Pet Treat", "pet", null, "Treats"],
+      ["Animal Supplement", "pet", null, "Other"],
+      ["Dog Treat", "pet", "dog", "Treats"],
+      ["Cat Drops", "pet", "cat", "Drops"],
+      ["Horse Top-Dress", "pet", "horse", "Top-dress"],
+      ["Capsules", "human", null, "Capsules"],
+      ["Dietary Supplement", "human", null, "Other"],
+    ])
+      expect(await load({ productType }), `${productType}`).toMatchObject({
+        line,
+        species,
+        format,
+      });
+    expect(
+      await load({ tags: ["line:human"], productType: "Dog Treat" })
+    ).toMatchObject({ line: "human", species: null });
+    for (const spelling of ["Soft gels", "soft-gels", "SOFT_GELS"])
+      expect((await load({ tags: [`format:${spelling}`] }))?.format).toBe(
+        "Soft gels"
+      );
     expect(await load({ tags: ["format:gummies"] })).toMatchObject({
       line: "human",
       format: "Gummies",

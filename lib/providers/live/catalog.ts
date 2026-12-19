@@ -268,15 +268,17 @@ function normalizeShopifyProduct(raw: ShopifyRawProduct): Product {
       .trim() ||
     "";
 
-  const species = parseSpecies(classify("species") || (raw.productType ?? ""));
+  const productType = raw.productType ?? "";
+  const namedSpecies = parseSpecies(classify("species") || productType);
+  const isPet = /\b(pets?|animals?)\b/i;
   const lineText = classify("line");
-  const line: ProductLine = lineText
-    ? /pet|animal/i.test(lineText)
-      ? "pet"
-      : "human"
-    : species
-      ? "pet"
-      : "human";
+  const line: ProductLine = (
+    lineText ? isPet.test(lineText) : namedSpecies || isPet.test(productType)
+  )
+    ? "pet"
+    : "human";
+  // An explicit human line wins over a species left in another field.
+  const species = line === "pet" ? namedSpecies : null;
 
   const rawBenefits = parseJsonList(metaMap.get("benefits"));
   const benefits = rawBenefits.map(ensureAsterisk);
@@ -433,7 +435,7 @@ function normalizeShopifyProduct(raw: ShopifyRawProduct): Product {
     technicalName: metaMap.get("technical_name") ?? "",
     line,
     species,
-    format: canonicalFormat(classify("format"), line),
+    format: canonicalFormat(classify("format"), line, productType),
     color: metaMap.get("color") ?? "",
     images,
     imageAlts: photos.map((img) => img.altText ?? ""),

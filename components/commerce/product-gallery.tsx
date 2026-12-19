@@ -85,7 +85,7 @@ export function ProductGallery({
             const isSelected = index === activeIndex;
             return (
               <button
-                key={src}
+                key={`${index}-${src}`}
                 id={`product-gallery-tab-${index}`}
                 type="button"
                 role="tab"

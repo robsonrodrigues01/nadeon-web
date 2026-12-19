@@ -333,7 +333,7 @@ describe("POST /api/webhooks", () => {
     expect(allLogs).not.toContain("test.customer@example.com");
   });
 
-  it.each(["products/create", "products/update", "products/delete"])(
+  it.each(["products/create", "products/update"])(
     "processes %s and revalidates product and catalog routes",
     async (topic) => {
       const payload = {
@@ -376,6 +376,22 @@ describe("POST /api/webhooks", () => {
       expect(revalidateTagMock).toHaveBeenCalledWith("catalog", "max");
     }
   );
+
+  it("refreshes the catalog on products/delete, which carries only the id", async () => {
+    const body = JSON.stringify({ id: 7701 });
+    const response = await POST(
+      new Request("http://localhost:3000/api/webhooks", {
+        method: "POST",
+        headers: {
+          "x-shopify-hmac-sha256": signPayload(body, TEST_SECRET),
+          "x-shopify-topic": "products/delete",
+        },
+        body,
+      })
+    );
+    expect(response.status).toBe(200);
+    expect(revalidateTagMock).toHaveBeenCalledWith("catalog", "max");
+  });
 
   it("handles unknown topics gracefully with status 200", async () => {
     const payload = { id: "TEST-unknown-1" };
