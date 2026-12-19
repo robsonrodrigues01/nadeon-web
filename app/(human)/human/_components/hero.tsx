@@ -120,9 +120,16 @@ export function Hero({
         aria-label={`${current + 1} of ${total}`}
         className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[600px]"
       >
+        <Image
+          src={slide.mobile}
+          alt=""
+          fill
+          sizes="100vw"
+          className="lg:hidden object-cover object-top scale-110 blur-2xl opacity-60 [mask-image:linear-gradient(transparent,black_65%)]"
+        />
         <BannerArt src={slide.desktop} alt="" />
         <div
-          className={`relative order-2 w-full lg:hidden ${slide.id === "quiz" ? "aspect-video" : "aspect-3/4"}`}
+          className={`relative order-2 mx-auto w-full max-w-[clamp(120px,75svh_-_290px,480px)] lg:hidden ${slide.id === "quiz" ? "aspect-video" : "aspect-3/4"}`}
         >
           <Image
             src={slide.mobile}
@@ -130,45 +137,45 @@ export function Hero({
             fill
             sizes="100vw"
             preload={current === 0}
-            className="object-cover object-bottom"
+            className="object-cover object-bottom [mask-image:linear-gradient(transparent,black_16%),linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [mask-composite:intersect]"
           />
         </div>
 
-        <div className="relative order-1 mx-auto w-full max-w-7xl px-5 pt-10 pb-8 sm:px-8 lg:py-20 lg:px-12">
+        <div className="relative order-1 mx-auto w-full max-w-7xl px-4 pt-4 max-[350px]:pt-2 max-[350px]:pb-0 pb-2 sm:px-8 lg:py-20 lg:px-12">
           <div className="max-w-lg lg:w-[46%]">
             <span className="inline-block rounded-full border border-border bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent">
               {slide.eyebrow}
             </span>
             {current === 0 ? (
-              <h1 className="mt-6 font-archivo text-4xl font-black uppercase leading-none tracking-tight text-fg sm:text-5xl xl:text-6xl">
+              <h1 className="mt-2 lg:mt-6 font-archivo text-[clamp(1.6rem,7vw,2rem)] font-black uppercase leading-none tracking-tight text-fg lg:text-5xl xl:text-6xl">
                 {slide.title}
               </h1>
             ) : (
-              <h2 className="mt-6 font-archivo text-4xl font-black uppercase leading-none tracking-tight text-fg sm:text-5xl xl:text-6xl">
+              <h2 className="mt-2 lg:mt-6 font-archivo text-[clamp(1.6rem,7vw,2rem)] font-black uppercase leading-none tracking-tight text-fg lg:text-5xl xl:text-6xl">
                 {slide.title}
               </h2>
             )}
             {slide.body && (
-              <p className="mt-5 text-lg leading-relaxed text-fg-muted sm:text-xl">
+              <p className="mt-2 text-sm leading-5 text-fg-muted lg:mt-5 lg:text-xl lg:leading-relaxed">
                 {slide.body}
               </p>
             )}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-3 flex items-center gap-2 lg:mt-8 lg:flex-wrap lg:gap-4">
               <Link
                 href={slide.primary.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-7 py-3 text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-3 py-2 text-xs text-center lg:px-7 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
               >
                 {slide.primary.label}
               </Link>
               <Link
                 href={slide.secondary.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border bg-bg/60 px-6 py-3 text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border bg-bg/60 px-3 py-2 text-xs text-center lg:px-6 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
               >
                 {slide.secondary.label}
               </Link>
             </div>
 
-            <div className="mt-10 flex items-center gap-3">
+            <div className="mt-1 flex items-center gap-1 lg:mt-10 lg:gap-3">
               <button
                 type="button"
                 onClick={() => go(-1)}
@@ -185,7 +192,10 @@ export function Hero({
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
-              <ol className="ml-2 flex items-center gap-1" aria-label="Slides">
+              <ol
+                className="flex items-center lg:ml-2 lg:gap-1"
+                aria-label="Slides"
+              >
                 {slides.map((s, i) => (
                   <li key={s.id}>
                     <button

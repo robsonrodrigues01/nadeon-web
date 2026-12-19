@@ -150,11 +150,18 @@ export default async function CatsPage({
       </nav>
 
       <header className="relative mb-8 overflow-hidden rounded-card bg-bg-elevated lg:min-h-[480px]">
+        <Image
+          src="/heroes/purr-mode-m.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="lg:hidden object-cover object-top scale-110 blur-2xl opacity-60 [mask-image:linear-gradient(transparent,black_65%)]"
+        />
         <BannerArt
           src="/heroes/purr-mode-d.webp"
           alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
         />
-        <div className="relative flex flex-col gap-2 p-6 sm:p-10 lg:max-w-md lg:py-16">
+        <div className="relative flex flex-col gap-1 p-4 sm:p-10 lg:max-w-md lg:py-16">
           <p className="label text-xs font-bold uppercase tracking-wider text-accent">
             Nadeon Pet
           </p>
@@ -165,13 +172,13 @@ export default async function CatsPage({
             Small doses for small bodies.
           </p>
         </div>
-        <div className="relative aspect-3/4 w-full lg:hidden">
+        <div className="relative aspect-3/4 mx-auto max-w-[clamp(120px,75svh_-_290px,480px)] w-full lg:hidden">
           <Image
             src="/heroes/purr-mode-m.webp"
             alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
             fill
             sizes="100vw"
-            className="object-cover object-bottom"
+            className="object-cover object-bottom [mask-image:linear-gradient(transparent,black_16%),linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [mask-composite:intersect]"
           />
         </div>
       </header>
