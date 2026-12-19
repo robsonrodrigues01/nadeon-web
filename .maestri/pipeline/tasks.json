@@ -5310,5 +5310,23 @@
     "criterios": [
       "Heroes Human Pet, components/hero-swipe e testes"
     ]
+  },
+  {
+    "id": "W7-21",
+    "titulo": "Fotos embaralhadas por cartão",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-20"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w721",
+    "lease_ate": null,
+    "branch": "agy/W7-21",
+    "pr": null,
+    "criterios": [
+      "components/commerce/product-photo.tsx e testes de rotação"
+    ]
   }
 ]
