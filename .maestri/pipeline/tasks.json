@@ -5129,5 +5129,23 @@
     "criterios": [
       "Alinhar Pet à direita no desktop e conferir centralização vertical no celular em app/(shared)/page.tsx"
     ]
+  },
+  {
+    "id": "W7-11",
+    "titulo": "FOR YOUR PETS na entrada",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-10"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w711",
+    "lease_ate": null,
+    "branch": "agy/W7-11",
+    "pr": null,
+    "criterios": [
+      "Trocar texto em app/(shared)/page.tsx e teste W2-01. Publicação autorizada."
+    ]
   }
 ]
