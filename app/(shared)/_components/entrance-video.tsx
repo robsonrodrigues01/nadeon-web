@@ -40,7 +40,7 @@ export function EntranceVideo() {
       <video
         ref={ref}
         aria-hidden="true"
-        className="absolute inset-0 size-full object-cover pointer-events-none"
+        className="absolute inset-0 size-full object-cover brightness-[0.46] pointer-events-none"
         preload="none"
         muted
         loop

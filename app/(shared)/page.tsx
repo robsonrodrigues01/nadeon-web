@@ -1,12 +1,10 @@
 import React from "react";
 import { EntranceVideo } from "./_components/entrance-video";
 import Link from "next/link";
-import { catalogProvider } from "@/lib/providers";
 import { buildMetadata, buildOrganizationJsonLd, JsonLd } from "@/lib/seo";
 import { Claim } from "@/components/commerce/product-card/claim";
 import { LineChoiceButton } from "./_components/line-choice-button";
 import { BrandMark } from "@/components/brand/brand-mark";
-import { JarPreview, type JarData } from "./_components/jar-preview";
 
 export const metadata = buildMetadata({
   title: "Nadeon Labs | Cellular Longevity for Humans and Pets",
@@ -15,98 +13,14 @@ export const metadata = buildMetadata({
   pathname: "/",
 });
 
-export default async function EntrancePage() {
-  const [humanProducts, petProducts] = await Promise.all([
-    catalogProvider.getProducts({ line: "human" }),
-    catalogProvider.getProducts({ line: "pet" }),
-  ]);
-
-  const biohack = humanProducts.find((p) => p.slug === "biohack");
-  const fullCharge = humanProducts.find((p) => p.slug === "full-charge");
-  const renew = humanProducts.find((p) => p.slug === "renew");
-
-  const moreGoodYears = petProducts.find((p) => p.slug === "more-good-years");
-  const goldenYears = petProducts.find((p) => p.slug === "golden-years");
-  const stillSharp = petProducts.find((p) => p.slug === "still-sharp");
-
-  const biohackTechnical =
-    biohack?.technicalName === "Cellular Longevity & NAD+ Optimizer"
-      ? "NMN 500 mg"
-      : (biohack?.technicalName ?? "NMN 500 mg");
-
-  const humanJars: JarData[] = [
-    {
-      slug: "biohack",
-      name: biohack?.name ?? "BioHack",
-      technicalName: biohackTechnical,
-      capColor: "bg-[rgb(255,241,214)]",
-      bodyColor: "bg-[rgb(244,238,230)]",
-      labelBg: "bg-[rgb(26,10,44)]",
-      labelFg: "text-[rgb(255,241,214)]",
-      uppercaseName: false,
-    },
-    {
-      slug: "full-charge",
-      name: fullCharge?.name ?? "Full Charge",
-      technicalName: fullCharge?.technicalName ?? "NMN 4-in-1",
-      capColor: "bg-[rgb(255,241,214)]",
-      bodyColor: "bg-[rgb(244,238,230)]",
-      labelBg: "bg-[rgb(22,16,12)]",
-      labelFg: "text-[rgb(255,241,214)]",
-      uppercaseName: false,
-    },
-    {
-      slug: "renew",
-      name: renew?.name ?? "Renew",
-      technicalName: renew?.technicalName ?? "NAD+ + Resveratrol",
-      capColor: "bg-[var(--product-rose)]",
-      bodyColor: "bg-[rgb(244,238,230)]",
-      labelBg: "bg-[rgb(46,7,22)]",
-      labelFg: "text-[var(--product-rose)]",
-      uppercaseName: false,
-    },
-  ];
-
-  const petJars: JarData[] = [
-    {
-      slug: "more-good-years",
-      name: moreGoodYears?.name ?? "More Good Time",
-      technicalName: moreGoodYears?.technicalName ?? "Senior · NMN 75 mg",
-      capColor: "bg-[rgb(42,23,16)]",
-      bodyColor: "bg-white",
-      labelBg: "bg-[rgb(169,204,142)]",
-      labelFg: "text-[rgb(42,23,16)]",
-      uppercaseName: true,
-    },
-    {
-      slug: "golden-years",
-      name: goldenYears?.name ?? "Golden Years",
-      technicalName: goldenYears?.technicalName ?? "Joints · NMN 50 mg",
-      capColor: "bg-[rgb(42,23,16)]",
-      bodyColor: "bg-white",
-      labelBg: "bg-[rgb(242,201,90)]",
-      labelFg: "text-[rgb(42,23,16)]",
-      uppercaseName: true,
-    },
-    {
-      slug: "still-sharp",
-      name: stillSharp?.name ?? "Still Sharp",
-      technicalName: stillSharp?.technicalName ?? "Calm · NMN 50 mg",
-      capColor: "bg-[rgb(42,23,16)]",
-      bodyColor: "bg-white",
-      labelBg: "bg-[rgb(163,204,239)]",
-      labelFg: "text-[rgb(42,23,16)]",
-      uppercaseName: true,
-    },
-  ];
-
+export default function EntrancePage() {
   const organizationJsonLd = buildOrganizationJsonLd();
 
   return (
     <>
       <JsonLd data={organizationJsonLd as unknown as Record<string, unknown>} />
       <main
-        className="relative w-full min-h-screen overflow-hidden flex flex-col lg:flex-row bg-[rgb(255,246,234)] text-[rgb(42,23,16)] font-sans"
+        className="relative w-full min-h-screen overflow-hidden flex flex-col lg:flex-row bg-fg text-white font-sans"
         id="main-content"
         tabIndex={-1}
       >
@@ -133,41 +47,27 @@ export default async function EntrancePage() {
         {/* Human Side (Left / Top on mobile) */}
         <section
           aria-labelledby="human-section-title"
-          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen bg-fg/70 text-[rgb(255,246,234)] p-[22px] lg:p-16 flex flex-col justify-end lg:justify-center gap-3 lg:gap-[22px] overflow-hidden"
+          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen p-[22px] pt-20 lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
         >
           {/* Category Tag */}
-          <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase bg-gradient-gold bg-clip-text text-transparent">
+          <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase">
             FOR YOU
           </p>
 
           {/* Heading */}
           <h1
             id="human-section-title"
-            className="relative font-archivo font-extrabold text-[56px] lg:text-[128px] leading-[0.95] tracking-[-0.01em] text-[rgb(255,246,234)]"
+            className="relative font-archivo font-extrabold text-[56px] lg:text-[clamp(84px,8.5vw,128px)] leading-[0.95] tracking-[-0.01em] text-white"
           >
             Human
           </h1>
 
           {/* Description with <Claim> */}
-          <div className="relative text-[13px] lg:text-[18px] leading-[1.4] max-w-[300px] lg:max-w-[440px] opacity-90 text-[rgb(255,246,234)]">
+          <div className="relative text-[13px] lg:text-[18px] leading-[1.4] max-w-[300px] lg:max-w-[440px]">
             <Claim>
               NMN and NAD<sup>+</sup> for cellular energy, focus and healthy
               aging.*
             </Claim>
-          </div>
-
-          {/* Desktop Jars Row */}
-          <div className="relative hidden lg:flex gap-[18px] items-end my-3.5">
-            {humanJars.map((jar) => (
-              <JarPreview key={jar.slug} jar={jar} size="desktop" />
-            ))}
-          </div>
-
-          {/* Mobile Jars Row */}
-          <div className="flex lg:hidden absolute right-4 top-[84px] gap-2 items-end">
-            {humanJars.map((jar) => (
-              <JarPreview key={jar.slug} jar={jar} size="mobile" />
-            ))}
           </div>
 
           {/* Action / Navigation Button */}
@@ -176,7 +76,7 @@ export default async function EntrancePage() {
               line="human"
               href="/human"
               aria-label="Buy Human"
-              className="bg-[rgb(255,246,234)] text-[rgb(42,23,16)] px-[22px] py-[11px] lg:px-[30px] lg:py-4 text-[14px] lg:text-[16px] shadow-md focus-visible:ring-[rgb(248,220,134)]"
+              className="bg-white text-fg px-[22px] py-[11px] lg:px-[30px] lg:py-4 text-[14px] lg:text-[16px] shadow-md focus-visible:ring-[rgb(248,220,134)]"
             >
               Buy Human →
             </LineChoiceButton>
@@ -186,7 +86,7 @@ export default async function EntrancePage() {
         {/* Pet Side (Right / Bottom on mobile) */}
         <section
           aria-labelledby="pet-section-title"
-          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen bg-bg/65 text-[rgb(42,23,16)] p-[22px] pb-[58px] lg:p-16 flex flex-col justify-end lg:justify-center gap-3 lg:gap-[22px] overflow-hidden"
+          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen p-[22px] pb-[58px] lg:p-16 flex flex-col justify-center gap-3 lg:gap-[22px] overflow-hidden"
         >
           {/* Category Tag */}
           <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase">
@@ -196,30 +96,16 @@ export default async function EntrancePage() {
           {/* Heading */}
           <h2
             id="pet-section-title"
-            className="relative font-archivo font-extrabold text-[56px] lg:text-[128px] leading-[0.95] tracking-[-0.01em] text-[rgb(42,23,16)]"
+            className="relative font-archivo font-extrabold text-[56px] lg:text-[clamp(84px,8.5vw,128px)] leading-[0.95] tracking-[-0.01em] text-white"
           >
             Pet
           </h2>
 
           {/* Description with <Claim> */}
-          <div className="relative text-[13px] lg:text-[18px] leading-[1.4] max-w-[300px] lg:max-w-[440px] text-[rgb(42,23,16)]">
+          <div className="relative text-[13px] lg:text-[18px] leading-[1.4] max-w-[300px] lg:max-w-[440px]">
             <Claim>
               NMN soft chews, oils and drops for dogs, cats and horses.*
             </Claim>
-          </div>
-
-          {/* Desktop Jars Row */}
-          <div className="relative hidden lg:flex gap-[18px] items-end my-3.5">
-            {petJars.map((jar) => (
-              <JarPreview key={jar.slug} jar={jar} size="desktop" />
-            ))}
-          </div>
-
-          {/* Mobile Jars Row */}
-          <div className="flex lg:hidden absolute right-4 top-7 gap-2 items-end">
-            {petJars.map((jar) => (
-              <JarPreview key={jar.slug} jar={jar} size="mobile" />
-            ))}
           </div>
 
           {/* Action / Navigation Button */}
@@ -228,7 +114,7 @@ export default async function EntrancePage() {
               line="pet"
               href="/pet"
               aria-label="Buy Pet"
-              className="bg-[rgb(42,23,16)] text-[rgb(255,246,234)] px-[22px] py-[11px] lg:px-[30px] lg:py-4 text-[14px] lg:text-[16px] shadow-md focus-visible:ring-[rgb(42,23,16)]"
+              className="bg-white text-fg px-[22px] py-[11px] lg:px-[30px] lg:py-4 text-[14px] lg:text-[16px] shadow-md focus-visible:ring-[rgb(42,23,16)]"
             >
               Buy Pet →
             </LineChoiceButton>

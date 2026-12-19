@@ -71,7 +71,7 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     );
   });
 
-  it("renders the Human section with heading, tag, claim, and products", async () => {
+  it("renders the Human section with heading, tag, claim and no jars", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);
 
@@ -86,16 +86,10 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     // Benefit claim
     expect(screen.getByText(/NMN and NAD/i)).toBeDefined();
 
-    // Human products from catalog
-    expect(screen.getAllByText("BioHack").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Full Charge").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Renew").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("NMN 500 mg").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("NMN 4-in-1").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("NAD+ + Resveratrol").length).toBeGreaterThan(0);
+    expect(screen.queryByText(/^(BioHack|Full Charge|Renew)$/)).toBeNull();
   });
 
-  it("renders the Pet section with heading, tag, claim, and products", async () => {
+  it("renders the Pet section with heading, tag, claim and no jars", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);
 
@@ -111,13 +105,9 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
       )
     ).toBeDefined();
 
-    // Pet products from catalog
-    expect(screen.getAllByText("More Good Time").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Golden Years").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Still Sharp").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Senior · NMN 75 mg").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Joints · NMN 50 mg").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Calm · NMN 50 mg").length).toBeGreaterThan(0);
+    expect(
+      screen.queryByText(/^(More Good Time|Golden Years|Still Sharp)$/)
+    ).toBeNull();
   });
 
   it("renders semantic navigation links for Buy Human and Buy Pet with min 44px touch targets", async () => {
