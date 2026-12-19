@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ArticlePage from "@/app/(shared)/journal/[slug]/page";
 
@@ -79,14 +79,16 @@ describe("W5-14 journal article route", () => {
         screen.queryByText(/Sample copy|placeholder|NAD\+ support/i)
       ).toBeNull();
       expect(
-        screen.getAllByRole("link").every((link) => {
-          const href = link.getAttribute("href") ?? "";
-          return (
-            href.startsWith("#") ||
-            href === "/journal" ||
-            href === "/pet/journal"
-          );
-        })
+        within(screen.getByRole("main"))
+          .getAllByRole("link")
+          .every((link) => {
+            const href = link.getAttribute("href") ?? "";
+            return (
+              href.startsWith("#") ||
+              href === "/journal" ||
+              href === "/pet/journal"
+            );
+          })
       ).toBe(true);
       if (article.audience === "pet") {
         const title = screen.getByRole("heading", { level: 1 });

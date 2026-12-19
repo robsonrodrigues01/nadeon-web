@@ -80,8 +80,9 @@ describe("W5-12 journal routes", () => {
         .getAllByRole("button", { name: "Read the article" })
         .every((button) => (button as HTMLButtonElement).disabled)
     ).toBe(true);
-    expect(screen.queryByRole("link", { name: "Science" })).toBeNull();
-    expect(document.querySelectorAll('a[href^="/journal/"]')).toHaveLength(0);
+    const main = screen.getByRole("main");
+    expect(within(main).queryByRole("link", { name: "Science" })).toBeNull();
+    expect(main.querySelectorAll('a[href^="/journal/"]')).toHaveLength(0);
 
     fireEvent.click(screen.getByRole("button", { name: "Routines" }));
     expect(screen.getAllByRole("article")).toHaveLength(1);

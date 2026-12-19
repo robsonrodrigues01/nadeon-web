@@ -1,4 +1,5 @@
 import React from "react";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { cn } from "@/lib/utils";
 
 export interface JarData {
@@ -66,24 +67,10 @@ export function JarPreview({
           )}
         >
           {/* Mini logo mark */}
-          <svg
-            viewBox="0 0 32 32"
-            fill="none"
-            aria-hidden="true"
-            className={cn(
-              "opacity-90",
-              isMobile ? "w-2 h-2" : "w-[19px] h-[19px]"
-            )}
-          >
-            <circle
-              cx="16"
-              cy="16"
-              r="14"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            />
-            <circle cx="16" cy="16" r="7" fill="currentColor" />
-          </svg>
+          <BrandMark
+            tone="current"
+            className={isMobile ? "size-2.5" : "size-[22px]"}
+          />
 
           {/* Product Name */}
           <div

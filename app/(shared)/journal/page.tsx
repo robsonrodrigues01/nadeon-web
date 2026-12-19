@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
 import { contentProvider } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
 import { JournalBrowser } from "./_components/journal-browser";
@@ -16,5 +18,11 @@ export default async function HumanJournalPage() {
   ]);
 
   if (!page) return null;
-  return <JournalBrowser page={page} articles={articles} />;
+  return (
+    <>
+      <Header variant="human" />
+      <JournalBrowser page={page} articles={articles} />
+      <Footer line="human" />
+    </>
+  );
 }

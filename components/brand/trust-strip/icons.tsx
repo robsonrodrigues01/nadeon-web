@@ -25,26 +25,3 @@ export function PawIcon({ className = "w-5 h-5", ...props }: IconProps) {
     </svg>
   );
 }
-
-/**
- * Brand mark icon for the Nadeon Human line trust badge.
- * Represents scientific purity, longevity and cellular health.
- */
-export function BrandMarkIcon({ className = "w-5 h-5", ...props }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 9.2A7 7 0 0 1 13 20h-2Z" />
-      <path d="M2 21c0-3 1.85-5.36 5.08-6" />
-    </svg>
-  );
-}
