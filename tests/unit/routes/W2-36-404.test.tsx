@@ -26,6 +26,12 @@ describe("W2-36: 404 route (app/not-found.tsx)", () => {
       expect(html).toContain("<main");
     });
 
+    it("shows the official symbol in the Human banner", () => {
+      const html = renderToString(<NotFound />);
+      const banner = html.slice(html.indexOf("human-crossline-title"));
+      expect(banner).toContain('data-brand-mark="gold"');
+    });
+
     it("renders the 404 hero with paw print, heading 1, and subtitle", () => {
       const html = renderToString(<NotFound />);
       expect(html).toContain("<h1");

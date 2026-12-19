@@ -17,7 +17,7 @@ export function BrandMark({ tone = "gold", className }: BrandMarkProps) {
         aria-hidden="true"
         data-brand-mark="current"
         className={cn(
-          "inline-block shrink-0 bg-current forced-color-adjust-none [mask-image:url(/brand/nadeon-mark.svg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]",
+          "inline-block shrink-0 bg-current forced-color-adjust-none forced-colors:bg-[CanvasText] [mask-image:url(/brand/nadeon-mark.svg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]",
           className
         )}
       />
@@ -30,7 +30,7 @@ export function BrandMark({ tone = "gold", className }: BrandMarkProps) {
       alt=""
       width={30}
       height={30}
-      sizes="30px"
+      sizes="72px"
       unoptimized
       data-brand-mark="gold"
       className={cn("shrink-0", className)}
