@@ -4941,5 +4941,24 @@
     ],
     "branch": "droid/W4-40",
     "nota": "28/11: kits e vale-presente escondidos por lib/launch.ts (KITS_ENABLED/GIFT_CARD_ENABLED=false); rotas dão 404, links e seções removidos, quiz sem kit; varredura de 22 páginas sem links nem textos de kit/gift (validada contra o site no ar); revisão agy: 1 apontamento falso (Bundle builder é bloco de pacotes), 1 real corrigido (card do quiz sem nome/preço); textos de data/quiz.json, FAQ e subscribe ajustados (revisar); gate verde 1903 testes; merge aprovado pelo Robson"
+  },
+  {
+    "id": "W7-01",
+    "titulo": "Correções site vs artefato (19/12): rodapé, quiz tela cheia, fotos, tema Human claro, Pet, carrossel, More Good Time, páginas vazias",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Claude Opus 5.5",
+    "depende_de": [],
+    "status": "entregue",
+    "responsavel": "claude-opus",
+    "lease_ate": null,
+    "branch": "agy/W7-01",
+    "pr": null,
+    "criterios": [
+      "itens de design/correcoes_site_vs_artefato.md",
+      "pnpm verify verde",
+      "revisão antes do merge"
+    ],
+    "nota": "Autorizado pelo Robson em 19/12 (\"arruma tudo isso\"), inclusive tokens/layouts compartilhados necessários. 19/12: revisão do Robson; hidratação do ConsentProvider corrigida, jsdom em devDependencies, contraste AA do tema claro; e2e local 27/89 (main 26/89, mesmas falhas anteriores); merge 19558aa enviado ao GitHub."
   }
 ]
