@@ -103,22 +103,84 @@ export function ProductPhoto({
   alt,
   ...props
 }: ImageProps & { images?: string[]; insetCover?: boolean }) {
-  const { ref, activeIndex } = useProductPhotos<HTMLImageElement>(images);
-  return (
-    <Image
+  const { ref, activeIndex } = useProductPhotos<HTMLSpanElement>(images);
+  const photo = (
+    <SwipePhoto
       {...props}
-      className={
-        insetCover && activeIndex === 0
-          ? `${props.className ?? ""} p-4 sm:p-8`
-          : props.className
-      }
-      ref={ref}
-      fill={props.fill}
-      width={props.width}
-      height={props.height}
-      sizes={props.sizes}
       src={images[activeIndex] || src}
       alt={alt}
+      inset={insetCover && activeIndex === 0}
     />
+  );
+  return (
+    <span
+      ref={ref}
+      className={
+        props.fill
+          ? "relative block size-full overflow-hidden"
+          : `relative block overflow-hidden ${props.className ?? ""}`
+      }
+    >
+      {photo}
+    </span>
+  );
+}
+
+export function SwipePhoto({
+  src,
+  alt,
+  inset = false,
+  ...props
+}: ImageProps & { inset?: boolean }) {
+  const [shown, setShown] = useState({ src, inset });
+  const [ready, setReady] = useState<ImageProps["src"] | null>(null);
+  const moving = shown.src !== src;
+  const next = { src, inset };
+  const slides = moving ? [shown, next] : [next];
+  return (
+    <>
+      {slides.map((slide, i) => {
+        const outgoing = moving && i === 0;
+        const offset = i - (moving && ready === src ? 1 : 0);
+        return (
+          <Image
+            key={typeof slide.src === "string" ? slide.src : i}
+            {...props}
+            loading={
+              moving && !outgoing && !props.preload ? "eager" : props.loading
+            }
+            aria-hidden={outgoing || undefined}
+            fill={props.fill}
+            width={props.width}
+            height={props.height}
+            sizes={props.sizes}
+            className={`${props.fill ? props.className : "absolute inset-0 size-full object-contain"} ${slide.inset ? "p-4 sm:p-8" : ""} ${moving && ready === src ? "transition-transform duration-500 ease-in-out" : ""}`}
+            style={{ transform: `translateX(${offset * 100}%)` }}
+            src={slide.src}
+            alt={outgoing ? "" : alt}
+            onLoad={
+              moving && !outgoing
+                ? () => {
+                    if (
+                      window.matchMedia?.("(prefers-reduced-motion: reduce)")
+                        ?.matches
+                    )
+                      setShown(next);
+                    else setReady(src);
+                  }
+                : undefined
+            }
+            onTransitionEnd={
+              moving && !outgoing
+                ? () => {
+                    setShown(next);
+                    setReady(null);
+                  }
+                : undefined
+            }
+          />
+        );
+      })}
+    </>
   );
 }

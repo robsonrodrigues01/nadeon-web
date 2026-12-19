@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useProductPhotos } from "./product-photo";
+import { SwipePhoto, useProductPhotos } from "./product-photo";
 import Image from "next/image";
 import type { Product } from "@/lib/contracts/catalog";
 
@@ -52,7 +52,7 @@ export function ProductGallery({
         }
         className="relative aspect-square w-full overflow-hidden rounded-card border border-border bg-bg-elevated shadow-card"
       >
-        <Image
+        <SwipePhoto
           src={images[activeIndex]}
           alt={altFor(activeIndex)}
           fill

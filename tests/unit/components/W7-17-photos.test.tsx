@@ -63,7 +63,7 @@ it("pauses and resumes the visible cards and gallery together", () => {
   );
   fireEvent.click(screen.getByText("Resume product photos"));
   act(() => vi.advanceTimersByTime(3000));
-  expect(card.getAttribute("src")).not.toBe(first);
+  expect(screen.getByAltText("Card").getAttribute("src")).not.toBe(first);
   expect(screen.getAllByRole("tab")[1].getAttribute("aria-selected")).toBe(
     "true"
   );
@@ -85,5 +85,23 @@ it("reserves card padding for the isolated pack shot", () => {
   const image = screen.getByAltText("Pack");
   expect(image.classList.contains("p-4")).toBe(true);
   act(() => vi.advanceTimersByTime(3000));
-  expect(image.classList.contains("p-4")).toBe(false);
+  expect(screen.getByAltText("Pack").classList.contains("p-4")).toBe(false);
+});
+
+it("keeps the last photo as a decorative layer until the next one loads", () => {
+  vi.useFakeTimers();
+  const { container } = render(
+    <ProductPhoto
+      images={product.images}
+      src="/a.png"
+      fill
+      sizes="50vw"
+      alt="Bottle"
+    />
+  );
+  act(() => vi.advanceTimersByTime(3000));
+  expect(
+    container.querySelector('img[aria-hidden="true"]')?.getAttribute("src")
+  ).toContain("a.png");
+  expect(screen.getByAltText("Bottle").getAttribute("src")).toContain("b.png");
 });
