@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Claim } from "@/components/commerce/product-card/claim";
+import { TrustStrip } from "@/components/brand/trust-strip";
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { contentProvider } from "@/lib/providers";
@@ -40,6 +42,7 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
       data-theme={article.audience}
       className="flex min-h-full flex-1 flex-col"
     >
+      <AnnouncementBar line={article.audience} />
       <Header variant={article.audience} />
       <main id="main-content" tabIndex={-1} className="flex-1 bg-bg text-fg">
         <article className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
@@ -163,6 +166,7 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
           </footer>
         </article>
       </main>
+      <TrustStrip line={article.audience} />
       <Footer line={article.audience} />
     </div>
   );

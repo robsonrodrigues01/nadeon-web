@@ -65,6 +65,8 @@ describe("W5-14 journal article route", () => {
       render(
         await ArticlePage({ params: Promise.resolve({ slug: article.slug }) })
       );
+      expect(screen.getByLabelText("Store Announcement")).toBeTruthy();
+      expect(screen.getByLabelText("Trust highlights")).toBeTruthy();
 
       expect(
         screen.getByRole("heading", { level: 1, name: article.title })

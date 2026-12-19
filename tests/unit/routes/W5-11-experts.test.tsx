@@ -39,6 +39,8 @@ beforeEach(() => {
 describe("W5-11 /experts", () => {
   it("renders the board sections without inventing people or linking to missing routes", async () => {
     render(await ExpertsPage());
+    expect(screen.getByLabelText("Store Announcement")).toBeTruthy();
+    expect(screen.getByLabelText("Trust highlights")).toBeTruthy();
 
     expect(
       screen.getByRole("heading", {

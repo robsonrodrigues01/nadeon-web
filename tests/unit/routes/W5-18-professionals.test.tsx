@@ -32,6 +32,8 @@ describe("W5-18 /professionals", () => {
     vi.spyOn(contentProvider, "getExpertsPage");
     vi.spyOn(contentProvider, "listExperts").mockResolvedValue([]);
     render(await ProfessionalsPage());
+    expect(screen.getByLabelText("Store Announcement")).toBeTruthy();
+    expect(screen.getByLabelText("Trust highlights")).toBeTruthy();
 
     expect(
       screen.getByRole("heading", {

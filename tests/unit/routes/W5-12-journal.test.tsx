@@ -59,6 +59,8 @@ describe("W5-12 journal routes", () => {
     ]);
 
     render(await HumanJournalPage());
+    expect(screen.getByLabelText("Store Announcement")).toBeTruthy();
+    expect(screen.getByLabelText("Trust highlights")).toBeTruthy();
 
     expect(
       screen.getByText(

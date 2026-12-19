@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { TrustStrip } from "@/components/brand/trust-strip";
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { contentProvider } from "@/lib/providers";
@@ -20,8 +22,10 @@ export default async function HumanJournalPage() {
   if (!page) return null;
   return (
     <>
+      <AnnouncementBar line="human" />
       <Header variant="human" />
       <JournalBrowser page={page} articles={articles} />
+      <TrustStrip line="human" />
       <Footer line="human" />
     </>
   );
