@@ -5165,5 +5165,24 @@
     "criterios": [
       "Trocar botões em app/(shared)/page.tsx e testes W2-01 e 5.1. Publicação autorizada."
     ]
+  },
+  {
+    "id": "W7-13",
+    "titulo": "Anúncios e frete de US$ 65",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-12"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w713",
+    "lease_ate": null,
+    "branch": "agy/W7-13",
+    "pr": null,
+    "criterios": [
+      "Barras Human e Pet, destino newsletter, lib/market/markets.ts, referências de frete Pet e testes afetados",
+      "Alinhar components/commerce/cart-drawer/cart-drawer-shipping-bar.tsx ao mercado"
+    ]
   }
 ]
