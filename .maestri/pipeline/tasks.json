@@ -5256,5 +5256,23 @@
     "criterios": [
       "Fotos de produtos em app, components/commerce e testes relacionados"
     ]
+  },
+  {
+    "id": "W7-18",
+    "titulo": "Fotos sem moldura nos cartões",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-17"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w718",
+    "lease_ate": null,
+    "branch": "agy/W7-18",
+    "pr": null,
+    "criterios": [
+      "Cartões ProductCard e ShopCollection e testes de enquadramento"
+    ]
   }
 ]
