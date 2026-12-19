@@ -5328,5 +5328,23 @@
     "criterios": [
       "components/commerce/product-photo.tsx e testes de rotação"
     ]
+  },
+  {
+    "id": "W7-22",
+    "titulo": "Banners responsivos com produto protegido",
+    "onda": 7,
+    "papel": "Frontend",
+    "preset": "Codex",
+    "depende_de": [
+      "W7-21"
+    ],
+    "status": "entregue",
+    "responsavel": "codex-w722",
+    "lease_ate": null,
+    "branch": "agy/W7-22",
+    "pr": null,
+    "criterios": [
+      "Banners Human, Dogs e Cats, components/banner-art e testes de imagem"
+    ]
   }
 ]
