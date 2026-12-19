@@ -1,9 +1,6 @@
-/**
- * @vitest-environment jsdom
- */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { QuizHeader } from "@/components/commerce/quiz/quiz-header";
 import { Logo } from "@/components/layout/header/logo";
@@ -19,12 +16,11 @@ describe("W7-03 official brand mark", () => {
       ["human", "gold"],
       ["pet", "current"],
     ] as const) {
-      const logo = render(<Logo variant={line} />).container;
-      const quiz = render(<QuizHeader line={line} exitHref="/" />).container;
-      for (const container of [logo, quiz])
-        expect(
-          container.querySelector(`[data-brand-mark="${tone}"]`)
-        ).not.toBeNull();
+      for (const element of [
+        <Logo key="logo" variant={line} />,
+        <QuizHeader key="quiz" line={line} exitHref="/" />,
+      ])
+        expect(renderToString(element)).toContain(`data-brand-mark="${tone}"`);
     }
     expect(existsSync("public/brand/nadeon-mark.svg")).toBe(true);
   });
