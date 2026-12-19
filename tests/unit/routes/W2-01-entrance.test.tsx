@@ -24,6 +24,17 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     expect(metadata.alternates?.canonical).toBe("https://nadeonlabs.com/");
   });
 
+  it("shares one silent looping video across both choices", async () => {
+    const { container } = render(await EntrancePage());
+    const videos = container.querySelectorAll("main > video");
+    expect(videos).toHaveLength(1);
+    expect(videos[0]).toMatchObject({
+      muted: true,
+      loop: true,
+      playsInline: true,
+    });
+  });
+
   it("renders the entrance page structure and brand header", async () => {
     const pageJsx = await EntrancePage();
     render(pageJsx);

@@ -1,4 +1,5 @@
 import React from "react";
+import { EntranceVideo } from "./_components/entrance-video";
 import Link from "next/link";
 import { catalogProvider } from "@/lib/providers";
 import { buildMetadata, buildOrganizationJsonLd, JsonLd } from "@/lib/seo";
@@ -109,6 +110,7 @@ export default async function EntrancePage() {
         id="main-content"
         tabIndex={-1}
       >
+        <EntranceVideo />
         {/* Floating Top Center Brand Badge */}
         <header
           role="banner"
@@ -131,14 +133,8 @@ export default async function EntrancePage() {
         {/* Human Side (Left / Top on mobile) */}
         <section
           aria-labelledby="human-section-title"
-          className="relative w-full lg:w-1/2 h-[422px] lg:h-auto lg:min-h-screen bg-[radial-gradient(ellipse_70%_60%_at_30%_30%,rgb(62,46,34),rgb(22,16,12)_75%)] text-[rgb(255,246,234)] p-[22px] lg:p-16 flex flex-col justify-end lg:justify-center gap-3 lg:gap-[22px] overflow-hidden"
+          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen bg-fg/70 text-[rgb(255,246,234)] p-[22px] lg:p-16 flex flex-col justify-end lg:justify-center gap-3 lg:gap-[22px] overflow-hidden"
         >
-          {/* Subtle noise / glow overlay */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-white/5 opacity-[0.22] mix-blend-screen pointer-events-none"
-          />
-
           {/* Category Tag */}
           <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase bg-gradient-gold bg-clip-text text-transparent">
             FOR YOU
@@ -190,61 +186,10 @@ export default async function EntrancePage() {
         {/* Pet Side (Right / Bottom on mobile) */}
         <section
           aria-labelledby="pet-section-title"
-          className="relative w-full lg:w-1/2 h-[422px] lg:h-auto lg:min-h-screen bg-[rgb(255,246,234)] text-[rgb(42,23,16)] p-[22px] pb-[58px] lg:p-16 flex flex-col justify-end lg:justify-center gap-3 lg:gap-[22px] overflow-hidden"
+          className="relative w-full lg:w-1/2 min-h-[max(422px,50svh)] lg:h-auto lg:min-h-screen bg-bg/65 text-[rgb(42,23,16)] p-[22px] pb-[58px] lg:p-16 flex flex-col justify-end lg:justify-center gap-3 lg:gap-[22px] overflow-hidden"
         >
-          {/* Decorative Background Shapes */}
-          <div
-            aria-hidden="true"
-            className="absolute -right-[30px] -top-[30px] lg:-right-[60px] lg:top-10 w-[200px] h-[200px] lg:w-[420px] lg:h-[420px] rounded-full bg-[rgb(255,237,176)] opacity-80 pointer-events-none"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute right-[120px] -bottom-[60px] lg:right-[260px] lg:-bottom-[80px] w-[160px] h-[160px] lg:w-[360px] lg:h-[360px] rounded-full bg-[rgb(221,238,251)] opacity-80 pointer-events-none"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute right-5 bottom-4.5 lg:right-10 lg:bottom-10 pointer-events-none"
-          >
-            <svg
-              viewBox="0 0 100 100"
-              fill="currentColor"
-              aria-hidden="true"
-              className="w-[60px] h-[60px] lg:w-[140px] lg:h-[140px] text-[rgb(42,23,16)] opacity-[0.08]"
-            >
-              <ellipse
-                cx="22"
-                cy="42"
-                rx="9"
-                ry="12"
-                transform="rotate(-25 22 42)"
-              />
-              <ellipse
-                cx="39"
-                cy="24"
-                rx="9.5"
-                ry="13"
-                transform="rotate(-8 39 24)"
-              />
-              <ellipse
-                cx="61"
-                cy="24"
-                rx="9.5"
-                ry="13"
-                transform="rotate(8 61 24)"
-              />
-              <ellipse
-                cx="78"
-                cy="42"
-                rx="9"
-                ry="12"
-                transform="rotate(25 78 42)"
-              />
-              <path d="M50 48 C 38 48 28 60 24 70 C 20 80 26 90 36 89 C 42 88 46 85 50 85 C 54 85 58 88 64 89 C 74 90 80 80 76 70 C 72 60 62 48 50 48 Z" />
-            </svg>
-          </div>
-
           {/* Category Tag */}
-          <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase text-accent-text">
+          <p className="relative text-[11px] lg:text-[13px] font-bold tracking-[0.14em] uppercase">
             FOR YOUR PACK
           </p>
 
