@@ -33,6 +33,11 @@ describe("W2-11: /pet/horses route", () => {
         name: /shop for horses/i,
       });
       expect(h1).toBeTruthy();
+      const hero = within(
+        screen.getByRole("region", { name: /shop for horses/i })
+      );
+      expect(hero.getByRole("img", { name: /white horse/i })).toBeTruthy();
+      expect(hero.getByRole("img", { name: /long stride pack/i })).toBeTruthy();
 
       const jsonLd = document.getElementById("horses-collection-ld");
       expect(jsonLd?.textContent).toContain("Shop for Horses - Nadeon Pet");

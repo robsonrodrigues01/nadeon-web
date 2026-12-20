@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { catalogProvider } from "@/lib/providers";
@@ -30,6 +31,7 @@ const BARN_NOTES = [
 
 export default async function HorsesPage() {
   const products = await catalogProvider.getProducts({ species: "horse" });
+  const featured = products.find((product) => product.images[0]);
   const jsonLdData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -70,7 +72,10 @@ export default async function HorsesPage() {
         </ol>
       </nav>
 
-      <section className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-8">
+      <section
+        aria-labelledby="horse-title"
+        className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-8"
+      >
         <nav aria-label="Species" className="mb-6 flex gap-2">
           <Link
             href="/pet/dogs"
@@ -93,15 +98,43 @@ export default async function HorsesPage() {
           </Link>
         </nav>
 
-        <p className="text-xs font-bold uppercase tracking-widest text-accent">
-          Nadeon Pet
-        </p>
-        <h1 className="title mt-2 text-4xl font-extrabold uppercase tracking-tight text-fg sm:text-5xl">
-          Shop for horses
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-fg-muted">
-          Barn-ready formulas for daily top-dress. Dosed by weight band.
-        </p>
+        <div className="grid items-center overflow-hidden rounded-card bg-bg-elevated md:grid-cols-[2fr_3fr]">
+          <div className="p-6 lg:p-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent">
+              Nadeon Pet
+            </p>
+            <h1
+              id="horse-title"
+              className="title mt-2 text-4xl font-extrabold uppercase tracking-tight text-fg sm:text-5xl"
+            >
+              Shop for horses
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg text-fg-muted">
+              Barn-ready formulas for daily top-dress. Dosed by weight band.
+            </p>
+          </div>
+          <div className="relative">
+            {/* Unsplash https://images.unsplash.com/photo-1553284965-83fd3e82fa5a */}
+            <Image
+              src="/pet/white-horse.jpg"
+              alt="White horse galloping past trees"
+              width={1200}
+              height={800}
+              sizes="(min-width: 1280px) 730px, (min-width: 768px) 60vw, 100vw"
+              className="h-auto w-full [mask-image:linear-gradient(to_bottom,transparent,black_23%)] md:[mask-image:linear-gradient(to_right,transparent,black_20%)]"
+            />
+            {featured && (
+              <Image
+                src={featured.images[0]}
+                alt={featured.imageAlts?.[0] || featured.name}
+                width={400}
+                height={400}
+                sizes="(min-width: 768px) 140px, 20vw"
+                className="absolute bottom-[5%] right-[4%] h-auto w-1/5 drop-shadow-lg"
+              />
+            )}
+          </div>
+        </div>
       </section>
 
       <HorseProductsSection products={products} />
