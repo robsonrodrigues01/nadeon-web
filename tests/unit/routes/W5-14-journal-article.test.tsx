@@ -97,6 +97,9 @@ describe("W5-14 journal article route", () => {
           })
       ).toBe(true);
       if (article.audience === "pet") {
+        expect(
+          screen.getByRole("img", { name: /senior dog/i }).getAttribute("src")
+        ).toContain("senior-dogs.webp");
         const title = screen.getByRole("heading", { level: 1 });
         expect(
           title.querySelector(":scope > span.inline > span")?.textContent

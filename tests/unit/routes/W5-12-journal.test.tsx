@@ -49,6 +49,19 @@ beforeEach(() => {
 });
 
 describe("W5-12 journal routes", () => {
+  it("keeps the senior dog article accessible if the cover fails", async () => {
+    const article = contentData.journalArticles.find(
+      (a) => a.audience === "pet"
+    )!;
+    contentProviderMock.listJournalArticles.mockResolvedValue([article]);
+    render(await PetJournalPage());
+    const cover = screen.getByRole("img", { name: /senior dog/i });
+    expect(cover.getAttribute("src")).toContain("senior-dogs.webp");
+    fireEvent.error(cover);
+    expect(cover.hidden).toBe(true);
+    expect(screen.getByRole("heading", { name: article.title })).toBeTruthy();
+  });
+
   it("renders the Human featured excerpt exactly as approved on the board", async () => {
     const featuredArticle = contentData.journalArticles.find(
       (article) => article.audience === "human"

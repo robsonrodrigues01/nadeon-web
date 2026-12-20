@@ -46,7 +46,7 @@ export default async function BuildYourBoxPage() {
         name: product.name,
         technicalName: product.technicalName,
         format: product.format,
-        color: product.color,
+        cover: product.images[0],
         listPrice: single.price.amount,
         plans: product.sellingPlans.map((plan) => ({
           intervalDays: plan.intervalDays,

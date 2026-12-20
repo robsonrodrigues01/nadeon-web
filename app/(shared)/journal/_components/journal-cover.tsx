@@ -12,7 +12,10 @@ const covers = new Map([
   ],
   [
     "why-nad-declines-in-senior-dogs-and-what-you-can-do",
-    { src: "/journal/senior-dogs.webp", alt: "" },
+    {
+      src: "/journal/senior-dogs.webp",
+      alt: "Woman petting a black senior dog with a gray muzzle",
+    },
   ],
 ]);
 
@@ -28,7 +31,8 @@ export function JournalCover({
   return (
     <Image
       key={slug}
-      {...cover}
+      src={cover.src}
+      alt={cover.alt}
       width={960}
       height={540}
       sizes="(max-width: 1024px) 100vw, 960px"

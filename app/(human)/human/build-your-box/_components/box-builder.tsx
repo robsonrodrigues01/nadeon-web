@@ -1,4 +1,5 @@
 "use client";
+import { ProductThumbnail } from "@/components/commerce/product-thumbnail";
 
 import React, { useState, useTransition } from "react";
 import { openCartDrawer } from "@/components/commerce/cart-drawer";
@@ -126,11 +127,7 @@ export function BoxBuilder({ products, frequencies, market }: BoxBuilderProps) {
                       selected ? "border-accent" : "border-border"
                     }`}
                   >
-                    <div
-                      aria-hidden="true"
-                      className="flex h-20 w-18 shrink-0 items-end justify-center rounded-card lg:h-40 lg:w-full"
-                      style={{ backgroundColor: product.color }}
-                    />
+                    <ProductThumbnail src={product.cover} />
                     <div className="flex min-w-0 flex-1 flex-col gap-2">
                       <div>
                         <h3

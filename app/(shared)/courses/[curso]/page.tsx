@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Claim } from "@/components/commerce/product-card/claim";
@@ -35,6 +36,18 @@ export default async function CoursePage({ params }: CoursePageProps) {
   const course = await getCourse(curso);
   if (!course) notFound();
 
+  const cover =
+    course.slug === "30-day-longevity"
+      ? {
+          src: "/heroes/quiz-d.webp",
+          alt: "Nadeon supplements in powder, drop and capsule formats",
+        }
+      : course.slug === "senior-dog-care"
+        ? {
+            src: "/heroes/golden-years-d.webp",
+            alt: "A golden retriever resting beside a pouch of Golden Years chews",
+          }
+        : null;
   const isPet = course.audience === "pet";
   const line = isPet ? "pet" : "human";
 
@@ -63,6 +76,16 @@ export default async function CoursePage({ params }: CoursePageProps) {
                 Free · {course.lessons.length} emails · every{" "}
                 {course.cadenceDays} days
               </p>
+              {cover && (
+                <Image
+                  src={cover.src}
+                  alt={cover.alt}
+                  width={1672}
+                  height={941}
+                  sizes="(min-width: 1376px) 709px, (min-width: 1024px) 52vw, (min-width: 832px) 768px, 94vw"
+                  className="mt-6 h-auto w-full rounded-2xl"
+                />
+              )}
             </div>
             <section
               aria-labelledby="course-signup-title"
