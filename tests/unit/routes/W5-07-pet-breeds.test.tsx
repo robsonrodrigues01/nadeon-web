@@ -135,6 +135,23 @@ describe("W5-07 /pet/breeds Route & Semantic Controls", () => {
     ).toBeDefined();
   });
 
+  it("matches photos by slug and omits missing images", () => {
+    render(
+      <BreedBrowser
+        initialBreeds={[
+          mockBreedGuides[0],
+          { ...mockBreedGuides[1], slug: "unknown" },
+        ]}
+        breedIndex={mockBreedIndex}
+      />
+    );
+    expect(screen.getAllByRole("img")).toHaveLength(1);
+    expect(
+      screen.getByAltText(/Labrador Retriever/i).getAttribute("src")
+    ).toContain("labrador-retriever");
+    expect(screen.queryByText("Photo")).toBeNull();
+  });
+
   it("filters breeds reactively by search query", async () => {
     render(
       <BreedBrowser
