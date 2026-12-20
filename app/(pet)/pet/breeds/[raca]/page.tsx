@@ -1,3 +1,4 @@
+import { BreedPhoto } from "../_components/breed-photo";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -161,9 +162,10 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             aria-labelledby="breed-facts-heading"
             className="rounded-3xl border border-border/80 bg-bg-elevated/40 p-6 sm:p-7 flex flex-col gap-5 shadow-xs"
           >
-            <div className="aspect-[4/3] rounded-2xl bg-bg-elevated border border-border/60 flex items-center justify-center text-xs font-bold text-fg-muted uppercase tracking-widest">
-              Labrador photo
-            </div>
+            <BreedPhoto
+              slug={breed.slug}
+              sizes="(min-width: 1024px) 320px, 90vw"
+            />
 
             <div>
               <h2
@@ -504,18 +506,31 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[
-                { name: "Golden Retriever", size: "Large · Sporting" },
-                { name: "German Shepherd", size: "Large · Herding" },
-                { name: "Dachshund", size: "Small · Hound" },
-                { name: "French Bulldog", size: "Small · Companion" },
+                {
+                  slug: "golden-retriever",
+                  name: "Golden Retriever",
+                  size: "Large · Sporting",
+                },
+                {
+                  slug: "german-shepherd",
+                  name: "German Shepherd",
+                  size: "Large · Herding",
+                },
+                { slug: "dachshund", name: "Dachshund", size: "Small · Hound" },
+                {
+                  slug: "french-bulldog",
+                  name: "French Bulldog",
+                  size: "Small · Companion",
+                },
               ].map((item) => (
                 <div
                   key={item.name}
                   className="p-4 rounded-2xl border border-border/80 bg-bg-elevated/40 flex flex-col justify-between gap-3"
                 >
-                  <div className="aspect-[4/3] rounded-xl bg-bg-elevated flex items-center justify-center text-xs font-bold text-fg-muted uppercase">
-                    Photo
-                  </div>
+                  <BreedPhoto
+                    slug={item.slug}
+                    sizes="(min-width: 640px) 180px, 40vw"
+                  />
                   <div>
                     <div className="font-extrabold text-sm text-fg">
                       {item.name}
@@ -526,7 +541,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
                   </div>
                   <Link
                     href="/pet/dogs"
-                    className="text-xs font-bold text-accent hover:underline inline-flex items-center gap-1"
+                    className="min-h-11 text-xs font-bold text-accent hover:underline inline-flex items-center gap-1"
                   >
                     Breed guide →
                   </Link>
