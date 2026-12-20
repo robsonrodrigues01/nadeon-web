@@ -9,7 +9,7 @@ export function PackUgcSection() {
       aria-labelledby="pack-ugc-heading"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
               THE NADEON PACK
@@ -17,9 +17,6 @@ export function PackUgcSection() {
             <h2 id="pack-ugc-heading" className="mt-2 section-title text-fg">
               Share your pack
             </h2>
-            <p className="mt-2 text-sm text-fg-muted">
-              Real customer photos will fill this grid after launch.
-            </p>
           </div>
           <div>
             <Link
@@ -32,24 +29,6 @@ export function PackUgcSection() {
               <span>Tag @nadeonlabs</span>
             </Link>
           </div>
-        </div>
-
-        {/* Placeholder grid for UGC */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((item) => (
-            <div
-              key={item}
-              className="aspect-square rounded border border-border bg-bg-elevated flex flex-col items-center justify-center p-4 text-center"
-            >
-              <Camera
-                className="w-6 h-6 text-fg-muted mb-2"
-                aria-hidden="true"
-              />
-              <span className="text-xs text-fg-muted font-mono">
-                @nadeonlabs
-              </span>
-            </div>
-          ))}
         </div>
       </div>
     </section>
