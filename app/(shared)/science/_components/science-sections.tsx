@@ -1,7 +1,6 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Claim } from "@/components/commerce/product-card/claim";
-import { NadDeclineChart } from "./nad-decline-chart";
 
 const WHAT_NAD_DOES = [
   {
@@ -191,51 +190,35 @@ export function NadDeclineSection() {
       <div
         className={`${innerClass} grid gap-10 lg:grid-cols-2 lg:items-start`}
       >
-        <div className="space-y-8">
-          <div className="space-y-3">
-            <p className={eyebrowClass}>Why it declines</p>
-            <h2 id="nad-decline" className={h2Class}>
-              NAD+ and age
-            </h2>
-            <p className={bodyClass}>
-              Studies in people and animals report that NAD+ levels tend to be
-              lower in older tissues. Researchers point to a few reasons:
-            </p>
-          </div>
-          <ol className="space-y-4">
-            {DECLINE_REASONS.map((reason, index) => (
-              <li
-                key={reason.title}
-                className="flex gap-4 rounded-card border border-border bg-bg-elevated p-5"
-              >
-                <span
-                  className="font-archivo font-extrabold text-2xl text-accent"
-                  aria-hidden="true"
-                >
-                  {index + 1}
-                </span>
-                <div className="space-y-1">
-                  <h3 className={h3Class}>{reason.title}</h3>
-                  <p className={bodyClass}>{reason.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <div className="space-y-3">
+          <p className={eyebrowClass}>Why it declines</p>
+          <h2 id="nad-decline" className={h2Class}>
+            NAD+ and age
+          </h2>
+          <p className={bodyClass}>
+            Studies in people and animals report that NAD+ levels tend to be
+            lower in older tissues. Researchers point to a few reasons:
+          </p>
         </div>
-        <figure className="rounded-card border border-border bg-bg-elevated p-5 sm:p-8 space-y-4">
-          <div className="flex items-center gap-3">
-            <h3 className={h3Class}>NAD+ over a lifetime</h3>
-            <span className="rounded-pill border border-border px-3 py-1 text-xs font-semibold uppercase tracking-widest text-fg-muted">
-              Illustrative
-            </span>
-          </div>
-          <NadDeclineChart />
-          <figcaption className="text-sm text-fg-muted leading-relaxed">
-            Illustrative curve, not real data and not to scale. It shows the
-            general trend reported in published research, not your personal
-            levels.
-          </figcaption>
-        </figure>
+        <ol className="space-y-4">
+          {DECLINE_REASONS.map((reason, index) => (
+            <li
+              key={reason.title}
+              className="flex gap-4 rounded-card border border-border bg-bg-elevated p-5"
+            >
+              <span
+                className="font-archivo font-extrabold text-2xl text-accent"
+                aria-hidden="true"
+              >
+                {index + 1}
+              </span>
+              <div className="space-y-1">
+                <h3 className={h3Class}>{reason.title}</h3>
+                <p className={bodyClass}>{reason.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

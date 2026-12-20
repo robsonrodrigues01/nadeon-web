@@ -76,6 +76,8 @@ describe("W2-28 /lab-results structure", () => {
     await renderPage();
     expect(screen.getByText("first lots publishing soon")).toBeTruthy();
     expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.queryByRole("link", { name: /download coa/i })).toBeNull();
+    expect(screen.queryByRole("img")).toBeNull();
   });
 
   it("renders the Human, Pet and All filter buttons with aria-pressed", async () => {

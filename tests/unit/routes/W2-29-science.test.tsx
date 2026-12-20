@@ -78,12 +78,14 @@ describe("W2-29 /science content", () => {
     ).toBeTruthy();
   });
 
-  it("shows the FDA disclaimer and the illustrative chart caption", async () => {
+  it("shows the FDA disclaimer without a simulated decline curve", async () => {
     await renderScience();
     expect(
       screen.getAllByText(/These statements have not been evaluated/).length
     ).toBeGreaterThan(0);
-    expect(screen.getByText("Illustrative")).toBeTruthy();
+    const section = screen.getByRole("region", { name: "NAD+ and age" });
+    expect(within(section).queryByRole("figure")).toBeNull();
+    expect(within(section).getByRole("list")).toBeTruthy();
   });
 
   it("does not render design placeholders or fixed example text", async () => {
