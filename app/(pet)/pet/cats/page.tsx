@@ -207,7 +207,7 @@ export default async function CatsPage({
 
         <div className="relative aspect-[9/10.5] max-h-[58svh] w-full overflow-hidden lg:hidden">
           <Image
-            src="/heroes/purr-mode-m.webp"
+            src="/heroes/pet-purr-mode.webp"
             alt="Maine coon cat beside a bottle of Purr Mode drops"
             fill
             sizes="100vw"

@@ -67,6 +67,11 @@ describe("W2-10 Route: /pet/cats", () => {
 
   it("renders the heading, breadcrumb and species navigation", async () => {
     await renderCats();
+    expect(
+      decodeURIComponent(
+        screen.getByAltText(/Maine coon cat beside/i).getAttribute("src") ?? ""
+      )
+    ).toContain("/heroes/pet-purr-mode.webp");
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Shop for cats" })
