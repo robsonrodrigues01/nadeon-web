@@ -36,6 +36,30 @@ describe("W5-20 /courses/[curso]", () => {
   });
 
   it.each([
+    ["30-day-longevity", /supplements/i, "quiz-d.webp"],
+    ["senior-dog-care", /golden retriever/i, "golden-years-d.webp"],
+  ] as const)("shows the thematic cover for %s", async (curso, name, file) => {
+    render(await CoursePage({ params: Promise.resolve({ curso }) }));
+    expect(screen.getByRole("img", { name }).getAttribute("src")).toContain(
+      file
+    );
+  });
+
+  it("keeps signup available for courses without a cover", async () => {
+    contentProviderMock.getCourse.mockResolvedValueOnce({
+      ...contentData.courses[0],
+      slug: "new-course",
+    });
+    render(
+      await CoursePage({ params: Promise.resolve({ curso: "new-course" }) })
+    );
+    expect(screen.queryByRole("img")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Send me the free course" })
+    ).toBeTruthy();
+  });
+
+  it.each([
     ["30-day-longevity", "The 30-Day Longevity Routine", "Sleep"],
     ["senior-dog-care", "Senior Dog Care in 14 Days", "Mobility"],
   ])("renders provider lessons for %s", async (slug, title, lesson) => {
