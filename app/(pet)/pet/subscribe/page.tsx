@@ -109,7 +109,7 @@ export default async function PetSubscribePage() {
         />
 
         {/* 1. Hero with dynamic subscription discount percentage */}
-        <Hero discountPercentage={discountPercentage} />
+        <Hero products={petProducts} discountPercentage={discountPercentage} />
 
         {/* 2. How it works with dynamic discount and contract intervals */}
         <HowItWorks
