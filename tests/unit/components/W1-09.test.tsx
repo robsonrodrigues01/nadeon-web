@@ -71,6 +71,9 @@ describe("W1-09 First Visit 10% Popup Component", () => {
       // Dialog container semantics
       const dialog = screen.getByRole("dialog");
       expect(dialog).toBeDefined();
+      expect(dialog.querySelector("img")?.getAttribute("src")).toContain(
+        "welcome-travertine"
+      );
       expect(dialog.getAttribute("aria-modal")).toBe("true");
 
       // Accessible heading
@@ -121,6 +124,7 @@ describe("W1-09 First Visit 10% Popup Component", () => {
       const dialog = screen.getByRole("dialog");
       expect(dialog).toBeDefined();
       expect(dialog.getAttribute("data-theme")).toBe("pet");
+      expect(dialog.querySelector("img")).toBeNull();
       expect(screen.getByText(/welcome to nadeon pet/i)).toBeDefined();
     });
   });

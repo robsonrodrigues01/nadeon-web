@@ -10,6 +10,7 @@ import React, {
   type FormEvent,
   type RefObject,
 } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { X, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { useConsent, readCookie, writeCookie } from "@/lib/consent";
@@ -261,43 +262,55 @@ export function FirstVisitPopup({
       <div
         className={cn(
           "relative flex items-center justify-center p-6 md:p-8 shrink-0 overflow-hidden",
-          "w-full h-32 md:h-auto md:w-[320px]",
+          "w-full md:h-auto md:w-[320px]",
           isPet
-            ? "bg-bg border-b md:border-b-0 md:border-r border-border"
-            : "bg-bg-elevated border-b md:border-b-0 md:border-r border-border"
+            ? "h-32 bg-bg border-b md:border-b-0 md:border-r border-border"
+            : "h-48 bg-bg-elevated border-b md:border-b-0 md:border-r border-border"
         )}
         aria-hidden="true"
       >
-        {/* Decorative backdrop shapes */}
-        <div className="absolute inset-0 bg-radial from-accent/15 via-transparent to-transparent opacity-60" />
+        {isPet ? (
+          <>
+            {" "}
+            {/* Decorative backdrop shapes */}
+            <div className="absolute inset-0 bg-radial from-accent/15 via-transparent to-transparent opacity-60" />
+            <div className="relative flex items-end justify-center gap-3">
+              {/* Main Formula Jar */}
+              <div className="flex flex-col items-center">
+                <div className="w-16 md:w-24 h-5 md:h-7 rounded-t-md bg-fg/10 border-t border-x border-border shadow-xs" />
+                <div className="w-20 md:w-28 h-20 md:h-28 rounded-lg bg-bg border border-border shadow-card flex flex-col items-center justify-center p-2 text-center">
+                  <span className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-accent">
+                    Chews
+                  </span>
+                  <span className="text-[8px] md:text-[9px] text-fg-muted font-medium mt-0.5">
+                    NMN 250 mg
+                  </span>
+                </div>
+              </div>
 
-        <div className="relative flex items-end justify-center gap-3">
-          {/* Main Formula Jar */}
-          <div className="flex flex-col items-center">
-            <div className="w-16 md:w-24 h-5 md:h-7 rounded-t-md bg-fg/10 border-t border-x border-border shadow-xs" />
-            <div className="w-20 md:w-28 h-20 md:h-28 rounded-lg bg-bg border border-border shadow-card flex flex-col items-center justify-center p-2 text-center">
-              <span className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-accent">
-                {isPet ? "Chews" : "BioHack"}
-              </span>
-              <span className="text-[8px] md:text-[9px] text-fg-muted font-medium mt-0.5">
-                {isPet ? "NMN 250 mg" : "NMN 500 mg"}
-              </span>
+              {/* Secondary Bottle */}
+              <div className="flex flex-col items-center">
+                <div className="w-12 md:w-16 h-4 md:h-5 rounded-t-md bg-fg/10 border-t border-x border-border" />
+                <div className="w-16 md:w-20 h-16 md:h-22 rounded-lg bg-bg border border-border shadow-card flex flex-col items-center justify-center p-1.5 text-center">
+                  <span className="text-[8px] md:text-[10px] font-bold uppercase tracking-wider text-fg">
+                    Drops
+                  </span>
+                  <span className="text-[7px] md:text-[8px] text-fg-muted">
+                    Pet Longevity
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
-
-          {/* Secondary Bottle */}
-          <div className="flex flex-col items-center">
-            <div className="w-12 md:w-16 h-4 md:h-5 rounded-t-md bg-fg/10 border-t border-x border-border" />
-            <div className="w-16 md:w-20 h-16 md:h-22 rounded-lg bg-bg border border-border shadow-card flex flex-col items-center justify-center p-1.5 text-center">
-              <span className="text-[8px] md:text-[10px] font-bold uppercase tracking-wider text-fg">
-                {isPet ? "Drops" : "Renew"}
-              </span>
-              <span className="text-[7px] md:text-[8px] text-fg-muted">
-                {isPet ? "Pet Longevity" : "NAD+ Boost"}
-              </span>
-            </div>
-          </div>
-        </div>
+          </>
+        ) : (
+          <Image
+            src="/heroes/welcome-travertine.webp"
+            alt=""
+            fill
+            sizes="(min-width: 768px) 320px, 100vw"
+            className="object-cover object-[center_57%] md:object-center"
+          />
+        )}
       </div>
 
       {/* Right Column: Content & Form */}
@@ -479,7 +492,7 @@ export function FirstVisitPopup({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-bg-elevated/75 backdrop-blur-xs overflow-y-auto animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center-safe justify-center p-4 bg-bg-elevated/75 backdrop-blur-xs overflow-y-auto animate-in fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           handleDismiss();
