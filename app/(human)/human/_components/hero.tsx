@@ -118,19 +118,11 @@ export function Hero({
         data-mobile-theme="dark"
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${total}`}
-        className="relative flex min-h-[min(178vw,86svh,690px)] flex-col justify-between bg-bg text-fg lg:block lg:min-h-[600px]"
+        className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[600px]"
       >
-        <Image
-          src={slide.mobile}
-          alt={slide.alt}
-          fill
-          sizes="100vw"
-          preload={current === 0}
-          className="lg:hidden object-cover sm:object-contain object-bottom"
-        />
         <BannerArt src={slide.desktop} alt="" />
 
-        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 pt-7 pb-3 sm:px-8 lg:block lg:px-12 lg:py-20">
+        <div className="relative mx-auto flex w-full max-w-7xl flex-col px-5 pt-6 pb-2 sm:px-8 lg:block lg:px-12 lg:py-20">
           <div className="mx-auto max-w-lg text-center lg:mx-0 lg:w-[46%] lg:text-left">
             <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-xs lg:tracking-widest lg:text-accent">
               {slide.eyebrow}
@@ -165,7 +157,18 @@ export function Hero({
             </div>
           </div>
 
-          <div className="mt-auto flex items-center justify-center gap-1 pt-2 lg:mt-10 lg:w-[46%] lg:justify-start lg:gap-3 lg:pt-0">
+          <div className="relative -mx-5 mt-3 aspect-[9/10.5] max-h-[58svh] w-[calc(100%+2.5rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)] lg:hidden">
+            <Image
+              src={slide.mobile}
+              alt={slide.alt}
+              fill
+              sizes="100vw"
+              preload={current === 0}
+              className="object-cover sm:object-contain object-bottom [mask-image:linear-gradient(transparent,black_14%)]"
+            />
+          </div>
+
+          <div className="relative z-10 -mt-12 flex items-center justify-center gap-1 pb-1 lg:mt-10 lg:w-[46%] lg:justify-start lg:gap-3 lg:pb-0">
             <button
               type="button"
               onClick={() => go(-1)}

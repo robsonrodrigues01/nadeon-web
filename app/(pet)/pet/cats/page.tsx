@@ -136,21 +136,13 @@ export default async function CatsPage({
 
       <header
         data-mobile-theme="dark"
-        className="relative -mx-4 -mt-8 mb-8 min-h-[min(178vw,86svh,690px)] overflow-hidden bg-bg text-fg sm:-mx-6 lg:mx-0 lg:mt-0 lg:min-h-[480px] lg:rounded-card lg:bg-bg-elevated"
+        className="relative -mx-4 -mt-8 mb-8 overflow-hidden bg-bg text-fg sm:-mx-6 lg:mx-0 lg:mt-0 lg:min-h-[480px] lg:rounded-card lg:bg-bg-elevated"
       >
-        <Image
-          src="/heroes/purr-mode-m.webp"
-          alt="Maine coon cat beside a bottle of Purr Mode drops"
-          fill
-          sizes="100vw"
-          priority
-          className="lg:hidden object-cover sm:object-contain object-bottom"
-        />
         <BannerArt
           src="/heroes/purr-mode-d.webp"
           alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
         />
-        <div className="relative flex flex-col items-center gap-1.5 px-5 pt-5 pb-6 text-center sm:p-10 lg:max-w-lg lg:items-start lg:py-16 lg:text-left">
+        <div className="relative flex flex-col items-center gap-1.5 px-5 pt-5 pb-3 text-center sm:p-10 sm:pb-4 lg:max-w-lg lg:items-start lg:py-16 lg:text-left">
           <nav aria-label="Breadcrumb" className="mb-1.5 lg:mb-4">
             <ol className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-fg-muted lg:justify-start">
               <li>
@@ -211,6 +203,17 @@ export default async function CatsPage({
               <span>Horses</span>
             </Link>
           </nav>
+        </div>
+
+        <div className="relative aspect-[9/10.5] max-h-[58svh] w-full overflow-hidden lg:hidden">
+          <Image
+            src="/heroes/purr-mode-m.webp"
+            alt="Maine coon cat beside a bottle of Purr Mode drops"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover sm:object-contain object-bottom [mask-image:linear-gradient(transparent,black_14%)]"
+          />
         </div>
       </header>
 

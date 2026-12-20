@@ -31,16 +31,8 @@ export function Hero() {
     <section
       aria-label="Collection Hero"
       data-mobile-theme="dark"
-      className="relative min-h-[min(178vw,86svh,690px)] overflow-hidden bg-bg px-5 pt-5 pb-6 text-fg sm:px-12 lg:min-h-[520px] lg:bg-gradient-to-br lg:from-product-amber/25 lg:via-product-coral/15 lg:to-product-mint/20 lg:px-16 lg:py-20"
+      className="relative overflow-hidden bg-bg px-5 pt-5 text-fg sm:px-12 lg:min-h-[520px] lg:bg-gradient-to-br lg:from-product-amber/25 lg:via-product-coral/15 lg:to-product-mint/20 lg:px-16 lg:py-20"
     >
-      <Image
-        src="/heroes/golden-years-m.webp"
-        alt="Golden retriever lying next to a bag of Golden Years soft chews"
-        fill
-        sizes="100vw"
-        priority
-        className="lg:hidden object-cover sm:object-contain object-bottom"
-      />
       <BannerArt
         src="/heroes/golden-years-d.webp"
         alt="Golden retriever lying next to a bag of Golden Years soft chews"
@@ -122,6 +114,17 @@ export function Hero() {
               <span>Horses</span>
             </Link>
           </nav>
+        </div>
+
+        <div className="relative -mx-5 mt-1 aspect-[9/10.5] max-h-[58svh] w-[calc(100%+2.5rem)] overflow-hidden sm:-mx-12 sm:w-[calc(100%+6rem)] lg:hidden">
+          <Image
+            src="/heroes/golden-years-m.webp"
+            alt="Golden retriever lying next to a bag of Golden Years soft chews"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover sm:object-contain object-bottom [mask-image:linear-gradient(transparent,black_14%)]"
+          />
         </div>
       </div>
     </section>
