@@ -88,11 +88,18 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       });
       expect(findFormula.getAttribute("href")).toBe("/pet/quiz");
 
+      const checkBanner = () => {
+        const image = screen
+          .getByRole("group", { name: /of 3:/i })
+          .querySelector("img");
+        expect(image?.getAttribute("sizes")).toBe("100vw");
+      };
       // Controls
       expect(
         screen.queryByRole("button", { name: /^(previous|next) slide$/i })
       ).toBeNull();
 
+      checkBanner();
       expect(
         screen
           .getByRole("group", { name: /of 3:/i })
@@ -110,6 +117,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       });
       expect(jointBundle.getAttribute("href")).toBe("/pet/kits");
 
+      checkBanner();
       expect(
         screen
           .getByRole("group", { name: /of 3:/i })
@@ -118,6 +126,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       ).toContain("golden-years-m");
       // Go to Slide 3
       fireEvent.click(screen.getByRole("button", { name: /^Go to slide 3/i }));
+      checkBanner();
       expect(
         screen
           .getByRole("group", { name: /of 3:/i })
