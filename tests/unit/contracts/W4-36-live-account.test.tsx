@@ -19,7 +19,10 @@ import {
   SESSION_COOKIE_NAMES,
   type CookieStoreAdapter,
 } from "@/lib/providers/live/account";
-import { GET as loginGet } from "@/app/(account)/account/auth/login/route";
+import {
+  GET as loginGet,
+  POST as loginPost,
+} from "@/app/(account)/account/auth/login/route";
 import { GET as callbackGet } from "@/app/(account)/account/auth/callback/route";
 import { GET as logoutGet } from "@/app/(account)/account/auth/logout/route";
 import AccountAuthErrorPage from "@/app/(account)/account/auth/error/page";
@@ -178,12 +181,11 @@ describe("W4-36 LiveAccountProvider & Customer Account OAuth PKCE", () => {
       });
       vi.stubGlobal("fetch", fetchMock);
 
-      const req = new NextRequest(
-        `${TEST_ORIGIN}/account/auth/login?returnTo=%2Faccount%2Fsettings`
+      const res = await loginPost(
+        signInForm({ returnTo: "/account/settings" })
       );
-      const res = await loginGet(req);
 
-      expect(res.status).toBe(307);
+      expect(res.status).toBe(303);
       const location = res.headers.get("location");
       expect(location).toBeTruthy();
 
@@ -229,8 +231,32 @@ describe("W4-36 LiveAccountProvider & Customer Account OAuth PKCE", () => {
       );
 
       // Second call with the same fetch implementation uses cached OIDC discovery
-      await loginGet(new NextRequest(`${TEST_ORIGIN}/account/auth/login`));
+      expect(authUrl.searchParams.get("login_hint")).toBe("buyer@example.com");
+      expect(authUrl.searchParams.get("login_hint_mode")).toBe("submit");
+      expect(authUrl.searchParams.get("marketing_consent")).toBe("false");
+
+      await loginPost(signInForm());
       expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    function signInForm(fields: Record<string, string> = {}): NextRequest {
+      return new NextRequest(`${TEST_ORIGIN}/account/auth/login`, {
+        method: "POST",
+        body: new URLSearchParams({ email: "buyer@example.com", ...fields }),
+      });
+    }
+
+    it("shows the store sign-in page when there is no session", async () => {
+      const res = await loginGet(
+        new NextRequest(
+          `${TEST_ORIGIN}/account/auth/login?returnTo=%2Faccount%2Forders`
+        )
+      );
+
+      expect(res.headers.get("location")).toBe(
+        `${TEST_ORIGIN}/account/login?returnTo=%2Faccount%2Forders`
+      );
+      expect(res.cookies.get(AUTH_PKCE_COOKIE_NAME)).toBeUndefined();
     });
 
     function expiredSessionRequest(): NextRequest {
@@ -270,7 +296,7 @@ describe("W4-36 LiveAccountProvider & Customer Account OAuth PKCE", () => {
       );
     });
 
-    it("clears the dead session and starts a new sign-in when renewal fails", async () => {
+    it("clears the dead session and shows the sign-in page when renewal fails", async () => {
       vi.stubGlobal(
         "fetch",
         vi.fn(async (url: string | URL | Request) =>
@@ -282,13 +308,12 @@ describe("W4-36 LiveAccountProvider & Customer Account OAuth PKCE", () => {
 
       const res = await loginGet(expiredSessionRequest());
 
-      expect(res.headers.get("location")).toContain(
-        oidcDiscoveryFixture.authorization_endpoint
+      expect(res.headers.get("location")).toBe(
+        `${TEST_ORIGIN}/account/login?returnTo=%2Faccount%2Forders`
       );
       expect(res.cookies.get(SESSION_COOKIE_NAMES.refreshToken)?.maxAge).toBe(
         0
       );
-      expect(res.cookies.get(AUTH_PKCE_COOKIE_NAME)?.value).toBeTruthy();
     });
   });
 

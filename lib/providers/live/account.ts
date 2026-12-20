@@ -627,8 +627,12 @@ export async function handleAuthLoginRequest(
 ): Promise<NextResponse> {
   const config = getCustomerAccountConfig(options);
   const fetchFn = options?.fetchImpl ?? globalThis.fetch;
+  // The sign-in form posts, so the email stays out of our URLs and logs.
+  const form = request.method === "POST" ? await request.formData() : null;
+  const status = form ? 303 : 307;
+  const email = String(form?.get("email") ?? "").trim();
   const returnTo = sanitizeReturnTo(
-    request.nextUrl.searchParams.get("returnTo")
+    String((form ?? request.nextUrl.searchParams).get("returnTo") ?? "")
   );
   const origin = resolveRequestOrigin(request);
   const redirectUri = `${origin}/account/auth/callback`;
@@ -653,10 +657,20 @@ export async function handleAuthLoginRequest(
       .getSession()
       .catch(() => null);
     if (session) {
-      const renewed = NextResponse.redirect(`${origin}${returnTo}`);
+      const renewed = NextResponse.redirect(`${origin}${returnTo}`, status);
       for (const write of cookieWrites) renewed.cookies.set(...write);
       return renewed;
     }
+  }
+
+  if (!email) {
+    const signInPage = NextResponse.redirect(
+      `${origin}/account/login?returnTo=${encodeURIComponent(returnTo)}`,
+      status
+    );
+    // Drops the cookies of a session that could not be renewed.
+    for (const write of cookieWrites) signInPage.cookies.set(...write);
+    return signInPage;
   }
 
   const discovery = await discoverOidcConfig(config.shopId, fetchFn);
@@ -676,7 +690,15 @@ export async function handleAuthLoginRequest(
   authorizeUrl.searchParams.set("code_challenge", codeChallenge);
   authorizeUrl.searchParams.set("code_challenge_method", "S256");
 
-  const response = NextResponse.redirect(authorizeUrl.toString());
+  // Shopify sends the code at once and only asks the customer to type it.
+  authorizeUrl.searchParams.set("login_hint", email);
+  authorizeUrl.searchParams.set("login_hint_mode", "submit");
+  authorizeUrl.searchParams.set(
+    "marketing_consent",
+    String(form?.has("marketing") ?? false)
+  );
+
+  const response = NextResponse.redirect(authorizeUrl.toString(), status);
   // Drops the cookies of a session that could not be renewed.
   for (const write of cookieWrites) response.cookies.set(...write);
   response.cookies.set(
