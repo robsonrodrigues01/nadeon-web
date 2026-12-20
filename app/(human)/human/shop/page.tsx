@@ -52,7 +52,7 @@ export default async function HumanShopPage() {
       />
 
       <main id="main-content" className="flex-1" tabIndex={-1}>
-        <ShopHero />
+        <ShopHero products={products} />
         <ShopCollection products={products} />
         {KITS_ENABLED && (
           <BetterTogetherSection

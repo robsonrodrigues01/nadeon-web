@@ -1,7 +1,17 @@
 import React from "react";
 import Link from "next/link";
 
-export function ShopHero() {
+import type { Product } from "@/lib/contracts/catalog";
+import { ProductLineup, hasPackPhoto } from "./product-lineup";
+
+export function ShopHero({ products }: { products: Product[] }) {
+  const lineup = ["Capsules", "Powders", "Tinctures"].flatMap((format) => {
+    const options = products.filter(
+      (p) => p.format === format && hasPackPhoto(p)
+    );
+    const pack = options.find((p) => p.slug === "biohack-powder") ?? options[0];
+    return pack ? [pack] : [];
+  });
   return (
     <section
       aria-labelledby="shop-hero-heading"
@@ -60,46 +70,7 @@ export function ShopHero() {
           </p>
         </div>
 
-        {/* Decorative miniature jar lineup matching design board */}
-        <div
-          aria-hidden="true"
-          className="hidden sm:flex items-end justify-center lg:justify-end gap-4 select-none shrink-0"
-        >
-          {/* Full Charge mini jar */}
-          <div className="w-28 sm:w-32 flex flex-col items-center justify-end">
-            <div className="w-20 h-5 bg-border/40 rounded-t-md shadow-inner" />
-            <div className="w-28 sm:w-32 h-24 bg-bg-elevated rounded-xl border border-border/60 shadow-card flex flex-col items-center justify-center p-2 text-center">
-              <span className="font-extrabold text-xs text-fg">
-                Full Charge
-              </span>
-              <span className="text-[9px] font-semibold tracking-wider uppercase text-fg-muted">
-                NMN 4-in-1
-              </span>
-            </div>
-          </div>
-
-          {/* BioHack mini jar */}
-          <div className="w-28 sm:w-32 flex flex-col items-center justify-end">
-            <div className="w-20 h-5 bg-border/40 rounded-t-md shadow-inner" />
-            <div className="w-28 sm:w-32 h-24 bg-bg-elevated rounded-xl border border-accent/40 shadow-card flex flex-col items-center justify-center p-2 text-center">
-              <span className="font-extrabold text-xs text-fg">BioHack</span>
-              <span className="text-[9px] font-semibold tracking-wider uppercase text-accent">
-                NMN 500 mg
-              </span>
-            </div>
-          </div>
-
-          {/* Renew mini jar */}
-          <div className="w-28 sm:w-32 flex flex-col items-center justify-end">
-            <div className="w-20 h-5 bg-border/40 rounded-t-md shadow-inner" />
-            <div className="w-28 sm:w-32 h-24 bg-bg-elevated rounded-xl border border-border/60 shadow-card flex flex-col items-center justify-center p-2 text-center">
-              <span className="font-extrabold text-xs text-fg">Renew</span>
-              <span className="text-[9px] font-semibold tracking-wider uppercase text-fg-muted">
-                NAD+ + Resveratrol
-              </span>
-            </div>
-          </div>
-        </div>
+        <ProductLineup products={lineup} />
       </div>
     </section>
   );

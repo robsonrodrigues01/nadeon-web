@@ -97,8 +97,42 @@ describe("W2-04: /human/shop Route & Components", () => {
   });
 
   describe("ShopHero Component", () => {
+    it("shows one catalog pack for each available format", async () => {
+      const products = await mockCatalogProvider.getProducts({ line: "human" });
+      render(<ShopHero products={products} />);
+      for (const name of ["BioHack", "Glow", "Powerhouse"]) {
+        expect(screen.getByRole("img", { name: name + " pack" })).toBeTruthy();
+      }
+    });
+
+    it("prefers BioHack Powder and skips missing covers", async () => {
+      const [capsule, powder] = await mockCatalogProvider
+        .getProducts({ line: "human" })
+        .then((products) => [
+          products.find((p) => p.slug === "biohack")!,
+          products.find((p) => p.slug === "glow")!,
+        ]);
+      render(
+        <ShopHero
+          products={[
+            { ...capsule, images: [] },
+            powder,
+            {
+              ...powder,
+              slug: "biohack-powder",
+              name: "BioHack Powder",
+              imageAlts: [],
+            },
+          ]}
+        />
+      );
+      expect(screen.getByRole("img", { name: "BioHack Powder" })).toBeTruthy();
+      expect(screen.queryByRole("img", { name: "Glow pack" })).toBeNull();
+      expect(screen.queryByRole("img", { name: "BioHack pack" })).toBeNull();
+    });
+
     it("renders semantic breadcrumbs, eyebrow, h1 and subtitle", () => {
-      render(<ShopHero />);
+      render(<ShopHero products={[]} />);
 
       // Breadcrumb nav
       const nav = screen.getByRole("navigation", { name: /breadcrumb/i });
