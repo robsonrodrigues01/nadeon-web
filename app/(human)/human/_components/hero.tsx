@@ -5,7 +5,6 @@ import { useHeroSwipe } from "@/components/hero-swipe";
 import Link from "next/link";
 import { BannerArt } from "@/components/banner-art";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface HeroAction {
   label: string;
@@ -169,22 +168,6 @@ export function Hero({
           </div>
 
           <div className="relative z-10 -mt-12 flex items-center justify-center gap-1 pb-1 lg:mt-10 lg:w-[46%] lg:justify-start lg:gap-3 lg:pb-0">
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Previous slide"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border/60 bg-bg/45 text-fg/90 backdrop-blur-xs transition-colors hover:bg-border lg:border-border lg:bg-bg-elevated lg:text-fg focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Next slide"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border/60 bg-bg/45 text-fg/90 backdrop-blur-xs transition-colors hover:bg-border lg:border-border lg:bg-bg-elevated lg:text-fg focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
             <ol
               className="flex items-center lg:ml-2 lg:gap-1"
               aria-label="Slides"

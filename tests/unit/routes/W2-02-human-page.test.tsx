@@ -44,9 +44,9 @@ describe("W2-02 Route: /human (Home Human)", () => {
       const PageComponent = await HumanPage();
       render(PageComponent);
 
-      const prevBtn = screen.getByRole("button", { name: /previous slide/i });
-      const nextBtn = screen.getByRole("button", { name: /next slide/i });
-      expect(prevBtn).toBeDefined();
+      expect(
+        screen.queryByRole("button", { name: /^(previous|next) slide$/i })
+      ).toBeNull();
 
       // Slide 1: BioHack
       expect(
@@ -67,7 +67,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       ).toBe("/human/quiz");
 
       // Slide 2: Full Charge
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 2/i }));
       expect(
         screen.getByRole("heading", { name: /four in one/i })
       ).toBeDefined();
@@ -81,7 +81,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       ).toBeDefined();
 
       // Slide 3: Day Shift
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 3/i }));
       expect(
         screen.getByRole("heading", { name: /skin care for your morning/i })
       ).toBeDefined();
@@ -93,7 +93,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       ).toBeDefined();
 
       // Slide 4: Quiz
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 4/i }));
       expect(
         screen.getByRole("heading", { name: /find your formula/i })
       ).toBeDefined();
@@ -109,7 +109,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       ).toBe("/human/shop");
 
       // Wraps back to slide 1
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 1/i }));
       expect(
         screen.getByRole("heading", {
           level: 1,

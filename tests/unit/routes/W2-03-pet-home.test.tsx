@@ -89,13 +89,18 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       expect(findFormula.getAttribute("href")).toBe("/pet/quiz");
 
       // Controls
-      const nextBtn = screen.getByRole("button", { name: /next slide/i });
-      const prevBtn = screen.getByRole("button", { name: /previous slide/i });
-      expect(nextBtn).toBeDefined();
-      expect(prevBtn).toBeDefined();
+      expect(
+        screen.queryByRole("button", { name: /^(previous|next) slide$/i })
+      ).toBeNull();
 
+      expect(
+        screen
+          .getByRole("group", { name: /of 3:/i })
+          .querySelector("img")
+          ?.getAttribute("src")
+      ).toContain("quiz-pet");
       // Go to Slide 2
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 2/i }));
       const shopGoldenYears = screen.getByRole("link", {
         name: /shop golden years/i,
       });
@@ -105,8 +110,20 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       });
       expect(jointBundle.getAttribute("href")).toBe("/pet/kits");
 
+      expect(
+        screen
+          .getByRole("group", { name: /of 3:/i })
+          .querySelector("img")
+          ?.getAttribute("src")
+      ).toContain("golden-years-m");
       // Go to Slide 3
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 3/i }));
+      expect(
+        screen
+          .getByRole("group", { name: /of 3:/i })
+          .querySelector("img")
+          ?.getAttribute("src")
+      ).toContain("purr-mode-m");
       const buildSub = screen.getByRole("link", {
         name: /build a subscription/i,
       });

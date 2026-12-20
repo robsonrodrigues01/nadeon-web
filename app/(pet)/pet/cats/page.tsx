@@ -211,7 +211,7 @@ export default async function CatsPage({
             alt="Maine coon cat beside a bottle of Purr Mode drops"
             fill
             sizes="100vw"
-            priority
+            loading="eager"
             className="object-cover sm:object-contain object-bottom [mask-image:linear-gradient(transparent,black_14%)]"
           />
         </div>

@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
 import { useHeroSwipe } from "@/components/hero-swipe";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ShieldCheck, Award } from "lucide-react";
+import { ShieldCheck, Award } from "lucide-react";
 import { Claim } from "@/components/commerce/product-card/claim";
 import { KITS_ENABLED } from "@/lib/launch";
 
@@ -68,27 +69,15 @@ export function HeroCarousel() {
               </div>
             </div>
 
-            {/* Showcase items */}
-            <div className="flex-1 w-full max-w-lg grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-1 lg:gap-3 [&>div]:max-sm:flex [&>div]:max-sm:items-center [&>div]:max-sm:justify-between">
-              <div className="p-2 lg:p-4 rounded border border-border bg-bg-elevated shadow-card">
-                <span className="text-xs font-mono text-accent uppercase">
-                  Senior · NMN 75 mg
-                </span>
-                <p className="text-base font-medium text-fg">More Good Time</p>
-              </div>
-              <div className="p-2 lg:p-4 rounded border border-border bg-bg-elevated shadow-card">
-                <span className="text-xs font-mono text-accent uppercase">
-                  Joints · NMN 50 mg
-                </span>
-                <p className="text-base font-medium text-fg">Golden Years</p>
-              </div>
-              <div className="p-2 lg:p-4 rounded border border-border bg-bg-elevated shadow-card">
-                <span className="text-xs font-mono text-accent uppercase">
-                  Calm · NMN 50 mg
-                </span>
-                <p className="text-base font-medium text-fg">Still Sharp</p>
-              </div>
-            </div>
+            <Image
+              src="/heroes/quiz-pet.webp"
+              width={800}
+              height={1422}
+              alt="Golden retriever walking in the sunshine"
+              loading="eager"
+              sizes="(max-width: 552px) calc(100vw - 40px), 512px"
+              className="w-full max-w-lg aspect-square object-cover object-bottom rounded"
+            />
           </div>
         )}
 
@@ -131,22 +120,15 @@ export function HeroCarousel() {
               </div>
             </div>
 
-            <div className="flex-1 w-full max-w-lg flex flex-col gap-3">
-              <div className="p-2 lg:p-4 rounded border border-border bg-bg-elevated shadow-card">
-                <span className="text-xs font-mono text-accent uppercase">
-                  Joints · NMN 50 mg
-                </span>
-                <p className="text-base font-medium text-fg">Golden Years</p>
-              </div>
-              <div className="p-2 lg:p-4 rounded border border-border bg-bg-elevated shadow-card">
-                <span className="text-xs font-mono text-accent uppercase">
-                  Oils · Drops on food
-                </span>
-                <p className="text-base font-medium text-fg">
-                  Golden Years Oil
-                </p>
-              </div>
-            </div>
+            <Image
+              src="/heroes/golden-years-m.webp"
+              width={900}
+              height={1600}
+              alt="Golden retriever beside Golden Years soft chews"
+              loading="eager"
+              sizes="(max-width: 552px) calc(100vw - 40px), 512px"
+              className="w-full max-w-lg aspect-square object-cover object-[center_80%] rounded"
+            />
           </div>
         )}
 
@@ -185,34 +167,20 @@ export function HeroCarousel() {
               </div>
             </div>
 
-            <div className="flex-1 w-full max-w-lg flex flex-col gap-3">
-              <div className="p-2 lg:p-4 rounded border border-border bg-bg-elevated shadow-card flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-mono text-accent">Day 1</span>
-                  <p className="text-sm font-medium text-fg">More Good Time</p>
-                </div>
-                <span className="text-xs text-fg-muted">Delivered</span>
-              </div>
-              <div className="p-2 lg:p-4 rounded border border-border bg-bg-elevated shadow-card flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-mono text-accent">Day 30</span>
-                  <p className="text-sm font-medium text-fg">More Good Time</p>
-                </div>
-                <span className="text-xs text-fg-muted">Delivered</span>
-              </div>
-              <div className="p-2 lg:p-4 rounded border border-border bg-bg-elevated shadow-card flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-mono text-accent">Day 60</span>
-                  <p className="text-sm font-medium text-fg">More Good Time</p>
-                </div>
-                <span className="text-xs text-fg-muted">Delivered</span>
-              </div>
-            </div>
+            <Image
+              src="/heroes/purr-mode-m.webp"
+              width={900}
+              height={1600}
+              alt="Cat beside Purr Mode drops"
+              loading="eager"
+              sizes="(max-width: 552px) calc(100vw - 40px), 512px"
+              className="w-full max-w-lg aspect-square object-cover object-[center_80%] rounded"
+            />
           </div>
         )}
 
         {/* Carousel controls */}
-        <div className="mt-4 lg:mt-10 flex items-center justify-between pt-2 lg:pt-6 border-t border-border/50">
+        <div className="mt-4 lg:mt-10 flex items-center justify-center pt-2 lg:pt-6 border-t border-border/50">
           <div className="flex items-center gap-2">
             {[0, 1, 2].map((idx) => (
               <button
@@ -221,32 +189,17 @@ export function HeroCarousel() {
                 onClick={() => move(idx - activeSlide)}
                 aria-label={`Go to slide ${idx + 1}`}
                 aria-current={activeSlide === idx ? "true" : undefined}
-                className={`w-3 h-3 rounded-full transition-colors ${
-                  activeSlide === idx
-                    ? "bg-accent"
-                    : "bg-border hover:bg-fg-muted"
-                }`}
-              />
+                className="flex size-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <span
+                  className={`w-3 h-3 rounded-full transition-colors ${
+                    activeSlide === idx
+                      ? "bg-accent"
+                      : "bg-border hover:bg-fg-muted"
+                  }`}
+                />
+              </button>
             ))}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => move(-1)}
-              aria-label="Previous slide"
-              className="min-w-11 min-h-11 inline-flex items-center justify-center rounded border border-border hover:border-accent text-fg hover:text-accent transition-colors"
-            >
-              <ArrowLeft className="w-5 h-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => move(1)}
-              aria-label="Next slide"
-              className="min-w-11 min-h-11 inline-flex items-center justify-center rounded border border-border hover:border-accent text-fg hover:text-accent transition-colors"
-            >
-              <ArrowRight className="w-5 h-5" aria-hidden="true" />
-            </button>
           </div>
         </div>
       </div>

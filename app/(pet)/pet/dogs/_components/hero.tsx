@@ -122,7 +122,7 @@ export function Hero() {
             alt="Golden retriever lying next to a bag of Golden Years soft chews"
             fill
             sizes="100vw"
-            priority
+            loading="eager"
             className="object-cover sm:object-contain object-bottom [mask-image:linear-gradient(transparent,black_14%)]"
           />
         </div>

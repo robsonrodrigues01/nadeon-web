@@ -44,9 +44,9 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       const page = await HumanPage();
       render(page);
 
-      const prevBtn = screen.getByRole("button", { name: /previous slide/i });
-      const nextBtn = screen.getByRole("button", { name: /next slide/i });
-      expect(prevBtn).toBeDefined();
+      expect(
+        screen.queryByRole("button", { name: /^(previous|next) slide$/i })
+      ).toBeNull();
 
       // Slide 1: BioHack
       expect(
@@ -67,7 +67,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       ).toBe("/human/quiz");
 
       // Slide 2: Full Charge
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 2/i }));
       expect(
         screen.getByRole("heading", { name: /four in one/i })
       ).toBeDefined();
@@ -81,7 +81,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       ).toBeDefined();
 
       // Slide 3: Day Shift
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 3/i }));
       expect(
         screen.getByRole("heading", { name: /skin care for your morning/i })
       ).toBeDefined();
@@ -93,7 +93,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       ).toBeDefined();
 
       // Slide 4: Quiz
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 4/i }));
       expect(
         screen.getByRole("heading", { name: /find your formula/i })
       ).toBeDefined();
@@ -109,7 +109,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       ).toBe("/human/shop");
 
       // Wraps back to slide 1
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 1/i }));
       expect(
         screen.getByRole("heading", {
           level: 1,
@@ -232,10 +232,9 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       const page = await PetPage();
       render(page);
 
-      const prevBtn = screen.getByRole("button", { name: /previous slide/i });
-      const nextBtn = screen.getByRole("button", { name: /next slide/i });
-      expect(prevBtn).toBeDefined();
-      expect(nextBtn).toBeDefined();
+      expect(
+        screen.queryByRole("button", { name: /^(previous|next) slide$/i })
+      ).toBeNull();
 
       const shopDogs = screen.getByRole("link", { name: /shop for dogs/i });
       expect(shopDogs.getAttribute("href")).toBe("/pet/dogs");
@@ -246,7 +245,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       expect(findFormula.getAttribute("href")).toBe("/pet/quiz");
 
       // Slide 2
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 2/i }));
       const shopGoldenYears = screen.getByRole("link", {
         name: /shop golden years/i,
       });
@@ -258,7 +257,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       expect(seeJointBundle.getAttribute("href")).toBe("/pet/kits");
 
       // Slide 3
-      fireEvent.click(nextBtn);
+      fireEvent.click(screen.getByRole("button", { name: /^Go to slide 3/i }));
       const buildSub = screen.getAllByRole("link", {
         name: /build a subscription/i,
       })[0];
