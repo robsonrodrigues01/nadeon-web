@@ -383,6 +383,25 @@ describe("Route /account (W2-19)", () => {
       expect(screen.queryByLabelText("Store Announcement")).toBeNull();
     });
 
+    it("preserva a origem Pet até o login", async () => {
+      vi.spyOn(accountProvider, "getSession").mockResolvedValueOnce(null);
+      await expect(
+        AccountPage({ searchParams: Promise.resolve({ line: "pet" }) })
+      ).rejects.toThrow("NEXT_REDIRECT:");
+      expect(redirectMock).toHaveBeenCalledWith(
+        "/account/login?returnTo=%2Faccount%3Fline%3Dpet"
+      );
+      render(
+        await AccountLoginPage({
+          searchParams: Promise.resolve({ returnTo: "/account?line=pet" }),
+        })
+      );
+      expect(screen.getByRole("main").getAttribute("data-theme")).toBe("pet");
+      expect(
+        screen.getByRole("img", { name: /beagle/i }).getAttribute("src")
+      ).toContain("login-pet");
+    });
+
     it("sem sessão, redireciona para o login sem renderizar", async () => {
       const sessionSpy = vi
         .spyOn(accountProvider, "getSession")

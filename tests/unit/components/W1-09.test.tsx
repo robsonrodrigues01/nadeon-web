@@ -124,7 +124,9 @@ describe("W1-09 First Visit 10% Popup Component", () => {
       const dialog = screen.getByRole("dialog");
       expect(dialog).toBeDefined();
       expect(dialog.getAttribute("data-theme")).toBe("pet");
-      expect(dialog.querySelector("img")).toBeNull();
+      expect(dialog.querySelector("img")?.getAttribute("src")).toContain(
+        "welcome-pet"
+      );
       expect(screen.getByText(/welcome to nadeon pet/i)).toBeDefined();
     });
   });

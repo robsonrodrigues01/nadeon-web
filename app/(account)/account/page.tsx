@@ -19,11 +19,18 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function AccountPage() {
+export default async function AccountPage({
+  searchParams,
+}: { searchParams?: Promise<{ line?: string }> } = {}) {
+  const line = (await searchParams)?.line === "pet" ? "pet" : "human";
   const session = await accountProvider.getSession();
   const customer = session ? await accountProvider.getCustomer() : null;
   if (!customer) {
-    redirect(await accountProvider.signInUrl("/account"));
+    redirect(
+      await accountProvider.signInUrl(
+        line === "pet" ? "/account?line=pet" : "/account"
+      )
+    );
   }
 
   // Mercado escolhido pelo cliente, lido do cookie para o SSR bater com o navegador.
@@ -47,13 +54,18 @@ export default async function AccountPage() {
 
   return (
     <>
-      <Header variant="human" />
+      <Header variant={line} />
 
-      <main id="main-content" className="flex-1" tabIndex={-1}>
+      <main
+        data-theme={line}
+        id="main-content"
+        className="flex-1"
+        tabIndex={-1}
+      >
         <AccountDashboard view={view} />
       </main>
 
-      <Footer line="human" />
+      <Footer line={line} />
     </>
   );
 }

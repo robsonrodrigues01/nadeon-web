@@ -133,7 +133,7 @@ export function Header({
           </Link>
 
           <Link
-            href="/account"
+            href={isPet ? "/account?line=pet" : "/account"}
             className="text-xs sm:text-sm font-bold text-fg transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-2 min-h-11 min-w-11 inline-flex items-center justify-center"
           >
             Account
@@ -241,7 +241,7 @@ export function Header({
 
             {/* Account action */}
             <Link
-              href="/account"
+              href={isPet ? "/account?line=pet" : "/account"}
               onClick={closeMenu}
               className="flex items-center min-h-11 px-3 rounded-lg text-sm font-bold text-fg hover:bg-border/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >

@@ -18,27 +18,47 @@ export default async function AccountLoginPage({
   searchParams: Promise<{ returnTo?: string }>;
 }>) {
   const { returnTo = "/account" } = await searchParams;
+  const line = returnTo === "/account?line=pet" ? "pet" : "human";
   // Off until Google is connected in Shopify admin, or the button would lead nowhere.
   const google = process.env.SHOPIFY_GOOGLE_SIGN_IN === "true";
 
   return (
     <>
-      <Header variant="human" />
+      <Header variant={line} />
 
       <main
+        data-theme={line}
         id="main-content"
         tabIndex={-1}
         className="flex-1 bg-bg font-sans text-fg selection:bg-accent selection:text-accent-fg lg:px-8 lg:py-12"
       >
         <div className="mx-auto grid max-w-[1120px] overflow-hidden lg:min-h-[640px] lg:grid-cols-2 lg:rounded-[32px] lg:border lg:border-border lg:shadow-card">
-          <div className="relative aspect-[3/2] lg:aspect-auto">
+          <div
+            className={
+              line === "pet"
+                ? "relative aspect-[9/10] sm:aspect-auto sm:h-96 lg:h-auto"
+                : "relative aspect-[3/2] lg:aspect-auto"
+            }
+          >
             <Image
-              src="/heroes/login-formulas.webp"
-              alt="BioHack, Powerhouse, Full Charge and Double Shot in golden light"
+              src={
+                line === "pet"
+                  ? "/heroes/login-pet.webp"
+                  : "/heroes/login-formulas.webp"
+              }
+              alt={
+                line === "pet"
+                  ? "A beagle and a tabby cat with Golden Years, More Good Time and Purr Mode"
+                  : "BioHack, Powerhouse, Full Charge and Double Shot in golden light"
+              }
               fill
               sizes="(min-width: 1024px) 560px, 100vw"
               loading="eager"
-              className="object-cover object-[center_83%] lg:object-bottom"
+              className={
+                line === "pet"
+                  ? "object-cover sm:object-contain lg:object-cover"
+                  : "object-cover object-[center_83%] lg:object-bottom"
+              }
             />
           </div>
 
@@ -117,7 +137,7 @@ export default async function AccountLoginPage({
         </div>
       </main>
 
-      <Footer line="human" />
+      <Footer line={line} />
     </>
   );
 }

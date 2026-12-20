@@ -255,7 +255,7 @@ export function FirstVisitPopup({
       className={cn(
         "relative w-full max-w-3xl overflow-hidden rounded-[26px] border border-accent/30 bg-bg-elevated text-fg shadow-elevated",
         "flex flex-col md:flex-row transition-all duration-200",
-        !isPet && "max-md:max-w-[360px]",
+        "max-md:max-w-[360px]",
         className
       )}
     >
@@ -264,54 +264,21 @@ export function FirstVisitPopup({
         className={cn(
           "relative flex items-center justify-center p-6 md:p-8 shrink-0 overflow-hidden",
           "w-full md:h-auto md:w-[320px]",
-          isPet
-            ? "h-32 bg-bg border-b md:border-b-0 md:border-r border-border"
-            : "aspect-square max-md:max-h-[360px] bg-bg-elevated border-b md:border-b-0 md:border-r border-border"
+          "aspect-square max-md:max-h-[360px] bg-bg-elevated border-b md:border-b-0 md:border-r border-border"
         )}
         aria-hidden="true"
       >
-        {isPet ? (
-          <>
-            {" "}
-            {/* Decorative backdrop shapes */}
-            <div className="absolute inset-0 bg-radial from-accent/15 via-transparent to-transparent opacity-60" />
-            <div className="relative flex items-end justify-center gap-3">
-              {/* Main Formula Jar */}
-              <div className="flex flex-col items-center">
-                <div className="w-16 md:w-24 h-5 md:h-7 rounded-t-md bg-fg/10 border-t border-x border-border shadow-xs" />
-                <div className="w-20 md:w-28 h-20 md:h-28 rounded-lg bg-bg border border-border shadow-card flex flex-col items-center justify-center p-2 text-center">
-                  <span className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-accent">
-                    Chews
-                  </span>
-                  <span className="text-[8px] md:text-[9px] text-fg-muted font-medium mt-0.5">
-                    NMN 250 mg
-                  </span>
-                </div>
-              </div>
-
-              {/* Secondary Bottle */}
-              <div className="flex flex-col items-center">
-                <div className="w-12 md:w-16 h-4 md:h-5 rounded-t-md bg-fg/10 border-t border-x border-border" />
-                <div className="w-16 md:w-20 h-16 md:h-22 rounded-lg bg-bg border border-border shadow-card flex flex-col items-center justify-center p-1.5 text-center">
-                  <span className="text-[8px] md:text-[10px] font-bold uppercase tracking-wider text-fg">
-                    Drops
-                  </span>
-                  <span className="text-[7px] md:text-[8px] text-fg-muted">
-                    Pet Longevity
-                  </span>
-                </div>
-              </div>
-            </div>
-          </>
-        ) : (
-          <Image
-            src="/heroes/welcome-travertine.webp"
-            alt=""
-            fill
-            sizes="(min-width: 768px) 320px, 100vw"
-            className="object-cover object-center"
-          />
-        )}
+        <Image
+          src={
+            isPet
+              ? "/heroes/welcome-pet.webp"
+              : "/heroes/welcome-travertine.webp"
+          }
+          alt=""
+          fill
+          sizes="(min-width: 768px) 320px, 100vw"
+          className="object-cover object-center"
+        />
       </div>
 
       {/* Right Column: Content & Form */}

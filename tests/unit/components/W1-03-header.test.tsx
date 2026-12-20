@@ -97,7 +97,7 @@ describe("W1-03 Header Component", () => {
       expect(humanSwitch.getAttribute("href")).toBe("/human");
 
       const accountLink = screen.getByRole("link", { name: "Account" });
-      expect(accountLink.getAttribute("href")).toBe("/account");
+      expect(accountLink.getAttribute("href")).toBe("/account?line=pet");
 
       const cartLinks = screen.getAllByRole("link", { name: /cart \(0\)/i });
       expect(cartLinks.length).toBeGreaterThanOrEqual(1);
