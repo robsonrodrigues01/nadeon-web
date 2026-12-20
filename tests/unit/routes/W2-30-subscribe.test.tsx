@@ -26,6 +26,29 @@ import {
 import { getDefaultMarket } from "@/lib/market/markets";
 import type { Product, SellingPlan } from "@/lib/contracts/catalog";
 
+import { catalogProvider } from "@/lib/providers";
+it("shows subscription formats with accessible pack photos", async () => {
+  await renderSubscribe();
+  for (const name of ["BioHack pack", "Glow pack", "Powerhouse pack"])
+    expect(screen.getByRole("img", { name })).toBeTruthy();
+});
+it("keeps shopping available without eligible photos", async () => {
+  const products = await catalogProvider.getProducts({ line: "human" });
+  vi.spyOn(catalogProvider, "getProducts").mockResolvedValueOnce(
+    products.map((p) =>
+      p.format === "Capsules"
+        ? { ...p, sellingPlans: [] }
+        : { ...p, images: [] }
+    )
+  );
+  await renderSubscribe();
+  expect(screen.queryByRole("img")).toBeNull();
+  expect(
+    screen
+      .getAllByRole("link", { name: /build your box/i })[0]
+      .getAttribute("href")
+  ).toBe("/human/build-your-box");
+});
 async function renderSubscribe() {
   const page = await SubscribePage();
   render(page);
