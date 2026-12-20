@@ -97,12 +97,16 @@ describe("W2-04: /human/shop Route & Components", () => {
   });
 
   describe("ShopHero Component", () => {
-    it("shows one catalog pack for each available format", async () => {
+    it("shows the full-width golden silk campaign", async () => {
       const products = await mockCatalogProvider.getProducts({ line: "human" });
       render(<ShopHero products={products} />);
-      for (const name of ["BioHack", "Glow", "Powerhouse"]) {
-        expect(screen.getByRole("img", { name: name + " pack" })).toBeTruthy();
-      }
+      expect(
+        decodeURIComponent(
+          screen
+            .getByRole("img", { name: /BioHack, Glow and Powerhouse/i })
+            .getAttribute("src") ?? ""
+        )
+      ).toContain("shop-gold-silk.webp");
     });
 
     it("prefers BioHack Powder and skips missing covers", async () => {
