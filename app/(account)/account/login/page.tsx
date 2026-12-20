@@ -70,6 +70,7 @@ export default async function AccountLoginPage({
                       alt=""
                       width={20}
                       height={20}
+                      sizes="20px"
                       unoptimized
                     />
                     Continue with Google
