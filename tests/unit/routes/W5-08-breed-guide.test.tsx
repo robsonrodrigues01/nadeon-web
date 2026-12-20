@@ -213,3 +213,42 @@ describe("W5-08 /pet/breeds/[raca] Route & Semantic Controls", () => {
     expect(desc).toBe("To be confirmed.");
   });
 });
+
+it("shows the Labrador and matching recommended dogs without placeholder copy", async () => {
+  render(
+    await BreedGuidePage({
+      params: Promise.resolve({ raca: "labrador-retriever" }),
+    })
+  );
+  for (const breed of [
+    "Labrador Retriever",
+    "Golden Retriever",
+    "German Shepherd",
+    "Dachshund",
+    "French Bulldog",
+  ]) {
+    const image = screen.getByRole("img", { name: new RegExp(breed, "i") });
+    expect(decodeURIComponent(image.getAttribute("src")!)).toContain(
+      "/breeds/" + breed.toLowerCase().replaceAll(" ", "-") + ".webp"
+    );
+  }
+  expect(screen.queryByText(/^(Labrador )?Photo$/i)).toBeNull();
+  cleanup();
+});
+
+it("preserves breed links when a photo fails", async () => {
+  render(
+    await BreedGuidePage({
+      params: Promise.resolve({ raca: "labrador-retriever" }),
+    })
+  );
+  fireEvent.error(screen.getByRole("img", { name: /dachshund/i }));
+  expect(screen.queryByRole("img", { name: /dachshund/i })).toBeNull();
+  expect(
+    screen
+      .getByText("Dachshund")
+      .parentElement?.parentElement?.querySelector("a")
+      ?.getAttribute("href")
+  ).toBe("/pet/dogs");
+  cleanup();
+});
