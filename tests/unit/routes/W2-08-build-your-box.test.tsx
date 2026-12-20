@@ -29,7 +29,6 @@ const PRODUCTS: BoxProduct[] = [
     name: "BioHack",
     technicalName: "NMN 500 mg",
     format: "Capsules",
-    color: "#1A0A2C",
     listPrice: 59,
     plans: [
       { intervalDays: 30, discountPercentage: 15 },
@@ -42,7 +41,6 @@ const PRODUCTS: BoxProduct[] = [
     name: "Renew",
     technicalName: "NAD+ + Resveratrol",
     format: "Capsules",
-    color: "#2E0716",
     listPrice: 65,
     plans: [
       { intervalDays: 30, discountPercentage: 15 },
@@ -55,7 +53,6 @@ const PRODUCTS: BoxProduct[] = [
     name: "Prime",
     technicalName: "Pure NAD+ powder",
     format: "Powders",
-    color: "#06241A",
     listPrice: 49,
     plans: [
       { intervalDays: 30, discountPercentage: 15 },

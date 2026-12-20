@@ -8,7 +8,7 @@ export interface BoxProduct {
   name: string;
   technicalName: string;
   format: string;
-  color: string;
+  cover?: string;
   listPrice: number;
   plans: BoxPlan[];
 }
