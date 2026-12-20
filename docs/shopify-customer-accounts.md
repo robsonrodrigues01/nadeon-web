@@ -75,7 +75,10 @@ Os tokens nunca são enviados ao navegador em payloads client-side, logs ou URLs
    - `signInUrl` aceita apenas caminhos relativos ao próprio site começando com `/` único
      (rejeita `//`, `\`, esquemas como `https:`/`javascript:`, caracteres de controle e rotas `/account/auth/*`),
      usando `/account` como padrão para evitar open redirect.
-   - `GET /account/auth/login` descobre `authorization_endpoint`, gera `code_verifier` (32 bytes aleatórios),
+   - Sem sessão, o `GET` abre a página `/account/login` do site. O formulário envia o e-mail por `POST`,
+     e a rota repassa à Shopify com `login_hint`, `login_hint_mode=submit` e `marketing_consent`.
+     O código continua sendo digitado na Shopify.
+   - `POST /account/auth/login` descobre `authorization_endpoint`, gera `code_verifier` (32 bytes aleatórios),
      calcula `code_challenge` (`S256`), gera `state` e `nonce`, grava o cookie `nadeon_ca_pkce` e redireciona
      para a Shopify com `response_type=code` e `redirect_uri=<origem>/account/auth/callback`.
    - Se o `access_token` expirou e há `refresh_token`, a rota renova a sessão e volta direto para
