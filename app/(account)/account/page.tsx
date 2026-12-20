@@ -5,7 +5,6 @@ import { redirect } from "next/navigation";
 import { accountProvider, subscriptionProvider } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
 import { MARKET_COOKIE_NAME, getDefaultMarket, getMarket } from "@/lib/market";
-import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { AccountDashboard } from "./_components/dashboard-view";
@@ -48,7 +47,6 @@ export default async function AccountPage() {
 
   return (
     <>
-      <AnnouncementBar line="human" />
       <Header variant="human" />
 
       <main id="main-content" className="flex-1" tabIndex={-1}>

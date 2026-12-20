@@ -18,6 +18,7 @@ vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),
 }));
 
+import AccountLoginPage from "@/app/(account)/account/login/page";
 import AccountPage, { generateMetadata } from "@/app/(account)/account/page";
 import { AccountDashboard } from "@/app/(account)/account/_components/dashboard-view";
 import {
@@ -356,6 +357,7 @@ describe("Route /account (W2-19)", () => {
     it("renderiza o dashboard com os mocks dos providers", async () => {
       const element = await AccountPage();
       render(element);
+      expect(screen.queryByLabelText("Store Announcement")).toBeNull();
       expect(
         screen.getByRole("heading", { level: 1, name: "My account" })
       ).toBeTruthy();
@@ -366,6 +368,12 @@ describe("Route /account (W2-19)", () => {
         screen.getByRole("button", { name: "Skip this delivery" })
       ).toBeTruthy();
       expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy();
+    });
+
+    it("mantém o login sem a faixa promocional", async () => {
+      render(await AccountLoginPage({ searchParams: Promise.resolve({}) }));
+      expect(screen.getByRole("main")).toBeTruthy();
+      expect(screen.queryByLabelText("Store Announcement")).toBeNull();
     });
 
     it("sem sessão, redireciona para o login sem renderizar", async () => {

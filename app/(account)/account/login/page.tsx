@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
@@ -24,7 +23,6 @@ export default async function AccountLoginPage({
 
   return (
     <>
-      <AnnouncementBar line="human" />
       <Header variant="human" />
 
       <main
