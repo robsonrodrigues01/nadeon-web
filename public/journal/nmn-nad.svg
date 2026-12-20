@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 540">
+ <defs>
+  <radialGradient id="light" cx=".68" cy=".35" r=".8">
+   <stop stop-color="rgb(138,82,0)"/><stop offset=".65" stop-color="rgb(42,23,16)"/><stop offset="1" stop-color="rgb(22,16,12)"/>
+  </radialGradient>
+  <linearGradient id="foil" x2=".85" y2="1">
+   <stop stop-color="rgb(185,122,34)"/><stop offset=".45" stop-color="rgb(255,246,234)"/><stop offset="1" stop-color="rgb(224,166,60)"/>
+  </linearGradient>
+  <g id="fan" fill="none" stroke="url(#foil)" stroke-width="1.6">
+   <ellipse id="orbit" rx="220" ry="123"/>
+   <use xlink:href="#orbit" transform="rotate(4)"/>
+   <use xlink:href="#orbit" transform="rotate(8)"/>
+   <use xlink:href="#orbit" transform="rotate(12)"/>
+   <use xlink:href="#orbit" transform="rotate(16)"/>
+  </g>
+  <g id="ring">
+   <use xlink:href="#fan"/><use xlink:href="#fan" transform="rotate(20)"/>
+   <use xlink:href="#fan" transform="rotate(40)"/><use xlink:href="#fan" transform="rotate(60)"/>
+   <use xlink:href="#fan" transform="rotate(80)"/><use xlink:href="#fan" transform="rotate(100)"/>
+   <use xlink:href="#fan" transform="rotate(120)"/><use xlink:href="#fan" transform="rotate(140)"/>
+   <use xlink:href="#fan" transform="rotate(160)"/>
+  </g>
+ </defs>
+ <rect width="960" height="540" fill="url(#light)"/>
+ <use xlink:href="#ring" transform="translate(284 294) scale(.84)"/>
+ <use xlink:href="#ring" transform="translate(655 255)"/>
+ <g fill="rgb(255,246,234)" text-anchor="middle" font-family="Georgia,serif" font-size="60">
+  <text x="284" y="313">NMN</text><text x="655" y="274">NAD+</text>
+ </g>
+</svg>

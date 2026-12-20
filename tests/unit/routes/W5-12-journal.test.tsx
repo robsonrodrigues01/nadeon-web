@@ -59,6 +59,9 @@ describe("W5-12 journal routes", () => {
     ]);
 
     render(await HumanJournalPage());
+    expect(
+      screen.getByRole("img", { name: /NMN and NAD/i }).getAttribute("src")
+    ).toContain("/journal/nmn-nad.svg");
     expect(screen.getByLabelText("Store Announcement")).toBeTruthy();
     expect(screen.getByLabelText("Trust highlights")).toBeTruthy();
 
@@ -82,6 +85,9 @@ describe("W5-12 journal routes", () => {
         .getAllByRole("button", { name: "Read the article" })
         .every((button) => (button as HTMLButtonElement).disabled)
     ).toBe(true);
+    expect(
+      within(screen.getAllByRole("article")[0]).queryByRole("img")
+    ).toBeNull();
     const main = screen.getByRole("main");
     expect(within(main).queryByRole("link", { name: "Science" })).toBeNull();
     expect(main.querySelectorAll('a[href^="/journal/"]')).toHaveLength(0);

@@ -65,6 +65,10 @@ describe("W5-14 journal article route", () => {
       render(
         await ArticlePage({ params: Promise.resolve({ slug: article.slug }) })
       );
+      if (article.audience === "human")
+        expect(
+          screen.getByRole("img", { name: /NMN and NAD/i }).getAttribute("src")
+        ).toContain("/journal/nmn-nad.svg");
       expect(screen.getByLabelText("Store Announcement")).toBeTruthy();
       expect(screen.getByLabelText("Trust highlights")).toBeTruthy();
 

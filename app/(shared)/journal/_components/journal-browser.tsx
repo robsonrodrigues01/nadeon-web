@@ -1,5 +1,6 @@
 "use client";
 
+import { JournalCover } from "../_components/journal-cover";
 import { useState } from "react";
 import Link from "next/link";
 import { Newsletter } from "@/components/brand/newsletter";
@@ -193,6 +194,7 @@ export function JournalBrowser({
               {visibleArticles.slice(0, visibleCount).map((article) => (
                 <li key={article.slug}>
                   <article className="flex h-full flex-col rounded-card border border-border bg-bg p-6">
+                    <JournalCover slug={article.slug} className="mb-5" />
                     <p className="text-xs font-bold uppercase tracking-widest text-accent">
                       {article.category}
                       {article.readingMinutes
