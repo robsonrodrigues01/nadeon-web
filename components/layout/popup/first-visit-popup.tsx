@@ -255,6 +255,7 @@ export function FirstVisitPopup({
       className={cn(
         "relative w-full max-w-3xl overflow-hidden rounded-[26px] border border-accent/30 bg-bg-elevated text-fg shadow-elevated",
         "flex flex-col md:flex-row transition-all duration-200",
+        !isPet && "max-md:max-w-[360px]",
         className
       )}
     >
@@ -265,7 +266,7 @@ export function FirstVisitPopup({
           "w-full md:h-auto md:w-[320px]",
           isPet
             ? "h-32 bg-bg border-b md:border-b-0 md:border-r border-border"
-            : "h-48 bg-bg-elevated border-b md:border-b-0 md:border-r border-border"
+            : "aspect-square max-md:max-h-[360px] bg-bg-elevated border-b md:border-b-0 md:border-r border-border"
         )}
         aria-hidden="true"
       >
@@ -308,7 +309,7 @@ export function FirstVisitPopup({
             alt=""
             fill
             sizes="(min-width: 768px) 320px, 100vw"
-            className="object-cover object-[center_57%] md:object-center"
+            className="object-cover object-center"
           />
         )}
       </div>
