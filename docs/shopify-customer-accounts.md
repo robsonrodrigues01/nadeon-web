@@ -78,6 +78,8 @@ Os tokens nunca são enviados ao navegador em payloads client-side, logs ou URLs
    - `GET /account/auth/login` descobre `authorization_endpoint`, gera `code_verifier` (32 bytes aleatórios),
      calcula `code_challenge` (`S256`), gera `state` e `nonce`, grava o cookie `nadeon_ca_pkce` e redireciona
      para a Shopify com `response_type=code` e `redirect_uri=<origem>/account/auth/callback`.
+   - Se o `access_token` expirou e há `refresh_token`, a rota renova a sessão e volta direto para
+     `returnTo`, sem novo login. Se a renovação falhar, limpa os cookies e segue o fluxo normal.
 2. **Retorno (`GET /account/auth/callback`):**
    - Valida `code`, `state` (comparação em tempo constante com o cookie `nadeon_ca_pkce`) e ausência de `error`.
    - Troca o código no `token_endpoint` via `POST application/x-www-form-urlencoded` enviando apenas
