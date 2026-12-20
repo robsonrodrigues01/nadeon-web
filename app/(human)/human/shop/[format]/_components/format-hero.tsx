@@ -15,6 +15,14 @@ export interface FormatHeroProps {
 }
 
 export function FormatHero({ current, tabs, products }: FormatHeroProps) {
+  const packs = products.filter(hasPackPhoto);
+  if (current.slug === "powders") {
+    const index = packs.findIndex(
+      (product) => product.slug === "biohack-powder"
+    );
+    if (index > 0) packs.unshift(...packs.splice(index, 1));
+  }
+
   return (
     <section className="bg-bg text-fg px-4 py-8 sm:px-10 sm:py-14 lg:px-[72px]">
       <nav aria-label="Breadcrumb" className="text-sm text-fg-muted">
@@ -80,7 +88,7 @@ export function FormatHero({ current, tabs, products }: FormatHeroProps) {
       </nav>
 
       <div className="flex justify-center empty:hidden mt-8">
-        <ProductLineup products={products.filter(hasPackPhoto).slice(0, 3)} />
+        <ProductLineup products={packs.slice(0, 3)} />
       </div>
     </section>
   );
