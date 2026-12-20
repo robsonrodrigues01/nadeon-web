@@ -1,11 +1,29 @@
 import React from "react";
 import Link from "next/link";
 
+import type { Product } from "@/lib/contracts/catalog";
+import {
+  ProductLineup,
+  hasPackPhoto,
+} from "../../shop/_components/product-lineup";
+
 export interface HeroProps {
+  products?: Product[];
   discountPercentage?: number | null;
 }
 
-export function Hero({ discountPercentage = null }: HeroProps = {}) {
+export function Hero({
+  products = [],
+  discountPercentage = null,
+}: HeroProps = {}) {
+  const eligible = products.filter(
+    (p) => p.sellingPlans.length && hasPackPhoto(p)
+  );
+  const lineup = ["Capsules", "Powders", "Tinctures"].flatMap((format) => {
+    const options = eligible.filter((p) => p.format === format);
+    const pack = options.find((p) => p.slug === "biohack-powder") ?? options[0];
+    return pack ? [pack] : [];
+  });
   const badgeText = discountPercentage
     ? `SUBSCRIBE & SAVE ${discountPercentage}%`
     : "SUBSCRIBE & SAVE";
@@ -20,8 +38,8 @@ export function Hero({ discountPercentage = null }: HeroProps = {}) {
       className="relative overflow-hidden bg-bg-elevated text-fg border-b border-border py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="max-w-2xl lg:col-span-7">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 lg:gap-8">
+          <div className="max-w-2xl">
             <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
               {badgeText}
             </span>
@@ -54,53 +72,7 @@ export function Hero({ discountPercentage = null }: HeroProps = {}) {
             </div>
           </div>
 
-          {/* Formulas visual preview */}
-          <div
-            aria-hidden="true"
-            className="flex items-end justify-center gap-4 sm:gap-6 pt-6 lg:col-span-5 lg:justify-end"
-          >
-            {/* Renew Jar */}
-            <div className="flex flex-col items-center">
-              <div className="h-6 w-24 rounded-t-md bg-[var(--product-rose)] shadow-sm" />
-              <div className="flex h-36 w-32 flex-col items-center justify-center rounded-2xl bg-bg p-3 text-center shadow-card border border-border">
-                <span className="font-archivo text-base font-black text-fg">
-                  Renew
-                </span>
-                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-fg-muted">
-                  NAD+ + Resveratrol
-                </span>
-              </div>
-            </div>
-
-            {/* BioHack Jar (featured center) */}
-            <div className="flex flex-col items-center -translate-y-4">
-              <div className="h-7 w-28 rounded-t-md bg-fg shadow-sm" />
-              <div className="flex h-44 w-36 flex-col items-center justify-center rounded-2xl bg-bg p-3 text-center shadow-elevated border border-accent">
-                <span className="inline-block rounded-full bg-accent/20 px-2 py-0.5 text-[8px] font-bold uppercase text-accent-text">
-                  Hero
-                </span>
-                <span className="mt-1 font-archivo text-lg font-black text-fg">
-                  BioHack
-                </span>
-                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-fg-muted">
-                  NMN 500 mg
-                </span>
-              </div>
-            </div>
-
-            {/* Full Charge Jar */}
-            <div className="flex flex-col items-center">
-              <div className="h-6 w-24 rounded-t-md bg-[var(--product-amber)] shadow-sm" />
-              <div className="flex h-36 w-32 flex-col items-center justify-center rounded-2xl bg-bg p-3 text-center shadow-card border border-border">
-                <span className="font-archivo text-base font-black text-fg">
-                  Full Charge
-                </span>
-                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-fg-muted">
-                  NMN 4-in-1
-                </span>
-              </div>
-            </div>
-          </div>
+          <ProductLineup products={lineup} />
         </div>
       </div>
     </section>
