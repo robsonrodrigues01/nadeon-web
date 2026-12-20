@@ -66,6 +66,29 @@ beforeEach(() => {
 });
 
 describe("W5-13 /journal/category/[categoria]", () => {
+  it("shows the Human article cover in its category", async () => {
+    contentProviderMock.getJournalCategory.mockResolvedValue({
+      ...category,
+      audience: "human",
+      slug: "science",
+      title: "Science",
+    });
+    contentProviderMock.getJournalPage.mockResolvedValue({
+      ...journalPage,
+      audience: "human",
+    });
+    contentProviderMock.listArticlesByCategory.mockResolvedValue(
+      contentData.journalArticles.filter((a) => a.audience === "human")
+    );
+    render(
+      await JournalCategoryPage({
+        params: Promise.resolve({ categoria: "science" }),
+      })
+    );
+    expect(
+      screen.getByRole("img", { name: /NMN and NAD/i }).getAttribute("src")
+    ).toContain("/journal/nmn-nad.svg");
+  });
   it("renders provider category and articles without links to the future article route", async () => {
     render(
       await JournalCategoryPage({

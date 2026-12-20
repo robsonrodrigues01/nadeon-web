@@ -1,3 +1,4 @@
+import { JournalCover } from "../_components/journal-cover";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -83,6 +84,7 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
               <p>Updated: {article.updatedAt || PENDING}</p>
             </div>
           </header>
+          <JournalCover slug={article.slug} className="mt-8" />
 
           <section
             aria-labelledby="article-contents"
