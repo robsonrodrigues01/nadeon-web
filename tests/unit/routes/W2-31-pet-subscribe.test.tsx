@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { catalogProvider } from "@/lib/providers";
 import { describe, it, expect, afterEach, vi } from "vitest";
 import {
   render,
@@ -392,4 +393,38 @@ describe("W2-31 /pet/subscribe interactive FAQ accordion", () => {
       )
     ).toBeTruthy();
   });
+});
+
+it("shows each chew photo by name in the subscription hero", async () => {
+  await renderPetSubscribe();
+  const hero = within(screen.getByRole("region", { name: /Never run out/i }));
+  for (const [name, slug] of [
+    ["More Good Time", "more-good-years"],
+    ["Golden Years", "golden-years"],
+    ["Still Sharp", "still-sharp"],
+  ]) {
+    const image = hero.getByRole("img", { name: new RegExp(name, "i") });
+    expect(decodeURIComponent(image.getAttribute("src")!)).toContain(
+      "/products/" + slug + ".webp"
+    );
+  }
+});
+it("keeps the subscription link and remaining photos when one cover is missing", async () => {
+  const products = await catalogProvider.getProducts({ line: "pet" });
+  vi.spyOn(catalogProvider, "getProducts").mockResolvedValueOnce(
+    products.map((p) => (p.slug === "golden-years" ? { ...p, images: [] } : p))
+  );
+  try {
+    await renderPetSubscribe();
+    const hero = within(screen.getByRole("region", { name: /Never run out/i }));
+    expect(hero.queryByRole("img", { name: /Golden Years/i })).toBeNull();
+    expect(hero.getByRole("img", { name: /Still Sharp/i })).toBeTruthy();
+    expect(
+      hero
+        .getByRole("link", { name: "Build a subscription" })
+        .getAttribute("href")
+    ).toBe("/pet/build-your-box");
+  } finally {
+    vi.restoreAllMocks();
+  }
 });
