@@ -10,24 +10,14 @@ import { KITS_ENABLED } from "@/lib/launch";
 
 function Banner({ src, alt }: { src: string; alt: string }) {
   return (
-    <picture className="relative block mt-3 aspect-[9/10.5] w-full overflow-hidden [mask-image:linear-gradient(transparent,black_14%,black_85%,transparent)] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:[mask-image:linear-gradient(to_right,transparent_39%,black_70%)]">
-      {src.endsWith("-m.webp") && (
-        <source
-          media="(min-width: 1024px)"
-          srcSet={src.replace("-m.webp", "-d.webp")}
-        />
-      )}
+    <picture className="relative block mt-3 aspect-[9/10.5] w-full overflow-hidden [mask-image:linear-gradient(transparent,black_14%,black_85%,transparent)] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[55%] lg:mt-0 lg:aspect-auto lg:[mask-image:linear-gradient(to_right,transparent,black_17%)]">
       <Image
         src={src}
         alt={alt}
         fill
         sizes="100vw"
         loading="eager"
-        className={
-          src.includes("quiz-pet")
-            ? "object-cover object-bottom lg:w-[65%]! lg:left-auto! lg:object-[center_56%]"
-            : "object-cover object-bottom lg:object-[center_20%]"
-        }
+        className="object-cover object-bottom lg:object-[center_91%]"
       />
     </picture>
   );
@@ -40,6 +30,7 @@ export function HeroCarousel() {
       ref={root}
       {...touch}
       className="relative w-full overflow-hidden bg-bg text-fg border-b border-border"
+      data-theme="dark"
       data-mobile-theme="dark"
       aria-roledescription="carousel"
       aria-label="Hero Carousel"
@@ -50,7 +41,7 @@ export function HeroCarousel() {
           role="group"
           aria-roledescription="slide"
           aria-label="1 of 3: More good years together"
-          className="relative pt-6 lg:min-h-[max(600px,50vw)] lg:py-20"
+          className="relative pt-6 lg:min-h-[max(600px,55vw)] lg:py-20"
         >
           <div className="relative z-10 mx-auto max-w-7xl px-5 text-center sm:px-8 lg:px-12 lg:text-left lg:[&>*]:max-w-[46%]">
             <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85">
@@ -95,8 +86,8 @@ export function HeroCarousel() {
           </div>
 
           <Banner
-            src="/heroes/quiz-pet.webp"
-            alt="Golden retriever walking in the sunshine"
+            src="/heroes/pet-border-collie.webp"
+            alt="Border collie running through a meadow at dusk"
           />
         </div>
       )}
@@ -107,7 +98,7 @@ export function HeroCarousel() {
           role="group"
           aria-roledescription="slide"
           aria-label="2 of 3: Easier walks, every day"
-          className="relative pt-6 lg:min-h-[max(600px,50vw)] lg:py-20"
+          className="relative pt-6 lg:min-h-[max(600px,55vw)] lg:py-20"
         >
           <div className="relative z-10 mx-auto max-w-7xl px-5 text-center sm:px-8 lg:px-12 lg:text-left lg:[&>*]:max-w-[46%]">
             <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85">
@@ -141,7 +132,7 @@ export function HeroCarousel() {
           </div>
 
           <Banner
-            src="/heroes/golden-years-m.webp"
+            src="/heroes/pet-golden-years.webp"
             alt="Golden retriever beside Golden Years soft chews"
           />
         </div>
@@ -153,7 +144,7 @@ export function HeroCarousel() {
           role="group"
           aria-roledescription="slide"
           aria-label="3 of 3: Never run out of good days"
-          className="relative pt-6 lg:min-h-[max(600px,50vw)] lg:py-20"
+          className="relative pt-6 lg:min-h-[max(600px,55vw)] lg:py-20"
         >
           <div className="relative z-10 mx-auto max-w-7xl px-5 text-center sm:px-8 lg:px-12 lg:text-left lg:[&>*]:max-w-[46%]">
             <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85">
@@ -183,8 +174,8 @@ export function HeroCarousel() {
           </div>
 
           <Banner
-            src="/heroes/purr-mode-m.webp"
-            alt="Cat beside Purr Mode drops"
+            src="/heroes/pet-purr-mode.webp"
+            alt="Ginger Maine Coon beside a small bottle of Purr Mode drops"
           />
         </div>
       )}

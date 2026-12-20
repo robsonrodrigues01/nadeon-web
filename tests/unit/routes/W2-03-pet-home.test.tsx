@@ -105,7 +105,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
           .getByRole("group", { name: /of 3:/i })
           .querySelector("img")
           ?.getAttribute("src")
-      ).toContain("quiz-pet");
+      ).toContain("pet-border-collie");
       // Go to Slide 2
       fireEvent.click(screen.getByRole("button", { name: /^Go to slide 2/i }));
       const shopGoldenYears = screen.getByRole("link", {
@@ -123,7 +123,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
           .getByRole("group", { name: /of 3:/i })
           .querySelector("img")
           ?.getAttribute("src")
-      ).toContain("golden-years-m");
+      ).toContain("pet-golden-years");
       // Go to Slide 3
       fireEvent.click(screen.getByRole("button", { name: /^Go to slide 3/i }));
       checkBanner();
@@ -132,7 +132,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
           .getByRole("group", { name: /of 3:/i })
           .querySelector("img")
           ?.getAttribute("src")
-      ).toContain("purr-mode-m");
+      ).toContain("pet-purr-mode");
       const buildSub = screen.getByRole("link", {
         name: /build a subscription/i,
       });
