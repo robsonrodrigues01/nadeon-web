@@ -54,7 +54,7 @@ export default async function BuildYourBoxPage() {
         })),
       };
     })
-    .filter((p): p is BoxProduct => p !== null);
+    .filter((p) => p !== null);
 
   const frequencies = frequencyOptions(
     boxProducts,
