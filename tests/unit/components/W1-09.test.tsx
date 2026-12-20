@@ -71,6 +71,7 @@ describe("W1-09 First Visit 10% Popup Component", () => {
       // Dialog container semantics
       const dialog = screen.getByRole("dialog");
       expect(dialog).toBeDefined();
+      expect(dialog.classList.contains("rounded-none")).toBe(true);
       expect(dialog.querySelector("img")?.getAttribute("src")).toContain(
         "welcome-travertine"
       );

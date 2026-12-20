@@ -253,7 +253,7 @@ export function FirstVisitPopup({
       aria-describedby={descId}
       data-theme={variant}
       className={cn(
-        "relative w-full max-w-3xl overflow-hidden rounded-[26px] border border-accent/30 bg-bg-elevated text-fg shadow-elevated",
+        "relative w-full max-w-3xl overflow-hidden rounded-none border border-accent/30 bg-bg-elevated text-fg shadow-elevated",
         "flex flex-col md:flex-row transition-all duration-200",
         "max-md:max-w-[360px]",
         className
