@@ -1,4 +1,5 @@
 "use client";
+import { ProductThumbnail } from "@/components/commerce/product-thumbnail";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -283,6 +284,7 @@ export function BoxBuilder({
                 key={line.product.slug}
                 className="flex flex-col gap-3 rounded-card border border-border bg-bg-elevated p-4"
               >
+                <ProductThumbnail src={line.product.images[0]} />
                 <div>
                   <h3 className="text-base font-bold text-fg">
                     {line.product.name}
