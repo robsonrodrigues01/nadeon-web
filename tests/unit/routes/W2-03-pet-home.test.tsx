@@ -3,7 +3,13 @@
  */
 import React from "react";
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import {
+  render,
+  screen,
+  within,
+  fireEvent,
+  cleanup,
+} from "@testing-library/react";
 import PetPage, { metadata } from "@/app/(pet)/pet/page";
 import { HeroCarousel } from "@/app/(pet)/pet/_components/hero-carousel";
 import { WhoForSection } from "@/app/(pet)/pet/_components/who-for-section";
@@ -62,6 +68,14 @@ describe("W2-03 Pet Home Route (/pet)", () => {
     expect(screen.getByText("Never run out")).toBeDefined();
     expect(screen.getByText("Happy tails")).toBeDefined();
     expect(screen.getByText("Share your pack")).toBeDefined();
+    const pack = within(
+      screen.getByRole("region", { name: "Share your pack" })
+    );
+    expect(
+      pack.getByRole("link", { name: "Tag @nadeonlabs" }).getAttribute("href")
+    ).toBe("https://instagram.com/nadeonlabs");
+    expect(pack.queryAllByText("@nadeonlabs")).toHaveLength(0);
+    expect(pack.queryByText(/fill this grid/i)).toBeNull();
     expect(screen.getByText("For pet parents")).toBeDefined();
     expect(screen.getByText("Pet parent FAQ")).toBeDefined();
     expect(screen.getByText("And for you")).toBeDefined();
