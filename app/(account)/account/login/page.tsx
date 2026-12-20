@@ -31,14 +31,14 @@ export default async function AccountLoginPage({
         className="flex-1 bg-bg font-sans text-fg selection:bg-accent selection:text-accent-fg lg:px-8 lg:py-12"
       >
         <div className="mx-auto grid max-w-[1120px] overflow-hidden lg:min-h-[640px] lg:grid-cols-2 lg:rounded-[32px] lg:border lg:border-border lg:shadow-card">
-          <div className="relative h-52 sm:h-72 lg:h-auto">
+          <div className="relative aspect-[3/2] lg:aspect-auto">
             <Image
-              src="/heroes/full-charge-d.webp"
-              alt="Full Charge NMN capsules on a sunlit counter"
+              src="/heroes/login-formulas.webp"
+              alt="BioHack, Powerhouse, Full Charge and Double Shot in golden light"
               fill
-              sizes="(min-width: 1024px) 1140px, 100vw"
+              sizes="(min-width: 1024px) 560px, 100vw"
               loading="eager"
-              className="object-cover object-[72%_center]"
+              className="object-cover object-[center_83%] lg:object-bottom"
             />
           </div>
 

@@ -372,6 +372,13 @@ describe("Route /account (W2-19)", () => {
 
     it("mantém o login sem a faixa promocional", async () => {
       render(await AccountLoginPage({ searchParams: Promise.resolve({}) }));
+      expect(
+        screen
+          .getByRole("img", {
+            name: /BioHack, Powerhouse, Full Charge and Double Shot/i,
+          })
+          .getAttribute("src")
+      ).toContain("login-formulas");
       expect(screen.getByRole("main")).toBeTruthy();
       expect(screen.queryByLabelText("Store Announcement")).toBeNull();
     });
