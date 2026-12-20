@@ -10,6 +10,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
+import { catalogProvider } from "@/lib/providers";
 import ShopByFormatPage, {
   generateMetadata,
   generateStaticParams,
@@ -316,5 +317,40 @@ describe("W2-05 Route: Shop by format (/human/shop/[format])", () => {
     expect(text).not.toContain("$XX");
     expect(text).not.toContain("(example)");
     expect(text).not.toContain("[Name]");
+  });
+});
+
+describe("Capsule presentation", () => {
+  afterEach(cleanup);
+  it("shows only the capsule packs matching the chosen goal", async () => {
+    await renderWithQuery("capsules", { goal: "focus-recovery" });
+    const hero = within(
+      screen.getByRole("heading", { level: 1 }).closest("section")!
+    );
+    expect(
+      hero.getAllByRole("img").map((img) => img.getAttribute("alt"))
+    ).toEqual(["BioHack pack", "Full Charge pack"]);
+  });
+  it("keeps format navigation available without pack photos", async () => {
+    const collection = await catalogProvider.getCollection("human", {
+      line: "human",
+      format: "Capsules",
+    });
+    vi.spyOn(catalogProvider, "getCollection").mockResolvedValueOnce({
+      ...collection!,
+      products: collection!.products.map((p) => ({ ...p, images: [] })),
+    });
+    try {
+      await renderFormat("capsules");
+      const hero = within(
+        screen.getByRole("heading", { level: 1 }).closest("section")!
+      );
+      expect(hero.queryByRole("img")).toBeNull();
+      expect(
+        hero.getByRole("link", { name: /Powders/ }).getAttribute("href")
+      ).toBe("/human/shop/powders");
+    } finally {
+      vi.restoreAllMocks();
+    }
   });
 });

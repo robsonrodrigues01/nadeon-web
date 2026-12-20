@@ -1,3 +1,5 @@
+import type { Product } from "@/lib/contracts/catalog";
+import { ProductLineup, hasPackPhoto } from "../../_components/product-lineup";
 import Link from "next/link";
 import type { ShopFormat } from "./format-config";
 
@@ -9,10 +11,10 @@ export interface FormatTab {
 export interface FormatHeroProps {
   current: ShopFormat;
   tabs: FormatTab[];
-  jarNames: string[];
+  products: Product[];
 }
 
-export function FormatHero({ current, tabs, jarNames }: FormatHeroProps) {
+export function FormatHero({ current, tabs, products }: FormatHeroProps) {
   return (
     <section className="bg-bg text-fg px-4 py-8 sm:px-10 sm:py-14 lg:px-[72px]">
       <nav aria-label="Breadcrumb" className="text-sm text-fg-muted">
@@ -77,26 +79,9 @@ export function FormatHero({ current, tabs, jarNames }: FormatHeroProps) {
         </ul>
       </nav>
 
-      {jarNames.length > 0 && (
-        <div
-          aria-hidden="true"
-          className="mt-10 flex items-end justify-center gap-4 sm:justify-start"
-        >
-          {jarNames.map((name) => (
-            <div
-              key={name}
-              className="flex w-20 flex-col items-center justify-end sm:w-32"
-            >
-              <div className="h-4 w-16 rounded-t-md bg-bg-elevated sm:w-24" />
-              <div className="flex h-28 w-20 flex-col items-center justify-center rounded-field bg-bg-elevated px-2 text-center shadow-elevated sm:h-36 sm:w-32">
-                <span className="max-w-full break-words text-xs font-extrabold uppercase leading-tight text-fg sm:text-base">
-                  {name}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="flex justify-center empty:hidden mt-8">
+        <ProductLineup products={products.filter(hasPackPhoto).slice(0, 3)} />
+      </div>
     </section>
   );
 }
