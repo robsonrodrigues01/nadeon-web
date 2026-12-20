@@ -1,11 +1,18 @@
 import React from "react";
 import Link from "next/link";
 
+import { ProductLineup } from "@/app/(human)/human/shop/_components/product-lineup";
+import type { Product } from "@/lib/contracts/catalog";
+
 interface HeroProps {
+  products: Product[];
   discountPercentage?: number | null;
 }
 
-export function Hero({ discountPercentage = null }: HeroProps) {
+export function Hero({ products, discountPercentage = null }: HeroProps) {
+  const chews = ["more-good-years", "golden-years", "still-sharp"].flatMap(
+    (slug) => products.filter((product) => product.slug === slug)
+  );
   const badgeText = discountPercentage
     ? `SUBSCRIBE & SAVE ${discountPercentage}%`
     : "SUBSCRIBE & SAVE";
@@ -95,56 +102,7 @@ export function Hero({ discountPercentage = null }: HeroProps) {
           </div>
         </div>
 
-        {/* Right Column: Visual Jars Stack */}
-        <div
-          className="relative flex items-end justify-center gap-3 sm:gap-5"
-          aria-hidden="true"
-        >
-          {/* Jar 1: More Good Time (Mint) */}
-          <div className="flex w-24 flex-col items-center justify-end sm:w-36 lg:w-40">
-            <div className="h-4 w-18 rounded-t-lg bg-fg shadow-sm sm:h-7 sm:w-28" />
-            <div className="relative flex h-24 w-24 flex-col items-center justify-center overflow-hidden rounded-xl border border-border bg-bg-elevated shadow-card sm:h-36 sm:w-36 lg:h-40 lg:w-40">
-              <div className="flex h-3/5 w-full flex-col items-center justify-center bg-product-mint px-2 text-center text-fg">
-                <span className="font-sans text-[10px] font-extrabold uppercase leading-none tracking-tight sm:text-sm lg:text-base">
-                  More Good Time
-                </span>
-                <span className="mt-1 text-[7px] font-bold uppercase tracking-wider opacity-85 sm:text-[9px]">
-                  Senior · NMN 75 mg
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Jar 2: Golden Years (Amber) */}
-          <div className="flex w-24 flex-col items-center justify-end sm:w-36 lg:w-40">
-            <div className="h-4 w-18 rounded-t-lg bg-fg shadow-sm sm:h-7 sm:w-28" />
-            <div className="relative flex h-24 w-24 flex-col items-center justify-center overflow-hidden rounded-xl border border-border bg-bg-elevated shadow-card sm:h-36 sm:w-36 lg:h-40 lg:w-40">
-              <div className="flex h-3/5 w-full flex-col items-center justify-center bg-product-amber px-2 text-center text-fg">
-                <span className="font-sans text-[10px] font-extrabold uppercase leading-none tracking-tight sm:text-sm lg:text-base">
-                  Golden Years
-                </span>
-                <span className="mt-1 text-[7px] font-bold uppercase tracking-wider opacity-85 sm:text-[9px]">
-                  Joints · NMN 50 mg
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Jar 3: Still Sharp (Sky) */}
-          <div className="flex w-24 flex-col items-center justify-end sm:w-36 lg:w-40">
-            <div className="h-4 w-18 rounded-t-lg bg-fg shadow-sm sm:h-7 sm:w-28" />
-            <div className="relative flex h-24 w-24 flex-col items-center justify-center overflow-hidden rounded-xl border border-border bg-bg-elevated shadow-card sm:h-36 sm:w-36 lg:h-40 lg:w-40">
-              <div className="flex h-3/5 w-full flex-col items-center justify-center bg-product-sky px-2 text-center text-fg">
-                <span className="font-sans text-[10px] font-extrabold uppercase leading-none tracking-tight sm:text-sm lg:text-base">
-                  Still Sharp
-                </span>
-                <span className="mt-1 text-[7px] font-bold uppercase tracking-wider opacity-85 sm:text-[9px]">
-                  Calm · NMN 50 mg
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ProductLineup products={chews} />
       </div>
     </section>
   );
