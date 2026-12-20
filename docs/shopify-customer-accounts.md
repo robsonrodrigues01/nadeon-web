@@ -78,6 +78,9 @@ Os tokens nunca são enviados ao navegador em payloads client-side, logs ou URLs
    - Sem sessão, o `GET` abre a página `/account/login` do site. O formulário envia o e-mail por `POST`,
      e a rota repassa à Shopify com `login_hint`, `login_hint_mode=submit` e `marketing_consent`.
      O código continua sendo digitado na Shopify.
+   - O botão do Google envia `acr_values=provider:google` e só aparece com `SHOPIFY_GOOGLE_SIGN_IN=true`.
+     Antes de ligar a variável, conecte o Google em Shopify Admin > Settings > Customer accounts.
+     A Shopify não oferece login com Apple (só Google, Facebook e Shop).
    - `POST /account/auth/login` descobre `authorization_endpoint`, gera `code_verifier` (32 bytes aleatórios),
      calcula `code_challenge` (`S256`), gera `state` e `nonce`, grava o cookie `nadeon_ca_pkce` e redireciona
      para a Shopify com `response_type=code` e `redirect_uri=<origem>/account/auth/callback`.

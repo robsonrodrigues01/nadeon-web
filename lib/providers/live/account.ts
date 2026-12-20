@@ -631,6 +631,7 @@ export async function handleAuthLoginRequest(
   const form = request.method === "POST" ? await request.formData() : null;
   const status = form ? 303 : 307;
   const email = String(form?.get("email") ?? "").trim();
+  const google = form?.get("provider") === "google";
   const returnTo = sanitizeReturnTo(
     String((form ?? request.nextUrl.searchParams).get("returnTo") ?? "")
   );
@@ -663,7 +664,7 @@ export async function handleAuthLoginRequest(
     }
   }
 
-  if (!email) {
+  if (!email && !google) {
     const signInPage = NextResponse.redirect(
       `${origin}/account/login?returnTo=${encodeURIComponent(returnTo)}`,
       status
@@ -690,13 +691,17 @@ export async function handleAuthLoginRequest(
   authorizeUrl.searchParams.set("code_challenge", codeChallenge);
   authorizeUrl.searchParams.set("code_challenge_method", "S256");
 
-  // Shopify sends the code at once and only asks the customer to type it.
-  authorizeUrl.searchParams.set("login_hint", email);
-  authorizeUrl.searchParams.set("login_hint_mode", "submit");
-  authorizeUrl.searchParams.set(
-    "marketing_consent",
-    String(form?.has("marketing") ?? false)
-  );
+  if (google) {
+    authorizeUrl.searchParams.set("acr_values", "provider:google");
+  } else {
+    // Shopify sends the code at once and only asks the customer to type it.
+    authorizeUrl.searchParams.set("login_hint", email);
+    authorizeUrl.searchParams.set("login_hint_mode", "submit");
+    authorizeUrl.searchParams.set(
+      "marketing_consent",
+      String(form?.has("marketing") ?? false)
+    );
+  }
 
   const response = NextResponse.redirect(authorizeUrl.toString(), status);
   // Drops the cookies of a session that could not be renewed.
