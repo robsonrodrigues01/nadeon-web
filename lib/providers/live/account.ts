@@ -631,7 +631,8 @@ export async function handleAuthLoginRequest(
   const form = request.method === "POST" ? await request.formData() : null;
   const status = form ? 303 : 307;
   const email = String(form?.get("email") ?? "").trim();
-  const google = form?.get("provider") === "google";
+  const google =
+    (form ?? request.nextUrl.searchParams).get("provider") === "google";
   const returnTo = sanitizeReturnTo(
     String((form ?? request.nextUrl.searchParams).get("returnTo") ?? "")
   );

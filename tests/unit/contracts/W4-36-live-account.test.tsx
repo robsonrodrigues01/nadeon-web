@@ -246,6 +246,19 @@ describe("W4-36 LiveAccountProvider & Customer Account OAuth PKCE", () => {
       });
     }
 
+    it("starts Google sign-in by navigation without an email form", async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => jsonResponse(oidcDiscoveryFixture))
+      );
+      const res = await loginGet(
+        new NextRequest(`${TEST_ORIGIN}/account/auth/login?provider=google`)
+      );
+      const url = new URL(res.headers.get("location")!);
+      expect(url.searchParams.get("acr_values")).toBe("provider:google");
+      expect(res.cookies.has(AUTH_PKCE_COOKIE_NAME)).toBe(true);
+    });
+
     it("sends the Google button straight to Google sign-in", async () => {
       vi.stubGlobal(
         "fetch",

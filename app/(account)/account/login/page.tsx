@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/header";
@@ -73,16 +74,11 @@ export default async function AccountLoginPage({
               </p>
 
               {google ? (
-                // Own form, so Enter in the email field never picks Google.
-                <form
-                  action="/account/auth/login"
-                  method="post"
-                  className="mt-8"
-                >
-                  <input type="hidden" name="returnTo" value={returnTo} />
-                  <input type="hidden" name="provider" value="google" />
-                  <button
-                    type="submit"
+                <div className="mt-8">
+                  {/* Navigate instead of submitting a form across OAuth origins. */}
+                  <Link
+                    href={`/account/auth/login?provider=google&returnTo=${encodeURIComponent(returnTo)}`}
+                    prefetch={false}
                     className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-full border border-fg/25 bg-bg text-[15px] font-bold transition-colors hover:border-fg/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <Image
@@ -94,11 +90,11 @@ export default async function AccountLoginPage({
                       unoptimized
                     />
                     Continue with Google
-                  </button>
+                  </Link>
                   <p className="mt-6 flex items-center gap-4 text-[13px] text-fg-muted before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
                     or use your email
                   </p>
-                </form>
+                </div>
               ) : null}
 
               {/* The route validates returnTo before using it. */}
