@@ -2,16 +2,10 @@ import React from "react";
 import Link from "next/link";
 
 import type { Product } from "@/lib/contracts/catalog";
-import { ProductLineup, hasPackPhoto } from "./product-lineup";
+import { ProductLineup, selectHumanPacks } from "./product-lineup";
 
 export function ShopHero({ products }: { products: Product[] }) {
-  const lineup = ["Capsules", "Powders", "Tinctures"].flatMap((format) => {
-    const options = products.filter(
-      (p) => p.format === format && hasPackPhoto(p)
-    );
-    const pack = options.find((p) => p.slug === "biohack-powder") ?? options[0];
-    return pack ? [pack] : [];
-  });
+  const lineup = selectHumanPacks(products);
   return (
     <section
       aria-labelledby="shop-hero-heading"

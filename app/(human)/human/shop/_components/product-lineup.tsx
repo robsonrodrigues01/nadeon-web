@@ -28,3 +28,13 @@ export function ProductLineup({ products }: { products: Product[] }) {
     </div>
   );
 }
+
+export function selectHumanPacks(products: Product[]) {
+  return ["Capsules", "Powders", "Tinctures"].flatMap((format) => {
+    const options = products.filter(
+      (p) => p.format === format && hasPackPhoto(p)
+    );
+    const pack = options.find((p) => p.slug === "biohack-powder") ?? options[0];
+    return pack ? [pack] : [];
+  });
+}

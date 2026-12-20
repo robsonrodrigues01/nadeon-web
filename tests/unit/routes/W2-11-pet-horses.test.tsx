@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from "vitest";
+import { vi, describe, it, expect, afterEach } from "vitest";
 import {
   render,
   screen,
@@ -8,9 +8,11 @@ import {
   fireEvent,
 } from "@testing-library/react";
 
+import { catalogProvider } from "@/lib/providers";
 import HorsesPage, { metadata } from "@/app/(pet)/pet/horses/page";
 
 afterEach(() => {
+  vi.restoreAllMocks();
   cleanup();
 });
 
@@ -115,3 +117,20 @@ describe("W2-11: /pet/horses route", () => {
     });
   });
 });
+
+it.each([{ images: [] }, { images: ["/renders/placeholder.svg"] }])(
+  "skips unusable horse packs %#",
+  async ({ images }) => {
+    const products = await catalogProvider.getProducts({ species: "horse" });
+    vi.spyOn(catalogProvider, "getProducts").mockResolvedValueOnce([
+      { ...products[0], images },
+      products[1],
+    ]);
+    render(await HorsesPage());
+    const hero = within(
+      screen.getByRole("region", { name: /shop for horses/i })
+    );
+    fireEvent.error(hero.getByRole("img", { name: /solid ground/i }));
+    expect(hero.getAllByRole("img")).toHaveLength(1);
+  }
+);

@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
 
 const photos = new Map([
@@ -81,18 +82,18 @@ export function BreedPhoto({ slug, sizes }: { slug: string; sizes: string }) {
         className="w-full aspect-[4/3] object-cover"
       />
       <figcaption className="flex flex-wrap items-center gap-x-2 wrap-anywhere text-xs text-fg-muted">
-        <a
+        <Link
           className="inline-flex items-center underline min-h-11"
           href={photo.source}
         >
           {photo.credit}
-        </a>
-        <a
+        </Link>
+        <Link
           className="inline-flex items-center underline min-h-11"
           href={photo.licenseUrl}
         >
           {photo.license} (cropped)
-        </a>
+        </Link>
       </figcaption>
     </figure>
   );

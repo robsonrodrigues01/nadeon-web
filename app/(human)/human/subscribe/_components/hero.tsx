@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Product } from "@/lib/contracts/catalog";
 import {
   ProductLineup,
-  hasPackPhoto,
+  selectHumanPacks,
 } from "../../shop/_components/product-lineup";
 
 export interface HeroProps {
@@ -16,14 +16,9 @@ export function Hero({
   products = [],
   discountPercentage = null,
 }: HeroProps = {}) {
-  const eligible = products.filter(
-    (p) => p.sellingPlans.length && hasPackPhoto(p)
+  const lineup = selectHumanPacks(
+    products.filter((p) => p.sellingPlans.length)
   );
-  const lineup = ["Capsules", "Powders", "Tinctures"].flatMap((format) => {
-    const options = eligible.filter((p) => p.format === format);
-    const pack = options.find((p) => p.slug === "biohack-powder") ?? options[0];
-    return pack ? [pack] : [];
-  });
   const badgeText = discountPercentage
     ? `SUBSCRIBE & SAVE ${discountPercentage}%`
     : "SUBSCRIBE & SAVE";

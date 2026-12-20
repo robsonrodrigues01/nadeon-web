@@ -10,8 +10,9 @@ interface HeroProps {
 }
 
 export function Hero({ products, discountPercentage = null }: HeroProps) {
+  const eligible = products.filter((p) => p.sellingPlans.length);
   const chews = ["more-good-years", "golden-years", "still-sharp"].flatMap(
-    (slug) => products.filter((product) => product.slug === slug)
+    (slug) => eligible.filter((product) => product.slug === slug)
   );
   const badgeText = discountPercentage
     ? `SUBSCRIBE & SAVE ${discountPercentage}%`

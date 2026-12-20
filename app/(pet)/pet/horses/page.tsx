@@ -1,3 +1,5 @@
+import { PackImage } from "@/components/commerce/product-thumbnail";
+import { hasPackPhoto } from "@/app/(human)/human/shop/_components/product-lineup";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,7 +33,7 @@ const BARN_NOTES = [
 
 export default async function HorsesPage() {
   const products = await catalogProvider.getProducts({ species: "horse" });
-  const featured = products.find((product) => product.images[0]);
+  const featured = products.find(hasPackPhoto);
   const jsonLdData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -98,7 +100,7 @@ export default async function HorsesPage() {
           </Link>
         </nav>
 
-        <div className="grid items-center overflow-hidden rounded-card bg-bg-elevated md:grid-cols-[2fr_3fr]">
+        <div className="-mx-4 sm:-mx-8 md:mx-0 grid items-center overflow-hidden md:rounded-card bg-bg-elevated md:grid-cols-[2fr_3fr]">
           <div className="p-6 lg:p-10">
             <p className="text-xs font-bold uppercase tracking-widest text-accent">
               Nadeon Pet
@@ -124,7 +126,7 @@ export default async function HorsesPage() {
               className="h-auto w-full [mask-image:linear-gradient(to_bottom,transparent,black_23%)] md:[mask-image:linear-gradient(to_right,transparent,black_20%)]"
             />
             {featured && (
-              <Image
+              <PackImage
                 src={featured.images[0]}
                 alt={featured.imageAlts?.[0] || featured.name}
                 width={400}

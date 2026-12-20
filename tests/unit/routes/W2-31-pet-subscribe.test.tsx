@@ -409,22 +409,29 @@ it("shows each chew photo by name in the subscription hero", async () => {
     );
   }
 });
-it("keeps the subscription link and remaining photos when one cover is missing", async () => {
-  const products = await catalogProvider.getProducts({ line: "pet" });
-  vi.spyOn(catalogProvider, "getProducts").mockResolvedValueOnce(
-    products.map((p) => (p.slug === "golden-years" ? { ...p, images: [] } : p))
-  );
-  try {
-    await renderPetSubscribe();
-    const hero = within(screen.getByRole("region", { name: /Never run out/i }));
-    expect(hero.queryByRole("img", { name: /Golden Years/i })).toBeNull();
-    expect(hero.getByRole("img", { name: /Still Sharp/i })).toBeTruthy();
-    expect(
-      hero
-        .getByRole("link", { name: "Build a subscription" })
-        .getAttribute("href")
-    ).toBe("/pet/build-your-box");
-  } finally {
-    vi.restoreAllMocks();
+it.each([{ images: [] }, { sellingPlans: [] }])(
+  "omits unavailable subscription packs %o",
+  async (override) => {
+    const products = await catalogProvider.getProducts({ line: "pet" });
+    vi.spyOn(catalogProvider, "getProducts").mockResolvedValueOnce(
+      products.map((p) =>
+        p.slug === "golden-years" ? { ...p, ...override } : p
+      )
+    );
+    try {
+      await renderPetSubscribe();
+      const hero = within(
+        screen.getByRole("region", { name: /Never run out/i })
+      );
+      expect(hero.queryByRole("img", { name: /Golden Years/i })).toBeNull();
+      expect(hero.getByRole("img", { name: /Still Sharp/i })).toBeTruthy();
+      expect(
+        hero
+          .getByRole("link", { name: "Build a subscription" })
+          .getAttribute("href")
+      ).toBe("/pet/build-your-box");
+    } finally {
+      vi.restoreAllMocks();
+    }
   }
-});
+);
