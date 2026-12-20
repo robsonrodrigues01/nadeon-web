@@ -246,6 +246,25 @@ describe("W4-36 LiveAccountProvider & Customer Account OAuth PKCE", () => {
       });
     }
 
+    it("sends the Google button straight to Google sign-in", async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => jsonResponse(oidcDiscoveryFixture))
+      );
+
+      const res = await loginPost(
+        new NextRequest(`${TEST_ORIGIN}/account/auth/login`, {
+          method: "POST",
+          body: new URLSearchParams({ provider: "google" }),
+        })
+      );
+
+      const authUrl = new URL(res.headers.get("location")!);
+      expect(authUrl.searchParams.get("acr_values")).toBe("provider:google");
+      expect(authUrl.searchParams.has("login_hint")).toBe(false);
+      expect(authUrl.searchParams.has("marketing_consent")).toBe(false);
+    });
+
     it("shows the store sign-in page when there is no session", async () => {
       const res = await loginGet(
         new NextRequest(
