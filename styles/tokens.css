@@ -41,6 +41,24 @@
   --shadow-elevated: 0 30px 60px rgba(0, 0, 0, 0.45);
 }
 
+@media (max-width: 1023px) {
+  [data-mobile-theme="dark"] {
+    /* Banners mobile full-bleed com fotografia de estúdio em fundo preto */
+    --bg: #000000;
+    --bg-elevated: #16100c;
+    --fg: #fff6ea;
+    --fg-muted: rgba(255, 246, 234, 0.78);
+    --border: rgba(255, 246, 234, 0.28);
+    --accent: #e0a63c;
+    --accent-fg: #2a1710;
+    --accent-text: #e0a63c;
+    --accent-border: #e0a63c;
+    --accent-ui: #e0a63c;
+    --shadow-card: 0 22px 36px rgba(0, 0, 0, 0.25);
+    --shadow-elevated: 0 30px 60px rgba(0, 0, 0, 0.45);
+  }
+}
+
 :root[data-theme="pet"],
 [data-theme="pet"] {
   /* Cores estruturais (Tema Pet: claro, acolhedor) */

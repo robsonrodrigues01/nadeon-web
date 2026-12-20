@@ -30,14 +30,16 @@ export function Hero() {
   return (
     <section
       aria-label="Collection Hero"
-      className="relative overflow-hidden bg-gradient-to-br from-product-amber/25 via-product-coral/15 to-product-mint/20 px-4 pt-4 sm:px-12 md:min-h-[520px] lg:px-16 lg:py-20"
+      data-mobile-theme="dark"
+      className="relative min-h-[min(178vw,86svh,690px)] overflow-hidden bg-bg px-5 pt-5 pb-6 text-fg sm:px-12 lg:min-h-[520px] lg:bg-gradient-to-br lg:from-product-amber/25 lg:via-product-coral/15 lg:to-product-mint/20 lg:px-16 lg:py-20"
     >
       <Image
         src="/heroes/golden-years-m.webp"
-        alt=""
+        alt="Golden retriever lying next to a bag of Golden Years soft chews"
         fill
         sizes="100vw"
-        className="lg:hidden object-cover object-top scale-110 blur-2xl opacity-60 [mask-image:linear-gradient(transparent,black_65%)]"
+        priority
+        className="lg:hidden object-cover sm:object-contain object-bottom"
       />
       <BannerArt
         src="/heroes/golden-years-d.webp"
@@ -45,10 +47,10 @@ export function Hero() {
       />
 
       <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-3 lg:gap-10 lg:flex-row lg:items-center">
-        <div className="max-w-2xl lg:w-[46%]">
+        <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:w-[46%] lg:text-left">
           {/* Semantic Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="mb-2 lg:mb-5">
-            <ol className="flex items-center gap-2 text-xs font-semibold text-fg-muted">
+          <nav aria-label="Breadcrumb" className="mb-2.5 lg:mb-5">
+            <ol className="flex items-center justify-center gap-2 text-xs font-semibold text-fg-muted lg:justify-start">
               <li>
                 <Link
                   href="/pet"
@@ -81,11 +83,11 @@ export function Hero() {
             NADEON PET
           </span>
 
-          <h1 className="hero mt-1 lg:mt-3 max-lg:text-2xl! max-lg:leading-7! lg:text-7xl font-extrabold uppercase tracking-tight text-fg">
+          <h1 className="hero mt-1.5 lg:mt-3 max-lg:text-3xl! max-lg:leading-none! lg:text-7xl font-extrabold uppercase tracking-tight text-fg">
             Shop for dogs
           </h1>
 
-          <p className="lead mt-2 lg:mt-4 max-lg:text-sm! max-lg:leading-5! text-fg/80 max-w-xl">
+          <p className="lead mx-auto mt-2.5 max-w-[34ch] lg:mx-0 lg:mt-4 max-lg:text-sm! max-lg:leading-relaxed! text-fg/80 lg:max-w-xl">
             NMN soft chews, treats, oils and powder. Dosed by weight,
             vet-reviewed, made in our Clifton, NJ lab.
           </p>
@@ -93,43 +95,33 @@ export function Hero() {
           {/* Species navigation */}
           <nav
             aria-label="Species navigation"
-            className="mt-3 lg:mt-8 flex flex-wrap items-center gap-1 sm:gap-3"
+            className="mt-4 lg:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3 lg:justify-start"
           >
             <Link
               href="/pet/dogs"
               aria-current="page"
-              className="inline-flex items-center gap-2 rounded-pill bg-fg min-h-11 px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base font-extrabold text-bg shadow-sm transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex items-center gap-2 rounded-pill bg-accent text-accent-fg lg:bg-fg lg:text-bg min-h-11 px-4 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-extrabold shadow-sm transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <PawIcon className="h-4 w-4 sm:h-5 sm:w-5 text-bg" />
+              <PawIcon className="h-4 w-4 sm:h-5 sm:w-5" />
               <span>Dogs</span>
             </Link>
 
             <Link
               href="/pet/cats"
-              className="inline-flex items-center gap-2 rounded-pill border border-border bg-bg-elevated min-h-11 px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base font-extrabold text-fg transition-all hover:border-fg/40 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex items-center gap-2 rounded-pill border border-border bg-bg/50 lg:bg-bg-elevated min-h-11 px-4 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-extrabold text-fg transition-all hover:border-fg/40 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <PawIcon className="h-4 w-4 sm:h-5 sm:w-5 text-fg/50" />
+              <PawIcon className="h-4 w-4 sm:h-5 sm:w-5 text-fg/60" />
               <span>Cats</span>
             </Link>
 
             <Link
               href="/pet/horses"
-              className="inline-flex items-center gap-2 rounded-pill border border-border bg-bg-elevated min-h-11 px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base font-extrabold text-fg transition-all hover:border-fg/40 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex items-center gap-2 rounded-pill border border-border bg-bg/50 lg:bg-bg-elevated min-h-11 px-4 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-extrabold text-fg transition-all hover:border-fg/40 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <PawIcon className="h-4 w-4 sm:h-5 sm:w-5 text-fg/50" />
+              <PawIcon className="h-4 w-4 sm:h-5 sm:w-5 text-fg/60" />
               <span>Horses</span>
             </Link>
           </nav>
-        </div>
-
-        <div className="relative aspect-3/4 mx-auto w-full max-w-[clamp(120px,75svh_-_284px,480px)] overflow-hidden lg:hidden">
-          <Image
-            src="/heroes/golden-years-m.webp"
-            alt="Golden retriever lying next to a bag of Golden Years soft chews"
-            fill
-            sizes="100vw"
-            className="object-cover object-bottom [mask-image:linear-gradient(transparent,black_16%),linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [mask-composite:intersect]"
-          />
         </div>
       </div>
     </section>

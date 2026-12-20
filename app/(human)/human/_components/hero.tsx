@@ -62,7 +62,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       tone: "human",
       desktop: "/heroes/full-charge-d.webp",
       mobile: "/heroes/full-charge-m.webp",
-      alt: "Full Charge bottle on a sunlit kitchen counter",
+      alt: "Full Charge bottle in warm golden studio lighting",
     },
     {
       id: "day-shift",
@@ -79,7 +79,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       tone: "human",
       desktop: "/heroes/day-shift-d.webp",
       mobile: "/heroes/day-shift-m.webp",
-      alt: "Woman applying Day Shift serum in morning light",
+      alt: "Day Shift hydrating gel-cream bottle in warm golden studio lighting",
     },
     {
       id: "quiz",
@@ -90,8 +90,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       secondary: { label: "Shop all formulas", href: "/human/shop" },
       tone: "human",
       desktop: "/heroes/quiz-d.webp",
-      // shortcut: no 9x16 quiz photo yet, mobile reuses the 16x9 one.
-      mobile: "/heroes/quiz-d.webp",
+      mobile: "/heroes/quiz-m.webp",
       alt: "BioHack, Powerhouse, Full Charge and Double Shot side by side",
     },
   ];
@@ -116,106 +115,96 @@ export function Hero({
     >
       <div
         data-theme={slide.tone}
+        data-mobile-theme="dark"
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${total}`}
-        className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[600px]"
+        className="relative flex min-h-[min(178vw,86svh,690px)] flex-col justify-between bg-bg text-fg lg:block lg:min-h-[600px]"
       >
         <Image
           src={slide.mobile}
-          alt=""
+          alt={slide.alt}
           fill
           sizes="100vw"
-          className="lg:hidden object-cover object-top scale-110 blur-2xl opacity-60 [mask-image:linear-gradient(transparent,black_65%)]"
+          preload={current === 0}
+          className="lg:hidden object-cover sm:object-contain object-bottom"
         />
         <BannerArt src={slide.desktop} alt="" />
-        <div
-          className={`relative order-2 mx-auto w-full max-w-[clamp(120px,75svh_-_290px,480px)] lg:hidden ${slide.id === "quiz" ? "aspect-video" : "aspect-3/4"}`}
-        >
-          <Image
-            src={slide.mobile}
-            alt={slide.alt}
-            fill
-            sizes="100vw"
-            preload={current === 0}
-            className="object-cover object-bottom [mask-image:linear-gradient(transparent,black_16%),linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [mask-composite:intersect]"
-          />
-        </div>
 
-        <div className="relative order-1 mx-auto w-full max-w-7xl px-4 pt-4 max-[350px]:pt-2 max-[350px]:pb-0 pb-2 sm:px-8 lg:py-20 lg:px-12">
-          <div className="max-w-lg lg:w-[46%]">
-            <span className="inline-block rounded-full border border-border bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest max-[350px]:tracking-normal max-[350px]:px-2 text-accent">
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 pt-7 pb-3 sm:px-8 lg:block lg:px-12 lg:py-20">
+          <div className="mx-auto max-w-lg text-center lg:mx-0 lg:w-[46%] lg:text-left">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-xs lg:tracking-widest lg:text-accent">
               {slide.eyebrow}
             </span>
             {current === 0 ? (
-              <h1 className="mt-2 lg:mt-6 font-archivo text-[clamp(1.6rem,7vw,2rem)] font-black uppercase leading-none tracking-tight text-fg lg:text-5xl xl:text-6xl">
+              <h1 className="mt-2.5 lg:mt-6 font-archivo text-[clamp(1.75rem,8.5vw,2.5rem)] font-black uppercase leading-[0.98] tracking-tight text-fg lg:text-5xl xl:text-6xl">
                 {slide.title}
               </h1>
             ) : (
-              <h2 className="mt-2 lg:mt-6 font-archivo text-[clamp(1.6rem,7vw,2rem)] font-black uppercase leading-none tracking-tight text-fg lg:text-5xl xl:text-6xl">
+              <h2 className="mt-2.5 lg:mt-6 font-archivo text-[clamp(1.75rem,8.5vw,2.5rem)] font-black uppercase leading-[0.98] tracking-tight text-fg lg:text-5xl xl:text-6xl">
                 {slide.title}
               </h2>
             )}
             {slide.body && (
-              <p className="mt-2 text-sm leading-5 text-fg-muted lg:mt-5 lg:text-xl lg:leading-relaxed">
+              <p className="mx-auto mt-2.5 max-w-[34ch] text-sm leading-relaxed text-fg-muted lg:mx-0 lg:mt-5 lg:max-w-none lg:text-xl">
                 {slide.body}
               </p>
             )}
-            <div className="mt-3 flex items-center gap-2 lg:mt-8 lg:flex-wrap lg:gap-4">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:mt-8 lg:justify-start lg:gap-4">
               <Link
                 href={slide.primary.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-3 py-2 text-xs text-center lg:px-7 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-5 py-2.5 text-xs text-center lg:px-7 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
               >
                 {slide.primary.label}
               </Link>
               <Link
                 href={slide.secondary.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border bg-bg/60 px-3 py-2 text-xs text-center lg:px-6 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-bg/50 px-5 py-2.5 text-xs text-center lg:border-2 lg:bg-bg/60 lg:px-6 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
               >
                 {slide.secondary.label}
               </Link>
             </div>
+          </div>
 
-            <div className="mt-1 flex items-center gap-1 lg:mt-10 lg:gap-3">
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                aria-label="Previous slide"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg-elevated text-fg transition-colors hover:bg-border focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => go(1)}
-                aria-label="Next slide"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg-elevated text-fg transition-colors hover:bg-border focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <ol
-                className="flex items-center lg:ml-2 lg:gap-1"
-                aria-label="Slides"
-              >
-                {slides.map((s, i) => (
-                  <li key={s.id}>
-                    <button
-                      type="button"
-                      onClick={() => go(i - current)}
-                      aria-label={`Go to slide ${i + 1}: ${s.title}`}
-                      aria-current={i === current ? "true" : undefined}
-                      className="flex h-11 w-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-accent"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`block h-2 rounded-full transition-all ${
-                          i === current ? "w-6 bg-fg" : "w-2 bg-fg-muted"
-                        }`}
-                      />
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
+          <div className="mt-auto flex items-center justify-center gap-1 pt-2 lg:mt-10 lg:w-[46%] lg:justify-start lg:gap-3 lg:pt-0">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous slide"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-border/60 bg-bg/45 text-fg/90 backdrop-blur-xs transition-colors hover:bg-border lg:border-border lg:bg-bg-elevated lg:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next slide"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-border/60 bg-bg/45 text-fg/90 backdrop-blur-xs transition-colors hover:bg-border lg:border-border lg:bg-bg-elevated lg:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <ol
+              className="flex items-center lg:ml-2 lg:gap-1"
+              aria-label="Slides"
+            >
+              {slides.map((s, i) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => go(i - current)}
+                    aria-label={`Go to slide ${i + 1}: ${s.title}`}
+                    aria-current={i === current ? "true" : undefined}
+                    className="flex h-11 w-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-1.5 rounded-full transition-all lg:h-2 ${
+                        i === current ? "w-6 bg-fg" : "w-1.5 bg-fg-muted lg:w-2"
+                      }`}
+                    />
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>

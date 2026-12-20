@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BannerArt } from "@/components/banner-art";
+import { PawIcon } from "@/app/(pet)/pet/dogs/_components/hero";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Product } from "@/lib/contracts/catalog";
@@ -133,72 +134,85 @@ export default async function CatsPage({
     >
       <JsonLd data={{ ...breadcrumb }} id="breadcrumb-jsonld" />
 
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-fg-muted">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li>
-            <Link href="/pet" className="underline">
-              Pet
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>Shop</li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="font-semibold text-fg">
-            Cats
-          </li>
-        </ol>
-      </nav>
-
-      <header className="relative mb-8 overflow-hidden rounded-card bg-bg-elevated lg:min-h-[480px]">
+      <header
+        data-mobile-theme="dark"
+        className="relative -mx-4 -mt-8 mb-8 min-h-[min(178vw,86svh,690px)] overflow-hidden bg-bg text-fg sm:-mx-6 lg:mx-0 lg:mt-0 lg:min-h-[480px] lg:rounded-card lg:bg-bg-elevated"
+      >
         <Image
           src="/heroes/purr-mode-m.webp"
-          alt=""
+          alt="Maine coon cat beside a bottle of Purr Mode drops"
           fill
           sizes="100vw"
-          className="lg:hidden object-cover object-top scale-110 blur-2xl opacity-60 [mask-image:linear-gradient(transparent,black_65%)]"
+          priority
+          className="lg:hidden object-cover sm:object-contain object-bottom"
         />
         <BannerArt
           src="/heroes/purr-mode-d.webp"
           alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
         />
-        <div className="relative flex flex-col gap-1 p-4 sm:p-10 lg:max-w-md lg:py-16">
-          <p className="label text-xs font-bold uppercase tracking-wider text-accent">
+        <div className="relative flex flex-col items-center gap-1.5 px-5 pt-5 pb-6 text-center sm:p-10 lg:max-w-lg lg:items-start lg:py-16 lg:text-left">
+          <nav aria-label="Breadcrumb" className="mb-1.5 lg:mb-4">
+            <ol className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-fg-muted lg:justify-start">
+              <li>
+                <Link
+                  href="/pet"
+                  className="hover:text-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                >
+                  Pet
+                </Link>
+              </li>
+              <li aria-hidden="true" className="opacity-40">
+                /
+              </li>
+              <li>Shop</li>
+              <li aria-hidden="true" className="opacity-40">
+                /
+              </li>
+              <li aria-current="page" className="text-fg">
+                Cats
+              </li>
+            </ol>
+          </nav>
+
+          <p className="label text-xs font-extrabold uppercase tracking-widest text-accent">
             Nadeon Pet
           </p>
-          <h1 className="title text-4xl font-extrabold uppercase tracking-tight text-fg sm:text-5xl">
+          <h1 className="title text-3xl font-extrabold uppercase tracking-tight text-fg sm:text-5xl">
             Shop for cats
           </h1>
-          <p className="text-base text-fg-muted">
+          <p className="text-sm text-fg-muted sm:text-base">
             Small doses for small bodies.
           </p>
-        </div>
-        <div className="relative aspect-3/4 mx-auto max-w-[clamp(120px,75svh_-_290px,480px)] w-full lg:hidden">
-          <Image
-            src="/heroes/purr-mode-m.webp"
-            alt="Maine coon cat on an armchair beside a bottle of Purr Mode drops"
-            fill
-            sizes="100vw"
-            className="object-cover object-bottom [mask-image:linear-gradient(transparent,black_16%),linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [mask-composite:intersect]"
-          />
+
+          <nav
+            aria-label="Species"
+            className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:gap-3 lg:mt-6 lg:justify-start"
+          >
+            <Link
+              href="/pet/dogs"
+              className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-border bg-bg/50 px-4 py-2 text-xs font-extrabold text-fg transition-all hover:border-fg/40 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-6 sm:py-3 sm:text-base lg:bg-bg-elevated"
+            >
+              <PawIcon className="h-4 w-4 text-fg/60 sm:h-5 sm:w-5" />
+              <span>Dogs</span>
+            </Link>
+            <Link
+              href="/pet/cats"
+              aria-current="page"
+              className="inline-flex min-h-11 items-center gap-2 rounded-pill bg-accent px-4 py-2 text-xs font-extrabold text-accent-fg shadow-sm transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-6 sm:py-3 sm:text-base lg:bg-fg lg:text-bg"
+            >
+              <PawIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+              <span>Cats</span>
+            </Link>
+            <Link
+              href="/pet/horses"
+              className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-border bg-bg/50 px-4 py-2 text-xs font-extrabold text-fg transition-all hover:border-fg/40 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-6 sm:py-3 sm:text-base lg:bg-bg-elevated"
+            >
+              <PawIcon className="h-4 w-4 text-fg/60 sm:h-5 sm:w-5" />
+              <span>Horses</span>
+            </Link>
+          </nav>
         </div>
       </header>
-
-      <nav aria-label="Species" className="mb-6 flex flex-wrap gap-2">
-        <Button href="/pet/dogs" variant="secondary" size="sm">
-          Dogs
-        </Button>
-        <Button
-          href="/pet/cats"
-          variant="primary"
-          size="sm"
-          aria-current="page"
-        >
-          Cats
-        </Button>
-        <Button href="/pet/horses" variant="secondary" size="sm">
-          Horses
-        </Button>
-      </nav>
 
       <CatFilters
         basePath="/pet/cats"
