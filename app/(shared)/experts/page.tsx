@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Our Experts | Nadeon Labs",
-    description: "To be confirmed",
+    description: "How experts shape every formula",
     pathname: "/experts",
   });
 }
@@ -92,9 +92,6 @@ export default async function ExpertsPage() {
             <p className="max-w-3xl leading-relaxed text-fg-muted">
               {page.clinicDescription}
             </p>
-            <p className="rounded-card border border-border p-6 text-fg-muted">
-              To be confirmed
-            </p>
           </section>
 
           <section
@@ -124,9 +121,11 @@ export default async function ExpertsPage() {
                   <h3 className="mt-2 font-archivo text-xl font-bold">
                     {step.title}
                   </h3>
-                  <p className="mt-2 leading-relaxed text-fg-muted">
-                    {step.step === 4 ? "To be confirmed" : step.description}
-                  </p>
+                  {step.step !== 4 && (
+                    <p className="mt-2 leading-relaxed text-fg-muted">
+                      {step.description}
+                    </p>
+                  )}
                 </li>
               ))}
             </ol>
@@ -170,9 +169,6 @@ export default async function ExpertsPage() {
             aria-labelledby="professional-title"
             className="rounded-card border border-border bg-bg-elevated p-6 sm:p-10"
           >
-            <p className="text-xs font-semibold uppercase tracking-widest text-fg-muted">
-              To be confirmed
-            </p>
             <h2
               id="professional-title"
               className="mt-3 font-archivo text-2xl font-extrabold uppercase"
@@ -228,24 +224,14 @@ function ExpertSection({
               key={`${expert.name}-${index}`}
               className="rounded-card border border-border p-6"
             >
-              <p className="mb-4 grid aspect-square place-items-center rounded-card bg-bg-elevated text-sm text-fg-muted">
-                To be confirmed
-              </p>
               <h3 className="font-archivo text-xl font-bold">{expert.name}</h3>
               <p className="mt-1 text-sm text-fg-muted">{expert.specialty}</p>
               <p className="mt-1 text-sm text-fg-muted">{expert.credential}</p>
               <p className="mt-3 leading-relaxed text-fg-muted">{expert.bio}</p>
-              <p className="mt-3 border-t border-border pt-3 text-sm italic text-fg-muted">
-                To be confirmed
-              </p>
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="rounded-card border border-border p-6 text-fg-muted">
-          To be confirmed
-        </p>
-      )}
+      ) : null}
     </section>
   );
 }

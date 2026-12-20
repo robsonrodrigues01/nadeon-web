@@ -57,7 +57,10 @@ describe("W5-11 /experts", () => {
     expect(
       screen.getByRole("heading", { name: "Partner veterinarians" })
     ).toBeTruthy();
-    expect(screen.getAllByText("To be confirmed").length).toBeGreaterThan(0);
+    expect(screen.getByRole("main").textContent).not.toMatch(
+      /To be confirmed/i
+    );
+    expect(screen.getByRole("main").querySelector("img")).toBeNull();
     expect(
       screen.getByRole("link", { name: "See lab results" }).getAttribute("href")
     ).toBe("/lab-results");

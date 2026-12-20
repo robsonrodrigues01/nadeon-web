@@ -87,6 +87,11 @@ describe("W2-25 /about content", () => {
     expect(text).not.toContain("$XX");
     expect(text).not.toContain("(example)");
     expect(text).not.toContain("Lab photo goes here");
+    expect(
+      screen
+        .getByRole("region", { name: "Small lots. Big care." })
+        .querySelector("img")
+    ).toBeNull();
   });
 
   it("does not hard-code a dollar price in the route content", async () => {
