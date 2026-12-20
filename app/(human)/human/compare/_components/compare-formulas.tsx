@@ -1,4 +1,5 @@
 "use client";
+import { ProductThumbnail } from "@/components/commerce/product-thumbnail";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -207,6 +208,7 @@ export function CompareFormulas({ products, market }: CompareFormulasProps) {
                       scope="col"
                       className="sticky top-0 z-20 bg-bg-elevated min-w-40 border-l border-border p-4 align-top"
                     >
+                      <ProductThumbnail src={product.images[0]} />
                       <Link
                         href={`/human/products/${product.slug}`}
                         className="font-bold text-fg underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -321,6 +323,7 @@ export function CompareFormulas({ products, market }: CompareFormulasProps) {
                     <p className="text-xs font-bold tracking-wider text-fg-muted">
                       {index + 1} / {products.length}
                     </p>
+                    <ProductThumbnail src={product.images[0]} />
                     <h2 className="mt-2 font-archivo text-2xl font-extrabold uppercase">
                       {product.name}
                     </h2>
@@ -405,6 +408,7 @@ export function CompareFormulas({ products, market }: CompareFormulasProps) {
                             key={product.slug}
                             className="border-l border-border p-4"
                           >
+                            <ProductThumbnail src={product.images[0]} />
                             {product.name}
                           </th>
                         ))}
