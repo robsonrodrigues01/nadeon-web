@@ -633,6 +633,32 @@ export async function handleAuthLoginRequest(
   const origin = resolveRequestOrigin(request);
   const redirectUri = `${origin}/account/auth/callback`;
 
+  // Pages cannot write cookies, so an expired session is renewed here. Only
+  // expired ones: a live but revoked token must reach Shopify, or it would loop.
+  const cookieWrites: Parameters<NonNullable<CookieStoreAdapter["set"]>>[] = [];
+  const expiresAt = request.cookies.get(SESSION_COOKIE_NAMES.expiresAt)?.value;
+  if (
+    request.cookies.has(SESSION_COOKIE_NAMES.refreshToken) &&
+    !(Date.parse(expiresAt ?? "") - ACCESS_TOKEN_EXPIRY_BUFFER_MS > Date.now())
+  ) {
+    const session = await new LiveAccountProvider({
+      ...options,
+      cookies: {
+        get: (name) => request.cookies.get(name),
+        set: (...write) => {
+          cookieWrites.push(write);
+        },
+      },
+    })
+      .getSession()
+      .catch(() => null);
+    if (session) {
+      const renewed = NextResponse.redirect(`${origin}${returnTo}`);
+      for (const write of cookieWrites) renewed.cookies.set(...write);
+      return renewed;
+    }
+  }
+
   const discovery = await discoverOidcConfig(config.shopId, fetchFn);
 
   const codeVerifier = generateRandomToken(32);
@@ -651,6 +677,8 @@ export async function handleAuthLoginRequest(
   authorizeUrl.searchParams.set("code_challenge_method", "S256");
 
   const response = NextResponse.redirect(authorizeUrl.toString());
+  // Drops the cookies of a session that could not be renewed.
+  for (const write of cookieWrites) response.cookies.set(...write);
   response.cookies.set(
     AUTH_PKCE_COOKIE_NAME,
     JSON.stringify({ state, nonce, codeVerifier, returnTo }),
@@ -723,6 +751,9 @@ export async function handleAuthCallbackRequest(
     });
 
     if (!tokenRes.ok) {
+      console.error(
+        `Shopify sign-in: token exchange failed ${tokenRes.status}`
+      );
       return errorRedirect();
     }
 
@@ -791,7 +822,11 @@ export async function handleAuthCallbackRequest(
     }
 
     return response;
-  } catch {
+  } catch (error) {
+    console.error(
+      "Shopify sign-in failed:",
+      error instanceof Error ? error.message : "unknown error"
+    );
     return errorRedirect();
   }
 }

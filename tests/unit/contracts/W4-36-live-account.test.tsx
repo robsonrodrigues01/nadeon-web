@@ -232,6 +232,64 @@ describe("W4-36 LiveAccountProvider & Customer Account OAuth PKCE", () => {
       await loginGet(new NextRequest(`${TEST_ORIGIN}/account/auth/login`));
       expect(fetchMock).toHaveBeenCalledTimes(1);
     });
+
+    function expiredSessionRequest(): NextRequest {
+      return new NextRequest(
+        `${TEST_ORIGIN}/account/auth/login?returnTo=%2Faccount%2Forders`,
+        {
+          headers: {
+            cookie: [
+              `${SESSION_COOKIE_NAMES.accessToken}=old-token`,
+              `${SESSION_COOKIE_NAMES.expiresAt}=2000-01-01T00:00:00.000Z`,
+              `${SESSION_COOKIE_NAMES.refreshToken}=TEST-refresh`,
+              `${SESSION_COOKIE_NAMES.customerId}=gid://shopify/Customer/1`,
+            ].join("; "),
+          },
+        }
+      );
+    }
+
+    it("renews an expired session and returns to the page without a new sign-in", async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string | URL | Request) =>
+          String(url).includes("openid-configuration")
+            ? jsonResponse(oidcDiscoveryFixture)
+            : jsonResponse(tokenFixture)
+        )
+      );
+
+      const res = await loginGet(expiredSessionRequest());
+
+      expect(res.headers.get("location")).toBe(`${TEST_ORIGIN}/account/orders`);
+      expect(res.cookies.get(SESSION_COOKIE_NAMES.accessToken)?.value).toBe(
+        tokenFixture.access_token
+      );
+      expect(res.cookies.get(SESSION_COOKIE_NAMES.accessToken)?.httpOnly).toBe(
+        true
+      );
+    });
+
+    it("clears the dead session and starts a new sign-in when renewal fails", async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string | URL | Request) =>
+          String(url).includes("openid-configuration")
+            ? jsonResponse(oidcDiscoveryFixture)
+            : jsonResponse({ error: "invalid_grant" }, 400)
+        )
+      );
+
+      const res = await loginGet(expiredSessionRequest());
+
+      expect(res.headers.get("location")).toContain(
+        oidcDiscoveryFixture.authorization_endpoint
+      );
+      expect(res.cookies.get(SESSION_COOKIE_NAMES.refreshToken)?.maxAge).toBe(
+        0
+      );
+      expect(res.cookies.get(AUTH_PKCE_COOKIE_NAME)?.value).toBeTruthy();
+    });
   });
 
   describe("GET /account/auth/callback", () => {
