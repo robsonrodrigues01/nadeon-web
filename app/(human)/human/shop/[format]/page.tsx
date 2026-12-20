@@ -135,11 +135,7 @@ export default async function ShopByFormatPage({
         />
       )}
 
-      <FormatHero
-        current={current}
-        tabs={tabs}
-        jarNames={products.slice(0, 3).map((p) => p.name)}
-      />
+      <FormatHero current={current} tabs={tabs} products={shownProducts} />
       <ShopProducts
         format={current}
         products={shownProducts}
