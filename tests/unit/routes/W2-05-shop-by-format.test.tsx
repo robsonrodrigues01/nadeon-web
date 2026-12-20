@@ -354,3 +354,43 @@ describe("Capsule presentation", () => {
     }
   });
 });
+
+describe("VIS-04 tinctures", () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+  it.each([true, false])(
+    "shows available droppers and preserves navigation (Powerhouse available: %s)",
+    async (available) => {
+      if (!available) {
+        const collection = await catalogProvider.getCollection("human", {
+          line: "human",
+          format: "Tinctures",
+        });
+        vi.spyOn(catalogProvider, "getCollection").mockResolvedValueOnce({
+          ...collection!,
+          products: collection!.products.map((p) =>
+            p.slug === "powerhouse" ? { ...p, images: [] } : p
+          ),
+        });
+      }
+      await renderFormat("tinctures");
+      const hero = within(
+        screen.getByRole("heading", { level: 1 }).closest("section")!
+      );
+      const names = available ? ["Powerhouse", "Daylight"] : ["Daylight"];
+      expect(hero.getAllByRole("img")).toHaveLength(names.length);
+      for (const name of names) {
+        const image = hero.getByRole("img", { name: name + " pack" });
+        expect(decodeURIComponent(image.getAttribute("src")!)).toContain(
+          "/products/" + name.toLowerCase() + ".webp"
+        );
+        expect(image.getAttribute("sizes")).toBe("168px");
+      }
+      expect(
+        hero.getByRole("link", { name: /Capsules/ }).getAttribute("href")
+      ).toBe("/human/shop/capsules");
+    }
+  );
+});

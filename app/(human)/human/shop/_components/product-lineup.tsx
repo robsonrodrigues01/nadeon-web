@@ -21,7 +21,7 @@ export function ProductLineup({ products }: { products: Product[] }) {
           width={320}
           height={320}
           loading="eager"
-          sizes="(min-width: 640px) 168px, 30vw"
+          sizes={packs.length < 3 ? "168px" : "(min-width: 640px) 168px, 30vw"}
           className="aspect-square w-full min-w-0 max-w-42"
         />
       ))}
