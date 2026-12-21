@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Plus, Minus } from "lucide-react";
 import { HUMAN_FAQS, type FaqItem } from "./faqs-data";
+import { homeGrid } from "./home-grid";
 
 export type { FaqItem };
 export { HUMAN_FAQS };
@@ -24,7 +25,7 @@ export function FaqAccordion({ faqs = HUMAN_FAQS }: FaqAccordionProps) {
       aria-labelledby="faq-title"
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12">
+      <div className={homeGrid}>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
           <h2
             id="faq-title"
@@ -54,7 +55,7 @@ export function FaqAccordion({ faqs = HUMAN_FAQS }: FaqAccordionProps) {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => toggle(index)}
-                  className="flex w-full items-center justify-between text-left gap-4 focus-visible:outline-2 focus-visible:outline-accent"
+                  className="flex min-h-11 w-full items-center justify-between text-left gap-4 focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <span className="font-archivo text-lg sm:text-xl font-bold uppercase text-fg">
                     {faq.question}
@@ -75,7 +76,7 @@ export function FaqAccordion({ faqs = HUMAN_FAQS }: FaqAccordionProps) {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="mt-4 text-sm sm:text-base text-fg-muted leading-relaxed"
+                    className="mt-4 max-w-prose text-sm sm:text-base text-fg-muted leading-relaxed"
                   >
                     <p>{faq.answer}</p>
                   </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { homeGrid } from "./home-grid";
 
 export function OurStory() {
   const highlights = [
@@ -13,8 +14,8 @@ export function OurStory() {
       aria-labelledby="our-story-title"
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="max-w-3xl mx-auto text-center">
+      <div className={homeGrid}>
+        <div className="text-center">
           <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
             OUR STORY
           </span>
@@ -24,13 +25,13 @@ export function OurStory() {
           >
             Made by people who read labels
           </h2>
-          <p className="mt-6 text-base sm:text-lg text-fg-muted leading-relaxed">
+          <p className="mx-auto mt-6 max-w-prose text-base sm:text-lg text-fg-muted leading-relaxed">
             Nadeon Labs makes NMN and NAD⁺ formulas in small lots in our
             Clifton, New Jersey lab, for people and for the animals they love.
             Every lot is numbered, dated and tracked from raw material to jar.
           </p>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {highlights.map((h) => (
               <div
                 key={h.label}

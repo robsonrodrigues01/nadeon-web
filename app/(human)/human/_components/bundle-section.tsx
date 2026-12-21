@@ -7,6 +7,7 @@ import { cartProvider } from "@/lib/providers/client";
 import { Claim } from "@/components/commerce/product-card/claim";
 import { useMarket } from "@/lib/market";
 import type { KitCartLine } from "./kit-lines";
+import { homeGrid } from "./home-grid";
 
 export interface BundleSectionProps {
   photos?: Record<string, string[]>;
@@ -50,8 +51,8 @@ export function BundleSection({
       aria-labelledby="bundle-section-title"
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="rounded-card border border-border bg-bg-elevated p-8 sm:p-12 lg:p-16 shadow-card">
+      <div className={homeGrid}>
+        <div className="rounded-card border border-border bg-bg-elevated p-4 sm:p-12 lg:p-16 shadow-card">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div>
               <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
@@ -63,7 +64,7 @@ export function BundleSection({
               >
                 The Energy Duo
               </h2>
-              <div className="mt-4 text-base sm:text-lg text-fg-muted font-normal leading-relaxed">
+              <div className="mt-4 max-w-prose text-base sm:text-lg text-fg-muted font-normal leading-relaxed">
                 <Claim>
                   BioHack for daily NMN plus Renew for direct NAD⁺. Two paths to
                   the same goal, in one routine.*
@@ -108,16 +109,16 @@ export function BundleSection({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row xl:gap-6">
               <div className="flex min-w-0 flex-col items-center rounded-card border border-border bg-bg p-4 sm:p-6 shadow-card">
-                <div className="h-24 w-24 sm:h-36 sm:w-36 relative flex items-center justify-center">
+                <div className="h-24 w-24 sm:h-36 sm:w-36 lg:size-28 xl:size-36 relative flex items-center justify-center">
                   <ProductPhoto
                     images={photos["biohack"]}
                     src="/products/biohack.webp"
                     alt="BioHack NMN 500 mg"
                     width={144}
                     height={144}
-                    sizes="(min-width: 640px) 144px, 96px"
+                    sizes="(min-width: 80rem) 9rem, (min-width: 64rem) 7rem, (min-width: 40rem) 9rem, 6rem"
                     className="h-full w-full object-contain"
                   />
                 </div>
@@ -130,14 +131,14 @@ export function BundleSection({
               </div>
               <span className="text-3xl font-black text-accent">+</span>
               <div className="flex min-w-0 flex-col items-center rounded-card border border-border bg-bg p-4 sm:p-6 shadow-card">
-                <div className="h-24 w-24 sm:h-36 sm:w-36 relative flex items-center justify-center">
+                <div className="h-24 w-24 sm:h-36 sm:w-36 lg:size-28 xl:size-36 relative flex items-center justify-center">
                   <ProductPhoto
                     images={photos["renew"]}
                     src="/products/renew.webp"
                     alt="Renew NAD+ and Resveratrol"
                     width={144}
                     height={144}
-                    sizes="(min-width: 640px) 144px, 96px"
+                    sizes="(min-width: 80rem) 9rem, (min-width: 64rem) 7rem, (min-width: 40rem) 9rem, 6rem"
                     className="h-full w-full object-contain"
                   />
                 </div>

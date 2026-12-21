@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { homeGrid } from "./home-grid";
 
 export function IngredientsSection() {
   const ingredients = [
@@ -54,11 +55,11 @@ export function IngredientsSection() {
       aria-labelledby="ingredients-title"
       className="scroll-mt-20 border-b border-border bg-[color-mix(in_srgb,var(--bg-elevated),var(--accent)_8%)] text-fg"
     >
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+      <div className={`${homeGrid} py-10 lg:py-14`}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2
             id="ingredients-title"
-            className="font-archivo text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl lg:text-[min(3.15vw,2.6rem)]"
+            className="font-archivo text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl lg:text-[2.6rem]"
           >
             What goes in, and how much
           </h2>
@@ -84,7 +85,7 @@ export function IngredientsSection() {
               alt=""
               width={562}
               height={662}
-              sizes="(min-width: 1280px) 415px, (min-width: 1024px) 35vw, 100vw"
+              sizes="(min-width: 64rem) 31.5vw, 90vw"
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>

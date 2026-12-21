@@ -1,4 +1,5 @@
 import React from "react";
+import { homeGrid } from "./home-grid";
 
 export function JournalSection() {
   const articles = [
@@ -27,7 +28,7 @@ export function JournalSection() {
       aria-labelledby="journal-section-title"
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className={homeGrid}>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
@@ -46,7 +47,7 @@ export function JournalSection() {
           {articles.map((art) => (
             <article
               key={art.slug}
-              className="group flex flex-col justify-between rounded-card border border-border bg-bg-elevated p-8 shadow-card transition-all hover:shadow-elevated"
+              className="group flex flex-col justify-between rounded-card border border-border bg-bg-elevated p-5 lg:p-8 shadow-card transition-all hover:shadow-elevated"
             >
               <div>
                 <span className="text-xs uppercase font-bold tracking-wider text-accent">

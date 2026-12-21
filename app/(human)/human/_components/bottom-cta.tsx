@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Market } from "@/lib/market";
 import { DEFAULT_MARKET, useMarket } from "@/lib/market";
 import { formatFreeShippingLabel } from "@/lib/market/shipping";
+import { homeGrid } from "./home-grid";
 
 export interface BottomCtaProps {
   market?: Market;
@@ -38,7 +39,7 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
       aria-labelledby="bottom-cta-title"
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-5xl px-5 sm:px-8 lg:px-12 text-center">
+      <div className={`${homeGrid} text-center`}>
         <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
           10% OFF YOUR FIRST ORDER
         </span>
@@ -57,7 +58,7 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
             <Link
               key={f.name}
               href={f.href}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-bg-elevated px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-accent hover:text-accent"
             >
               <span>{f.name}</span>
               <span className="text-fg-muted">·</span>
