@@ -38,7 +38,7 @@ export function Hero({ products, discountPercentage = null }: HeroProps) {
       </span>
       <h1
         id="hero-heading"
-        className="mt-4 font-sans text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-fg sm:text-5xl lg:text-[4vw]"
+        className="mt-4 font-sans text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-fg sm:text-5xl lg:text-[4.5vw] lg:text-balance"
       >
         Never run out of good days.
       </h1>

@@ -42,7 +42,7 @@ export function Hero({
         {badgeText}
       </span>
 
-      <h1 className="mt-4 font-archivo text-4xl sm:text-6xl lg:text-[4vw] font-black uppercase tracking-tight text-fg leading-none">
+      <h1 className="mt-4 font-archivo text-4xl sm:text-6xl lg:text-[4.5vw] lg:text-balance font-black uppercase tracking-tight text-fg leading-none">
         Your routine,
         <br />
         <span className="text-accent">on autopilot</span>

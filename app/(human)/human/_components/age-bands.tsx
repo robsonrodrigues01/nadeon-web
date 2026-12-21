@@ -46,7 +46,7 @@ export function AgeBands({
           </span>
           <h2
             id="age-bands-title"
-            className="mt-4 font-archivo text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg"
+            className="mt-4 font-archivo text-3xl sm:text-4xl lg:text-[4.8vw] lg:leading-none font-black uppercase tracking-tight text-fg"
           >
             Your age, your formula
           </h2>

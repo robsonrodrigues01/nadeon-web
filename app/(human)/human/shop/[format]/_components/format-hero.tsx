@@ -39,39 +39,10 @@ export function FormatHero({ current, tabs, products }: FormatHeroProps) {
       ));
   const heading = (
     <>
-      {" "}
-      <nav aria-label="Breadcrumb" className="text-sm text-fg-muted">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li>
-            <Link href="/" className="underline-offset-4 hover:underline">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link href="/human" className="underline-offset-4 hover:underline">
-              Human
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link
-              href="/human/shop"
-              className="underline-offset-4 hover:underline"
-            >
-              Shop
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="font-bold text-fg">
-            {current.label}
-          </li>
-        </ol>
-      </nav>
-      <p className="mt-6 text-xs font-bold uppercase tracking-[0.14em] text-accent">
+      <p className="mt-6 lg:mt-0 text-xs lg:text-[1.2vw] font-bold uppercase tracking-[0.14em] text-accent">
         Shop by format
       </p>
-      <h1 className="title mt-3 text-4xl font-extrabold uppercase leading-none tracking-tight sm:text-7xl">
+      <h1 className="title mt-3 text-4xl font-extrabold uppercase leading-none tracking-tight lg:text-[5vw]! lg:leading-none!">
         {current.label}
       </h1>
     </>

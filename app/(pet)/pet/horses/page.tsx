@@ -36,16 +36,16 @@ export default async function HorsesPage() {
   const products = await catalogProvider.getProducts({ species: "horse" });
   const heading = (
     <div>
-      <p className="text-xs font-bold uppercase tracking-widest text-accent">
+      <p className="text-xs lg:text-[1.2vw] font-bold uppercase tracking-widest text-accent">
         Nadeon Pet
       </p>
       <h1
         id="horse-title"
-        className="title mt-2 text-4xl font-extrabold uppercase tracking-tight text-fg sm:text-5xl"
+        className="title mt-2 text-4xl font-extrabold uppercase tracking-tight text-fg lg:text-[4.8vw]! lg:leading-none!"
       >
         Shop for horses
       </h1>
-      <p className="mt-4 max-w-2xl text-lg text-fg-muted">
+      <p className="mt-4 max-w-2xl text-lg lg:text-[1.45vw] text-fg-muted">
         Barn-ready formulas for daily top-dress. Dosed by weight band.
       </p>
     </div>
@@ -71,25 +71,6 @@ export default async function HorsesPage() {
   return (
     <main id="main-content" className="flex-1" tabIndex={-1}>
       <JsonLd data={jsonLdData} id="horses-collection-ld" />
-
-      <nav
-        aria-label="Breadcrumb"
-        className="mx-auto max-w-7xl px-4 pt-6 sm:px-8"
-      >
-        <ol className="flex flex-wrap gap-2 text-sm text-fg-muted">
-          <li>
-            <Link href="/pet" className="underline underline-offset-4">
-              Pet
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>Shop</li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="font-bold text-fg">
-            Horses
-          </li>
-        </ol>
-      </nav>
 
       <section aria-labelledby="horse-title" className="pb-8 pt-8">
         <nav

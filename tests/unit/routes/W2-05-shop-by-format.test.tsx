@@ -142,19 +142,14 @@ describe("W2-05 Route: Shop by format (/human/shop/[format])", () => {
     ).rejects.toThrow("NEXT_NOT_FOUND");
   });
 
-  it("renders the heading, breadcrumb and format tabs with counts", async () => {
+  it("renders the heading without breadcrumbs and format tabs with counts", async () => {
     const { container } = await renderFormat("capsules");
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Capsules" })
     ).toBeDefined();
 
-    const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
-    expect(
-      within(breadcrumb)
-        .getByRole("link", { name: "Home" })
-        .getAttribute("href")
-    ).toBe("/");
+    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).toBeNull();
 
     const tabs = screen.getByRole("navigation", { name: "Formats" });
     const capsulesTab = within(tabs).getByRole("link", { name: /Capsules/ });
