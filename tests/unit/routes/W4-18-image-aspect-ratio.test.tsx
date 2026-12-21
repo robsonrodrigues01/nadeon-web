@@ -20,7 +20,7 @@ function expectContainedFillImage(image: HTMLElement) {
 }
 
 describe("W4-18 image aspect ratios", () => {
-  it("renders the Human hero photo with a protected desktop subject and full-bleed background", () => {
+  it("renders the Human hero photo with a full-bleed desktop panorama", () => {
     render(<Hero />);
 
     const photo = screen.getByRole("img", {
@@ -30,7 +30,7 @@ describe("W4-18 image aspect ratios", () => {
     expect(photo.className).toContain("object-cover");
     expect(
       document.querySelector("img[data-banner-subject]")?.className
-    ).toContain("object-contain");
+    ).toContain("object-cover");
     expect(photo.getAttribute("sizes")).toBe("100vw");
   });
 
