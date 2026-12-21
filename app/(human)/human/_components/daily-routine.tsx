@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { extraFormats, formatSlug } from "@/lib/catalog/formats";
 import { ProductCard } from "@/components/commerce/product-card";
@@ -56,7 +56,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
     else if (e.key === "End") next = formatTabs.length - 1;
     if (next === null) return;
     e.preventDefault();
-    setActiveTab(formatTabs[next]);
+    selectFormat(formatTabs[next]);
     tabRefs.current[next]?.focus();
   };
 
@@ -67,13 +67,26 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
           (p) => p.format.toLowerCase() === format.toLowerCase()
         );
   const filteredProducts = byFormat(activeTab);
+  const remainder = useRef(0);
+  const [start, setStart] = useState(0);
+  const ordered = filteredProducts
+    .slice(start)
+    .concat(filteredProducts.slice(0, start));
+  function selectFormat(tab: string) {
+    remainder.current = 0;
+    setStart(0);
+    setActiveTab(tab);
+  }
   const rail = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [overflow, setOverflow] = useState(true);
 
+  useLayoutEffect(() => {
+    rail.current!.scrollLeft = remainder.current;
+  }, [start, activeTab]);
+
   useEffect(() => {
     const el = rail.current!;
-    el.scrollLeft = 0;
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() =>
       setOverflow(el.scrollWidth > el.clientWidth + 1)
@@ -92,7 +105,12 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
     let left = el.scrollLeft + direction * step;
     if (direction > 0 && el.scrollLeft >= max - 1) left = 0;
     if (direction < 0 && el.scrollLeft <= 1) left = max;
-    el.scrollTo({ left });
+    el.scrollTo({
+      left,
+      behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   }
 
   useEffect(() => {
@@ -102,20 +120,37 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
     )
       return;
-    const timer = window.setInterval(() => {
-      const el = rail.current!;
+    const el = rail.current!;
+    let previous: number | undefined;
+    let pixels = 0;
+    let frame: number;
+    function advance(now: number) {
+      frame = requestAnimationFrame(advance);
+      const elapsed = Math.min(64, now - (previous ?? now));
+      previous = now;
+      if (document.hidden || el.matches(":hover, :focus-within")) return;
       const rect = el.getBoundingClientRect();
-      if (
-        document.hidden ||
-        rect.bottom <= 0 ||
-        rect.top >= window.innerHeight ||
-        el.matches(":hover, :focus-within")
-      )
-        return;
-      move(1);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [paused, overflow, activeTab]);
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+
+      // Carry fractions across frames so speed stays at 20 px/s on high refresh screens.
+      pixels += elapsed * 0.02;
+      if (pixels < 1) return;
+      el.scrollLeft += Math.floor(pixels);
+      pixels %= 1;
+      // Preserve the offset when resuming after manual navigation.
+      const step =
+        (el.children[1] as HTMLElement)?.offsetLeft -
+        (el.children[0] as HTMLElement)?.offsetLeft;
+      const limit = Math.min(step, el.scrollWidth - el.clientWidth);
+      if (limit > 0 && el.scrollLeft >= limit) {
+        const passed = Math.max(1, Math.floor(el.scrollLeft / step));
+        remainder.current = Math.max(0, el.scrollLeft - passed * step);
+        setStart((index) => (index + passed) % filteredProducts.length);
+      }
+    }
+    frame = requestAnimationFrame(advance);
+    return () => cancelAnimationFrame(frame);
+  }, [paused, overflow, activeTab, filteredProducts.length]);
 
   return (
     <section
@@ -123,7 +158,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
       aria-labelledby="daily-routine-title"
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[66rem] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="relative flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -197,7 +232,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
                 aria-selected={isSelected}
                 aria-controls={PANEL_ID}
                 tabIndex={isSelected ? 0 : -1}
-                onClick={() => setActiveTab(tab)}
+                onClick={() => selectFormat(tab)}
                 className={`flex shrink-0 items-center gap-2 min-h-12 min-w-11 border-b-[3px] text-xs sm:text-sm font-bold transition-colors focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent ${
                   isSelected
                     ? "border-accent text-fg"
@@ -224,13 +259,13 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
           id={PANEL_ID}
           role="tabpanel"
           aria-labelledby={`tab-${formatSlug(activeTab)}`}
-          className="relative mt-6 grid grid-flow-col auto-cols-[88%] gap-4 overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth [scrollbar-width:none] sm:auto-cols-[calc((100%-1rem)/2)] lg:auto-cols-[calc((100%-3rem)/4)] xl:gap-6 xl:auto-cols-[calc((100%-4.5rem)/4)]"
+          className="relative mt-6 grid grid-flow-col auto-cols-[72%] gap-4 overflow-x-auto [overflow-anchor:none] [scrollbar-width:none] sm:auto-cols-[calc((100%-2rem)/3)] lg:auto-cols-[calc((100%-3rem)/4)]"
         >
-          {filteredProducts.map((product) => (
+          {ordered.map((product) => (
             <ProductCard
               key={product.slug}
               product={product}
-              className="h-full snap-start"
+              className="h-full [&>div:first-child>div:last-child]:p-3 [&>div:last-child]:m-0 [&>div:last-child]:p-3 [&>div:last-child>div:first-child]:m-0 [&>div:last-child>div:first-child]:pt-0 [&_[aria-live]:empty]:hidden [&_h3]:text-lg"
             />
           ))}
         </div>

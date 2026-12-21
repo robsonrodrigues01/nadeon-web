@@ -118,6 +118,31 @@ describe("W2-02 Route: /human (Home Human)", () => {
       ).toBeDefined();
     }, 15000);
 
+    it("moves products slowly left between frames and stops on pause", async () => {
+      const frame = vi
+        .spyOn(window, "requestAnimationFrame")
+        .mockReturnValue(1);
+      render(await HumanPage());
+      const rail = screen.getByRole("tabpanel");
+      Object.defineProperties(rail, {
+        clientWidth: { value: 1000 },
+        scrollWidth: { value: 3040 },
+      });
+      vi.spyOn(rail, "getBoundingClientRect").mockReturnValue(
+        new DOMRect(0, 10, 1000, 500)
+      );
+      const tick = (time: number) => frame.mock.calls.at(-1)![0](time);
+      tick(100);
+      tick(150);
+      expect(rail.scrollLeft).toBeGreaterThan(0);
+      expect(rail.scrollLeft).toBeLessThan(3);
+      const cancel = vi.spyOn(window, "cancelAnimationFrame");
+      fireEvent.click(
+        screen.getByRole("button", { name: "Pause product carousel" })
+      );
+      expect(cancel).toHaveBeenCalledWith(1);
+    });
+
     it("keeps the full catalog in one rail and resets position when filtering", async () => {
       const products = await catalogProvider.getProducts({ line: "human" });
       render(await HumanPage());
@@ -130,7 +155,10 @@ describe("W2-02 Route: /human (Home Human)", () => {
       Object.defineProperty(rail.children[1], "offsetLeft", { value: 255 });
       rail.scrollTo = vi.fn();
       fireEvent.click(screen.getByRole("button", { name: "Next product" }));
-      expect(rail.scrollTo).toHaveBeenCalledWith({ left: 255 });
+      expect(rail.scrollTo).toHaveBeenCalledWith({
+        left: 255,
+        behavior: "smooth",
+      });
       rail.scrollLeft = 255;
       fireEvent.click(screen.getByRole("tab", { name: "Powders" }));
       expect(screen.getByRole("tabpanel").scrollLeft).toBe(0);
