@@ -87,7 +87,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       primary: { label: "Take the 60-second quiz", href: "/human/quiz" },
       secondary: { label: "Shop all formulas", href: "/human/shop" },
       tone: "human",
-      desktop: "/heroes/quiz-glass.webp",
+      desktop: "/heroes/quiz-olive.webp",
       mobile: "/heroes/quiz-m.webp",
       alt: "BioHack, Powerhouse, Full Charge and Double Shot side by side",
     },
@@ -125,7 +125,7 @@ export function Hero({
           sizes="100vw"
           alt=""
           data-banner-subject=""
-          className={`hidden lg:block object-cover ${isQuiz ? "object-[56%_center]" : "object-[46%_center]"}`}
+          className={`hidden lg:block object-cover ${isQuiz ? "object-[61%_center]" : "object-[46%_center]"}`}
         />
 
         <div

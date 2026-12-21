@@ -53,7 +53,7 @@ for (const Component of [Hero, HeroCarousel]) {
       fireEvent.click(screen.getByLabelText(/^Go to slide 4:/));
       expect(
         container.querySelector("[data-banner-subject]")?.getAttribute("src")
-      ).toContain("quiz-glass.webp");
+      ).toContain("quiz-olive.webp");
       expect(container.querySelector('img[src*="quiz-m.webp"]')).toBeTruthy();
     }
   });
