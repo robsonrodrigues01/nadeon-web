@@ -6,6 +6,7 @@ import Link from "next/link";
 import { extraFormats, formatSlug } from "@/lib/catalog/formats";
 import { ProductCard } from "@/components/commerce/product-card";
 import type { ProductCardData } from "@/components/commerce/product-card/product-card-data";
+import { homeGrid } from "./home-grid";
 
 export interface DailyRoutineProps {
   products: ProductCardData[];
@@ -85,12 +86,14 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
     rail.current!.scrollLeft = remainder.current;
   }, [start, activeTab]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = rail.current!;
+    const measure = () => {
+      if (el.clientWidth) setOverflow(el.scrollWidth > el.clientWidth + 1);
+    };
+    measure();
     if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() =>
-      setOverflow(el.scrollWidth > el.clientWidth + 1)
-    );
+    const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
   }, [activeTab, filteredProducts.length]);
@@ -162,7 +165,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
       aria-labelledby="daily-routine-title"
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[66rem] px-5 sm:px-8 lg:px-12">
+      <div className={homeGrid}>
         {/* Section Header */}
         <div className="relative flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -171,7 +174,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
             </span>
             <h2
               id="daily-routine-title"
-              className="mt-4 whitespace-nowrap font-archivo text-[min(5.7vw,3rem)] font-black uppercase tracking-tight text-fg"
+              className="mt-4 font-archivo text-[clamp(1.25rem,5.7vw,3rem)] font-black uppercase tracking-tight text-fg"
             >
               Build your daily routine
             </h2>
@@ -263,7 +266,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
           id={PANEL_ID}
           role="tabpanel"
           aria-labelledby={`tab-${formatSlug(activeTab)}`}
-          className="relative mt-6 grid grid-flow-col auto-cols-[72%] gap-4 overflow-x-auto [overflow-anchor:none] [scrollbar-width:none] sm:auto-cols-[calc((100%-2rem)/3)] lg:auto-cols-[calc((100%-3rem)/4)]"
+          className="relative mt-6 grid grid-flow-col auto-cols-[72%] gap-4 overflow-x-auto [overflow-anchor:none] [scrollbar-width:none] sm:auto-cols-[calc((100%+1rem)/var(--cards)-1rem)] sm:[--cards:3] lg:[--cards:4] min-[90rem]:[--cards:5] min-[110rem]:[--cards:6] min-[130rem]:[--cards:7] min-[150rem]:[--cards:8] min-[170rem]:auto-cols-[18rem]"
         >
           {ordered.map((product) => (
             <ProductCard

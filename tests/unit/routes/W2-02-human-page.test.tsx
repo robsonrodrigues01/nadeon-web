@@ -183,6 +183,24 @@ describe("W2-02 Route: /human (Home Human)", () => {
       expect(cancel).toHaveBeenCalledWith(1);
     });
 
+    it("hides navigation as soon as a filtered format fits the rail", async () => {
+      render(await HumanPage());
+      const rail = screen.getByRole("tabpanel");
+      const total = rail.children.length;
+      Object.defineProperties(rail, {
+        clientWidth: { value: 1152 },
+        scrollWidth: {
+          get: () => (rail.children.length === total ? 3040 : 1152),
+        },
+      });
+      fireEvent.click(screen.getByRole("tab", { name: "Powders" }));
+      expect(screen.queryByRole("button", { name: "Next product" })).toBeNull();
+      fireEvent.click(screen.getByRole("tab", { name: "All" }));
+      expect(
+        screen.getByRole("button", { name: "Next product" })
+      ).toBeDefined();
+    });
+
     it("keeps the full catalog in one rail and resets position when filtering", async () => {
       const products = await catalogProvider.getProducts({ line: "human" });
       render(await HumanPage());
