@@ -32,5 +32,9 @@ for (const Component of [Hero, HeroCarousel]) {
       changedTouches: [{ clientX: 50, clientY: 35 }],
     });
     expect(slide()).toMatch(/^3 of/);
+    if (Component === Hero)
+      expect(
+        container.querySelector("[data-banner-subject]")?.getAttribute("src")
+      ).toContain("day-shift-spa");
   });
 }

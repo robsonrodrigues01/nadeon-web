@@ -75,8 +75,8 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
         label: "Pair with Night Shift",
         href: hasNightShift ? "/human/products/night-shift" : "/human/shop",
       },
-      tone: "human",
-      desktop: "/heroes/day-shift-d.webp",
+      tone: "dark",
+      desktop: "/heroes/day-shift-spa.webp",
       mobile: "/heroes/day-shift-m.webp",
       alt: "Day Shift hydrating gel-cream bottle in warm golden studio lighting",
     },
@@ -117,9 +117,21 @@ export function Hero({
         data-mobile-theme="dark"
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${total}`}
-        className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[600px]"
+        className={`relative flex flex-col bg-bg text-fg lg:block ${slide.id === "day-shift" ? "lg:min-h-[max(600px,40.8vw)]" : "lg:min-h-[600px]"}`}
       >
-        <BannerArt src={slide.desktop} alt="" />
+        {slide.id === "day-shift" ? (
+          <Image
+            src={slide.desktop}
+            fill
+            sizes="100vw"
+            loading="eager"
+            alt=""
+            data-banner-subject=""
+            className="hidden lg:block object-cover object-[46%_center]"
+          />
+        ) : (
+          <BannerArt src={slide.desktop} alt="" />
+        )}
 
         <div className="relative mx-auto flex w-full max-w-7xl flex-col px-5 pt-6 pb-2 sm:px-8 lg:block lg:px-12 lg:py-20">
           <div className="mx-auto max-w-lg text-center lg:mx-0 lg:w-[46%] lg:text-left">
