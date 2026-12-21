@@ -128,6 +128,17 @@ export function useProductPhotos<T extends HTMLElement>(
   return { ref, activeIndex: index % (count || 1), select };
 }
 
+/**
+ * Square photos fill the whole card; tall pack shots keep the whole product in
+ * view with a margin. Decided from the loaded image, so no per-product data.
+ */
+function fillWhenSquare(img: HTMLImageElement | null) {
+  if (!img?.naturalWidth) return;
+  const square = Math.abs(img.naturalWidth / img.naturalHeight - 1) < 0.2;
+  img.style.objectFit = square ? "cover" : "contain";
+  img.style.padding = square ? "0" : "";
+}
+
 export function ProductPhoto({
   insetCover = false,
   images = [],
@@ -142,6 +153,7 @@ export function ProductPhoto({
       src={images[activeIndex] || src}
       alt={alt}
       inset={insetCover && activeIndex === 0}
+      fitSquare={insetCover}
     />
   );
   return (
@@ -162,8 +174,9 @@ export function SwipePhoto({
   src,
   alt,
   inset = false,
+  fitSquare = false,
   ...props
-}: ImageProps & { inset?: boolean }) {
+}: ImageProps & { inset?: boolean; fitSquare?: boolean }) {
   const [shown, setShown] = useState({ src, inset });
   const [ready, setReady] = useState<ImageProps["src"] | null>(null);
   const moving = shown.src !== src;
@@ -190,9 +203,12 @@ export function SwipePhoto({
             style={{ transform: `translateX(${offset * 100}%)` }}
             src={slide.src}
             alt={outgoing ? "" : alt}
+            ref={fitSquare ? fillWhenSquare : undefined}
             onLoad={
-              moving && !outgoing
-                ? () => {
+              fitSquare || (moving && !outgoing)
+                ? (event) => {
+                    if (fitSquare) fillWhenSquare(event.currentTarget);
+                    if (!(moving && !outgoing)) return;
                     if (
                       window.matchMedia?.("(prefers-reduced-motion: reduce)")
                         ?.matches
