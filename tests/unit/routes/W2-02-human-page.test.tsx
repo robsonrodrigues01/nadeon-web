@@ -216,6 +216,24 @@ describe("W2-02 Route: /human (Home Human)", () => {
       expect(screen.getByText("25–34")).toBeDefined();
       expect(screen.getByText("35–49")).toBeDefined();
       expect(screen.getByText("50+")).toBeDefined();
+      const ingredients = screen.getByRole("table", { name: /what goes in/i });
+      expect(
+        Array.from(ingredients.querySelectorAll("tbody tr"), (row) => [
+          row.querySelector("a")?.getAttribute("href"),
+          row.lastElementChild?.textContent,
+        ])
+      ).toEqual([
+        ["/human/products/biohack", "500 mg"],
+        ["/human/products/full-charge", "500 mg"],
+        ["/human/products/glow", "250 mg"],
+        ["/human/products/renew", "500 mg"],
+        ["/human/products/prime", "250 mg"],
+        ["/human/products/full-charge", "100 mg"],
+        ["/human/products/renew", "250 mg"],
+        ["/human/products/powerhouse", "100 mg"],
+        ["/human/products/glow", "5 g"],
+        ["/human/products/daylight", "2,000 IU + 100 mcg"],
+      ]);
       const science = screen.getByRole("region", {
         name: /from nmn to cell energy/i,
       });
