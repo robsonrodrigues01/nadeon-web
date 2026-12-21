@@ -118,6 +118,27 @@ describe("W2-02 Route: /human (Home Human)", () => {
       ).toBeDefined();
     }, 15000);
 
+    it("keeps the full catalog in one rail and resets position when filtering", async () => {
+      const products = await catalogProvider.getProducts({ line: "human" });
+      render(await HumanPage());
+      const rail = screen.getByRole("tabpanel");
+      expect(rail.children.length).toBe(products.length);
+      Object.defineProperties(rail, {
+        clientWidth: { value: 1000 },
+        scrollWidth: { value: 3040 },
+      });
+      Object.defineProperty(rail.children[1], "offsetLeft", { value: 255 });
+      rail.scrollTo = vi.fn();
+      fireEvent.click(screen.getByRole("button", { name: "Next product" }));
+      expect(rail.scrollTo).toHaveBeenCalledWith({ left: 255 });
+      rail.scrollLeft = 255;
+      fireEvent.click(screen.getByRole("tab", { name: "Powders" }));
+      expect(screen.getByRole("tabpanel").scrollLeft).toBe(0);
+      expect(screen.getByRole("tabpanel").children.length).toBe(
+        products.filter((p) => p.format === "Powders").length
+      );
+    });
+
     it("renders daily routine format tabs and product cards with add-to-cart", async () => {
       const PageComponent = await HumanPage();
       render(PageComponent);

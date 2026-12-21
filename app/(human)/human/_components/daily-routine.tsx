@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { extraFormats, formatSlug } from "@/lib/catalog/formats";
 import { ProductCard } from "@/components/commerce/product-card";
@@ -59,12 +60,62 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
     tabRefs.current[next]?.focus();
   };
 
-  const filteredProducts =
-    activeTab === "All"
+  const byFormat = (format: string) =>
+    format === "All"
       ? resolvedProducts
       : resolvedProducts.filter(
-          (p) => p.format.toLowerCase() === activeTab.toLowerCase()
+          (p) => p.format.toLowerCase() === format.toLowerCase()
         );
+  const filteredProducts = byFormat(activeTab);
+  const rail = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [overflow, setOverflow] = useState(true);
+
+  useEffect(() => {
+    const el = rail.current!;
+    el.scrollLeft = 0;
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() =>
+      setOverflow(el.scrollWidth > el.clientWidth + 1)
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [activeTab, filteredProducts.length]);
+
+  function move(direction: number) {
+    const el = rail.current!;
+    const max = el.scrollWidth - el.clientWidth;
+    if (max < 1 || el.children.length < 2) return;
+    const step =
+      (el.children[1] as HTMLElement).offsetLeft -
+      (el.children[0] as HTMLElement).offsetLeft;
+    let left = el.scrollLeft + direction * step;
+    if (direction > 0 && el.scrollLeft >= max - 1) left = 0;
+    if (direction < 0 && el.scrollLeft <= 1) left = max;
+    el.scrollTo({ left });
+  }
+
+  useEffect(() => {
+    if (
+      paused ||
+      !overflow ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const timer = window.setInterval(() => {
+      const el = rail.current!;
+      const rect = el.getBoundingClientRect();
+      if (
+        document.hidden ||
+        rect.bottom <= 0 ||
+        rect.top >= window.innerHeight ||
+        el.matches(":hover, :focus-within")
+      )
+        return;
+      move(1);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [paused, overflow, activeTab]);
 
   return (
     <section
@@ -74,16 +125,55 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="max-w-2xl">
-          <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
-            THE HUMAN LINE
-          </span>
-          <h2
-            id="daily-routine-title"
-            className="mt-4 font-archivo text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg"
-          >
-            Build your daily routine
-          </h2>
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-text border border-border">
+              THE HUMAN LINE
+            </span>
+            <h2
+              id="daily-routine-title"
+              className="mt-4 whitespace-nowrap font-archivo text-[min(5.7vw,3rem)] font-black uppercase tracking-tight text-fg"
+            >
+              Build your daily routine
+            </h2>
+          </div>
+          {overflow && (
+            <div className="flex items-center gap-2 min-[350px]:max-lg:absolute min-[350px]:max-lg:right-0 min-[350px]:max-lg:-top-1.5">
+              {[-1, 0, 1].map((direction) => {
+                const Icon =
+                  direction < 0
+                    ? ArrowLeft
+                    : direction > 0
+                      ? ArrowRight
+                      : paused
+                        ? Play
+                        : Pause;
+                return (
+                  <button
+                    key={direction}
+                    type="button"
+                    aria-controls={PANEL_ID}
+                    aria-label={
+                      direction < 0
+                        ? "Previous product"
+                        : direction > 0
+                          ? "Next product"
+                          : paused
+                            ? "Play product carousel"
+                            : "Pause product carousel"
+                    }
+                    onClick={() => {
+                      if (direction) move(direction);
+                      setPaused(direction ? true : !paused);
+                    }}
+                    className={`grid size-11 place-items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-accent ${direction ? "border border-border bg-bg-elevated hover:bg-accent" : "motion-reduce:hidden hover:bg-bg-elevated"}`}
+                  >
+                    <Icon size={direction ? 20 : 16} aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Format tabs */}
@@ -91,7 +181,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
           role="tablist"
           aria-label="Filter products by format"
           onKeyDown={handleTabKeyDown}
-          className="mt-10 flex flex-wrap gap-3"
+          className="mt-5 flex flex-wrap justify-between gap-x-1 border-b border-border sm:justify-start sm:gap-x-8"
         >
           {formatTabs.map((tab, index) => {
             const isSelected = activeTab === tab;
@@ -108,30 +198,39 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
                 aria-controls={PANEL_ID}
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveTab(tab)}
-                className={`min-h-[44px] min-w-[44px] rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-all focus-visible:outline-2 focus-visible:outline-accent ${
+                className={`flex shrink-0 items-center gap-2 min-h-12 min-w-11 border-b-[3px] text-xs sm:text-sm font-bold transition-colors focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent ${
                   isSelected
-                    ? "bg-accent text-accent-fg shadow-card"
-                    : "border border-border bg-bg-elevated text-fg-muted hover:border-fg hover:text-fg"
+                    ? "border-accent text-fg"
+                    : "border-transparent text-fg-muted hover:text-fg"
                 }`}
               >
                 {tab}
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline text-xs font-medium tabular-nums text-fg-muted"
+                >
+                  {byFormat(tab).length}
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Product Cards Grid */}
+        {/* Product carousel */}
         <div
+          ref={rail}
+          onPointerDown={() => setPaused(true)}
+          onFocus={() => setPaused(true)}
           id={PANEL_ID}
           role="tabpanel"
           aria-labelledby={`tab-${formatSlug(activeTab)}`}
-          className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="relative mt-6 grid grid-flow-col auto-cols-[88%] gap-4 overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth [scrollbar-width:none] sm:auto-cols-[calc((100%-1rem)/2)] lg:auto-cols-[calc((100%-3rem)/4)] xl:gap-6 xl:auto-cols-[calc((100%-4.5rem)/4)]"
         >
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.slug}
               product={product}
-              className="h-full"
+              className="h-full snap-start"
             />
           ))}
         </div>
