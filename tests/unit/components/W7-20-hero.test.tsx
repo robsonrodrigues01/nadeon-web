@@ -46,9 +46,15 @@ for (const Component of [Hero, HeroCarousel]) {
       changedTouches: [{ clientX: 50, clientY: 35 }],
     });
     expect(slide()).toMatch(/^3 of/);
-    if (Component === Hero)
+    if (Component === Hero) {
       expect(
         container.querySelector("[data-banner-subject]")?.getAttribute("src")
       ).toContain("day-shift-spa");
+      fireEvent.click(screen.getByLabelText(/^Go to slide 4:/));
+      expect(
+        container.querySelector("[data-banner-subject]")?.getAttribute("src")
+      ).toContain("quiz-glass.webp");
+      expect(container.querySelector('img[src*="quiz-m.webp"]')).toBeTruthy();
+    }
   });
 }

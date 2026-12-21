@@ -3,7 +3,6 @@
 import React from "react";
 import { useHeroSwipe } from "@/components/hero-swipe";
 import Link from "next/link";
-import { BannerArt } from "@/components/banner-art";
 import Image from "next/image";
 
 interface HeroAction {
@@ -88,7 +87,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       primary: { label: "Take the 60-second quiz", href: "/human/quiz" },
       secondary: { label: "Shop all formulas", href: "/human/shop" },
       tone: "human",
-      desktop: "/heroes/quiz-d.webp",
+      desktop: "/heroes/quiz-glass.webp",
       mobile: "/heroes/quiz-m.webp",
       alt: "BioHack, Powerhouse, Full Charge and Double Shot side by side",
     },
@@ -104,6 +103,7 @@ export function Hero({
   const total = slides.length;
   const { current, move: go, root, touch, playback } = useHeroSwipe(total);
   const slide = slides[current];
+  const isQuiz = slide.id === "quiz";
   return (
     <section
       ref={root}
@@ -119,22 +119,20 @@ export function Hero({
         aria-label={`${current + 1} of ${total}`}
         className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[clamp(600px,40.8vw,800px)]"
       >
-        {slide.id !== "quiz" ? (
-          <Image
-            src={slide.desktop}
-            fill
-            sizes="100vw"
-            alt=""
-            data-banner-subject=""
-            className="hidden lg:block object-cover object-[46%_center]"
-          />
-        ) : (
-          <BannerArt src={slide.desktop} alt="" />
-        )}
+        <Image
+          src={slide.desktop}
+          fill
+          sizes="100vw"
+          alt=""
+          data-banner-subject=""
+          className={`hidden lg:block object-cover ${isQuiz ? "object-[56%_center]" : "object-[46%_center]"}`}
+        />
 
-        <div className="relative mx-auto flex w-full max-w-7xl flex-col px-5 pt-6 pb-2 sm:px-8 lg:block lg:px-12 lg:py-20">
+        <div
+          className={`relative mx-auto flex w-full flex-col px-5 pt-6 pb-2 sm:px-8 lg:block lg:px-12 ${isQuiz ? "max-w-[max(80rem,72vw)] lg:py-9 xl:py-16" : "max-w-7xl lg:py-20"}`}
+        >
           <div
-            className={`mx-auto max-w-lg text-center lg:mx-0 lg:w-[46%] lg:text-left ${slide.id === "full-charge" ? "lg:relative lg:isolate lg:before:absolute lg:before:-inset-8 lg:before:-z-10 lg:before:bg-bg/50 lg:before:blur-2xl lg:[&>p]:text-fg lg:[&>span]:text-accent-text" : ""}`}
+            className={`mx-auto max-w-lg text-center lg:mx-0 lg:text-left ${isQuiz ? "lg:w-[35%] xl:w-[42%] lg:[&>p]:text-fg lg:[&>span]:text-accent-text" : slide.id === "full-charge" ? "lg:w-[46%] lg:relative lg:isolate lg:before:absolute lg:before:-inset-8 lg:before:-z-10 lg:before:bg-bg/50 lg:before:blur-2xl lg:[&>p]:text-fg lg:[&>span]:text-accent-text" : "lg:w-[46%]"}`}
           >
             <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-xs lg:tracking-widest lg:text-accent">
               {slide.eyebrow}
