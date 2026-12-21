@@ -103,7 +103,6 @@ export function Hero({
   const total = slides.length;
   const { current, move: go, root, touch, playback } = useHeroSwipe(total);
   const slide = slides[current];
-  const isQuiz = slide.id === "quiz";
   return (
     <section
       ref={root}
@@ -117,7 +116,7 @@ export function Hero({
         data-mobile-theme="dark"
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${total}`}
-        className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[clamp(600px,40.8vw,800px)]"
+        className="relative flex flex-col bg-bg text-fg lg:min-h-[40.9vw] lg:justify-center"
       >
         <Image
           src={slide.desktop}
@@ -125,60 +124,67 @@ export function Hero({
           sizes="100vw"
           alt=""
           data-banner-subject=""
-          className={`hidden lg:block object-cover ${isQuiz ? "object-[61%_center]" : "object-[46%_center]"}`}
+          className="hidden object-contain lg:block"
         />
+        <div className="absolute inset-0 hidden bg-linear-to-r from-bg/75 via-bg/60 via-35% to-transparent to-46% lg:block" />
 
-        <div
-          className={`relative mx-auto flex w-full flex-col px-5 pt-6 pb-2 sm:px-8 lg:block lg:px-12 ${isQuiz ? "max-w-[max(80rem,72vw)] lg:py-9 xl:py-16" : "max-w-7xl lg:py-20"}`}
-        >
-          <div
-            className={`mx-auto max-w-lg text-center lg:mx-0 lg:text-left ${isQuiz ? "lg:w-[35%] xl:w-[42%] lg:[&>p]:text-fg lg:[&>span]:text-accent-text" : slide.id === "full-charge" ? "lg:w-[46%] lg:relative lg:isolate lg:before:absolute lg:before:-inset-8 lg:before:-z-10 lg:before:bg-bg/50 lg:before:blur-2xl lg:[&>p]:text-fg lg:[&>span]:text-accent-text" : "lg:w-[46%]"}`}
-          >
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-xs lg:tracking-widest lg:text-accent">
-              {slide.eyebrow}
-            </span>
-            {current === 0 ? (
-              <h1 className="mt-2.5 lg:mt-6 font-archivo text-[clamp(1.75rem,8.5vw,2.5rem)] font-black uppercase leading-[0.98] tracking-tight text-fg lg:text-5xl xl:text-6xl">
-                {slide.title}
-              </h1>
-            ) : (
-              <h2 className="mt-2.5 lg:mt-6 font-archivo text-[clamp(1.75rem,8.5vw,2.5rem)] font-black uppercase leading-[0.98] tracking-tight text-fg lg:text-5xl xl:text-6xl">
-                {slide.title}
-              </h2>
-            )}
-            {slide.body && (
-              <p className="mx-auto mt-2.5 max-w-[34ch] text-sm leading-relaxed text-fg-muted lg:mx-0 lg:mt-5 lg:max-w-none lg:text-xl">
-                {slide.body}
-              </p>
-            )}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:mt-8 lg:justify-start lg:gap-4">
-              <Link
-                href={slide.primary.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-5 py-2.5 text-xs text-center lg:px-7 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                {slide.primary.label}
-              </Link>
-              <Link
-                href={slide.secondary.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-bg/50 px-5 py-2.5 text-xs text-center lg:border-2 lg:bg-bg/60 lg:px-6 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                {slide.secondary.label}
-              </Link>
+        <div className="relative flex flex-col px-5 pt-6 lg:py-5 lg:pr-0 lg:pl-[8%]">
+          {/* The longest slide sets the shared row height at each zoom level. */}
+          <div className="mx-auto grid w-full max-w-lg text-center lg:mx-0 lg:w-[39%] lg:max-w-none lg:text-left">
+            {slides.map((item, i) => {
+              const Heading = i === 0 ? "h1" : "h2";
+              return (
+                <div
+                  key={item.id}
+                  aria-hidden={i !== current}
+                  inert={i !== current}
+                  className={`col-start-1 row-start-1 self-center ${i === current ? "" : "invisible"}`}
+                >
+                  <span className="inline-block mx-10 text-[0.6875rem] lg:mx-0 font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-[calc(0.5rem+0.32vw)] lg:tracking-widest lg:text-accent-text">
+                    {item.eyebrow}
+                  </span>
+                  <Heading className="mt-2.5 font-archivo text-[clamp(1.75rem,calc(1.25rem+3vw),2.5rem)] font-black uppercase leading-[0.98] tracking-tight text-fg lg:mt-[1.2vw] lg:text-[calc(1.3rem+2.65vw)]">
+                    {item.title}
+                  </Heading>
+                  {item.body && (
+                    <p className="mx-auto mt-2.5 max-w-[34ch] text-sm leading-relaxed text-fg-muted lg:mx-0 lg:mt-[1vw] lg:max-w-none lg:text-[calc(0.875rem+0.45vw)] lg:text-fg">
+                      {item.body}
+                    </p>
+                  )}
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:mt-[1.5vw] lg:justify-start lg:gap-[1vw]">
+                    <Link
+                      href={item.primary.href}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-5 py-2.5 text-xs text-center lg:px-[1.4vw] lg:py-[0.85vw] lg:text-[calc(0.625rem+0.3vw)] font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      {item.primary.label}
+                    </Link>
+                    <Link
+                      href={item.secondary.href}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-bg/50 px-5 py-2.5 text-xs text-center lg:border-2 lg:bg-bg/60 lg:px-[1.4vw] lg:py-[0.85vw] lg:text-[calc(0.625rem+0.3vw)] font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      {item.secondary.label}
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="relative -mx-5 mt-3 aspect-[4/5] max-h-[58svh] w-[calc(100%+2.5rem)] overflow-hidden [mask-image:linear-gradient(transparent,black_8%)] lg:hidden">
+            {/* All mobile products start below the upper third of the portrait. */}
+            <div className="absolute inset-x-0 bottom-0 h-[143%]">
+              <Image
+                src={slide.mobile}
+                alt={slide.alt}
+                fill
+                sizes="100vw"
+                preload={current === 0}
+                className="object-contain object-bottom"
+              />
             </div>
           </div>
 
-          <div className="relative -mx-5 mt-3 aspect-[9/10.5] max-h-[58svh] w-[calc(100%+2.5rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)] lg:hidden">
-            <Image
-              src={slide.mobile}
-              alt={slide.alt}
-              fill
-              sizes="100vw"
-              preload={current === 0}
-              className="object-cover sm:object-contain object-bottom [mask-image:linear-gradient(transparent,black_14%)]"
-            />
-          </div>
-
-          <div className="relative z-10 -mt-12 flex items-center justify-center gap-1 pb-1 lg:mt-10 lg:w-[46%] lg:justify-start lg:gap-3 lg:pb-0">
+          <div className="relative z-10 flex items-center justify-center gap-1 pb-1 lg:mt-[1.2vw] lg:w-[39%] lg:justify-start lg:gap-3 lg:pb-0">
             <ol
               className="flex items-center lg:ml-2 lg:gap-1"
               aria-label="Slides"
