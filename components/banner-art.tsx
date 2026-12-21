@@ -14,7 +14,7 @@ export function BannerArt({ src, alt }: { src: string; alt: string }) {
           className="object-cover object-left blur-lg"
         />
       </div>
-      <div className={styles.subject}>
+      <div className={styles.subject} data-art={src}>
         <Image
           src={src}
           alt={alt}

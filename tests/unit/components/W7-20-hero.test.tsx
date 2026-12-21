@@ -17,6 +17,11 @@ for (const Component of [Hero, HeroCarousel]) {
   it(`${Component.name} advances automatically, pauses and supports touch`, () => {
     vi.useFakeTimers();
     const { container } = render(<Component />);
+    if (Component === Hero)
+      expect(
+        container.querySelector("[data-banner-subject]")?.parentElement?.dataset
+          .art
+      ).toContain("biohack");
     const slide = () =>
       container
         .querySelector('[aria-roledescription="slide"]')
