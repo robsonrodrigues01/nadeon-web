@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { homeGrid } from "./home-grid";
 
 const bands = [
   {
@@ -33,7 +34,7 @@ export function AgeBands() {
       aria-labelledby="age-bands-title"
       className="scroll-mt-24 border-b border-border bg-bg text-fg"
     >
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <div className={`${homeGrid} py-12 lg:py-16`}>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h2
             id="age-bands-title"
@@ -70,7 +71,7 @@ export function AgeBands() {
                   alt=""
                   width={1254}
                   height={1254}
-                  sizes="(min-width: 1280px) 387px, (min-width: 768px) 32vw, 87vw"
+                  sizes="(min-width: 48rem) 30vw, 79vw"
                   className="aspect-square w-full object-cover"
                 />
                 <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-fg/85 to-transparent px-5 pb-4 pt-16 font-archivo text-4xl font-black leading-none text-bg-elevated lg:text-5xl">
@@ -87,7 +88,7 @@ export function AgeBands() {
                     className="object-contain"
                   />
                 </span>
-                <div>
+                <div className="min-w-0 wrap-anywhere">
                   <h3 className="font-archivo text-lg font-extrabold tracking-tight lg:text-2xl">
                     {product}
                   </h3>

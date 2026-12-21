@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { homeGrid } from "./home-grid";
 import { Claim } from "@/components/commerce/product-card/claim";
 
 export function HowItWorks() {
@@ -34,14 +35,16 @@ export function HowItWorks() {
       aria-labelledby="how-it-works-title"
       className="scroll-mt-20 bg-bg text-fg"
     >
-      <div className="mx-auto grid max-w-7xl items-center px-5 py-12 sm:px-8 md:grid-cols-[1fr_auto] lg:px-12 lg:py-16">
+      <div
+        className={`${homeGrid} grid items-center gap-x-4 py-12 md:grid-cols-[1fr_auto] lg:py-16`}
+      >
         <div>
           <span className="text-xs font-bold tracking-widest text-accent sm:text-sm">
             HOW IT WORKS
           </span>
           <h2
             id="how-it-works-title"
-            className="mt-3 font-archivo text-4xl font-black uppercase leading-none tracking-tight md:text-[min(4vw,3.25rem)]"
+            className="mt-3 font-archivo text-4xl font-black uppercase leading-none tracking-tight md:text-3xl lg:text-4xl xl:text-[3.25rem]"
           >
             From NMN to cell energy
           </h2>
@@ -62,7 +65,7 @@ export function HowItWorks() {
                   alt=""
                   width={1860}
                   height={846}
-                  sizes="(min-width: 1280px) 1184px, (min-width: 768px) 100vw, (min-width: 424px) 1152px, 300vw"
+                  sizes="(min-width: 48rem) 90vw, (min-width: 26.67rem) 72rem, 270vw"
                   style={{ left: s.position }}
                   className="absolute top-[-43%] w-[300%] max-w-none h-auto [mask-image:linear-gradient(to_bottom,transparent_21%,black_25%,black_65%,transparent_69%)]"
                 />
