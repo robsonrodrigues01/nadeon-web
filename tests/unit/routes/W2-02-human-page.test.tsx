@@ -273,6 +273,26 @@ describe("W2-02 Route: /human (Home Human)", () => {
         ["/human/products/glow", "5 g"],
         ["/human/products/daylight", "2,000 IU + 100 mcg"],
       ]);
+      const routine = within(
+        screen.getByRole("region", { name: /consistency is the formula/i })
+      );
+      expect(
+        routine
+          .getAllByRole("listitem")
+          .map((item) => item.querySelector("h3")?.textContent)
+      ).toEqual([
+        "Build the habit",
+        "Stay consistent",
+        "Check in",
+        "Make it yours",
+      ]);
+      expect(
+        routine.getByText("Keep the routine going, even on busy days.")
+      ).toBeDefined();
+      expect(
+        routine.getByRole("link", { name: /subscribe/i }).getAttribute("href")
+      ).toBe("/human/subscribe");
+      expect(routine.getByText(/individual results vary/i)).toBeDefined();
       const science = screen.getByRole("region", {
         name: /from nmn to cell energy/i,
       });

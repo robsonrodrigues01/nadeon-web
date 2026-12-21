@@ -1,4 +1,6 @@
-import React from "react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import styles from "./what-to-expect.module.css";
 import Link from "next/link";
 import { Claim } from "@/components/commerce/product-card/claim";
 
@@ -12,7 +14,7 @@ export function WhatToExpect() {
     {
       week: "Week 4",
       title: "Stay consistent",
-      description: "Daily use matters more than any single dose.",
+      description: "Keep the routine going, even on busy days.",
     },
     {
       week: "Week 8",
@@ -28,63 +30,68 @@ export function WhatToExpect() {
 
   return (
     <section
+      id="what-to-expect"
+      data-theme="dark"
       aria-labelledby="what-to-expect-title"
-      className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
+      className="relative isolate scroll-mt-20 bg-bg text-fg"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="max-w-2xl">
-          <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
+      <Image
+        src="/heroes/morning-routine.webp"
+        alt=""
+        width={1839}
+        height={855}
+        sizes="100vw"
+        className={styles.photo}
+      />
+      <div className="px-5 pb-8 sm:px-8 md:px-[4.5%] md:pb-[3%]">
+        <div className="relative md:min-h-[34vw] md:pt-[4vw]">
+          <span className="text-xs font-bold tracking-widest text-accent lg:text-sm">
             WHAT TO EXPECT
           </span>
           <h2
             id="what-to-expect-title"
-            className="mt-4 font-archivo text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg"
+            className="mt-2 font-archivo text-[min(8vw,2.75rem)] font-black uppercase leading-none tracking-tight md:text-[3.55vw]"
           >
-            Consistency is the formula
+            Consistency is <br />
+            the formula
           </h2>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-bold md:max-w-[34vw] md:mt-[2.5vw] md:text-xs xl:text-sm">
+            <Link
+              href="#daily-routine"
+              className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 uppercase tracking-wide text-accent-fg hover:brightness-105 xl:px-7"
+            >
+              Start your routine
+            </Link>
+            <Link
+              href="/human/subscribe"
+              className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4 hover:text-accent"
+            >
+              Subscribe &amp; save 15%{" "}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-
-        <ol className="relative mt-12 grid grid-cols-1 gap-8 border-l-2 border-border pl-6 lg:grid-cols-4 lg:gap-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-8">
+        <ol className={styles.timeline}>
           {timeline.map((item) => (
             <li key={item.week} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[33px] top-1 h-4 w-4 rounded-full border-4 border-bg bg-accent lg:-top-[42px] lg:left-0"
-              />
-              <span className="font-archivo text-xl font-black uppercase text-accent">
+              <span className="font-archivo text-sm font-black uppercase lg:text-base xl:text-lg">
                 {item.week}
               </span>
-              <h3 className="mt-2 font-archivo text-xl font-bold uppercase text-fg">
+              <h3 className="mt-1 font-bold lg:text-lg xl:text-xl">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-fg-muted">
+              <p className="mt-1 text-sm leading-relaxed 2xl:text-base">
                 {item.description}
               </p>
             </li>
           ))}
         </ol>
-
-        <div className="mt-10">
+        <p className="mt-6 text-xs leading-relaxed lg:mt-8 xl:text-sm">
           <Claim>
             Individual results vary. These statements have not been evaluated by
             the FDA.*
           </Claim>
-        </div>
-
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Link
-            href="#daily-routine"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            Start your routine
-          </Link>
-          <Link
-            href="/human/subscribe"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            Subscribe &amp; save 15%
-          </Link>
-        </div>
+        </p>
       </div>
     </section>
   );
