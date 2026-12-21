@@ -32,7 +32,9 @@ for (const Component of [Hero, HeroCarousel]) {
       expect(desktop?.getAttribute("src")).toContain(
         "full-charge-kitchen.webp"
       );
-      expect(desktop?.className).toContain("object-cover");
+      expect(screen.getAllByRole("link")).toHaveLength(2);
+      expect(screen.getAllByRole("heading")).toHaveLength(1);
+      expect(screen.getByRole("heading").textContent).toBe("Four in one.");
       expect(
         container.querySelector('img[src*="full-charge-m.webp"]')
       ).toBeTruthy();

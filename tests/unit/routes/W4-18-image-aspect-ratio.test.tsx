@@ -27,10 +27,10 @@ describe("W4-18 image aspect ratios", () => {
       name: "BioHack jar surrounded by a ring of glowing particles",
     });
     expect(photo.dataset.nimg).toBe("fill");
-    expect(photo.className).toContain("object-cover");
+    expect(photo.className).toContain("object-contain");
     expect(
       document.querySelector("img[data-banner-subject]")?.className
-    ).toContain("object-cover");
+    ).toContain("object-contain");
     expect(photo.getAttribute("sizes")).toBe("100vw");
   });
 
@@ -59,5 +59,5 @@ describe("W4-18 image aspect ratios", () => {
 it("bounds the portrait artwork by the mobile viewport height", () => {
   render(<Hero />);
   const photo = screen.getByRole("img", { name: /BioHack jar/ });
-  expect(photo.parentElement?.className).toContain("svh");
+  expect(photo.parentElement?.parentElement?.className).toContain("svh");
 });
