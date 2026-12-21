@@ -216,6 +216,14 @@ describe("W2-02 Route: /human (Home Human)", () => {
       expect(screen.getByText("25–34")).toBeDefined();
       expect(screen.getByText("35–49")).toBeDefined();
       expect(screen.getByText("50+")).toBeDefined();
+      const science = screen.getByRole("region", {
+        name: /from nmn to cell energy/i,
+      });
+      expect(science.querySelectorAll("li img")).toHaveLength(3);
+      expect(
+        Array.from(science.querySelectorAll("h3"), (h) => h.textContent)
+      ).toEqual(["01 NMN", "02 NAD⁺", "03 Cell energy"]);
+      expect(science.querySelector("a")?.getAttribute("href")).toBe("/science");
 
       expect(
         screen.getAllByRole("link", { name: /read the science/i })[0]
