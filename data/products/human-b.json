@@ -255,6 +255,434 @@
         }
       ],
       "dosingByWeight": []
+    },
+    {
+      "slug": "fresh-start",
+      "handle": "fresh-start",
+      "name": "Fresh Start",
+      "technicalName": "Prep face essence",
+      "line": "human",
+      "species": null,
+      "format": "Topicals",
+      "color": "#7FE0B0",
+      "images": [
+        "/products/fresh-start.webp",
+        "/products/fresh-start-1.webp",
+        "/products/fresh-start-2.webp",
+        "/products/fresh-start-3.webp",
+        "/products/fresh-start-4.webp",
+        "/products/fresh-start-5.webp",
+        "/products/fresh-start-6.webp"
+      ],
+      "imageAlts": [
+        "Fresh Start bottle",
+        "Front of the Fresh Start pack",
+        "Fresh Start benefits at a glance",
+        "Fresh Start key ingredients",
+        "Fresh Start in the Nadeon ritual",
+        "Fresh Start application",
+        "Fresh Start label panels"
+      ],
+      "actives": [
+        {
+          "name": "NMN",
+          "amount": "Nicotinamide mononucleotide"
+        },
+        {
+          "name": "NAD+",
+          "amount": "Nicotinamide adenine dinucleotide"
+        },
+        {
+          "name": "Hyaluronate",
+          "amount": "Hyaluronic acid salt"
+        }
+      ],
+      "serving": "press 1-2 pumps onto face and neck.",
+      "netWeight": "100 mL / 3.4 fl oz",
+      "variants": [
+        {
+          "id": "var_fresh_start_1",
+          "jars": 1,
+          "title": "1 bottle",
+          "price": {
+            "amount": 39,
+            "currencyCode": "USD"
+          },
+          "sku": "NAD-HUM-FS-1"
+        }
+      ],
+      "sellingPlans": [],
+      "benefits": [
+        "Step 01 of the Nadeon ritual, AM and PM",
+        "Lightweight essence with NMN and NAD+, no greasy feel",
+        "Hyaluronate for a hydrating first layer",
+        "Preps skin to receive the serum"
+      ],
+      "howToUse": "Morning and night, after cleansing: press 1-2 pumps onto face and neck. For external use only. Avoid contact with eyes.",
+      "faq": [
+        {
+          "question": "Where does it fit in the Nadeon ritual?",
+          "answer": "Fresh Start is part of the five-step Nadeon ritual: Fresh Start, Double Shot, Cold Brew, then Day Shift in the morning or Night Shift at night."
+        },
+        {
+          "question": "Is it for external use only?",
+          "answer": "Yes. For external use only. Avoid contact with eyes."
+        }
+      ],
+      "related": ["double-shot", "cold-brew", "day-shift", "night-shift"],
+      "claims": [
+        {
+          "text": "Step 01 of the Nadeon ritual, AM and PM",
+          "isClaim": false
+        },
+        {
+          "text": "Lightweight essence with NMN and NAD+, no greasy feel",
+          "isClaim": false
+        }
+      ],
+      "dosingByWeight": []
+    },
+    {
+      "slug": "double-shot",
+      "handle": "double-shot",
+      "name": "Double Shot",
+      "technicalName": "Concentrated face serum",
+      "line": "human",
+      "species": null,
+      "format": "Topicals",
+      "color": "#FFC35A",
+      "images": [
+        "/products/double-shot.webp",
+        "/products/double-shot-1.webp",
+        "/products/double-shot-2.webp",
+        "/products/double-shot-3.webp",
+        "/products/double-shot-4.webp",
+        "/products/double-shot-5.webp",
+        "/products/double-shot-6.webp"
+      ],
+      "imageAlts": [
+        "Double Shot bottle",
+        "Front of the Double Shot pack",
+        "Double Shot benefits at a glance",
+        "Double Shot key ingredients",
+        "Double Shot in the Nadeon ritual",
+        "Double Shot application",
+        "Double Shot label panels"
+      ],
+      "actives": [
+        {
+          "name": "NMN",
+          "amount": "Nicotinamide mononucleotide"
+        },
+        {
+          "name": "NAD+",
+          "amount": "Nicotinamide adenine dinucleotide"
+        },
+        {
+          "name": "Panthenol",
+          "amount": "Pro-vitamin B5"
+        }
+      ],
+      "serving": "press 3-4 drops onto face and neck.",
+      "netWeight": "30 mL / 1 fl oz",
+      "variants": [
+        {
+          "id": "var_double_shot_1",
+          "jars": 1,
+          "title": "1 bottle",
+          "price": {
+            "amount": 59,
+            "currencyCode": "USD"
+          },
+          "sku": "NAD-HUM-DS-1"
+        }
+      ],
+      "sellingPlans": [],
+      "benefits": [
+        "Step 02 of the Nadeon ritual, AM and PM",
+        "Concentrated serum with NMN and NAD+",
+        "Panthenol (pro-vitamin B5)",
+        "Helps improve the look of tired skin"
+      ],
+      "howToUse": "Morning and night, after Fresh Start: press 3-4 drops onto face and neck. For external use only. Avoid contact with eyes.",
+      "faq": [
+        {
+          "question": "Where does it fit in the Nadeon ritual?",
+          "answer": "Double Shot is part of the five-step Nadeon ritual: Fresh Start, Double Shot, Cold Brew, then Day Shift in the morning or Night Shift at night."
+        },
+        {
+          "question": "Is it for external use only?",
+          "answer": "Yes. For external use only. Avoid contact with eyes."
+        }
+      ],
+      "related": ["fresh-start", "cold-brew", "day-shift", "night-shift"],
+      "claims": [
+        {
+          "text": "Step 02 of the Nadeon ritual, AM and PM",
+          "isClaim": false
+        },
+        {
+          "text": "Concentrated serum with NMN and NAD+",
+          "isClaim": false
+        }
+      ],
+      "dosingByWeight": []
+    },
+    {
+      "slug": "cold-brew",
+      "handle": "cold-brew",
+      "name": "Cold Brew",
+      "technicalName": "Cooling eye contour serum",
+      "line": "human",
+      "species": null,
+      "format": "Topicals",
+      "color": "#7CC4FF",
+      "images": [
+        "/products/cold-brew.webp",
+        "/products/cold-brew-1.webp",
+        "/products/cold-brew-2.webp",
+        "/products/cold-brew-3.webp",
+        "/products/cold-brew-4.webp",
+        "/products/cold-brew-5.webp",
+        "/products/cold-brew-6.webp"
+      ],
+      "imageAlts": [
+        "Cold Brew bottle",
+        "Front of the Cold Brew pack",
+        "Cold Brew benefits at a glance",
+        "Cold Brew key ingredients",
+        "Cold Brew in the Nadeon ritual",
+        "Cold Brew application",
+        "Cold Brew label panels"
+      ],
+      "actives": [
+        {
+          "name": "NMN",
+          "amount": "Nicotinamide mononucleotide"
+        },
+        {
+          "name": "Caffeine",
+          "amount": "Cooling eye-area care"
+        },
+        {
+          "name": "Hyaluronate",
+          "amount": "Hyaluronic acid salt"
+        }
+      ],
+      "serving": "pat 1 pump around the eye contour.",
+      "netWeight": "30 mL / 1 fl oz",
+      "variants": [
+        {
+          "id": "var_cold_brew_1",
+          "jars": 1,
+          "title": "1 bottle",
+          "price": {
+            "amount": 45,
+            "currencyCode": "USD"
+          },
+          "sku": "NAD-HUM-CB-1"
+        }
+      ],
+      "sellingPlans": [],
+      "benefits": [
+        "Step 03 of the Nadeon ritual, AM and PM",
+        "Cooling eye contour serum with NMN and caffeine",
+        "Hyaluronate for the delicate eye area"
+      ],
+      "howToUse": "Morning and night, after Double Shot: pat 1 pump around the eye contour. For external use only. Avoid contact with eyes.",
+      "faq": [
+        {
+          "question": "Where does it fit in the Nadeon ritual?",
+          "answer": "Cold Brew is part of the five-step Nadeon ritual: Fresh Start, Double Shot, Cold Brew, then Day Shift in the morning or Night Shift at night."
+        },
+        {
+          "question": "Is it for external use only?",
+          "answer": "Yes. For external use only. Avoid contact with eyes."
+        }
+      ],
+      "related": ["fresh-start", "double-shot", "day-shift", "night-shift"],
+      "claims": [
+        {
+          "text": "Step 03 of the Nadeon ritual, AM and PM",
+          "isClaim": false
+        },
+        {
+          "text": "Cooling eye contour serum with NMN and caffeine",
+          "isClaim": false
+        }
+      ],
+      "dosingByWeight": []
+    },
+    {
+      "slug": "day-shift",
+      "handle": "day-shift",
+      "name": "Day Shift",
+      "technicalName": "Hydrating day gel-cream",
+      "line": "human",
+      "species": null,
+      "format": "Topicals",
+      "color": "#FF6B6B",
+      "images": [
+        "/products/day-shift.webp",
+        "/products/day-shift-1.webp",
+        "/products/day-shift-2.webp",
+        "/products/day-shift-3.webp",
+        "/products/day-shift-4.webp",
+        "/products/day-shift-5.webp",
+        "/products/day-shift-6.webp"
+      ],
+      "imageAlts": [
+        "Day Shift bottle",
+        "Front of the Day Shift pack",
+        "Day Shift benefits at a glance",
+        "Day Shift key ingredients",
+        "Day Shift in the Nadeon ritual",
+        "Day Shift application",
+        "Day Shift label panels"
+      ],
+      "actives": [
+        {
+          "name": "NMN",
+          "amount": "Nicotinamide mononucleotide"
+        },
+        {
+          "name": "NAD+",
+          "amount": "Nicotinamide adenine dinucleotide"
+        },
+        {
+          "name": "Squalane",
+          "amount": "Lightweight emollient"
+        }
+      ],
+      "serving": "smooth 1-2 pumps over face and neck. Finish with sunscreen.",
+      "netWeight": "50 mL / 1.7 fl oz",
+      "variants": [
+        {
+          "id": "var_day_shift_1",
+          "jars": 1,
+          "title": "1 bottle",
+          "price": {
+            "amount": 49,
+            "currencyCode": "USD"
+          },
+          "sku": "NAD-HUM-DY-1"
+        }
+      ],
+      "sellingPlans": [],
+      "benefits": [
+        "Step 04 of the Nadeon ritual, AM",
+        "Lightweight gel-cream with NMN and NAD+",
+        "Keeps skin hydrated and comfortable for hours",
+        "Works under makeup"
+      ],
+      "howToUse": "Every morning, after Cold Brew: smooth 1-2 pumps over face and neck. Finish with sunscreen. For external use only. Avoid contact with eyes.",
+      "faq": [
+        {
+          "question": "Where does it fit in the Nadeon ritual?",
+          "answer": "Day Shift is part of the five-step Nadeon ritual: Fresh Start, Double Shot, Cold Brew, then Day Shift in the morning or Night Shift at night."
+        },
+        {
+          "question": "Is it for external use only?",
+          "answer": "Yes. For external use only. Avoid contact with eyes."
+        }
+      ],
+      "related": ["fresh-start", "double-shot", "cold-brew", "night-shift"],
+      "claims": [
+        {
+          "text": "Step 04 of the Nadeon ritual, AM",
+          "isClaim": false
+        },
+        {
+          "text": "Lightweight gel-cream with NMN and NAD+",
+          "isClaim": false
+        }
+      ],
+      "dosingByWeight": []
+    },
+    {
+      "slug": "night-shift",
+      "handle": "night-shift",
+      "name": "Night Shift",
+      "technicalName": "Nourishing night cream",
+      "line": "human",
+      "species": null,
+      "format": "Topicals",
+      "color": "#B892FF",
+      "images": [
+        "/products/night-shift.webp",
+        "/products/night-shift-1.webp",
+        "/products/night-shift-2.webp",
+        "/products/night-shift-3.webp",
+        "/products/night-shift-4.webp",
+        "/products/night-shift-5.webp",
+        "/products/night-shift-6.webp"
+      ],
+      "imageAlts": [
+        "Night Shift jar",
+        "Front of the Night Shift pack",
+        "Night Shift benefits at a glance",
+        "Night Shift key ingredients",
+        "Night Shift in the Nadeon ritual",
+        "Night Shift application",
+        "Night Shift label panels"
+      ],
+      "actives": [
+        {
+          "name": "NMN",
+          "amount": "Nicotinamide mononucleotide"
+        },
+        {
+          "name": "Shea Butter",
+          "amount": "Plant butter"
+        },
+        {
+          "name": "Squalane",
+          "amount": "Lightweight emollient"
+        }
+      ],
+      "serving": "massage a small amount onto face and neck.",
+      "netWeight": "50 g / 1.7 oz",
+      "variants": [
+        {
+          "id": "var_night_shift_1",
+          "jars": 1,
+          "title": "1 jar",
+          "price": {
+            "amount": 55,
+            "currencyCode": "USD"
+          },
+          "sku": "NAD-HUM-NS-1"
+        }
+      ],
+      "sellingPlans": [],
+      "benefits": [
+        "Step 04 of the Nadeon ritual, PM",
+        "Rich night cream with NMN, shea butter and squalane",
+        "Leaves skin looking softer and rested in the morning"
+      ],
+      "howToUse": "Every night, after Cold Brew: massage a small amount onto face and neck. For external use only. Avoid contact with eyes.",
+      "faq": [
+        {
+          "question": "Where does it fit in the Nadeon ritual?",
+          "answer": "Night Shift is part of the five-step Nadeon ritual: Fresh Start, Double Shot, Cold Brew, then Day Shift in the morning or Night Shift at night."
+        },
+        {
+          "question": "Is it for external use only?",
+          "answer": "Yes. For external use only. Avoid contact with eyes."
+        }
+      ],
+      "related": ["fresh-start", "double-shot", "cold-brew", "day-shift"],
+      "claims": [
+        {
+          "text": "Step 04 of the Nadeon ritual, PM",
+          "isClaim": false
+        },
+        {
+          "text": "Rich night cream with NMN, shea butter and squalane",
+          "isClaim": false
+        }
+      ],
+      "dosingByWeight": []
     }
   ],
   "kits": [

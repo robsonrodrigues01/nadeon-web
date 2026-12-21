@@ -11,10 +11,12 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function ComparePage() {
-  const [products, market] = await Promise.all([
+  const [catalog, market] = await Promise.all([
     catalogProvider.getProducts({ line: "human" }),
     getVisitorMarket(),
   ]);
+  // The table compares supplement formulas; skincare has no servings to compare.
+  const products = catalog.filter((p) => p.format !== "Topicals");
 
   return (
     <main id="main-content" className="flex-1 bg-bg text-fg" tabIndex={-1}>

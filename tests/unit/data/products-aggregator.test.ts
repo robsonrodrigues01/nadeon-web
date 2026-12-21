@@ -3,10 +3,10 @@ import { getAllProducts, getAllKits, products, kits } from "@/data/products";
 import { ProductSchema, KitSchema } from "@/data/products.schema";
 
 describe("Products Aggregator (data/products.ts)", () => {
-  it("aggregates exactly 21 SKUs across the 4 data files", () => {
+  it("aggregates exactly 26 SKUs across the 4 data files", () => {
     const all = getAllProducts();
-    expect(all).toHaveLength(21);
-    expect(products).toHaveLength(21);
+    expect(all).toHaveLength(26);
+    expect(products).toHaveLength(26);
   });
 
   it("aggregates exactly 8 kits across human-b and pet-b", () => {
@@ -42,8 +42,8 @@ describe("Products Aggregator (data/products.ts)", () => {
       handles.add(p.handle);
     }
 
-    expect(slugs.size).toBe(21);
-    expect(handles.size).toBe(21);
+    expect(slugs.size).toBe(26);
+    expect(handles.size).toBe(26);
   });
 
   it("guarantees unique slugs and handles across all kits", () => {
@@ -68,8 +68,8 @@ describe("Products Aggregator (data/products.ts)", () => {
     const humanProducts = all.filter((p) => p.line === "human");
     const petProducts = all.filter((p) => p.line === "pet");
 
-    // 5 human-a + 2 human-b = 7 human products
-    expect(humanProducts).toHaveLength(7);
+    // 5 human-a + 2 human-b + 5 topicals = 12 human products
+    expect(humanProducts).toHaveLength(12);
     // 10 pet-a + 4 pet-b = 14 pet products
     expect(petProducts).toHaveLength(14);
 

@@ -23,7 +23,9 @@ describe("W5-01 semantic compare formulas route", () => {
   });
 
   it("uses contract products and presents the comparison as a table", async () => {
-    const products = await catalogProvider.getProducts({ line: "human" });
+    const products = (
+      await catalogProvider.getProducts({ line: "human" })
+    ).filter((p) => p.format !== "Topicals");
     render(await ComparePage());
 
     expect(

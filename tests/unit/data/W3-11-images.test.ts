@@ -13,14 +13,17 @@ function productsFrom(file: string) {
 }
 
 describe("W3-11 product images", () => {
-  it("gives every product its catalog photo first, then the 7 gallery photos", () => {
+  it("gives every product its catalog photo first, then the gallery photos (6 for topicals, 7 otherwise)", () => {
     for (const file of fs
       .readdirSync(productsDirectory)
       .filter((name) => name.endsWith(".json"))) {
       for (const product of productsFrom(file)) {
         const files = [
           `${product.slug}.webp`,
-          ...[1, 2, 3, 4, 5, 6, 7].map((n) => `${product.slug}-${n}.webp`),
+          ...Array.from(
+            { length: product.format === "Topicals" ? 6 : 7 },
+            (_, i) => i + 1
+          ).map((n) => `${product.slug}-${n}.webp`),
         ];
         expect(product.images).toEqual(files.map((f) => `/products/${f}`));
         expect(product.imageAlts).toHaveLength(files.length);

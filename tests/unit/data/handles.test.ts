@@ -14,7 +14,8 @@ const rendersDir = path.join(rootDir, "public/renders");
 const docPath = path.join(rootDir, "docs/shopify-handles.md");
 
 describe("Shopify Handles and Catalog Integrity", () => {
-  const products = getAllProducts();
+  // Topicals have their own single-size shape; the 21-SKU plan covers the rest.
+  const products = getAllProducts().filter((p) => p.format !== "Topicals");
   const kits = getAllKits();
 
   it("contains exactly 21 products across human and pet lines", () => {

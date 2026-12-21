@@ -179,10 +179,11 @@ describe("W2-04: /human/shop Route & Components", () => {
       render(<ShopCollection products={products} />);
 
       // Format filter buttons
-      const allBtn = screen.getByRole("button", { name: /all 7/i });
+      const allBtn = screen.getByRole("button", { name: /all 12/i });
       const capsulesBtn = screen.getByRole("button", { name: /capsules 3/i });
       const powdersBtn = screen.getByRole("button", { name: /powders 2/i });
       const tincturesBtn = screen.getByRole("button", { name: /tinctures 2/i });
+      expect(screen.getByRole("button", { name: /topicals 5/i })).toBeTruthy();
 
       expect(allBtn).toBeTruthy();
       expect(capsulesBtn).toBeTruthy();
@@ -192,7 +193,7 @@ describe("W2-04: /human/shop Route & Components", () => {
       // Default state: All is active
       expect(allBtn.getAttribute("aria-pressed")).toBe("true");
       expect(capsulesBtn.getAttribute("aria-pressed")).toBe("false");
-      expect(screen.getByText("7 products")).toBeTruthy();
+      expect(screen.getByText("12 products")).toBeTruthy();
 
       // Filter by Capsules
       fireEvent.click(capsulesBtn);
@@ -227,7 +228,7 @@ describe("W2-04: /human/shop Route & Components", () => {
 
       // Back to All
       fireEvent.click(allBtn);
-      expect(screen.getByText("7 products")).toBeTruthy();
+      expect(screen.getByText("12 products")).toBeTruthy();
     });
 
     it("renders goal filter buttons and handles goal selection", async () => {
@@ -257,7 +258,7 @@ describe("W2-04: /human/shop Route & Components", () => {
       // Toggle off Beauty
       fireEvent.click(beautyBtn);
       expect(beautyBtn.getAttribute("aria-pressed")).toBe("false");
-      expect(screen.getByText("7 products")).toBeTruthy();
+      expect(screen.getByText("12 products")).toBeTruthy();
     });
 
     it("renders sort select menu with all options and updates order", async () => {
@@ -284,7 +285,7 @@ describe("W2-04: /human/shop Route & Components", () => {
       // Sort by price: low to high
       fireEvent.change(sortSelect, { target: { value: "price-asc" } });
       const articles = screen.getAllByRole("article");
-      expect(articles.length).toBe(7);
+      expect(articles.length).toBe(12);
       // First should be Daylight ($29)
       expect(articles[0].textContent).toContain("Daylight");
     });

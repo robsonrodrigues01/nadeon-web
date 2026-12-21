@@ -5,7 +5,9 @@ import { ProductSchema, KitSchema } from "@/data/products.schema";
 describe("Human B Dataset (Tinctures and Kits)", () => {
   describe("Products (Powerhouse and Daylight)", () => {
     it("has exactly 2 tinctures", () => {
-      expect(humanBData.products).toHaveLength(2);
+      expect(
+        humanBData.products.filter((p) => p.format === "Tinctures")
+      ).toHaveLength(2);
     });
 
     it("every product strictly satisfies ProductSchema", () => {

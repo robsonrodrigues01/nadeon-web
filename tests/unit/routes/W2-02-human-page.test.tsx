@@ -125,7 +125,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       const tabAll = screen.getByRole("tab", { name: /^all$/i });
       const tabCapsules = screen.getByRole("tab", { name: /^capsules$/i });
       const tabPowders = screen.getByRole("tab", { name: /^powders$/i });
-      const tabTinctures = screen.getByRole("tab", { name: /^tinctures$/i });
+      const tabTinctures = screen.getByRole("tab", { name: /^topicals$/i });
 
       expect(tabAll).toBeDefined();
       expect(tabCapsules).toBeDefined();
@@ -278,7 +278,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       fireEvent.keyDown(tablist, { key: "End" });
       expect(
         screen
-          .getByRole("tab", { name: /^tinctures$/i })
+          .getByRole("tab", { name: /^topicals$/i })
           .getAttribute("aria-selected")
       ).toBe("true");
 
@@ -288,7 +288,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       fireEvent.keyDown(tablist, { key: "ArrowLeft" });
       expect(
         screen
-          .getByRole("tab", { name: /^tinctures$/i })
+          .getByRole("tab", { name: /^topicals$/i })
           .getAttribute("aria-selected")
       ).toBe("true");
     }, 15000);
