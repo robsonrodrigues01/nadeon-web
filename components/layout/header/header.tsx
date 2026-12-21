@@ -23,10 +23,24 @@ export interface HeaderProps {
 interface NavItem {
   label: string;
   href: string;
+  /** Links shown in a menu that opens on hover or keyboard focus. */
+  children?: NavItem[];
 }
 
 const HUMAN_NAV_ITEMS: NavItem[] = [
-  { label: "Shop", href: "/human/shop" },
+  {
+    label: "Shop",
+    href: "/human/shop",
+    children: [
+      { label: "All products", href: "/human/shop" },
+      { label: "Capsules", href: "/human/shop/capsules" },
+      { label: "Powders", href: "/human/shop/powders" },
+      { label: "Tinctures", href: "/human/shop/tinctures" },
+      { label: "Topicals", href: "/human/shop/topicals" },
+      { label: "Kits", href: "/human/kits" },
+      { label: "Build your box", href: "/human/build-your-box" },
+    ],
+  },
   { label: "Science", href: "/science" },
   { label: "Quiz", href: "/human/quiz" },
   { label: "Subscribe", href: "/human/subscribe" },
@@ -34,9 +48,17 @@ const HUMAN_NAV_ITEMS: NavItem[] = [
 ];
 
 const PET_NAV_ITEMS: NavItem[] = [
-  { label: "Dogs", href: "/pet/dogs" },
-  { label: "Cats", href: "/pet/cats" },
-  { label: "Horses", href: "/pet/horses" },
+  {
+    label: "Shop",
+    href: "/pet",
+    children: [
+      { label: "Dogs", href: "/pet/dogs" },
+      { label: "Cats", href: "/pet/cats" },
+      { label: "Horses", href: "/pet/horses" },
+      { label: "Kits", href: "/pet/kits" },
+      { label: "Build your box", href: "/pet/build-your-box" },
+    ],
+  },
   { label: "Quiz", href: "/pet/quiz" },
   { label: "Subscribe", href: "/pet/subscribe" },
   { label: "About", href: "/about" },
@@ -112,15 +134,38 @@ export function Header({
           aria-label={isPet ? "Pet Navigation" : "Human Navigation"}
           className="hidden xl:flex items-center gap-7 lg:gap-9"
         >
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-2"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            const link = (
+              <Link
+                href={item.href}
+                className="text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-2"
+              >
+                {item.label}
+              </Link>
+            );
+            if (!item.children)
+              return <React.Fragment key={item.href}>{link}</React.Fragment>;
+            return (
+              <div key={item.href} className="group relative">
+                {link}
+                {/* Faded out, not hidden, so keyboard focus can reach the links and open it. */}
+                <div className="pointer-events-none absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                  <ul className="min-w-52 rounded-xl border border-border bg-bg-elevated p-2 shadow-lg">
+                    {item.children.map((child) => (
+                      <li key={child.href}>
+                        <Link
+                          href={child.href}
+                          className="flex min-h-11 items-center rounded-lg px-3 text-sm font-bold text-fg transition-colors hover:bg-border/20 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
         </nav>
 
         {/* Desktop Actions */}
@@ -217,16 +262,28 @@ export function Header({
             aria-label="Mobile Primary Navigation"
             className="flex flex-col gap-1"
           >
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={closeMenu}
-                className="flex items-center min-h-11 px-3 rounded-lg text-base font-bold uppercase tracking-wider text-fg hover:bg-border/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems
+              .flatMap((item) => [
+                { ...item, nested: false },
+                ...(item.children ?? [])
+                  .filter((child) => child.href !== item.href)
+                  .map((child) => ({ ...child, nested: true })),
+              ])
+              .map((item) => (
+                <Link
+                  key={`${item.href}-${item.label}`}
+                  href={item.href}
+                  onClick={closeMenu}
+                  className={cn(
+                    "flex items-center min-h-11 px-3 rounded-lg font-bold text-fg hover:bg-border/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                    item.nested
+                      ? "pl-8 text-sm"
+                      : "text-base uppercase tracking-wider"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
 
             <div className="my-3 border-t border-border/40" />
 
