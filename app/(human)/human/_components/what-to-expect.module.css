@@ -34,7 +34,7 @@
   border-radius: 50%;
   background: var(--accent);
 }
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
   @supports (animation-timeline: view()) {
     .timeline::before {
       animation: trace linear both;
@@ -51,7 +51,7 @@
     transform: scaleX(1);
   }
 }
-@media (max-width: 767px) {
+@media (width < 48rem) {
   .photo {
     position: relative;
     height: 68vw;

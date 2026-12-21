@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { homeGrid } from "./home-grid";
 import Link from "next/link";
 import type { Product } from "@/lib/contracts/catalog";
 import { KITS_ENABLED } from "@/lib/launch";
@@ -31,26 +32,34 @@ export function SubscribeSection({ products }: { products: Product[] }) {
       aria-labelledby="subscribe-section-title"
       className="relative isolate scroll-mt-24 bg-[color-mix(in_srgb,var(--bg-elevated),var(--accent)_12%)] text-fg"
     >
-      <Image
-        src="/heroes/human-subscribe-d.webp"
-        alt=""
-        width={2172}
-        height={724}
-        sizes="(max-width: 767px) 200vw, 100vw"
-        className="aspect-[1.65] w-full object-cover object-right md:absolute md:inset-0 md:-z-10 md:h-full md:object-[55%_center]"
-      />
-      <div className="px-[5%] py-8 md:flex md:min-h-[35vw] md:flex-col md:items-start md:justify-center md:py-[3vw]">
+      <picture>
+        <source
+          media="(width < 48rem)"
+          srcSet="/heroes/human-subscribe-m.webp"
+        />
+        <Image
+          src="/heroes/human-subscribe-d.webp"
+          alt=""
+          width={2172}
+          height={724}
+          sizes="100vw"
+          className="aspect-[1.15] w-full object-cover object-[center_65%] md:aspect-[1.65] md:object-right lg:absolute lg:inset-0 lg:-z-10 lg:h-full lg:object-center"
+        />
+      </picture>
+      <div
+        className={`${homeGrid} py-8 lg:flex lg:min-h-[33.333vw] lg:flex-col lg:items-start lg:justify-center lg:py-[2vw]`}
+      >
         <h2
           id="subscribe-section-title"
-          className="font-archivo text-[min(6.6vw,2.5rem)] font-black uppercase leading-tight tracking-tight md:text-[3.32vw]"
+          className="font-archivo text-[clamp(1.5rem,1rem+3vw,2.5rem)] font-black uppercase leading-tight tracking-tight lg:max-w-[44vw] lg:text-[clamp(2rem,0.625rem+2.25vw,5rem)]"
         >
           Subscribe &amp; save{discount ? ` ${discount}%` : ""}
         </h2>
-        <ol className="mt-3 divide-y divide-fg/25 font-semibold md:w-[40vw] md:text-[max(1rem,1.75vw)]">
+        <ol className="mt-3 divide-y divide-fg/25 font-semibold max-w-[45ch] lg:w-[40vw] lg:text-[clamp(1rem,0.75rem+0.8vw,2rem)]">
           {steps.map((step, index) => (
             <li
               key={step}
-              className="flex gap-4 py-3 md:gap-[1.9vw] md:py-[.8vw]"
+              className="flex gap-4 py-3 lg:gap-[1.9vw] lg:py-[.8vw]"
             >
               <span
                 aria-hidden="true"
@@ -64,7 +73,7 @@ export function SubscribeSection({ products }: { products: Product[] }) {
         </ol>
         <Link
           href="/human/subscribe"
-          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-bold uppercase tracking-wide text-bg-elevated hover:underline md:mt-[1.6vw] md:px-[2.5vw] md:py-[1vw] md:text-[max(.875rem,1.45vw)]"
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-bold uppercase tracking-wide text-bg-elevated hover:underline lg:mt-[1.6vw] lg:px-[2.5vw] lg:py-[1vw] lg:text-[clamp(.875rem,.625rem+.65vw,1.5rem)]"
         >
           Start a subscription{" "}
           <ArrowUpRight aria-hidden="true" className="size-[1.2em]" />

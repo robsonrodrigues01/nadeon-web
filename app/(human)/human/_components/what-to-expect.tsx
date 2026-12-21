@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { homeGrid } from "./home-grid";
 import { ArrowUpRight } from "lucide-react";
 import styles from "./what-to-expect.module.css";
 import Link from "next/link";
@@ -43,19 +44,19 @@ export function WhatToExpect() {
         sizes="100vw"
         className={styles.photo}
       />
-      <div className="px-5 pb-8 sm:px-8 md:px-[4.5%] md:pb-[3%]">
-        <div className="relative md:min-h-[34vw] md:pt-[4vw]">
+      <div className={`${homeGrid} pb-8 md:pb-[3%]`}>
+        <div className="relative md:min-h-[34vw] md:max-w-[34vw] md:pt-[4vw]">
           <span className="text-xs font-bold tracking-widest text-accent lg:text-sm">
             WHAT TO EXPECT
           </span>
           <h2
             id="what-to-expect-title"
-            className="mt-2 font-archivo text-[min(8vw,2.75rem)] font-black uppercase leading-none tracking-tight md:text-[3.55vw]"
+            className="mt-2 font-archivo text-[clamp(1.5rem,1rem+4vw,2.75rem)] font-black uppercase leading-none tracking-tight md:text-[clamp(1.625rem,0.625rem+2.5vw,5rem)]"
           >
             Consistency is <br />
             the formula
           </h2>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-bold md:max-w-[34vw] md:mt-[2.5vw] md:text-xs xl:text-sm">
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-bold md:mt-[2.5vw] xl:text-base">
             <Link
               href="#daily-routine"
               className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 uppercase tracking-wide text-accent-fg hover:brightness-105 xl:px-7"
@@ -80,13 +81,13 @@ export function WhatToExpect() {
               <h3 className="mt-1 font-bold lg:text-lg xl:text-xl">
                 {item.title}
               </h3>
-              <p className="mt-1 text-sm leading-relaxed 2xl:text-base">
+              <p className="mt-1 max-w-[34ch] text-sm leading-relaxed 2xl:text-base">
                 {item.description}
               </p>
             </li>
           ))}
         </ol>
-        <p className="mt-6 text-xs leading-relaxed lg:mt-8 xl:text-sm">
+        <p className="mt-6 max-w-[75ch] text-xs leading-relaxed lg:mt-8 xl:text-sm">
           <Claim>
             Individual results vary. These statements have not been evaluated by
             the FDA.*
