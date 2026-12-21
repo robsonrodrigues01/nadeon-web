@@ -77,7 +77,7 @@ export function CartDrawerUpsell({
             disabled={isAdding}
             onClick={handleAdd}
             aria-label={`Add ${upsellTitle} to cart`}
-            className={`min-h-[44px] px-4 py-2 text-xs font-bold rounded-none transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0 ${
+            className={`min-h-[44px] px-4 py-2 text-xs font-bold rounded-full transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0 ${
               isAlreadyInCart
                 ? "bg-fg/10 text-fg hover:bg-fg/20"
                 : isPet

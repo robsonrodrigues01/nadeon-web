@@ -54,7 +54,7 @@ export function AccountDashboard({ view }: { view: AccountDashboardView }) {
                   <Link
                     href={item.href}
                     aria-current={item.current ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-none px-4 text-sm font-bold lg:rounded-field lg:px-4 ${
+                    className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-bold lg:rounded-field lg:px-4 ${
                       item.current
                         ? "bg-accent/10 text-accent lg:shadow-[inset_3px_0_0_var(--accent)]"
                         : "text-fg/80 hover:text-accent"

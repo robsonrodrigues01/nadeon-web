@@ -33,7 +33,7 @@ export function Hero({ products, discountPercentage = null }: HeroProps) {
   );
   const copy = (
     <div className="relative z-10 max-w-2xl text-left">
-      <span className="inline-block rounded-none bg-fg px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-bg">
+      <span className="inline-block rounded-full bg-fg px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-bg">
         {badgeText}
       </span>
       <h1
@@ -49,13 +49,13 @@ export function Hero({ products, discountPercentage = null }: HeroProps) {
       <div className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
         <Link
           href="/pet/build-your-box"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-none bg-fg px-7 py-3 text-sm font-bold text-bg transition hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-base"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-fg px-7 py-3 text-sm font-bold text-bg transition hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-base"
         >
           Build a subscription
         </Link>
         <Link
           href="#how-it-works"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-fg px-5 py-2.5 text-sm font-bold text-fg transition hover:bg-fg/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-base"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-fg px-5 py-2.5 text-sm font-bold text-fg transition hover:bg-fg/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-base"
         >
           How it works
         </Link>

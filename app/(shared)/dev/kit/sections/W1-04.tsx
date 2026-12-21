@@ -5,7 +5,7 @@ export default function W104Section() {
   return (
     <section aria-labelledby="section-w1-04" className="mb-16 space-y-12">
       <header className="border-b border-border pb-4">
-        <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
+        <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
           Global Layout Components · W1-04
         </span>
         <h2
@@ -36,7 +36,7 @@ export default function W104Section() {
               cross-promo card, and standard FDA disclaimer.
             </p>
           </div>
-          <span className="label inline-block rounded-none bg-accent/20 border border-accent/40 text-accent px-3 py-1 text-xs font-bold uppercase">
+          <span className="label inline-block rounded-full bg-accent/20 border border-accent/40 text-accent px-3 py-1 text-xs font-bold uppercase">
             Variant: Human
           </span>
         </div>
@@ -59,7 +59,7 @@ export default function W104Section() {
               regulatory notices.
             </p>
           </div>
-          <span className="label inline-block rounded-none bg-accent/20 border border-accent/40 text-accent px-3 py-1 text-xs font-bold uppercase">
+          <span className="label inline-block rounded-full bg-accent/20 border border-accent/40 text-accent px-3 py-1 text-xs font-bold uppercase">
             Variant: Pet
           </span>
         </div>

@@ -96,14 +96,14 @@ export function EmailPreferencesForm({
             <button
               type="submit"
               disabled={pending}
-              className="min-h-11 rounded-none border border-border px-5 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+              className="min-h-11 rounded-full border border-border px-5 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
             >
               Resubscribe
             </button>
           </form>
           <Link
             href={shopHref}
-            className="inline-flex min-h-11 items-center rounded-none bg-gradient-gold px-5 font-bold uppercase text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex min-h-11 items-center rounded-full bg-gradient-gold px-5 font-bold uppercase text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Back to the shop
           </Link>
@@ -147,10 +147,10 @@ export function EmailPreferencesForm({
             <span className="flex-1">
               <span className="flex flex-wrap items-center gap-2 font-bold">
                 Orders and shipping{" "}
-                <span className="rounded-none border border-border px-2 py-0.5 text-[10px] uppercase">
+                <span className="rounded-full border border-border px-2 py-0.5 text-[10px] uppercase">
                   All
                 </span>
-                <span className="rounded-none bg-border px-2 py-0.5 text-[10px] uppercase">
+                <span className="rounded-full bg-border px-2 py-0.5 text-[10px] uppercase">
                   Locked
                 </span>
               </span>
@@ -174,7 +174,7 @@ export function EmailPreferencesForm({
               <span className="flex-1">
                 <span className="flex flex-wrap items-center gap-2 font-bold">
                   {topic.title}{" "}
-                  <span className="rounded-none border border-border px-2 py-0.5 text-[10px] uppercase">
+                  <span className="rounded-full border border-border px-2 py-0.5 text-[10px] uppercase">
                     {topic.audience}
                   </span>
                 </span>
@@ -236,7 +236,7 @@ export function EmailPreferencesForm({
         <button
           type="submit"
           disabled={pending}
-          className="mt-5 min-h-11 rounded-none bg-gradient-gold px-6 font-bold uppercase text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+          className="mt-5 min-h-11 rounded-full bg-gradient-gold px-6 font-bold uppercase text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
         >
           Save preferences
         </button>
@@ -299,14 +299,14 @@ export function EmailPreferencesForm({
                 <button
                   type="submit"
                   disabled={pending}
-                  className="min-h-11 rounded-none bg-product-coral px-5 font-bold uppercase text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+                  className="min-h-11 rounded-full bg-product-coral px-5 font-bold uppercase text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
                 >
                   Yes, unsubscribe
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirming(false)}
-                  className="min-h-11 rounded-none border border-border px-5 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="min-h-11 rounded-full border border-border px-5 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   Keep my emails
                 </button>
@@ -320,7 +320,7 @@ export function EmailPreferencesForm({
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="mt-5 min-h-11 rounded-none border border-product-coral px-5 font-bold uppercase text-product-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="mt-5 min-h-11 rounded-full border border-product-coral px-5 font-bold uppercase text-product-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Unsubscribe from all
           </button>

@@ -23,7 +23,7 @@ export function DoseByWeightSection() {
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
         {/* Header with Paw icon */}
         <div className="flex items-center gap-4 flex-shrink-0">
-          <div className="rounded-none bg-product-amber/30 p-3 text-fg">
+          <div className="rounded-full bg-product-amber/30 p-3 text-fg">
             <PawIcon className="h-8 w-8 sm:h-10 sm:w-10 text-fg" />
           </div>
           <div>

@@ -127,7 +127,7 @@ export async function FoundationSection() {
             className="rounded-card border-2 border-border bg-bg text-fg p-6 shadow-card flex flex-col gap-8"
           >
             <div className="border-b border-border pb-4">
-              <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-1">
+              <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-1">
                 Theme: Human (Dark, Warm)
               </span>
               <h3 className="title text-xl font-bold uppercase text-fg">
@@ -272,7 +272,7 @@ export async function FoundationSection() {
             className="rounded-card border-2 border-border bg-bg text-fg p-6 shadow-card flex flex-col gap-8"
           >
             <div className="border-b border-border pb-4">
-              <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-1">
+              <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-1">
                 Theme: Pet (Light, Warm)
               </span>
               <h3 className="title text-xl font-bold uppercase text-fg">

@@ -39,7 +39,7 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-8 lg:px-12 text-center">
-        <span className="inline-block rounded-none bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
+        <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
           10% OFF YOUR FIRST ORDER
         </span>
         <h2
@@ -57,7 +57,7 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
             <Link
               key={f.name}
               href={f.href}
-              className="inline-flex items-center gap-2 rounded-none border border-border bg-bg-elevated px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-accent hover:text-accent"
             >
               <span>{f.name}</span>
               <span className="text-fg-muted">·</span>
@@ -69,13 +69,13 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
             href="/human/shop"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
           >
             Shop all formulas
           </Link>
           <Link
             href="/human/quiz"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border-2 border-border px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
           >
             Take the 60-second quiz
           </Link>

@@ -87,7 +87,7 @@ export function CommunicationPreferences() {
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-6 w-6 transform rounded-none bg-bg shadow-sm transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-bg shadow-sm transition duration-200 ease-in-out ${
                     isChecked ? "translate-x-5" : "translate-x-0"
                   }`}
                 />

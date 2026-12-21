@@ -42,7 +42,7 @@ export function SubscribeFaq({
             <div className="mt-8">
               <Link
                 href="/faq"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border-2 border-border px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
               >
                 All FAQs
               </Link>

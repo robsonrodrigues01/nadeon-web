@@ -59,13 +59,13 @@ export function HeroCarousel() {
             <div className="mt-3 lg:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2 lg:gap-4">
               <Link
                 href="/pet/dogs"
-                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-8 lg:py-3.5 inline-flex items-center justify-center rounded-none bg-accent text-accent-fg shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
+                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-8 lg:py-3.5 inline-flex items-center justify-center rounded-full bg-accent text-accent-fg shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
               >
                 Shop for dogs
               </Link>
               <Link
                 href="/pet/quiz"
-                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-6 lg:py-3 inline-flex items-center justify-center rounded-none bg-bg/50 border border-border text-fg hover:border-accent hover:text-accent active:scale-[0.98] transition-colors"
+                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-6 lg:py-3 inline-flex items-center justify-center rounded-full bg-bg/50 border border-border text-fg hover:border-accent hover:text-accent active:scale-[0.98] transition-colors"
               >
                 Find the right formula
               </Link>
@@ -116,14 +116,14 @@ export function HeroCarousel() {
             <div className="mt-3 lg:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2 lg:gap-4">
               <Link
                 href="/pet/dogs"
-                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-8 lg:py-3.5 inline-flex items-center justify-center rounded-none bg-accent text-accent-fg shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
+                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-8 lg:py-3.5 inline-flex items-center justify-center rounded-full bg-accent text-accent-fg shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
               >
                 Shop Golden Years
               </Link>
               {KITS_ENABLED && (
                 <Link
                   href="/pet/kits"
-                  className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-6 lg:py-3 inline-flex items-center justify-center rounded-none bg-bg/50 border border-border text-fg hover:border-accent hover:text-accent active:scale-[0.98] transition-colors"
+                  className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-6 lg:py-3 inline-flex items-center justify-center rounded-full bg-bg/50 border border-border text-fg hover:border-accent hover:text-accent active:scale-[0.98] transition-colors"
                 >
                   See the joint bundle
                 </Link>
@@ -160,13 +160,13 @@ export function HeroCarousel() {
             <div className="mt-3 lg:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2 lg:gap-4">
               <Link
                 href="/pet/subscribe"
-                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-8 lg:py-3.5 inline-flex items-center justify-center rounded-none bg-accent text-accent-fg shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
+                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-8 lg:py-3.5 inline-flex items-center justify-center rounded-full bg-accent text-accent-fg shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
               >
                 Build a subscription
               </Link>
               <Link
                 href="#how-it-works"
-                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-6 lg:py-3 inline-flex items-center justify-center rounded-none bg-bg/50 border border-border text-fg hover:border-accent hover:text-accent active:scale-[0.98] transition-colors"
+                className="min-h-11 px-3 uppercase font-bold py-2 text-xs lg:text-base lg:px-6 lg:py-3 inline-flex items-center justify-center rounded-full bg-bg/50 border border-border text-fg hover:border-accent hover:text-accent active:scale-[0.98] transition-colors"
               >
                 How it works
               </Link>
@@ -193,7 +193,7 @@ export function HeroCarousel() {
               className="flex size-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-accent"
             >
               <span
-                className={`h-1.5 rounded-none transition-all ${
+                className={`h-1.5 rounded-full transition-all ${
                   activeSlide === idx ? "w-6 bg-fg" : "w-1.5 bg-fg-muted"
                 }`}
               />

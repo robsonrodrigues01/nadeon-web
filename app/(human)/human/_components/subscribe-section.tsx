@@ -30,7 +30,7 @@ export function SubscribeSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
-          <span className="inline-block rounded-none bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
+          <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
             SUBSCRIBE
           </span>
           <h2
@@ -65,7 +65,7 @@ export function SubscribeSection() {
         <div className="mt-12 text-center">
           <Link
             href="/human/subscribe"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
           >
             Start a subscription
           </Link>

@@ -8,7 +8,7 @@ export default function W103Section() {
       className="mb-16 border-t border-border pt-10"
     >
       <div className="mb-6">
-        <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
+        <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
           Task W1-03 · Global Header
         </span>
         <h2
@@ -37,7 +37,7 @@ export default function W103Section() {
                 Shop Pet → · Gold pill cart
               </p>
             </div>
-            <span className="label text-xs uppercase px-2.5 py-1 rounded-none bg-border text-fg font-bold">
+            <span className="label text-xs uppercase px-2.5 py-1 rounded-full bg-border text-fg font-bold">
               Variant: Human
             </span>
           </div>
@@ -62,7 +62,7 @@ export default function W103Section() {
                 Switch: Shop Human → · Espresso pill cart
               </p>
             </div>
-            <span className="label text-xs uppercase px-2.5 py-1 rounded-none bg-border text-fg font-bold">
+            <span className="label text-xs uppercase px-2.5 py-1 rounded-full bg-border text-fg font-bold">
               Variant: Pet
             </span>
           </div>

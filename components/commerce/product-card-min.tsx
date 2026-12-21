@@ -26,7 +26,7 @@ export function ProductCardMin({ product, className }: ProductCardMinProps) {
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider">
+          <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider">
             {product.line}
           </span>
           <span className="text-xs font-medium text-fg-muted">

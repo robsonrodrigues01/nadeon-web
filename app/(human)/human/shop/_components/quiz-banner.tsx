@@ -10,7 +10,7 @@ export function QuizBanner() {
     >
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
         <div className="max-w-2xl">
-          <span className="inline-flex rounded-none bg-fg px-3.5 py-1 text-xs font-bold tracking-wider text-bg uppercase select-none">
+          <span className="inline-flex rounded-full bg-fg px-3.5 py-1 text-xs font-bold tracking-wider text-bg uppercase select-none">
             60-SECOND QUIZ
           </span>
 
@@ -30,7 +30,7 @@ export function QuizBanner() {
         <div>
           <Link
             href="/human/quiz"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-none bg-fg px-8 py-3.5 font-bold text-sm text-bg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-xs"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-fg px-8 py-3.5 font-bold text-sm text-bg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-xs"
           >
             Take the quiz
           </Link>

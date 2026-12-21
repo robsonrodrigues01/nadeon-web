@@ -48,7 +48,7 @@ export function TrackResult({ order, market }: TrackResultProps) {
           <h2 className="font-archivo text-3xl font-bold text-fg sm:text-4xl">
             Order #{order.orderNumber}
           </h2>
-          <span className="inline-flex items-center gap-2 rounded-none border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">
             <span className="size-2 rounded-full bg-accent" />
             {statusLabel}
           </span>

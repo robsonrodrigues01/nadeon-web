@@ -12,7 +12,7 @@ export function LabResultsSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div>
-            <span className="inline-block rounded-none bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
+            <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
               LAB RESULTS
             </span>
             <h2
@@ -40,14 +40,14 @@ export function LabResultsSection() {
                     type="text"
                     disabled
                     placeholder="Enter lot number"
-                    className="w-full min-h-[44px] rounded-none border border-border bg-bg-elevated px-5 py-3 text-sm text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none disabled:opacity-50"
+                    className="w-full min-h-[44px] rounded-full border border-border bg-bg-elevated px-5 py-3 text-sm text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none disabled:opacity-50"
                   />
                 </div>
               </div>
               <button
                 type="button"
                 disabled
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-none bg-accent px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50 disabled:hover:scale-100"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50 disabled:hover:scale-100"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
                 <span>Search</span>
@@ -64,7 +64,7 @@ export function LabResultsSection() {
             <div className="mt-8">
               <Link
                 href="/lab-results"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border-2 border-border px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
               >
                 See our lab results
               </Link>

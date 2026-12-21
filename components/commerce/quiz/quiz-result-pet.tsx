@@ -408,7 +408,7 @@ export function QuizResultPet({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="rounded-card border border-border/60 bg-bg-elevated p-4 flex items-start gap-3">
-              <div className="rounded-none bg-accent/20 p-2 text-accent shrink-0">
+              <div className="rounded-full bg-accent/20 p-2 text-accent shrink-0">
                 <Sun className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="space-y-1">
@@ -422,7 +422,7 @@ export function QuizResultPet({
             </div>
 
             <div className="rounded-card border border-border/60 bg-bg-elevated p-4 flex items-start gap-3">
-              <div className="rounded-none bg-accent/20 p-2 text-accent shrink-0">
+              <div className="rounded-full bg-accent/20 p-2 text-accent shrink-0">
                 <Moon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="space-y-1">

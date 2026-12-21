@@ -54,7 +54,7 @@ export function BundleSection({
         <div className="rounded-card border border-border bg-bg-elevated p-8 sm:p-12 lg:p-16 shadow-card">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div>
-              <span className="inline-block rounded-none bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
+              <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
                 BUNDLE &amp; SAVE
               </span>
               <h2
@@ -81,7 +81,7 @@ export function BundleSection({
                     </span>
                   )}
                   {savePercent !== null && (
-                    <span className="rounded-none bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-fg">
+                    <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-fg">
                       SAVE {savePercent}%
                     </span>
                   )}
@@ -93,7 +93,7 @@ export function BundleSection({
                   type="button"
                   onClick={handleAddDuo}
                   disabled={isAdding || kitLines.length === 0}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none bg-accent px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
                 >
                   {isAdding ? "Adding..." : "Add the duo"}
                 </button>

@@ -56,7 +56,7 @@ export function LotResult({ lot }: LotResultProps) {
       <a
         href={lot.coaUrl}
         download
-        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-none border-2 border-border px-6 py-2.5 text-sm font-bold uppercase tracking-wider text-fg hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border-2 border-border px-6 py-2.5 text-sm font-bold uppercase tracking-wider text-fg hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         Download COA (PDF)
       </a>

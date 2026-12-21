@@ -78,7 +78,7 @@ export function BestSellersSection({ products }: BestSellersSectionProps) {
                   aria-selected={isSelected}
                   aria-controls={`panel-${formatSlug(tab)}`}
                   onClick={() => setActiveTab(tab)}
-                  className={`min-h-11 px-5 py-2 text-sm font-medium rounded-none transition-colors whitespace-nowrap ${
+                  className={`min-h-11 px-5 py-2 text-sm font-medium rounded transition-colors whitespace-nowrap ${
                     isSelected
                       ? "bg-accent text-accent-fg shadow-xs"
                       : "text-fg-muted hover:text-fg"

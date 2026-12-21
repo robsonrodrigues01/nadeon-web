@@ -55,7 +55,7 @@ export function CourseRegistrationForm({
         type="submit"
         disabled={pending}
         aria-busy={pending}
-        className="min-h-12 w-full rounded-none bg-accent px-6 py-3 text-sm font-extrabold text-accent-fg hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto"
+        className="min-h-12 w-full rounded-full bg-accent px-6 py-3 text-sm font-extrabold text-accent-fg hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto"
       >
         <span aria-hidden="true">
           {pending ? "Sending…" : "Send me the free course"}

@@ -33,7 +33,7 @@ export function LineChoiceButton({
       onClick={handleClick}
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center justify-center font-bold rounded-none transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 min-h-[44px] min-w-[44px] cursor-pointer",
+        "inline-flex items-center justify-center font-bold rounded-full transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 min-h-[44px] min-w-[44px] cursor-pointer",
         className
       )}
     >

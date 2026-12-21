@@ -44,7 +44,7 @@ export function LotBrowser({ lots, lineBySlug }: LotBrowserProps) {
               type="button"
               aria-pressed={filter === item.value}
               onClick={() => setFilter(item.value)}
-              className="min-h-11 rounded-none border-2 border-border px-4 text-sm font-bold uppercase tracking-wider text-fg aria-pressed:border-accent aria-pressed:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="min-h-11 rounded-full border-2 border-border px-4 text-sm font-bold uppercase tracking-wider text-fg aria-pressed:border-accent aria-pressed:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {item.label}
             </button>
@@ -110,7 +110,7 @@ export function LotBrowser({ lots, lineBySlug }: LotBrowserProps) {
         <button
           type="button"
           disabled
-          className="min-h-11 rounded-none border-2 border-border px-6 text-sm font-bold uppercase tracking-wider text-fg disabled:opacity-50 disabled:cursor-not-allowed"
+          className="min-h-11 rounded-full border-2 border-border px-6 text-sm font-bold uppercase tracking-wider text-fg disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Load more lots
         </button>

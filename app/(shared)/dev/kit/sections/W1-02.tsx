@@ -15,7 +15,7 @@ export default async function W1_02_Section() {
     >
       <div>
         <div className="flex items-center gap-3 mb-2">
-          <span className="label rounded-none bg-accent/20 text-accent px-2.5 py-1 text-xs font-bold uppercase tracking-wider">
+          <span className="label rounded bg-accent/20 text-accent px-2.5 py-1 text-xs font-bold uppercase tracking-wider">
             W1-02 Component Vitrine
           </span>
           <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider">
@@ -85,7 +85,7 @@ export default async function W1_02_Section() {
       <div className="rounded-card border border-border bg-bg-elevated p-6 shadow-card space-y-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="rounded-none bg-accent text-accent-fg px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
+            <span className="rounded bg-accent text-accent-fg px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
               Campaign Mode
             </span>
             <h3 className="text-lg font-bold text-fg">

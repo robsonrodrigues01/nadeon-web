@@ -473,7 +473,7 @@ export function GiftCardPurchaseForm({
         {/* Quantity and Add to cart CTA */}
         <div className="flex items-center gap-3 mt-2">
           {/* Quantity Controls */}
-          <div className="inline-flex items-center border border-border/80 rounded-none px-3 py-1 bg-bg-elevated/40">
+          <div className="inline-flex items-center border border-border/80 rounded-full px-3 py-1 bg-bg-elevated/40">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -500,7 +500,7 @@ export function GiftCardPurchaseForm({
           <button
             type="submit"
             disabled={isPending}
-            className="flex-1 min-h-12 py-3 px-6 rounded-none bg-gradient-gold text-accent-fg font-extrabold text-sm sm:text-base hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer shadow-sm text-center disabled:opacity-50"
+            className="flex-1 min-h-12 py-3 px-6 rounded-full bg-gradient-gold text-accent-fg font-extrabold text-sm sm:text-base hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer shadow-sm text-center disabled:opacity-50"
           >
             {isPending
               ? "Adding..."

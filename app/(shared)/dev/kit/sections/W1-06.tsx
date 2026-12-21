@@ -5,7 +5,7 @@ export default function W106Section() {
   return (
     <section aria-labelledby="section-w1-06" className="mb-16">
       <div className="mb-8 pb-4 border-b border-border">
-        <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
+        <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
           W1-06 · Global Components
         </span>
         <h2

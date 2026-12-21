@@ -75,7 +75,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="max-w-2xl">
-          <span className="inline-block rounded-none bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
+          <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
             THE HUMAN LINE
           </span>
           <h2
@@ -108,7 +108,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
                 aria-controls={PANEL_ID}
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveTab(tab)}
-                className={`min-h-[44px] min-w-[44px] rounded-none px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-all focus-visible:outline-2 focus-visible:outline-accent ${
+                className={`min-h-[44px] min-w-[44px] rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-all focus-visible:outline-2 focus-visible:outline-accent ${
                   isSelected
                     ? "bg-accent text-accent-fg shadow-card"
                     : "border border-border bg-bg-elevated text-fg-muted hover:border-fg hover:text-fg"
@@ -148,7 +148,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
           </div>
           <Link
             href="/human/quiz"
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-none bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
           >
             Take the quiz
           </Link>

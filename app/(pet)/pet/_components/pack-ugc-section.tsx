@@ -23,7 +23,7 @@ export function PackUgcSection() {
               href="https://instagram.com/nadeonlabs"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-11 px-6 py-2.5 inline-flex items-center gap-2 justify-center rounded-none border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
+              className="min-h-11 px-6 py-2.5 inline-flex items-center gap-2 justify-center rounded border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
             >
               <Camera className="w-4 h-4" aria-hidden="true" />
               <span>Tag @nadeonlabs</span>

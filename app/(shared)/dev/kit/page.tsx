@@ -28,7 +28,7 @@ export default async function DevKitPage() {
       tabIndex={-1}
     >
       <header className="mb-10 pb-6 border-b border-border">
-        <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
+        <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
           Design System &amp; Brand Kit
         </span>
         <h1 className="hero text-4xl sm:text-6xl font-black uppercase tracking-tight text-fg">

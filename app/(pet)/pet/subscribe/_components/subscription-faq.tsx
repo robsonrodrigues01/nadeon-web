@@ -42,7 +42,7 @@ export function SubscriptionFaq({
           <div className="mt-6">
             <Link
               href="/faq"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-fg px-6 py-2.5 text-sm font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-fg px-6 py-2.5 text-sm font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg"
             >
               All FAQs
             </Link>

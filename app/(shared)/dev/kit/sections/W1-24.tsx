@@ -34,7 +34,7 @@ export default function W124Section() {
       className="mb-16 border-t border-border pt-10"
     >
       <div className="mb-6">
-        <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
+        <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
           Task W1-24 · Cart kit line
         </span>
         <h2
@@ -54,7 +54,7 @@ export default function W124Section() {
           data-theme="human"
           className="rounded-card border border-border overflow-hidden bg-bg-elevated p-6 shadow-card"
         >
-          <span className="label inline-block text-xs uppercase px-2.5 py-1 rounded-none bg-border text-fg font-bold mb-4">
+          <span className="label inline-block text-xs uppercase px-2.5 py-1 rounded-full bg-border text-fg font-bold mb-4">
             Variant: Human
           </span>
           <ul
@@ -73,7 +73,7 @@ export default function W124Section() {
           data-theme="pet"
           className="rounded-card border border-border overflow-hidden bg-bg-elevated p-6 shadow-card"
         >
-          <span className="label inline-block text-xs uppercase px-2.5 py-1 rounded-none bg-border text-fg font-bold mb-4">
+          <span className="label inline-block text-xs uppercase px-2.5 py-1 rounded-full bg-border text-fg font-bold mb-4">
             Variant: Pet
           </span>
           <ul

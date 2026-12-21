@@ -31,7 +31,7 @@ export function ShoppingFaqSection() {
           <div className="mt-5">
             <Link
               href="/faq"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-fg px-6 py-2.5 font-bold text-sm text-fg transition-all hover:bg-fg hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-fg px-6 py-2.5 font-bold text-sm text-fg transition-all hover:bg-fg hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               All FAQs
             </Link>

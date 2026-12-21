@@ -89,7 +89,7 @@ export function SubscriptionSimulation() {
           </h3>
         </div>
         <span
-          className={`rounded-none px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+          className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
             isCancelled
               ? "bg-red-500/20 text-red-700"
               : isPaused
@@ -124,7 +124,7 @@ export function SubscriptionSimulation() {
           type="button"
           onClick={handleSkip}
           disabled={isCancelled || isPaused}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none bg-accent px-4 py-2 text-xs font-bold uppercase tracking-wider text-accent-fg transition-opacity hover:opacity-90 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-4 py-2 text-xs font-bold uppercase tracking-wider text-accent-fg transition-opacity hover:opacity-90 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent"
         >
           Skip next
         </button>
@@ -133,7 +133,7 @@ export function SubscriptionSimulation() {
           type="button"
           onClick={handlePause}
           disabled={isCancelled}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border border-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent"
         >
           {isPaused ? "Resume" : "Pause"}
         </button>
@@ -142,7 +142,7 @@ export function SubscriptionSimulation() {
           type="button"
           onClick={handleChangeDate}
           disabled={isCancelled || isPaused}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border border-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent"
         >
           Change date
         </button>
@@ -151,7 +151,7 @@ export function SubscriptionSimulation() {
           type="button"
           onClick={handleSwap}
           disabled={isCancelled}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border border-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent"
         >
           Swap formula
         </button>
@@ -160,7 +160,7 @@ export function SubscriptionSimulation() {
           type="button"
           onClick={handleCancel}
           disabled={isCancelled}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border border-red-500/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-red-700 transition-colors hover:border-red-500 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-red-500"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-red-500/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-red-700 transition-colors hover:border-red-500 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-red-500"
         >
           Cancel subscription
         </button>

@@ -190,7 +190,7 @@ export function FlexibilitySection({
               MY SUBSCRIPTION (SIMULATION)
             </span>
             <span
-              className={`rounded-none px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
                 isCancelled
                   ? "bg-product-coral/20 text-product-coral"
                   : isPaused
@@ -257,7 +257,7 @@ export function FlexibilitySection({
               type="button"
               onClick={handleSkip}
               disabled={isCancelled}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-fg px-3 py-2 text-xs font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-sm"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-fg px-3 py-2 text-xs font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-sm"
             >
               Skip next
             </button>
@@ -265,7 +265,7 @@ export function FlexibilitySection({
               type="button"
               onClick={handlePause}
               disabled={isCancelled}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-fg px-3 py-2 text-xs font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-sm"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-fg px-3 py-2 text-xs font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-sm"
             >
               {isPaused ? "Resume" : "Pause"}
             </button>
@@ -273,7 +273,7 @@ export function FlexibilitySection({
               type="button"
               onClick={handleChangeDate}
               disabled={isCancelled}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-fg px-3 py-2 text-xs font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-sm"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-fg px-3 py-2 text-xs font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-sm"
             >
               Change date
             </button>
@@ -281,7 +281,7 @@ export function FlexibilitySection({
               type="button"
               onClick={handleSwap}
               disabled={isCancelled}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-fg px-3 py-2 text-xs font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-sm"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-fg px-3 py-2 text-xs font-bold text-fg transition hover:bg-fg hover:text-bg active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-sm"
             >
               Swap product
             </button>

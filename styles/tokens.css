@@ -94,7 +94,7 @@
   );
 
   /* Raios de borda da marca */
-  --radius-pill: 0;
+  --radius-pill: 999px;
   --radius-card: 0;
   --radius-field: 0;
 

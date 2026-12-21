@@ -6,7 +6,7 @@ export default function TrustStripSection() {
     <section aria-labelledby="w1-07-title" className="mb-16">
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider">
+          <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider">
             Task W1-07
           </span>
           <span className="text-xs font-semibold text-accent uppercase tracking-wider">
@@ -41,7 +41,7 @@ export default function TrustStripSection() {
                 brand badge
               </p>
             </div>
-            <span className="label text-xs font-bold text-accent px-2.5 py-1 rounded-none bg-border">
+            <span className="label text-xs font-bold text-accent px-2.5 py-1 rounded-full bg-border">
               Theme: Human
             </span>
           </div>
@@ -65,7 +65,7 @@ export default function TrustStripSection() {
                 Default free shipping threshold: Over $49 · Pet paw brand badge
               </p>
             </div>
-            <span className="label text-xs font-bold text-accent px-2.5 py-1 rounded-none bg-border">
+            <span className="label text-xs font-bold text-accent px-2.5 py-1 rounded-full bg-border">
               Theme: Pet
             </span>
           </div>

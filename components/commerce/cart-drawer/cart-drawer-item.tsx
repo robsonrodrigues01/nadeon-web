@@ -144,11 +144,11 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
         {/* Subscription / One-time status badge */}
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {isSubscription ? (
-            <span className="inline-block bg-accent/15 text-accent border border-accent/20 rounded-none px-2.5 py-0.5 text-[11px] font-bold tracking-wide">
+            <span className="inline-block bg-accent/15 text-accent border border-accent/20 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide">
               Subscribe &amp; save {discount}%
             </span>
           ) : (
-            <span className="inline-block bg-fg/10 text-fg rounded-none px-2.5 py-0.5 text-[11px] font-bold tracking-wide">
+            <span className="inline-block bg-fg/10 text-fg rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide">
               One-time purchase
             </span>
           )}
@@ -165,7 +165,7 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
                   onClick={() => setShowPlanSelector((prev) => !prev)}
                   aria-expanded={showPlanSelector}
                   aria-label={`Change subscription frequency for ${item.product.title}`}
-                  className="underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-none transition-colors cursor-pointer min-h-[30px] inline-flex items-center"
+                  className="underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors cursor-pointer min-h-[30px] inline-flex items-center"
                 >
                   Change
                 </button>
@@ -175,7 +175,7 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
                 type="button"
                 onClick={() => handleSwitchToSubscription()}
                 aria-label={`Switch ${item.product.title} to subscription and save ${discount}%`}
-                className="underline text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-none transition-colors cursor-pointer min-h-[30px] inline-flex items-center"
+                className="underline text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors cursor-pointer min-h-[30px] inline-flex items-center"
               >
                 Switch to subscription, save {discount}%
               </button>
@@ -193,7 +193,7 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
                 onClick={() =>
                   handleSwitchToSubscription(`plan_${planPrefix}_30d`)
                 }
-                className="text-left px-2 py-1.5 rounded-none hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent flex items-center justify-between"
+                className="text-left px-2 py-1.5 rounded hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent flex items-center justify-between"
               >
                 <span>Delivery every 30 days ({discount}% off)</span>
                 <span className="text-accent font-bold">Standard</span>
@@ -203,7 +203,7 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
                 onClick={() =>
                   handleSwitchToSubscription(`plan_${planPrefix}_60d`)
                 }
-                className="text-left px-2 py-1.5 rounded-none hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="text-left px-2 py-1.5 rounded hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Delivery every 60 days ({discount}% off)
               </button>
@@ -212,14 +212,14 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
                 onClick={() =>
                   handleSwitchToSubscription(`plan_${planPrefix}_90d`)
                 }
-                className="text-left px-2 py-1.5 rounded-none hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="text-left px-2 py-1.5 rounded hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Delivery every 90 days ({discount}% off)
               </button>
               <button
                 type="button"
                 onClick={handleSwitchToOneTime}
-                className="text-left px-2 py-1.5 rounded-none text-fg-muted hover:text-fg hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent border-t border-border/30 pt-2"
+                className="text-left px-2 py-1.5 rounded text-fg-muted hover:text-fg hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent border-t border-border/30 pt-2"
               >
                 Switch to One-time purchase
               </button>
@@ -229,7 +229,7 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
 
         {/* Quantity Controls and Remove Link */}
         <div className="flex justify-between items-center mt-2.5">
-          <div className="inline-flex items-center border border-border/50 rounded-none h-8 font-bold text-sm bg-bg">
+          <div className="inline-flex items-center border border-border/50 rounded-full h-8 font-bold text-sm bg-bg">
             <button
               type="button"
               disabled={isUpdating}
@@ -262,7 +262,7 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
             disabled={isUpdating}
             onClick={handleRemove}
             aria-label={`Remove ${item.product.title} from cart`}
-            className="text-xs text-fg-muted hover:text-fg underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-none transition-colors cursor-pointer min-h-[44px] min-w-[44px] inline-flex items-center justify-end"
+            className="text-xs text-fg-muted hover:text-fg underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors cursor-pointer min-h-[44px] min-w-[44px] inline-flex items-center justify-end"
           >
             Remove
           </button>

@@ -79,7 +79,7 @@ export default async function AccountLoginPage({
                   <Link
                     href={`/account/auth/login?provider=google&returnTo=${encodeURIComponent(returnTo)}`}
                     prefetch={false}
-                    className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-none border border-fg/25 bg-bg text-[15px] font-bold transition-colors hover:border-fg/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-full border border-fg/25 bg-bg text-[15px] font-bold transition-colors hover:border-fg/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <Image
                       src="/brand/google-g.svg"
@@ -114,7 +114,7 @@ export default async function AccountLoginPage({
                   autoComplete="email"
                   placeholder="you@example.com"
                   required
-                  className="min-h-12 w-full rounded-none border border-fg/25 bg-bg px-5 text-[16px] text-fg caret-accent placeholder:text-fg-muted focus-visible:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="min-h-12 w-full rounded-full border border-fg/25 bg-bg px-5 text-[16px] text-fg caret-accent placeholder:text-fg-muted focus-visible:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
                 <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-3 text-[14px] text-fg/80">
                   <input

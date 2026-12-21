@@ -69,13 +69,13 @@ export function DoseByWeightSection() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/pet/dogs"
-            className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded-none bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
+            className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
           >
             Shop chews for my dog
           </Link>
           <Link
             href="/pet/quiz"
-            className="min-h-11 px-6 py-3 inline-flex items-center justify-center rounded-none border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
+            className="min-h-11 px-6 py-3 inline-flex items-center justify-center rounded border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
           >
             Take the quiz
           </Link>

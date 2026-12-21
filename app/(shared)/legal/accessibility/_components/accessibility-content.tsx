@@ -181,7 +181,7 @@ export function AccessibilityContent() {
         <article className="w-full min-w-0 flex-1 flex flex-col gap-10">
           {/* Template Callout Banner */}
           <div className="rounded-card bg-product-amber/20 border border-accent/40 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 text-sm text-fg">
-            <span className="font-extrabold uppercase px-2.5 py-1 rounded-none bg-fg text-bg text-xs shrink-0 tracking-wider">
+            <span className="font-extrabold uppercase px-2.5 py-1 rounded bg-fg text-bg text-xs shrink-0 tracking-wider">
               TEMPLATE
             </span>
             <span className="font-medium leading-relaxed">

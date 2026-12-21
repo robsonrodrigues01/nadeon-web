@@ -73,13 +73,13 @@ export default function AffiliatesPage() {
               <div className="flex flex-wrap gap-3">
                 <a
                   href="#application"
-                  className="inline-flex min-h-11 items-center rounded-none bg-gradient-gold px-6 py-3 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-11 items-center rounded-full bg-gradient-gold px-6 py-3 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   Apply to join
                 </a>
                 <a
                   href="#guidelines"
-                  className="inline-flex min-h-11 items-center rounded-none border border-border px-6 py-3 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-11 items-center rounded-full border border-border px-6 py-3 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   See the guidelines
                 </a>
@@ -232,7 +232,7 @@ export default function AffiliatesPage() {
             </p>
             <Link
               href="/help#contact"
-              className="inline-flex min-h-11 items-center justify-center rounded-none border border-border px-5 py-3 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-5 py-3 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Email the team
             </Link>
