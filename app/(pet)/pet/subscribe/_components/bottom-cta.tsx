@@ -67,7 +67,7 @@ export function BottomCta({
       </div>
 
       <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
-        <span className="inline-block rounded-full bg-fg px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-bg">
+        <span className="inline-block rounded-none bg-fg px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-bg">
           {badgeText}
         </span>
         <h2
@@ -83,13 +83,13 @@ export function BottomCta({
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <Link
             href="/pet/build-your-box"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-fg px-8 py-3.5 text-sm font-bold text-bg transition hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-base"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-none bg-fg px-8 py-3.5 text-sm font-bold text-bg transition hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-base"
           >
             Build a subscription
           </Link>
           <Link
             href="/pet/quiz"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-fg px-6 py-3 text-sm font-bold text-fg transition hover:bg-fg/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-base"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-fg px-6 py-3 text-sm font-bold text-fg transition hover:bg-fg/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg sm:text-base"
           >
             Find the right formula
           </Link>

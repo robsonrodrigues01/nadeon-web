@@ -70,7 +70,7 @@ export function PetReviewsSection({
                     <span className="w-12 shrink-0 font-medium text-fg/70">
                       {bar.stars} star
                     </span>
-                    <div className="flex-1 h-2 rounded-full bg-border overflow-hidden">
+                    <div className="flex-1 h-2 rounded-none bg-border overflow-hidden">
                       <div
                         className="h-full bg-accent"
                         style={{ width: `${bar.pct}%` }}

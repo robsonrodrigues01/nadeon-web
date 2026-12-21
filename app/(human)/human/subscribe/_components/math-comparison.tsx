@@ -150,7 +150,7 @@ export function MathComparison({ products, market }: MathComparisonProps) {
                     </p>
                   )}
                 </div>
-                <span className="shrink-0 rounded-full bg-accent/20 px-3 py-1 text-xs font-bold text-accent">
+                <span className="shrink-0 rounded-none bg-accent/20 px-3 py-1 text-xs font-bold text-accent">
                   {item.savedYrStr} / yr
                 </span>
               </div>

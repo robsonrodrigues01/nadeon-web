@@ -19,7 +19,7 @@ export function ByLifeStageSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Adult Dogs */}
-          <div className="p-8 rounded border border-border bg-bg-elevated shadow-card flex flex-col justify-between">
+          <div className="p-8 rounded-none border border-border bg-bg-elevated shadow-card flex flex-col justify-between">
             <div>
               <span className="text-xs font-mono uppercase text-accent">
                 1 to 6 years
@@ -38,7 +38,7 @@ export function ByLifeStageSection() {
             <div className="mt-8 pt-6 border-t border-border">
               <Link
                 href="/pet/dogs"
-                className="min-h-11 px-6 py-2.5 inline-flex items-center justify-center rounded border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
+                className="min-h-11 px-6 py-2.5 inline-flex items-center justify-center rounded-none border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
               >
                 Shop adult dogs
               </Link>
@@ -46,7 +46,7 @@ export function ByLifeStageSection() {
           </div>
 
           {/* Senior Dogs */}
-          <div className="p-8 rounded border border-border bg-bg-elevated shadow-card flex flex-col justify-between">
+          <div className="p-8 rounded-none border border-border bg-bg-elevated shadow-card flex flex-col justify-between">
             <div>
               <span className="text-xs font-mono uppercase text-accent">
                 7+ years
@@ -65,7 +65,7 @@ export function ByLifeStageSection() {
             <div className="mt-8 pt-6 border-t border-border">
               <Link
                 href="/pet/dogs"
-                className="min-h-11 px-6 py-2.5 inline-flex items-center justify-center rounded bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
+                className="min-h-11 px-6 py-2.5 inline-flex items-center justify-center rounded-none bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
               >
                 Shop senior dogs
               </Link>

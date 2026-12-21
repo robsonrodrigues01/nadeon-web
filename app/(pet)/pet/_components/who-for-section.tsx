@@ -46,7 +46,7 @@ export function WhoForSection() {
           {cards.map((card) => (
             <div
               key={card.species}
-              className="p-6 sm:p-8 rounded border border-border bg-bg-elevated shadow-card flex flex-col justify-between"
+              className="p-6 sm:p-8 rounded-none border border-border bg-bg-elevated shadow-card flex flex-col justify-between"
             >
               <div>
                 <span className="text-xs font-mono uppercase text-accent">

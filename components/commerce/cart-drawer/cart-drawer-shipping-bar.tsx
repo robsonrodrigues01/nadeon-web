@@ -61,10 +61,10 @@ export function CartDrawerShippingBar({
         aria-valuenow={Math.min(subtotal, threshold)}
         aria-valuemin={0}
         aria-valuemax={threshold}
-        className="h-2 rounded-full bg-fg/15 relative overflow-hidden"
+        className="h-2 rounded-none bg-fg/15 relative overflow-hidden"
       >
         <div
-          className={`h-full rounded-full transition-all duration-300 ${
+          className={`h-full rounded-none transition-all duration-300 ${
             theme === "pet" ? "bg-accent" : "bg-gradient-gold"
           }`}
           style={{ width: `${progressPercent}%` }}

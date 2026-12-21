@@ -32,14 +32,14 @@ function ConsentGateDemo() {
           <button
             type="button"
             onClick={rejectNonEssential}
-            className="min-h-11 px-4 py-2 text-xs font-bold rounded-full border border-border text-fg hover:border-fg transition-colors"
+            className="min-h-11 px-4 py-2 text-xs font-bold rounded-none border border-border text-fg hover:border-fg transition-colors"
           >
             Simulate Reject
           </button>
           <button
             type="button"
             onClick={acceptAll}
-            className="min-h-11 px-4 py-2 text-xs font-bold rounded-full bg-fg text-bg hover:opacity-90 transition-opacity font-bold"
+            className="min-h-11 px-4 py-2 text-xs font-bold rounded-none bg-fg text-bg hover:opacity-90 transition-opacity font-bold"
           >
             Simulate Accept All
           </button>
@@ -53,7 +53,7 @@ function ConsentGateDemo() {
             <span className="font-bold text-xs uppercase tracking-wider text-fg">
               Necessary
             </span>
-            <span className="text-[10px] uppercase font-bold text-accent px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20">
+            <span className="text-[10px] uppercase font-bold text-accent px-2 py-0.5 rounded-none bg-accent/10 border border-accent/20">
               Always on
             </span>
           </div>
@@ -71,7 +71,7 @@ function ConsentGateDemo() {
               Analytics
             </span>
             <span
-              className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border ${
+              className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-none border ${
                 consent.analytics
                   ? "text-product-mint border-product-mint/30 bg-product-mint/10"
                   : "text-fg-muted border-border bg-bg"
@@ -102,7 +102,7 @@ function ConsentGateDemo() {
               Marketing
             </span>
             <span
-              className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border ${
+              className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-none border ${
                 consent.marketing
                   ? "text-product-coral border-product-coral/30 bg-product-coral/10"
                   : "text-fg-muted border-border bg-bg"
@@ -147,7 +147,7 @@ function ThemeShowcase({
     >
       <div className="border-b border-border pb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-1">
+          <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-1">
             {title}
           </span>
           <p className="body text-sm text-fg-muted">{subtitle}</p>
@@ -155,7 +155,7 @@ function ThemeShowcase({
         <button
           type="button"
           onClick={() => setShowSettingsPreview(!showSettingsPreview)}
-          className="min-h-11 px-4 py-2 text-xs font-bold rounded-full border border-border text-fg hover:border-fg transition-colors"
+          className="min-h-11 px-4 py-2 text-xs font-bold rounded-none border border-border text-fg hover:border-fg transition-colors"
         >
           {showSettingsPreview ? "Hide settings panel" : "View settings panel"}
         </button>
@@ -196,7 +196,7 @@ export default function W1_08Section() {
   return (
     <section aria-labelledby="section-w1-08-title" className="mb-16">
       <header className="mb-8">
-        <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
+        <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
           Wave 1 · W1-08
         </span>
         <h2
@@ -209,7 +209,7 @@ export default function W1_08Section() {
           Compliant first-party cookie banner adhering to Section 6.4 of Plan
           v3. Supports opt-out regime in the United States and strict opt-in
           regime internationally, persisted to the{" "}
-          <code className="text-xs bg-bg-elevated px-1.5 py-0.5 rounded border border-border font-mono">
+          <code className="text-xs bg-bg-elevated px-1.5 py-0.5 rounded-none border border-border font-mono">
             nadeon_consent
           </code>{" "}
           cookie and integrated with the Shopify Customer Privacy API.

@@ -35,7 +35,7 @@ function W122Showcase() {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <span className="label rounded-full bg-accent/20 px-3 py-1 text-xs font-bold text-accent uppercase tracking-wider">
+          <span className="label rounded-none bg-accent/20 px-3 py-1 text-xs font-bold text-accent uppercase tracking-wider">
             Task W1-22 · Wave 1 Final Integration
           </span>
           <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider">
@@ -91,7 +91,7 @@ function W122Showcase() {
             <button
               type="button"
               onClick={() => handleOpenDrawer(selectedTheme)}
-              className="w-full min-h-11 px-4 py-2.5 rounded-full bg-gradient-gold text-accent-fg font-bold text-xs uppercase tracking-wider hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-full min-h-11 px-4 py-2.5 rounded-none bg-gradient-gold text-accent-fg font-bold text-xs uppercase tracking-wider hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Open {selectedTheme === "human" ? "Human" : "Pet"} Cart Drawer
             </button>
@@ -101,7 +101,7 @@ function W122Showcase() {
             <button
               type="button"
               onClick={() => handleOpenPopup(selectedTheme)}
-              className="w-full min-h-11 px-4 py-2.5 rounded-full border border-border bg-bg text-fg font-bold text-xs uppercase tracking-wider hover:border-accent hover:text-accent active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-full min-h-11 px-4 py-2.5 rounded-none border border-border bg-bg text-fg font-bold text-xs uppercase tracking-wider hover:border-accent hover:text-accent active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Trigger 10% Discount Popup
             </button>
@@ -111,7 +111,7 @@ function W122Showcase() {
             <button
               type="button"
               onClick={() => setIsCookieBannerOpen((prev) => !prev)}
-              className="w-full min-h-11 px-4 py-2.5 rounded-full border border-border bg-bg text-fg font-bold text-xs uppercase tracking-wider hover:border-accent hover:text-accent active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-full min-h-11 px-4 py-2.5 rounded-none border border-border bg-bg text-fg font-bold text-xs uppercase tracking-wider hover:border-accent hover:text-accent active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Toggle Cookie Banner ({isCookieBannerOpen ? "Hide" : "Show"})
             </button>
@@ -133,7 +133,7 @@ function W122Showcase() {
                 over $75 · FDA disclaimer
               </p>
             </div>
-            <span className="label text-xs uppercase px-2.5 py-1 rounded-full bg-border text-fg font-bold">
+            <span className="label text-xs uppercase px-2.5 py-1 rounded-none bg-border text-fg font-bold">
               Theme: Human
             </span>
           </div>
@@ -145,7 +145,7 @@ function W122Showcase() {
             <AnnouncementBar line="human" />
             <Header variant="human" />
             <div className="p-8 sm:p-12 text-center bg-bg">
-              <span className="label text-xs uppercase px-3 py-1 rounded-full bg-border text-fg-muted font-bold">
+              <span className="label text-xs uppercase px-3 py-1 rounded-none bg-border text-fg-muted font-bold">
                 Main Page Slot
               </span>
               <h4 className="title text-2xl sm:text-3xl font-extrabold uppercase text-fg mt-3">
@@ -174,7 +174,7 @@ function W122Showcase() {
                 over $49 · For animal use only
               </p>
             </div>
-            <span className="label text-xs uppercase px-2.5 py-1 rounded-full bg-border text-fg font-bold">
+            <span className="label text-xs uppercase px-2.5 py-1 rounded-none bg-border text-fg font-bold">
               Theme: Pet
             </span>
           </div>
@@ -186,7 +186,7 @@ function W122Showcase() {
             <AnnouncementBar line="pet" />
             <Header variant="pet" />
             <div className="p-8 sm:p-12 text-center bg-bg">
-              <span className="label text-xs uppercase px-3 py-1 rounded-full bg-border text-fg-muted font-bold">
+              <span className="label text-xs uppercase px-3 py-1 rounded-none bg-border text-fg-muted font-bold">
                 Main Page Slot
               </span>
               <h4 className="title text-2xl sm:text-3xl font-extrabold uppercase text-fg mt-3">

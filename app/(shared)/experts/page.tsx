@@ -48,13 +48,13 @@ export default async function ExpertsPage() {
               className="flex flex-wrap gap-3 pt-2"
             >
               <a
-                className="min-h-11 rounded-full border border-border px-5 py-3 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="min-h-11 rounded-none border border-border px-5 py-3 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 href="#human-advisors"
               >
                 Human advisors
               </a>
               <a
-                className="min-h-11 rounded-full border border-border px-5 py-3 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="min-h-11 rounded-none border border-border px-5 py-3 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 href="#pet-advisors"
               >
                 Pet advisors
@@ -151,13 +151,13 @@ export default async function ExpertsPage() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
-                className="min-h-11 rounded-full bg-gradient-gold px-6 py-3 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="min-h-11 rounded-none bg-gradient-gold px-6 py-3 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 href="/lab-results"
               >
                 See lab results
               </Link>
               <Link
-                className="min-h-11 rounded-full border-2 border-border px-6 py-3 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="min-h-11 rounded-none border-2 border-border px-6 py-3 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 href="/science"
               >
                 Read the science

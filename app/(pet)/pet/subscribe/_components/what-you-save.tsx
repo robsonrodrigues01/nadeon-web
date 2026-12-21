@@ -155,8 +155,8 @@ export function WhatYouSave({ products, market }: WhatYouSaveProps) {
                     className="flex h-14 w-12 flex-shrink-0 flex-col items-center justify-end"
                     aria-hidden="true"
                   >
-                    <div className="h-2 w-8 rounded-t bg-fg" />
-                    <div className="flex h-11 w-11 flex-col items-center justify-center overflow-hidden rounded border border-border bg-bg-elevated">
+                    <div className="h-2 w-8 rounded-t-none bg-fg" />
+                    <div className="flex h-11 w-11 flex-col items-center justify-center overflow-hidden rounded-none border border-border bg-bg-elevated">
                       <div
                         className={`h-3/5 w-full ${item.colorClass} flex items-center justify-center`}
                       >

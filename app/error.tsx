@@ -32,13 +32,13 @@ export default function ErrorPage({
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center justify-center bg-fg text-bg rounded-full px-7 py-3 text-[16px] font-bold min-h-[44px] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-opacity cursor-pointer"
+            className="inline-flex items-center justify-center bg-fg text-bg rounded-none px-7 py-3 text-[16px] font-bold min-h-[44px] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-opacity cursor-pointer"
           >
             Try again
           </button>
           <Link
             href="/"
-            className="inline-flex items-center justify-center border-2 border-fg text-fg rounded-full px-6 py-2.5 text-[16px] font-bold min-h-[44px] hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+            className="inline-flex items-center justify-center border-2 border-fg text-fg rounded-none px-6 py-2.5 text-[16px] font-bold min-h-[44px] hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
           >
             Back to home
           </Link>

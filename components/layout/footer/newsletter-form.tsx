@@ -118,7 +118,7 @@ export function NewsletterForm({
               }
               disabled={status === "loading"}
               required
-              className="w-full min-h-11 rounded-full border border-accent/40 bg-white/10 px-5 py-2.5 text-sm text-fg placeholder:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-transparent transition-all"
+              className="w-full min-h-11 rounded-none border border-accent/40 bg-white/10 px-5 py-2.5 text-sm text-fg placeholder:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-transparent transition-all"
             />
           </div>
 
@@ -127,8 +127,8 @@ export function NewsletterForm({
             disabled={status === "loading"}
             className={
               isPet
-                ? "min-h-11 px-6 py-2.5 rounded-full font-bold text-sm tracking-wide bg-fg text-accent-fg hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 disabled:cursor-not-allowed"
-                : "min-h-11 px-6 py-2.5 rounded-full font-bold text-sm tracking-wide bg-gradient-gold text-accent-fg hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 disabled:cursor-not-allowed"
+                ? "min-h-11 px-6 py-2.5 rounded-none font-bold text-sm tracking-wide bg-fg text-accent-fg hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 disabled:cursor-not-allowed"
+                : "min-h-11 px-6 py-2.5 rounded-none font-bold text-sm tracking-wide bg-gradient-gold text-accent-fg hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 disabled:cursor-not-allowed"
             }
           >
             {status === "loading" ? "Subscribing..." : "Get 10% off"}

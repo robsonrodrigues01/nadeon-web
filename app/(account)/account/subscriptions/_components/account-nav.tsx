@@ -25,7 +25,7 @@ interface AccountNavProps {
 }
 
 const itemBase =
-  "flex min-h-11 shrink-0 items-center gap-3 rounded-full border border-border px-4 py-2 text-sm font-bold lg:rounded-card lg:border-0 lg:py-3 lg:text-base";
+  "flex min-h-11 shrink-0 items-center gap-3 rounded-none border border-border px-4 py-2 text-sm font-bold lg:rounded-card lg:border-0 lg:py-3 lg:text-base";
 
 /**
  * Account navigation: a horizontal pill row on mobile, a sidebar on desktop.

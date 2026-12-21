@@ -369,7 +369,7 @@ export function FirstVisitPopup({
                     inputError ? errorId : serverError ? errorId : undefined
                   }
                   className={cn(
-                    "w-full min-h-[44px] h-11 px-5 rounded-full text-sm outline-none transition-colors",
+                    "w-full min-h-[44px] h-11 px-5 rounded-none text-sm outline-none transition-colors",
                     "bg-fg/10 text-fg placeholder:text-fg-muted/70",
                     "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                     inputError
@@ -385,7 +385,7 @@ export function FirstVisitPopup({
                 disabled={isSubmitting}
                 aria-busy={isSubmitting ? "true" : undefined}
                 className={cn(
-                  "inline-flex items-center justify-center gap-2 min-h-[44px] h-12 w-full px-6 rounded-full",
+                  "inline-flex items-center justify-center gap-2 min-h-[44px] h-12 w-full px-6 rounded-none",
                   "font-bold text-sm uppercase tracking-wider text-center select-none cursor-pointer",
                   "transition-all duration-150 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",

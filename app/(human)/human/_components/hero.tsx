@@ -134,7 +134,7 @@ export function Hero({
 
         <div className="relative mx-auto flex w-full max-w-7xl flex-col px-5 pt-6 pb-2 sm:px-8 lg:block lg:px-12 lg:py-20">
           <div className="mx-auto max-w-lg text-center lg:mx-0 lg:w-[46%] lg:text-left">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-xs lg:tracking-widest lg:text-accent">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-none lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-xs lg:tracking-widest lg:text-accent">
               {slide.eyebrow}
             </span>
             {current === 0 ? (
@@ -154,13 +154,13 @@ export function Hero({
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:mt-8 lg:justify-start lg:gap-4">
               <Link
                 href={slide.primary.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-5 py-2.5 text-xs text-center lg:px-7 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none bg-accent px-5 py-2.5 text-xs text-center lg:px-7 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
               >
                 {slide.primary.label}
               </Link>
               <Link
                 href={slide.secondary.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-bg/50 px-5 py-2.5 text-xs text-center lg:border-2 lg:bg-bg/60 lg:px-6 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border border-border bg-bg/50 px-5 py-2.5 text-xs text-center lg:border-2 lg:bg-bg/60 lg:px-6 lg:py-3 lg:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
               >
                 {slide.secondary.label}
               </Link>
@@ -194,7 +194,7 @@ export function Hero({
                   >
                     <span
                       aria-hidden="true"
-                      className={`block h-1.5 rounded-full transition-all lg:h-2 ${
+                      className={`block h-1.5 rounded-none transition-all lg:h-2 ${
                         i === current ? "w-6 bg-fg" : "w-1.5 bg-fg-muted lg:w-2"
                       }`}
                     />

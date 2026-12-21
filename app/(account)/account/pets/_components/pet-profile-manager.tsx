@@ -137,13 +137,13 @@ function PetForm({ pet }: { pet?: Pet }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-fg px-6 font-bold text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+          className="inline-flex min-h-11 items-center justify-center rounded-none bg-fg px-6 font-bold text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
         >
           Save pet
         </button>
         <button
           type="reset"
-          className="inline-flex min-h-11 items-center justify-center rounded-full px-4 font-bold text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex min-h-11 items-center justify-center rounded-none px-4 font-bold text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Cancel
         </button>
@@ -164,7 +164,7 @@ function RemovePetForm({ petId }: { petId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-11 items-center rounded-full border border-product-coral px-4 font-bold text-product-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+        className="inline-flex min-h-11 items-center rounded-none border border-product-coral px-4 font-bold text-product-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
       >
         Remove
       </button>
@@ -190,7 +190,7 @@ function PetCard({ pet }: { pet: Pet }) {
             {activity}
           </p>
         </div>
-        <span className="rounded-full border border-border px-3 py-1 text-xs font-bold uppercase">
+        <span className="rounded-none border border-border px-3 py-1 text-xs font-bold uppercase">
           Photo: To be confirmed
         </span>
       </div>

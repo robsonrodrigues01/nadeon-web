@@ -57,7 +57,7 @@ export default async function BreedIndexPage() {
             </span>
           </nav>
 
-          <span className="inline-block px-3 py-1 rounded-full bg-fg text-bg text-[11px] font-bold tracking-widest uppercase mb-4 shadow-xs">
+          <span className="inline-block px-3 py-1 rounded-none bg-fg text-bg text-[11px] font-bold tracking-widest uppercase mb-4 shadow-xs">
             Breed guides
           </span>
 

@@ -41,7 +41,7 @@ function FirstVisitPopupShowcase() {
     <section aria-labelledby="section-w1-09-title" className="mb-16">
       {/* Header */}
       <div className="mb-8 pb-4 border-b border-border">
-        <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
+        <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
           Wave 1 · W1-09
         </span>
         <h2
@@ -78,21 +78,21 @@ function FirstVisitPopupShowcase() {
           <button
             type="button"
             onClick={() => setActiveModal("human")}
-            className="min-h-[44px] px-4 py-2 text-xs font-bold rounded-full bg-gradient-gold text-accent-fg hover:brightness-105 transition-all shadow-sm cursor-pointer"
+            className="min-h-[44px] px-4 py-2 text-xs font-bold rounded-none bg-gradient-gold text-accent-fg hover:brightness-105 transition-all shadow-sm cursor-pointer"
           >
             Launch Human Modal
           </button>
           <button
             type="button"
             onClick={() => setActiveModal("pet")}
-            className="min-h-[44px] px-4 py-2 text-xs font-bold rounded-full bg-fg text-bg hover:opacity-90 transition-opacity shadow-sm cursor-pointer"
+            className="min-h-[44px] px-4 py-2 text-xs font-bold rounded-none bg-fg text-bg hover:opacity-90 transition-opacity shadow-sm cursor-pointer"
           >
             Launch Pet Modal
           </button>
           <button
             type="button"
             onClick={resetCookie}
-            className="min-h-[44px] px-4 py-2 text-xs font-bold rounded-full border border-border text-fg hover:border-fg transition-colors cursor-pointer"
+            className="min-h-[44px] px-4 py-2 text-xs font-bold rounded-none border border-border text-fg hover:border-fg transition-colors cursor-pointer"
           >
             Clear Visitor Cookie
           </button>

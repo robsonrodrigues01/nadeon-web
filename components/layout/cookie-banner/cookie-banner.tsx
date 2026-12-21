@@ -131,21 +131,21 @@ export function CookieBanner({
                   settingsTriggerRef.current = event.currentTarget;
                   openSettings();
                 }}
-                className="min-h-11 px-3 py-2 text-xs sm:text-sm font-bold underline text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full transition-colors cursor-pointer"
+                className="min-h-11 px-3 py-2 text-xs sm:text-sm font-bold underline text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-none transition-colors cursor-pointer"
               >
                 Settings
               </button>
               <button
                 type="button"
                 onClick={rejectNonEssential}
-                className="flex-1 sm:flex-none min-h-11 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold rounded-full border-2 border-border text-fg hover:border-fg hover:bg-fg/5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer whitespace-nowrap text-center"
+                className="flex-1 sm:flex-none min-h-11 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold rounded-none border-2 border-border text-fg hover:border-fg hover:bg-fg/5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer whitespace-nowrap text-center"
               >
                 Reject non-essential
               </button>
               <button
                 type="button"
                 onClick={acceptAll}
-                className="flex-1 sm:flex-none min-h-11 px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-bold rounded-full bg-fg text-bg hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer whitespace-nowrap text-center font-bold"
+                className="flex-1 sm:flex-none min-h-11 px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-bold rounded-none bg-fg text-bg hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer whitespace-nowrap text-center font-bold"
               >
                 Accept all
               </button>

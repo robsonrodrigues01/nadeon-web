@@ -84,7 +84,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
         <form
           role="search"
           onSubmit={handleSearchSubmit}
-          className="flex flex-col sm:flex-row items-center gap-3 bg-bg-elevated/70 border border-border/80 rounded-full p-2 pl-5 max-w-2xl shadow-sm focus-within:border-accent"
+          className="flex flex-col sm:flex-row items-center gap-3 bg-bg-elevated/70 border border-border/80 rounded-none p-2 pl-5 max-w-2xl shadow-sm focus-within:border-accent"
         >
           <span aria-hidden="true" className="text-fg-muted text-lg pl-1">
             ⌕
@@ -105,7 +105,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
           />
           <button
             type="submit"
-            className="min-h-11 px-6 py-2.5 rounded-full bg-fg text-bg font-bold text-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap w-full sm:w-auto"
+            className="min-h-11 px-6 py-2.5 rounded-none bg-fg text-bg font-bold text-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap w-full sm:w-auto"
           >
             Search
           </button>
@@ -116,7 +116,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
           <span className="font-bold tracking-wider text-fg-muted uppercase">
             POPULAR:
           </span>
-          <span className="py-1.5 px-3 rounded-full bg-bg-elevated border border-border/70 text-fg-muted font-medium">
+          <span className="py-1.5 px-3 rounded-none bg-bg-elevated border border-border/70 text-fg-muted font-medium">
             To be confirmed
           </span>
         </div>
@@ -192,7 +192,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
                       setVisibleCount(12);
                     }}
                     aria-pressed={isSelected}
-                    className={`min-h-9 py-1.5 px-3.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                    className={`min-h-9 py-1.5 px-3.5 rounded-none text-xs font-bold border transition-all cursor-pointer ${
                       isSelected
                         ? "bg-fg text-bg border-fg"
                         : "border-border/70 text-fg hover:border-fg bg-bg-elevated"
@@ -213,7 +213,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
             <div
               role="group"
               aria-label="Filter by species"
-              className="inline-flex rounded-full border border-border/80 bg-bg-elevated p-1"
+              className="inline-flex rounded-none border border-border/80 bg-bg-elevated p-1"
             >
               {breedIndex.species.map((sp) => {
                 const isSelected = selectedSpecies === sp;
@@ -223,7 +223,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
                     type="button"
                     onClick={() => setSelectedSpecies(sp)}
                     aria-pressed={isSelected}
-                    className={`min-h-8 py-1 px-4 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    className={`min-h-8 py-1 px-4 rounded-none text-xs font-bold transition-all cursor-pointer ${
                       isSelected
                         ? "bg-accent text-accent-fg font-extrabold shadow-xs"
                         : "text-fg hover:text-accent"
@@ -267,7 +267,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
                   slug={breed.slug}
                   sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                 />
-                <span className="absolute top-3 right-3 text-[11px] font-bold py-1 px-2.5 rounded-full bg-bg/80 text-fg border border-border/60">
+                <span className="absolute top-3 right-3 text-[11px] font-bold py-1 px-2.5 rounded-none bg-bg/80 text-fg border border-border/60">
                   {breed.facts.size}
                 </span>
               </div>
@@ -308,7 +308,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
           <button
             type="button"
             onClick={handleClearFilters}
-            className="mt-2 min-h-10 px-5 py-2 rounded-full bg-fg text-bg font-bold text-xs hover:opacity-90 cursor-pointer"
+            className="mt-2 min-h-10 px-5 py-2 rounded-none bg-fg text-bg font-bold text-xs hover:opacity-90 cursor-pointer"
           >
             Clear filters
           </button>
@@ -321,7 +321,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
           type="button"
           onClick={() => setVisibleCount((c) => c + 12)}
           disabled={visibleCount >= filteredBreeds.length}
-          className="min-h-12 py-3 px-8 rounded-full border border-border/80 text-fg font-extrabold text-sm sm:text-base hover:border-fg bg-bg-elevated/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all"
+          className="min-h-12 py-3 px-8 rounded-none border border-border/80 text-fg font-extrabold text-sm sm:text-base hover:border-fg bg-bg-elevated/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all"
         >
           Load more breeds
         </button>
@@ -346,14 +346,14 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
           <Link
             href="/pet/quiz"
-            className="min-h-12 py-3 px-6 rounded-full bg-accent text-accent-fg font-extrabold text-sm hover:opacity-95 transition-all text-center flex-1 sm:flex-initial shadow-sm"
+            className="min-h-12 py-3 px-6 rounded-none bg-accent text-accent-fg font-extrabold text-sm hover:opacity-95 transition-all text-center flex-1 sm:flex-initial shadow-sm"
           >
             Take the quiz
           </Link>
           <button
             type="button"
             onClick={() => setShowRequestNotice(true)}
-            className="min-h-12 py-3 px-6 rounded-full border border-border/80 text-fg font-extrabold text-sm hover:border-fg bg-bg-elevated/60 transition-all cursor-pointer flex-1 sm:flex-initial"
+            className="min-h-12 py-3 px-6 rounded-none border border-border/80 text-fg font-extrabold text-sm hover:border-fg bg-bg-elevated/60 transition-all cursor-pointer flex-1 sm:flex-initial"
           >
             Request a breed
           </button>

@@ -34,7 +34,7 @@ export function AddKitButton({
       disabled={isPending}
       className={
         className ??
-        "min-h-12 py-3 px-8 rounded-full bg-fg text-bg font-extrabold text-sm sm:text-base hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer shadow-sm text-center disabled:opacity-50"
+        "min-h-12 py-3 px-8 rounded-none bg-fg text-bg font-extrabold text-sm sm:text-base hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer shadow-sm text-center disabled:opacity-50"
       }
     >
       {isPending ? "Adding..." : added ? "Added to cart ✓" : "Add kit to cart"}

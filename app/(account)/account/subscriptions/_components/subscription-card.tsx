@@ -138,7 +138,7 @@ export function SubscriptionCard({
           >
             {title}
           </h2>
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-bold text-fg">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-none border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-bold text-fg">
             <span
               aria-hidden="true"
               className="h-2 w-2 rounded-full bg-accent"

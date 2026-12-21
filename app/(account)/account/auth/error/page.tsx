@@ -34,13 +34,13 @@ export default function AccountAuthErrorPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/account"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-fg px-7 py-3 text-[16px] font-bold text-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-none bg-fg px-7 py-3 text-[16px] font-bold text-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Try again
             </Link>
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-fg px-6 py-2.5 text-[16px] font-bold text-fg transition-colors hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-fg px-6 py-2.5 text-[16px] font-bold text-fg transition-colors hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Back to home
             </Link>

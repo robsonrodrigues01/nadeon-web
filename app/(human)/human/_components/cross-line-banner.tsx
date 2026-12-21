@@ -29,7 +29,7 @@ export function CrossLineBanner() {
 
           <Link
             href="/pet"
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-accent px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-none bg-accent px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
           >
             Visit Nadeon Pet →
           </Link>

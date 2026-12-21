@@ -51,7 +51,7 @@ const POPULAR_LINKS = [
 ] as const;
 
 const linkButtonClass =
-  "inline-flex min-h-11 items-center rounded-full border border-border px-5 font-bold text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  "inline-flex min-h-11 items-center rounded-none border border-border px-5 font-bold text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 export default function HelpPage() {
   // /account/orders sends visitors without a session to sign in first.

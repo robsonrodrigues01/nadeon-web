@@ -160,7 +160,7 @@ export function CompareFormulas({ products, market }: CompareFormulasProps) {
           </p>
           <Link
             href="/human/quiz"
-            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-border px-6 py-3 font-bold text-fg underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-none border border-border px-6 py-3 font-bold text-fg underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Take the quiz instead
           </Link>
@@ -279,7 +279,7 @@ export function CompareFormulas({ products, market }: CompareFormulasProps) {
                 <a
                   key={product.slug}
                   href={`#formula-${product.slug}`}
-                  className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-border px-4 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-11 shrink-0 items-center rounded-none border border-border px-4 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {product.name}
                 </a>
@@ -465,7 +465,7 @@ export function CompareFormulas({ products, market }: CompareFormulasProps) {
           </div>
           <Link
             href="/human/quiz"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-fg px-6 py-3 font-bold text-bg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-none bg-fg px-6 py-3 font-bold text-bg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Take the quiz
           </Link>

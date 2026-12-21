@@ -55,9 +55,9 @@ export function ReviewsSection({
                 <span className="w-12 text-fg-muted font-medium">
                   {item.stars} star
                 </span>
-                <div className="flex-1 h-2 rounded-full bg-bg overflow-hidden border border-border/40">
+                <div className="flex-1 h-2 rounded-none bg-bg overflow-hidden border border-border/40">
                   <div
-                    className="h-full bg-accent rounded-full transition-all"
+                    className="h-full bg-accent rounded-none transition-all"
                     style={{ width: `${item.percentage}%` }}
                     aria-valuenow={item.percentage}
                     aria-valuemin={0}

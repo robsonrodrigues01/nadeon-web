@@ -85,7 +85,7 @@ export function CartView({
           <li>
             <Link
               href="/"
-              className="underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+              className="underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-none"
             >
               Home
             </Link>
@@ -103,7 +103,7 @@ export function CartView({
         </h1>
         <Link
           href="/human/shop"
-          className="inline-flex min-h-11 items-center text-sm font-bold underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+          className="inline-flex min-h-11 items-center text-sm font-bold underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-none"
         >
           <span aria-hidden="true">← </span>Continue shopping
         </Link>

@@ -29,7 +29,7 @@ export function FaqSection() {
           <div>
             <Link
               href="/faq"
-              className="min-h-11 px-6 py-2.5 inline-flex items-center gap-2 justify-center rounded border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
+              className="min-h-11 px-6 py-2.5 inline-flex items-center gap-2 justify-center rounded-none border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
             >
               <span>All FAQs</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

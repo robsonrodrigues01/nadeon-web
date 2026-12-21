@@ -82,7 +82,7 @@ export function CountdownTimer({
       className={`inline-flex items-center gap-1 text-[11px] md:text-xs font-bold ${className}`}
     >
       <span
-        className={`rounded px-1.5 py-0.5 tabular-nums leading-none ${chipStyle}`}
+        className={`rounded-none px-1.5 py-0.5 tabular-nums leading-none ${chipStyle}`}
       >
         {timeLeft.days}
       </span>
@@ -90,7 +90,7 @@ export function CountdownTimer({
         :
       </span>
       <span
-        className={`rounded px-1.5 py-0.5 tabular-nums leading-none ${chipStyle}`}
+        className={`rounded-none px-1.5 py-0.5 tabular-nums leading-none ${chipStyle}`}
       >
         {timeLeft.hours}
       </span>
@@ -98,7 +98,7 @@ export function CountdownTimer({
         :
       </span>
       <span
-        className={`rounded px-1.5 py-0.5 tabular-nums leading-none ${chipStyle}`}
+        className={`rounded-none px-1.5 py-0.5 tabular-nums leading-none ${chipStyle}`}
       >
         {timeLeft.minutes}
       </span>
@@ -106,7 +106,7 @@ export function CountdownTimer({
         :
       </span>
       <span
-        className={`rounded px-1.5 py-0.5 tabular-nums leading-none ${chipStyle}`}
+        className={`rounded-none px-1.5 py-0.5 tabular-nums leading-none ${chipStyle}`}
       >
         {timeLeft.seconds}
       </span>

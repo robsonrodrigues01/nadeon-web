@@ -91,7 +91,7 @@ function CookieSettingsForm({
               >
                 Strictly Necessary
               </label>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-accent px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-accent px-2 py-0.5 rounded-none bg-accent/10 border border-accent/20">
                 Always active
               </span>
             </div>
@@ -173,21 +173,21 @@ function CookieSettingsForm({
         <button
           type="button"
           onClick={onRejectAll}
-          className="min-h-11 px-5 py-2.5 text-xs sm:text-sm font-bold rounded-full border-2 border-border text-fg hover:border-fg hover:bg-fg/5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer text-center"
+          className="min-h-11 px-5 py-2.5 text-xs sm:text-sm font-bold rounded-none border-2 border-border text-fg hover:border-fg hover:bg-fg/5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer text-center"
         >
           Reject non-essential
         </button>
         <button
           type="button"
           onClick={onAcceptAll}
-          className="min-h-11 px-5 py-2.5 text-xs sm:text-sm font-bold rounded-full border-2 border-border text-fg hover:border-fg hover:bg-fg/5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer text-center"
+          className="min-h-11 px-5 py-2.5 text-xs sm:text-sm font-bold rounded-none border-2 border-border text-fg hover:border-fg hover:bg-fg/5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer text-center"
         >
           Accept all
         </button>
         <button
           type="button"
           onClick={() => onSave({ analytics, marketing })}
-          className="min-h-11 px-6 py-2.5 text-xs sm:text-sm font-bold rounded-full bg-fg text-bg hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer text-center font-bold"
+          className="min-h-11 px-6 py-2.5 text-xs sm:text-sm font-bold rounded-none bg-fg text-bg hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all cursor-pointer text-center font-bold"
         >
           Save preferences
         </button>

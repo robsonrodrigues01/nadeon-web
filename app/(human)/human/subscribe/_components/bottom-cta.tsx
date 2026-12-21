@@ -16,7 +16,7 @@ export function BottomCta({ discountPercentage = null }: BottomCtaProps = {}) {
       className="w-full bg-bg-elevated text-fg py-16 sm:py-24 text-center border-b border-border"
     >
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
+        <span className="inline-block rounded-none bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
           {badgeText}
         </span>
 
@@ -33,13 +33,13 @@ export function BottomCta({ discountPercentage = null }: BottomCtaProps = {}) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/human/build-your-box"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none bg-accent px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
           >
             Build your box
           </Link>
           <Link
             href="/human/quiz"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border-2 border-border px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
           >
             Take the quiz
           </Link>

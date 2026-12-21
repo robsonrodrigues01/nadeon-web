@@ -157,7 +157,7 @@ export function GiftCardPreview({
           “{displayMessage}”
         </div>
         <div className="mt-4">
-          <span className="inline-block rounded-full bg-gradient-gold px-4 py-2 text-xs font-bold text-accent-fg">
+          <span className="inline-block rounded-none bg-gradient-gold px-4 py-2 text-xs font-bold text-accent-fg">
             Shop with your card
           </span>
         </div>

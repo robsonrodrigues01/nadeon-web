@@ -14,7 +14,7 @@ export function BottomCtaBanner() {
       aria-labelledby="bottom-cta-heading"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="p-8 sm:p-14 rounded border border-border bg-bg-elevated shadow-card text-center max-w-4xl mx-auto">
+        <div className="p-8 sm:p-14 rounded-none border border-border bg-bg-elevated shadow-card text-center max-w-4xl mx-auto">
           <span className="text-xs uppercase tracking-widest font-mono text-accent">
             10% OFF THEIR FIRST JAR
           </span>
@@ -32,13 +32,13 @@ export function BottomCtaBanner() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/pet/dogs"
-              className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
+              className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded-none bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
             >
               Shop dog chews
             </Link>
             <Link
               href="/pet/quiz"
-              className="min-h-11 px-6 py-3 inline-flex items-center justify-center rounded border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
+              className="min-h-11 px-6 py-3 inline-flex items-center justify-center rounded-none border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
             >
               Find the right formula
             </Link>

@@ -190,7 +190,7 @@ function ThemeAnalyticsWorkbench({
     >
       <div className="border-b border-border pb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-1">
+          <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-1">
             {title}
           </span>
           <p className="body text-sm text-fg-muted">{subtitle}</p>
@@ -210,7 +210,7 @@ function ThemeAnalyticsWorkbench({
             type="button"
             onClick={() => setConsentGranted(true)}
             aria-pressed={consentGranted}
-            className={`min-h-11 px-3 py-1.5 text-xs font-bold rounded-full border transition-colors ${
+            className={`min-h-11 px-3 py-1.5 text-xs font-bold rounded-none border transition-colors ${
               consentGranted
                 ? "bg-fg text-bg border-fg"
                 : "bg-bg text-fg border-border hover:border-fg"
@@ -222,7 +222,7 @@ function ThemeAnalyticsWorkbench({
             type="button"
             onClick={() => setConsentGranted(false)}
             aria-pressed={!consentGranted}
-            className={`min-h-11 px-3 py-1.5 text-xs font-bold rounded-full border transition-colors ${
+            className={`min-h-11 px-3 py-1.5 text-xs font-bold rounded-none border transition-colors ${
               !consentGranted
                 ? "bg-fg text-bg border-fg"
                 : "bg-bg text-fg border-border hover:border-fg"
@@ -318,7 +318,7 @@ function ThemeAnalyticsWorkbench({
           <button
             type="button"
             onClick={handleTrackViewItem}
-            className="min-h-11 px-4 py-2 text-xs font-bold rounded-full bg-fg text-bg hover:opacity-90 transition-opacity"
+            className="min-h-11 px-4 py-2 text-xs font-bold rounded-none bg-fg text-bg hover:opacity-90 transition-opacity"
           >
             Track view_item
           </button>
@@ -326,7 +326,7 @@ function ThemeAnalyticsWorkbench({
           <button
             type="button"
             onClick={handleTrackAddToCart}
-            className="min-h-11 px-4 py-2 text-xs font-bold rounded-full bg-fg text-bg hover:opacity-90 transition-opacity"
+            className="min-h-11 px-4 py-2 text-xs font-bold rounded-none bg-fg text-bg hover:opacity-90 transition-opacity"
           >
             Track add_to_cart
           </button>
@@ -334,7 +334,7 @@ function ThemeAnalyticsWorkbench({
           <button
             type="button"
             onClick={handleTrackBeginCheckout}
-            className="min-h-11 px-4 py-2 text-xs font-bold rounded-full border border-border text-fg hover:border-fg transition-colors"
+            className="min-h-11 px-4 py-2 text-xs font-bold rounded-none border border-border text-fg hover:border-fg transition-colors"
           >
             Track begin_checkout
           </button>
@@ -342,7 +342,7 @@ function ThemeAnalyticsWorkbench({
           <button
             type="button"
             onClick={handleTrackSubscribe}
-            className="min-h-11 px-4 py-2 text-xs font-bold rounded-full border border-border text-fg hover:border-fg transition-colors"
+            className="min-h-11 px-4 py-2 text-xs font-bold rounded-none border border-border text-fg hover:border-fg transition-colors"
           >
             Track subscribe_newsletter
           </button>
@@ -350,7 +350,7 @@ function ThemeAnalyticsWorkbench({
           <button
             type="button"
             onClick={handleTrackQuizComplete}
-            className="min-h-11 px-4 py-2 text-xs font-bold rounded-full border border-border text-fg hover:border-fg transition-colors"
+            className="min-h-11 px-4 py-2 text-xs font-bold rounded-none border border-border text-fg hover:border-fg transition-colors"
           >
             Track quiz_complete
           </button>
@@ -358,7 +358,7 @@ function ThemeAnalyticsWorkbench({
           <button
             type="button"
             onClick={handleTrackPurchase}
-            className="min-h-11 px-4 py-2 text-xs font-bold rounded-full border border-border text-fg hover:border-fg transition-colors"
+            className="min-h-11 px-4 py-2 text-xs font-bold rounded-none border border-border text-fg hover:border-fg transition-colors"
           >
             Track purchase
           </button>
@@ -399,7 +399,7 @@ function ThemeAnalyticsWorkbench({
               >
                 <div className="flex items-center gap-2">
                   <span
-                    className={`inline-block px-1.5 py-0.5 rounded text-[10px] uppercase font-bold ${
+                    className={`inline-block px-1.5 py-0.5 rounded-none text-[10px] uppercase font-bold ${
                       entry.tracked
                         ? "bg-accent/10 text-accent border border-accent/20"
                         : "bg-border text-fg-muted border border-border"
@@ -426,7 +426,7 @@ export default function W1_10Section() {
   return (
     <section aria-labelledby="section-w1-10-title" className="mb-16">
       <header className="mb-8">
-        <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
+        <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
           Wave 1 · W1-10
         </span>
         <h2

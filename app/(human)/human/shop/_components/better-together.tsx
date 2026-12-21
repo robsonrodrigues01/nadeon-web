@@ -137,7 +137,7 @@ export function BetterTogetherSection({ kits, market }: BetterTogetherProps) {
 
                 {/* Content info */}
                 <div className="flex-1 flex flex-col">
-                  <span className="inline-flex self-start rounded-full bg-fg px-3 py-1 text-[11px] font-bold tracking-wider text-bg uppercase select-none">
+                  <span className="inline-flex self-start rounded-none bg-fg px-3 py-1 text-[11px] font-bold tracking-wider text-bg uppercase select-none">
                     SAVE 15%
                   </span>
 
@@ -173,7 +173,7 @@ export function BetterTogetherSection({ kits, market }: BetterTogetherProps) {
                       loadingText="Adding..."
                       onClick={() => handleAddDuo(kit)}
                       aria-label={`Add ${kit.name} to cart for ${formattedPrice}`}
-                      className="min-h-[44px] px-6 rounded-full font-bold text-sm"
+                      className="min-h-[44px] px-6 rounded-none font-bold text-sm"
                     >
                       Add the duo
                     </Button>

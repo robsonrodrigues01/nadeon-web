@@ -96,7 +96,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
           </nav>
 
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="inline-block px-3 py-1 rounded-full bg-fg text-bg text-[11px] font-bold tracking-widest uppercase shadow-xs">
+            <span className="inline-block px-3 py-1 rounded-none bg-fg text-bg text-[11px] font-bold tracking-widest uppercase shadow-xs">
               Breed guide
             </span>
             <span className="text-xs font-bold text-fg-muted uppercase tracking-wider">
@@ -287,7 +287,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
               </div>
               <Link
                 href="/pet/quiz"
-                className="mt-1 min-h-11 px-4 py-2.5 rounded-full bg-accent text-accent-fg font-extrabold text-xs text-center hover:opacity-95 transition-all shadow-xs"
+                className="mt-1 min-h-11 px-4 py-2.5 rounded-none bg-accent text-accent-fg font-extrabold text-xs text-center hover:opacity-95 transition-all shadow-xs"
               >
                 Take the quiz
               </Link>
@@ -607,7 +607,7 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
             </div>
             <Link
               href="/pet/quiz"
-              className="min-h-12 py-3 px-8 rounded-full bg-accent text-accent-fg font-extrabold text-sm sm:text-base hover:opacity-95 transition-all shadow-sm whitespace-nowrap text-center w-full md:w-auto"
+              className="min-h-12 py-3 px-8 rounded-none bg-accent text-accent-fg font-extrabold text-sm sm:text-base hover:opacity-95 transition-all shadow-sm whitespace-nowrap text-center w-full md:w-auto"
             >
               Take the 60-second quiz
             </Link>

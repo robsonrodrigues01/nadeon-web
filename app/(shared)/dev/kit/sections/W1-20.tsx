@@ -42,7 +42,7 @@ export default async function W1_20Section() {
       {/* Section Header */}
       <div className="border-b border-border pb-6">
         <div className="flex items-center gap-3">
-          <span className="label rounded-full bg-accent/20 px-3 py-1 text-xs font-bold text-accent">
+          <span className="label rounded-none bg-accent/20 px-3 py-1 text-xs font-bold text-accent">
             Task W1-20
           </span>
           <span className="text-xs font-medium text-fg-muted uppercase tracking-wider">
@@ -80,7 +80,7 @@ export default async function W1_20Section() {
       >
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-4">
           <div>
-            <span className="label inline-block rounded-full bg-border px-3 py-1 text-xs font-bold text-fg-muted uppercase tracking-wider">
+            <span className="label inline-block rounded-none bg-border px-3 py-1 text-xs font-bold text-fg-muted uppercase tracking-wider">
               Human Line
             </span>
             <h3 className="title text-2xl font-bold uppercase text-fg mt-1">
@@ -187,7 +187,7 @@ export default async function W1_20Section() {
                         />
                       ) : (
                         <div className="flex flex-col items-center justify-center p-4 text-center">
-                          <span className="label inline-block rounded-full bg-border px-3 py-1 text-[11px] font-bold text-fg-muted uppercase">
+                          <span className="label inline-block rounded-none bg-border px-3 py-1 text-[11px] font-bold text-fg-muted uppercase">
                             Render Pendente
                           </span>
                           <span className="text-xs text-fg-muted mt-2">
@@ -209,7 +209,7 @@ export default async function W1_20Section() {
                           {product.technicalName}
                         </p>
                       </div>
-                      <span className="rounded bg-accent/15 px-2 py-0.5 text-xs font-mono font-bold text-accent">
+                      <span className="rounded-none bg-accent/15 px-2 py-0.5 text-xs font-mono font-bold text-accent">
                         {priceDisplay}
                       </span>
                     </div>
@@ -246,7 +246,7 @@ export default async function W1_20Section() {
                     <button
                       type="button"
                       aria-label={`Copy handle for ${product.name}`}
-                      className="min-h-11 w-full px-3 py-2 text-xs font-bold rounded border border-border text-fg hover:border-fg transition-colors"
+                      className="min-h-11 w-full px-3 py-2 text-xs font-bold rounded-none border border-border text-fg hover:border-fg transition-colors"
                     >
                       Copy Handle: {product.handle}
                     </button>
@@ -309,7 +309,7 @@ export default async function W1_20Section() {
       >
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-4">
           <div>
-            <span className="label inline-block rounded-full bg-border px-3 py-1 text-xs font-bold text-fg-muted uppercase tracking-wider">
+            <span className="label inline-block rounded-none bg-border px-3 py-1 text-xs font-bold text-fg-muted uppercase tracking-wider">
               Pet Line
             </span>
             <h3 className="title text-2xl font-bold uppercase text-fg mt-1">
@@ -415,7 +415,7 @@ export default async function W1_20Section() {
                         />
                       ) : (
                         <div className="flex flex-col items-center justify-center p-4 text-center">
-                          <span className="label inline-block rounded-full bg-border px-3 py-1 text-[11px] font-bold text-fg-muted uppercase">
+                          <span className="label inline-block rounded-none bg-border px-3 py-1 text-[11px] font-bold text-fg-muted uppercase">
                             Render Pendente
                           </span>
                           <span className="text-xs text-fg-muted mt-2">
@@ -437,7 +437,7 @@ export default async function W1_20Section() {
                           {product.technicalName}
                         </p>
                       </div>
-                      <span className="rounded bg-accent/15 px-2 py-0.5 text-xs font-mono font-bold text-accent">
+                      <span className="rounded-none bg-accent/15 px-2 py-0.5 text-xs font-mono font-bold text-accent">
                         {priceDisplay}
                       </span>
                     </div>
@@ -474,7 +474,7 @@ export default async function W1_20Section() {
                     <button
                       type="button"
                       aria-label={`Copy handle for ${product.name}`}
-                      className="min-h-11 w-full px-3 py-2 text-xs font-bold rounded border border-border text-fg hover:border-fg transition-colors"
+                      className="min-h-11 w-full px-3 py-2 text-xs font-bold rounded-none border border-border text-fg hover:border-fg transition-colors"
                     >
                       Copy Handle: {product.handle}
                     </button>

@@ -39,7 +39,7 @@ export function WhyNmnSection() {
           {pillars.map((pillar, idx) => (
             <div
               key={idx}
-              className="p-6 sm:p-8 rounded border border-border bg-bg-elevated shadow-card"
+              className="p-6 sm:p-8 rounded-none border border-border bg-bg-elevated shadow-card"
             >
               <span className="text-xs font-mono text-accent">0{idx + 1}</span>
               <h3 className="text-xl font-archivo font-extrabold uppercase leading-tight mt-2 text-fg">

@@ -43,7 +43,7 @@ export function SubscribeSaveSection() {
           {steps.map((step) => (
             <div
               key={step.num}
-              className="p-6 sm:p-8 rounded border border-border bg-bg-elevated shadow-card"
+              className="p-6 sm:p-8 rounded-none border border-border bg-bg-elevated shadow-card"
             >
               <span className="text-xs font-mono text-accent">0{step.num}</span>
               <h3 className="text-xl font-archivo font-extrabold uppercase leading-tight mt-2 text-fg">
@@ -59,7 +59,7 @@ export function SubscribeSaveSection() {
         <div className="mt-10 text-center">
           <Link
             href="/pet/subscribe"
-            className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
+            className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded-none bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
           >
             Build a subscription
           </Link>

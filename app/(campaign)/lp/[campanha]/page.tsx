@@ -130,14 +130,14 @@ export default async function CampaignLandingPage({
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href={KITS_ENABLED ? "/pet/kits" : "/pet/dogs"}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-3 font-bold text-accent-fg focus-visible:outline-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center justify-center rounded-none bg-accent px-6 py-3 font-bold text-accent-fg focus-visible:outline-2 focus-visible:outline-accent"
             >
               Shop {campaign.name}
             </Link>
             {KITS_ENABLED && (
               <Link
                 href="/pet/kits"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-6 py-3 font-bold text-fg focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center justify-center rounded-none border border-border px-6 py-3 font-bold text-fg focus-visible:outline-2 focus-visible:outline-accent"
               >
                 See gift sets
               </Link>

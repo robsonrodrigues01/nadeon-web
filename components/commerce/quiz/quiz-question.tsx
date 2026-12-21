@@ -101,7 +101,7 @@ export function QuizQuestionComponent({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label={`Quiz progress: ${progress.progressPercent}%`}
-            className="h-2 w-full rounded-full bg-border overflow-hidden"
+            className="h-2 w-full rounded-none bg-border overflow-hidden"
           >
             <div
               className="h-full bg-gradient-gold transition-all duration-300 ease-out"

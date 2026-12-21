@@ -119,7 +119,7 @@ export default async function LabResultsPage({
                 <button
                   type="submit"
                   disabled={!searchEnabled}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-none bg-gradient-gold px-6 py-2.5 text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Find my lot
                 </button>

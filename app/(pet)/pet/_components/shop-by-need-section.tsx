@@ -54,7 +54,7 @@ export function ShopByNeedSection() {
             <Link
               key={need.title}
               href={need.href}
-              className="group p-6 rounded border border-border bg-bg-elevated shadow-card hover:border-accent transition-colors flex flex-col justify-between"
+              className="group p-6 rounded-none border border-border bg-bg-elevated shadow-card hover:border-accent transition-colors flex flex-col justify-between"
             >
               <div>
                 <h3 className="text-xl font-archivo font-extrabold uppercase leading-tight text-fg group-hover:text-accent transition-colors">

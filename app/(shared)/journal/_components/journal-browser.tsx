@@ -100,7 +100,7 @@ export function JournalBrowser({
               )}
             </div>
             {!categoryPage && (
-              <label className="flex min-h-12 items-center gap-3 rounded-full border border-border px-5 focus-within:ring-2 focus-within:ring-accent lg:w-80">
+              <label className="flex min-h-12 items-center gap-3 rounded-none border border-border px-5 focus-within:ring-2 focus-within:ring-accent lg:w-80">
                 <span aria-hidden="true" className="text-xl">
                   ⌕
                 </span>
@@ -131,7 +131,7 @@ export function JournalBrowser({
                 type="button"
                 aria-pressed={selectedCategory === item}
                 onClick={() => setSelectedCategory(item)}
-                className={`min-h-11 rounded-full border px-5 py-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${selectedCategory === item ? "border-transparent bg-gradient-gold text-accent-fg" : "border-border text-fg"}`}
+                className={`min-h-11 rounded-none border px-5 py-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${selectedCategory === item ? "border-transparent bg-gradient-gold text-accent-fg" : "border-border text-fg"}`}
               >
                 {item}
               </button>
@@ -144,7 +144,7 @@ export function JournalBrowser({
               <select
                 value={species}
                 onChange={(event) => setSpecies(event.currentTarget.value)}
-                className="min-h-11 rounded-full border border-border bg-bg px-4 text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="min-h-11 rounded-none border border-border bg-bg px-4 text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <option value="all">All pets</option>
                 {page.species
@@ -215,7 +215,7 @@ export function JournalBrowser({
                     <button
                       type="button"
                       disabled
-                      className="mt-6 min-h-11 self-start rounded-full bg-gradient-gold px-6 font-bold uppercase text-accent-fg opacity-60"
+                      className="mt-6 min-h-11 self-start rounded-none bg-gradient-gold px-6 font-bold uppercase text-accent-fg opacity-60"
                     >
                       Read the article
                     </button>
@@ -232,7 +232,7 @@ export function JournalBrowser({
             <button
               type="button"
               onClick={() => setVisibleCount((count) => count + 6)}
-              className="mx-auto mt-8 flex min-h-11 items-center rounded-full border border-border px-6 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="mx-auto mt-8 flex min-h-11 items-center rounded-none border border-border px-6 font-bold uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Load more articles
             </button>
@@ -272,7 +272,7 @@ export function JournalBrowser({
             </p>
             <Link
               href="/pet/quiz"
-              className="mt-5 inline-flex min-h-11 items-center rounded-full bg-fg px-6 font-bold uppercase text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="mt-5 inline-flex min-h-11 items-center rounded-none bg-fg px-6 font-bold uppercase text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Take the 60-second quiz
             </Link>
@@ -284,7 +284,7 @@ export function JournalBrowser({
             data-theme="pet"
             className="mx-auto max-w-7xl rounded-card bg-gradient-sunrise p-6 sm:p-10"
           >
-            <p className="mb-4 inline-flex min-h-8 items-center rounded-full bg-fg px-4 text-xs font-bold uppercase tracking-widest text-bg">
+            <p className="mb-4 inline-flex min-h-8 items-center rounded-none bg-fg px-4 text-xs font-bold uppercase tracking-widest text-bg">
               Newsletter
             </p>
             <Newsletter

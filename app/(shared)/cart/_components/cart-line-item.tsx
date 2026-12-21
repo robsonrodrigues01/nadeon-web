@@ -100,7 +100,7 @@ export function CartLineItem({
                 aria-expanded={isChanging}
                 aria-controls={optionsId}
                 onClick={() => setIsChanging((v) => !v)}
-                className="inline-flex min-h-11 items-center rounded underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-11 items-center rounded-none underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Change
               </button>
@@ -114,7 +114,7 @@ export function CartLineItem({
                     cartProvider.setLineSellingPlan(line.id, firstPlan.id)
                   )
                 }
-                className="inline-flex min-h-11 items-center rounded text-fg underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+                className="inline-flex min-h-11 items-center rounded-none text-fg underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
               >
                 Switch to subscription, save {firstPlan.discountPercentage}%
               </button>
@@ -123,7 +123,7 @@ export function CartLineItem({
               type="button"
               disabled={pending}
               onClick={() => run(() => cartProvider.removeLines([line.id]))}
-              className="inline-flex min-h-11 items-center rounded underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+              className="inline-flex min-h-11 items-center rounded-none underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
             >
               Remove
             </button>

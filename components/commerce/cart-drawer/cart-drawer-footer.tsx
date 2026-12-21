@@ -55,7 +55,7 @@ export function CartDrawerFooter({
         type="button"
         onClick={handleCheckoutClick}
         aria-label={`Checkout ${formattedTotal}`}
-        className={`w-full min-h-[48px] rounded-full font-bold text-sm sm:text-base text-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        className={`w-full min-h-[48px] rounded-none font-bold text-sm sm:text-base text-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
           isPet
             ? "bg-fg text-bg hover:opacity-90"
             : "bg-gradient-gold text-accent-fg hover:brightness-105"

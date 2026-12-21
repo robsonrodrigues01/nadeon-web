@@ -122,7 +122,7 @@ function CartDrawerShowcase() {
       className="mb-16 border-t border-border pt-10"
     >
       <div className="mb-6">
-        <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
+        <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider mb-2">
           Task W1-14 · Cart Drawer
         </span>
         <h2
@@ -144,7 +144,7 @@ function CartDrawerShowcase() {
         <div className="rounded-card border border-border overflow-hidden bg-bg-elevated p-6 shadow-card flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="label text-xs uppercase px-2.5 py-1 rounded-full bg-border text-fg font-bold">
+              <span className="label text-xs uppercase px-2.5 py-1 rounded-none bg-border text-fg font-bold">
                 Variant: Human
               </span>
               <span className="text-xs text-accent font-bold">
@@ -165,14 +165,14 @@ function CartDrawerShowcase() {
             <button
               type="button"
               onClick={() => handleOpenVariant("human", mockHumanCart)}
-              className="min-h-11 px-5 py-2.5 text-xs font-bold rounded-full bg-gradient-gold text-accent-fg hover:brightness-105 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+              className="min-h-11 px-5 py-2.5 text-xs font-bold rounded-none bg-gradient-gold text-accent-fg hover:brightness-105 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
             >
               Open Human Drawer (2 items)
             </button>
             <button
               type="button"
               onClick={() => handleOpenVariant("human", mockEmptyCart)}
-              className="min-h-11 px-4 py-2.5 text-xs font-bold rounded-full border border-border text-fg hover:border-accent hover:text-accent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+              className="min-h-11 px-4 py-2.5 text-xs font-bold rounded-none border border-border text-fg hover:border-accent hover:text-accent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
             >
               Open Empty Human
             </button>
@@ -183,7 +183,7 @@ function CartDrawerShowcase() {
         <div className="rounded-card border border-border overflow-hidden bg-bg p-6 shadow-card flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="label text-xs uppercase px-2.5 py-1 rounded-full bg-border text-fg font-bold">
+              <span className="label text-xs uppercase px-2.5 py-1 rounded-none bg-border text-fg font-bold">
                 Variant: Pet
               </span>
               <span className="text-xs text-accent font-bold">
@@ -205,14 +205,14 @@ function CartDrawerShowcase() {
             <button
               type="button"
               onClick={() => handleOpenVariant("pet", mockPetCart)}
-              className="min-h-11 px-5 py-2.5 text-xs font-bold rounded-full bg-fg text-bg hover:opacity-90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+              className="min-h-11 px-5 py-2.5 text-xs font-bold rounded-none bg-fg text-bg hover:opacity-90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
             >
               Open Pet Drawer (2 items)
             </button>
             <button
               type="button"
               onClick={() => handleOpenVariant("pet", mockEmptyCart)}
-              className="min-h-11 px-4 py-2.5 text-xs font-bold rounded-full border border-border text-fg hover:border-accent hover:text-accent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+              className="min-h-11 px-4 py-2.5 text-xs font-bold rounded-none border border-border text-fg hover:border-accent hover:text-accent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
             >
               Open Empty Pet
             </button>
@@ -234,7 +234,7 @@ function CartDrawerShowcase() {
         <button
           type="button"
           onClick={() => handleOpenGlobalHelper("human")}
-          className="min-h-11 px-4 py-2 text-xs font-bold rounded-full border border-accent text-accent hover:bg-accent/10 transition-colors cursor-pointer"
+          className="min-h-11 px-4 py-2 text-xs font-bold rounded-none border border-accent text-accent hover:bg-accent/10 transition-colors cursor-pointer"
         >
           Dispatch openCartDrawer() Event
         </button>

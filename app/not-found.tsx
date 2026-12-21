@@ -210,12 +210,12 @@ export default function NotFound() {
                   name="q"
                   type="search"
                   placeholder="Search chews, oils, articles"
-                  className="w-full bg-white border-[1.5px] border-fg/20 rounded-full pl-10 pr-5 py-3.5 text-[15px] text-fg placeholder:text-fg/50 focus:outline-none focus:ring-2 focus:ring-accent min-h-[44px]"
+                  className="w-full bg-white border-[1.5px] border-fg/20 rounded-none pl-10 pr-5 py-3.5 text-[15px] text-fg placeholder:text-fg/50 focus:outline-none focus:ring-2 focus:ring-accent min-h-[44px]"
                 />
               </div>
               <button
                 type="submit"
-                className="bg-fg text-bg rounded-full px-7.5 py-3.5 lg:py-4 font-bold text-[16px] whitespace-nowrap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent min-h-[44px] transition-opacity cursor-pointer"
+                className="bg-fg text-bg rounded-none px-7.5 py-3.5 lg:py-4 font-bold text-[16px] whitespace-nowrap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent min-h-[44px] transition-opacity cursor-pointer"
               >
                 Search
               </button>
@@ -225,13 +225,13 @@ export default function NotFound() {
             <div className="mt-6 sm:mt-8 lg:mt-10 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/pet"
-                className="inline-flex items-center justify-center bg-fg text-bg rounded-full px-5.5 lg:px-7.5 py-2.5 lg:py-4 text-[14px] lg:text-[16px] font-bold whitespace-nowrap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent min-h-[44px] transition-opacity"
+                className="inline-flex items-center justify-center bg-fg text-bg rounded-none px-5.5 lg:px-7.5 py-2.5 lg:py-4 text-[14px] lg:text-[16px] font-bold whitespace-nowrap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent min-h-[44px] transition-opacity"
               >
                 Back to Pet home
               </Link>
               <Link
                 href="/pet/dogs"
-                className="inline-flex items-center justify-center border-2 border-fg text-fg rounded-full px-5 py-2 text-[14px] font-bold whitespace-nowrap hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent min-h-[44px] transition-colors"
+                className="inline-flex items-center justify-center border-2 border-fg text-fg rounded-none px-5 py-2 text-[14px] font-bold whitespace-nowrap hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent min-h-[44px] transition-colors"
               >
                 Shop dog chews
               </Link>
@@ -344,7 +344,7 @@ export default function NotFound() {
                 <Link
                   key={pill.label}
                   href={pill.href}
-                  className="inline-flex items-center border-[1.5px] border-[rgba(217,164,67,0.53)] rounded-full px-4 py-2 text-[14px] font-bold text-[rgb(255,246,234)] whitespace-nowrap hover:bg-[rgba(217,164,67,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(217,164,67)] min-h-[44px] transition-colors"
+                  className="inline-flex items-center border-[1.5px] border-[rgba(217,164,67,0.53)] rounded-none px-4 py-2 text-[14px] font-bold text-[rgb(255,246,234)] whitespace-nowrap hover:bg-[rgba(217,164,67,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(217,164,67)] min-h-[44px] transition-colors"
                 >
                   {pill.label}
                 </Link>

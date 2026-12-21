@@ -94,9 +94,9 @@
   );
 
   /* Raios de borda da marca */
-  --radius-pill: 999px;
-  --radius-card: 18px;
-  --radius-field: 10px;
+  --radius-pill: 0;
+  --radius-card: 0;
+  --radius-field: 0;
 
   /* Cores de produto (idênticas para ambos os temas) */
   --product-amber: #ffc35a;

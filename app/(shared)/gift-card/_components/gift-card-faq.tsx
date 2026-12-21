@@ -49,7 +49,7 @@ export function GiftCardFaq() {
           </h2>
           <Link
             href="/faq"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-5 py-2 text-sm font-bold text-fg hover:border-fg transition-colors"
+            className="inline-flex min-h-11 items-center justify-center rounded-none border border-border px-5 py-2 text-sm font-bold text-fg hover:border-fg transition-colors"
           >
             All FAQs
           </Link>

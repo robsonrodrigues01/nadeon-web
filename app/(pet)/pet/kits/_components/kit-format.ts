@@ -36,7 +36,7 @@ export function marketOffer(money: Money, _market?: Market): Money {
   };
 }
 
-/** Percentage saved against compare-at prices, rounded; null when no kit has a compare-at price. */
+/** Percentage saved against compare-at prices, rounded-none; null when no kit has a compare-at price. */
 export function kitSavingsPercent(kit: Kit): number | null {
   if (!kit.compareAtPrice || kit.compareAtPrice.amount <= 0) return null;
   const saved = kit.compareAtPrice.amount - kit.price.amount;

@@ -24,7 +24,7 @@ export function TasteTestSection() {
       aria-labelledby="taste-test-heading"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="p-8 sm:p-12 rounded border border-border bg-bg-elevated shadow-card flex flex-col lg:flex-row items-center justify-between gap-10">
+        <div className="p-8 sm:p-12 rounded-none border border-border bg-bg-elevated shadow-card flex flex-col lg:flex-row items-center justify-between gap-10">
           <div className="flex-1 text-left">
             <span className="text-xs uppercase tracking-widest font-mono text-fg-muted flex items-center gap-2">
               <Sparkles
@@ -44,7 +44,7 @@ export function TasteTestSection() {
             <div className="mt-8">
               <Link
                 href="/pet/dogs"
-                className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
+                className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded-none bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
               >
                 Try a jar
               </Link>
@@ -55,7 +55,7 @@ export function TasteTestSection() {
             {highlights.map((item) => (
               <div
                 key={item.title}
-                className="p-5 rounded border border-border bg-bg flex items-start gap-4"
+                className="p-5 rounded-none border border-border bg-bg flex items-start gap-4"
               >
                 <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-0.5">
                   <Check

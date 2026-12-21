@@ -49,7 +49,7 @@ export function JournalSection() {
           {articles.map((article) => (
             <article
               key={article.slug}
-              className="group p-6 rounded border border-border bg-bg-elevated shadow-card hover:border-accent transition-colors flex flex-col justify-between"
+              className="group p-6 rounded-none border border-border bg-bg-elevated shadow-card hover:border-accent transition-colors flex flex-col justify-between"
             >
               <div>
                 <span className="text-xs font-mono text-accent uppercase">

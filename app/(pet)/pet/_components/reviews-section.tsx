@@ -24,7 +24,7 @@ export function ReviewsSection() {
           {[1, 2, 3].map((cardId) => (
             <div
               key={cardId}
-              className="p-6 rounded border border-border bg-bg-elevated shadow-card flex flex-col justify-between"
+              className="p-6 rounded-none border border-border bg-bg-elevated shadow-card flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-1 text-accent mb-3">

@@ -8,7 +8,7 @@ export default function FreeShippingSection() {
     <section aria-labelledby="w1-26-title" className="mb-16">
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <span className="label inline-block rounded-full bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider">
+          <span className="label inline-block rounded-none bg-border px-3 py-1 text-fg-muted font-bold text-xs uppercase tracking-wider">
             Task W1-26
           </span>
           <span className="text-xs font-semibold text-accent uppercase tracking-wider">

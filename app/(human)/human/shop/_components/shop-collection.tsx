@@ -141,7 +141,7 @@ export function ShopCollection({
                   type="button"
                   onClick={() => setSelectedFormat(label)}
                   aria-pressed={selectedFormat === label}
-                  className={`min-h-[44px] px-4 py-2 rounded-full font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`min-h-[44px] px-4 py-2 rounded-none font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     selectedFormat === label
                       ? "bg-gradient-gold text-accent-fg shadow-xs"
                       : "border border-border/60 text-fg hover:border-border hover:bg-border/20"
@@ -171,7 +171,7 @@ export function ShopCollection({
                       type="button"
                       onClick={() => handleGoalToggle(goal)}
                       aria-pressed={isActive}
-                      className={`min-h-[44px] px-4 py-2 rounded-full font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      className={`min-h-[44px] px-4 py-2 rounded-none font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                         isActive
                           ? "bg-gradient-gold text-accent-fg shadow-xs"
                           : "border border-border/60 text-fg hover:border-border hover:bg-border/20"
@@ -276,7 +276,7 @@ export function ShopCollection({
                     </Link>
 
                     {/* Format badge */}
-                    <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-bg-elevated/90 px-3 py-1 text-xs font-bold text-fg border border-border/40 select-none">
+                    <span className="absolute left-3 top-3 inline-flex items-center rounded-none bg-bg-elevated/90 px-3 py-1 text-xs font-bold text-fg border border-border/40 select-none">
                       {product.format}
                     </span>
                   </div>
@@ -334,7 +334,7 @@ export function ShopCollection({
                       loadingText="Adding..."
                       onClick={() => handleAddToCart(product)}
                       aria-label={`Add ${product.name} to cart for ${formattedPrice}`}
-                      className="min-h-[44px] px-4 rounded-full font-bold text-xs sm:text-sm"
+                      className="min-h-[44px] px-4 rounded-none font-bold text-xs sm:text-sm"
                     >
                       Add to cart
                     </Button>
