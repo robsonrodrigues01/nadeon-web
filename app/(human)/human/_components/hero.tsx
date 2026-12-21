@@ -59,7 +59,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
         href: "/human/products/full-charge#details-section",
       },
       tone: "human",
-      desktop: "/heroes/full-charge-d.webp",
+      desktop: "/heroes/full-charge-kitchen.webp",
       mobile: "/heroes/full-charge-m.webp",
       alt: "Full Charge bottle in warm golden studio lighting",
     },
@@ -119,7 +119,7 @@ export function Hero({
         aria-label={`${current + 1} of ${total}`}
         className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[clamp(600px,40.8vw,800px)]"
       >
-        {slide.id === "day-shift" || slide.id === "biohack" ? (
+        {slide.id !== "quiz" ? (
           <Image
             src={slide.desktop}
             fill
@@ -133,7 +133,9 @@ export function Hero({
         )}
 
         <div className="relative mx-auto flex w-full max-w-7xl flex-col px-5 pt-6 pb-2 sm:px-8 lg:block lg:px-12 lg:py-20">
-          <div className="mx-auto max-w-lg text-center lg:mx-0 lg:w-[46%] lg:text-left">
+          <div
+            className={`mx-auto max-w-lg text-center lg:mx-0 lg:w-[46%] lg:text-left ${slide.id === "full-charge" ? "lg:relative lg:isolate lg:before:absolute lg:before:-inset-8 lg:before:-z-10 lg:before:bg-bg/50 lg:before:blur-2xl lg:[&>p]:text-fg lg:[&>span]:text-accent-text" : ""}`}
+          >
             <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-xs lg:tracking-widest lg:text-accent">
               {slide.eyebrow}
             </span>

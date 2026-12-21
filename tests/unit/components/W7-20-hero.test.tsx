@@ -27,6 +27,16 @@ for (const Component of [Hero, HeroCarousel]) {
         ?.getAttribute("aria-label");
     act(() => vi.advanceTimersByTime(3000));
     expect(slide()).toMatch(/^2 of/);
+    if (Component === Hero) {
+      const desktop = container.querySelector("[data-banner-subject]");
+      expect(desktop?.getAttribute("src")).toContain(
+        "full-charge-kitchen.webp"
+      );
+      expect(desktop?.className).toContain("object-cover");
+      expect(
+        container.querySelector('img[src*="full-charge-m.webp"]')
+      ).toBeTruthy();
+    }
     fireEvent.click(screen.getByLabelText("Pause slideshow"));
     act(() => vi.advanceTimersByTime(3000));
     expect(slide()).toMatch(/^2 of/);
