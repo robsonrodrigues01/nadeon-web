@@ -117,14 +117,13 @@ export function Hero({
         data-mobile-theme="dark"
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${total}`}
-        className={`relative flex flex-col bg-bg text-fg lg:block ${slide.id === "day-shift" ? "lg:min-h-[max(600px,40.8vw)]" : "lg:min-h-[600px]"}`}
+        className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[clamp(600px,40.8vw,800px)]"
       >
         {slide.id === "day-shift" ? (
           <Image
             src={slide.desktop}
             fill
             sizes="100vw"
-            loading="eager"
             alt=""
             data-banner-subject=""
             className="hidden lg:block object-cover object-[46%_center]"
