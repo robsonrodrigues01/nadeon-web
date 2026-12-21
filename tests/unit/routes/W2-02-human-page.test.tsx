@@ -10,6 +10,7 @@ import {
   cleanup,
   waitFor,
 } from "@testing-library/react";
+import { LabResultsSection } from "@/app/(human)/human/_components/lab-results-section";
 import HumanPage, { generateMetadata } from "@/app/(human)/human/page";
 import { useCartStore, cartProvider } from "@/lib/providers/client";
 import { catalogProvider } from "@/lib/providers";
@@ -334,12 +335,13 @@ describe("W2-02 Route: /human (Home Human)", () => {
       const PageComponent = await HumanPage();
       render(PageComponent);
 
+      const subscribe = within(
+        screen.getByRole("region", { name: /subscribe & save 15%/i })
+      );
+      expect(subscribe.getAllByRole("listitem")).toHaveLength(3);
+      expect(subscribe.getByText(/get deliveries every/i)).toBeDefined();
       expect(
-        screen.getByRole("textbox", { name: /enter lot number/i })
-      ).toBeDefined();
-      expect(screen.getByRole("button", { name: /search/i })).toBeDefined();
-      expect(
-        screen.getAllByRole("link", { name: /see our lab results/i })[0]
+        screen.getByRole("heading", { name: /60-day guarantee/i })
       ).toBeDefined();
       expect(screen.getByText(/first lots publishing soon/i)).toBeDefined();
 
@@ -385,19 +387,22 @@ describe("W2-02 Route: /human (Home Human)", () => {
       });
     }, 15000);
 
+    it("links to the lab lookup once reports are available", () => {
+      render(<LabResultsSection hasReports />);
+      expect(
+        screen.getByRole("link", { name: "Find my lot" }).getAttribute("href")
+      ).toBe("/lab-results");
+      expect(screen.queryByText(/first lots publishing soon/i)).toBeNull();
+    });
+
     it("keeps lot number search disabled until real lots exist", async () => {
       const PageComponent = await HumanPage();
       render(PageComponent);
 
-      const lotInput = screen.getByRole("textbox", {
-        name: /enter lot number/i,
-      }) as HTMLInputElement;
-      const searchBtn = screen.getByRole("button", {
-        name: /search/i,
-      }) as HTMLButtonElement;
-
-      expect(lotInput.disabled).toBe(true);
-      expect(searchBtn.disabled).toBe(true);
+      expect(
+        screen.queryByRole("textbox", { name: /enter lot number/i })
+      ).toBeNull();
+      expect(screen.queryByRole("button", { name: /^search$/i })).toBeNull();
       expect(screen.getByText(/first lots publishing soon/i)).toBeDefined();
     }, 15000);
 

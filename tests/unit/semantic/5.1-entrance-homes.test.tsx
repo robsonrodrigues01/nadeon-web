@@ -183,24 +183,19 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       expect(startSub.getAttribute("href")).toBe("/human/subscribe");
     });
 
-    it("renders COA lot lookup search field, search button, and lab results link", async () => {
-      const page = await HumanPage();
-      render(page);
-
-      const lotInput = screen.getByRole("textbox", {
-        name: /enter lot number/i,
-      });
-      expect(lotInput).toBeDefined();
-
-      const searchBtn = screen.getByRole("button", { name: /search/i });
-      expect(searchBtn).toBeDefined();
-
-      const seeLabResults = screen.getAllByRole("link", {
-        name: /see our lab results/i,
-      })[0];
-      expect(seeLabResults.getAttribute("href")).toBe("/lab-results");
+    it("links to the lot number guide and guarantee while reports are pending", async () => {
+      render(await HumanPage());
+      expect(
+        screen
+          .getByRole("link", { name: /how to find your lot number/i })
+          .getAttribute("href")
+      ).toBe("/lab-results#lot-number-hint");
+      expect(
+        screen
+          .getByRole("link", { name: /learn more about the 60-day guarantee/i })
+          .getAttribute("href")
+      ).toBe("/about#about-why");
     });
-
     it("renders footer/social/support links and FAQ accordions", async () => {
       const page = await HumanPage();
       render(page);

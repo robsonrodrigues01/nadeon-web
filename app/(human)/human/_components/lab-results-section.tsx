@@ -1,99 +1,60 @@
-import React from "react";
 import Link from "next/link";
-import { Search, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, FlaskConical, ShieldCheck } from "lucide-react";
 
-// Lot search stays off until real lots exist (no certificates to show yet).
-export function LabResultsSection() {
+export function LabResultsSection({ hasReports }: { hasReports: boolean }) {
+  const items = [
+    {
+      title: "Lab results",
+      icon: FlaskConical,
+      description: hasReports
+        ? "Look up the report for your lot."
+        : "First lots publishing soon.",
+      link: hasReports ? "Find my lot" : "How to find your lot number",
+      href: hasReports ? "/lab-results" : "/lab-results#lot-number-hint",
+    },
+    {
+      title: "60-day guarantee",
+      icon: ShieldCheck,
+      description: "Not for you? We’ll refund your first order.",
+      link: "Learn more",
+      href: "/about#about-why",
+    },
+  ];
   return (
-    <section
-      aria-labelledby="lab-results-title"
-      className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
+    <div
+      id="lot-reports"
+      className="grid divide-y divide-accent-border/60 border-b border-border bg-[color-mix(in_srgb,var(--bg-elevated),var(--accent)_8%)] px-[5%] text-fg md:grid-cols-2 md:divide-x md:divide-y-0 md:py-[3vw]"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+      {items.map(({ title, icon: Icon, description, link, href }) => (
+        <section
+          key={title}
+          className="flex gap-4 py-6 md:gap-[1.7vw] md:py-[1vw] md:last:pl-[3vw]"
+        >
+          <Icon
+            aria-hidden="true"
+            strokeWidth={1.25}
+            className="size-10 shrink-0 text-accent-border md:size-[7vw]"
+          />
           <div>
-            <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
-              LAB RESULTS
-            </span>
-            <h2
-              id="lab-results-title"
-              className="mt-4 font-archivo text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg"
-            >
-              Every lot, tested.
+            <h2 className="font-archivo text-xl font-black uppercase leading-tight tracking-tight md:text-[3vw]">
+              {title}
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-fg-muted leading-relaxed">
-              Find the lot number printed on your label and see the third-party
-              certificate of analysis for that exact batch.
+            <p className="mt-1 text-base md:text-[max(1rem,1.65vw)]">
+              {description}
             </p>
-
-            <div
-              role="search"
-              className="mt-8 flex flex-col sm:flex-row gap-3 max-w-md"
+            <Link
+              href={href}
+              className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline underline-offset-4 hover:text-accent-text md:text-[max(.875rem,1.5vw)]"
             >
-              <div className="flex-1">
-                <label htmlFor="lot-number" className="sr-only">
-                  Enter lot number
-                </label>
-                <div className="relative">
-                  <input
-                    id="lot-number"
-                    type="text"
-                    disabled
-                    placeholder="Enter lot number"
-                    className="w-full min-h-[44px] rounded-full border border-border bg-bg-elevated px-5 py-3 text-sm text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none disabled:opacity-50"
-                  />
-                </div>
-              </div>
-              <button
-                type="button"
-                disabled
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50 disabled:hover:scale-100"
-              >
-                <Search className="h-4 w-4" aria-hidden="true" />
-                <span>Search</span>
-              </button>
-            </div>
-
-            <p
-              className="mt-3 text-xs font-semibold uppercase tracking-wider text-accent"
-              role="status"
-            >
-              first lots publishing soon
-            </p>
-
-            <div className="mt-8">
-              <Link
-                href="/lab-results"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                See our lab results
-              </Link>
-            </div>
+              {link}
+              {link === "Learn more" && (
+                <span className="sr-only"> about the 60-day guarantee</span>
+              )}
+              <ArrowUpRight aria-hidden="true" className="size-[1.15em]" />
+            </Link>
           </div>
-
-          <div className="flex flex-col gap-6">
-            <div className="rounded-card border border-border bg-bg-elevated p-8 shadow-card flex items-start gap-5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-fg">
-                <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="font-archivo text-xl font-bold uppercase text-fg">
-                  60-day guarantee
-                </h3>
-                <p className="mt-2 text-sm text-fg-muted leading-relaxed">
-                  Try it for 60 days. Not for you? We refund the first order.
-                </p>
-                <Link
-                  href="/about"
-                  className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-accent hover:underline"
-                >
-                  Shop with confidence →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      ))}
+    </div>
   );
 }

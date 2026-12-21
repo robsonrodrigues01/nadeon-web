@@ -1,75 +1,74 @@
-import React from "react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import type { Product } from "@/lib/contracts/catalog";
 import { KITS_ENABLED } from "@/lib/launch";
+import {
+  getSubscriptionDiscountPercentage,
+  getUniqueSellingPlans,
+} from "@/lib/subscriptions/plan-utils";
 
-export function SubscribeSection() {
+export function SubscribeSection({ products }: { products: Product[] }) {
+  const discount = getSubscriptionDiscountPercentage(products);
+  const intervals = getUniqueSellingPlans(products).map((plan) =>
+    String(plan.intervalDays)
+  );
+  const days = new Intl.ListFormat("en", {
+    type: "disjunction",
+    style: "short",
+  }).format(intervals);
   const steps = [
-    {
-      number: "1",
-      title: "Choose",
-      description: KITS_ENABLED
-        ? "Pick any formula or bundle."
-        : "Pick any formula.",
-    },
-    {
-      number: "2",
-      title: "Save 15%",
-      description: "Delivered every 30, 60 or 90 days.",
-    },
-    {
-      number: "3",
-      title: "Stay flexible",
-      description: "Skip, pause or cancel anytime.",
-    },
+    KITS_ENABLED ? "Choose your formula or bundle." : "Choose your formula.",
+    days
+      ? `Get deliveries every ${days} days.`
+      : "Choose your delivery schedule.",
+    "Skip, pause or cancel anytime.",
   ];
 
   return (
     <section
+      id="subscribe"
       aria-labelledby="subscribe-section-title"
-      className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
+      className="relative isolate scroll-mt-24 bg-[color-mix(in_srgb,var(--bg-elevated),var(--accent)_12%)] text-fg"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="max-w-2xl">
-          <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
-            SUBSCRIBE
-          </span>
-          <h2
-            id="subscribe-section-title"
-            className="mt-4 font-archivo text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg"
-          >
-            Subscribe &amp; save
-          </h2>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {steps.map((s) => (
-            <div
-              key={s.number}
-              className="flex flex-col justify-between rounded-card border border-border bg-bg-elevated p-8 shadow-card text-center sm:text-left"
+      <Image
+        src="/heroes/human-subscribe-d.webp"
+        alt=""
+        width={2172}
+        height={724}
+        sizes="(max-width: 767px) 200vw, 100vw"
+        className="aspect-[1.65] w-full object-cover object-right md:absolute md:inset-0 md:-z-10 md:h-full md:object-[55%_center]"
+      />
+      <div className="px-[5%] py-8 md:flex md:min-h-[35vw] md:flex-col md:items-start md:justify-center md:py-[3vw]">
+        <h2
+          id="subscribe-section-title"
+          className="font-archivo text-[min(6.6vw,2.5rem)] font-black uppercase leading-tight tracking-tight md:text-[3.32vw]"
+        >
+          Subscribe &amp; save{discount ? ` ${discount}%` : ""}
+        </h2>
+        <ol className="mt-3 divide-y divide-fg/25 font-semibold md:w-[40vw] md:text-[max(1rem,1.75vw)]">
+          {steps.map((step, index) => (
+            <li
+              key={step}
+              className="flex gap-4 py-3 md:gap-[1.9vw] md:py-[.8vw]"
             >
-              <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-fg font-black text-base mx-auto sm:mx-0">
-                  {s.number}
-                </span>
-                <h3 className="mt-6 font-archivo text-2xl font-black uppercase text-fg">
-                  {s.title}
-                </h3>
-                <p className="mt-3 text-sm sm:text-base text-fg-muted leading-relaxed">
-                  {s.description}
-                </p>
-              </div>
-            </div>
+              <span
+                aria-hidden="true"
+                className="font-archivo font-black text-accent-text"
+              >
+                0{index + 1}
+              </span>
+              {step}
+            </li>
           ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Link
-            href="/human/subscribe"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            Start a subscription
-          </Link>
-        </div>
+        </ol>
+        <Link
+          href="/human/subscribe"
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-bold uppercase tracking-wide text-bg-elevated hover:underline md:mt-[1.6vw] md:px-[2.5vw] md:py-[1vw] md:text-[max(.875rem,1.45vw)]"
+        >
+          Start a subscription{" "}
+          <ArrowUpRight aria-hidden="true" className="size-[1.2em]" />
+        </Link>
       </div>
     </section>
   );

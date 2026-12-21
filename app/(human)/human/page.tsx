@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { catalogProvider } from "@/lib/providers";
+import { catalogProvider, labsProvider } from "@/lib/providers";
 import {
   buildMetadata,
   buildBreadcrumbJsonLd,
@@ -39,9 +39,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HumanPage() {
-  const [products, energyDuoKit] = await Promise.all([
+  const [products, energyDuoKit, lots] = await Promise.all([
     catalogProvider.getProducts({ line: "human" }),
     KITS_ENABLED ? catalogProvider.getKit("energy-duo") : null,
+    labsProvider.listLots(),
   ]);
 
   const photos = Object.fromEntries(products.map((p) => [p.slug, p.images]));
@@ -74,8 +75,12 @@ export default async function HumanPage() {
             kitLines={kitLines}
           />
         )}
-        <SubscribeSection />
-        <LabResultsSection />
+        <SubscribeSection products={products} />
+        <LabResultsSection
+          hasReports={lots.some(
+            (lot) => lot.coaUrl && lot.status !== "pending"
+          )}
+        />
         <OurStory />
         <ReviewsSection />
         <JournalSection />
