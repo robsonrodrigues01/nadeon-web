@@ -101,6 +101,9 @@ describe("W2-04: /human/shop Route & Components", () => {
       const products = await mockCatalogProvider.getProducts({ line: "human" });
       render(<ShopHero products={products} />);
       expect(
+        document.querySelector("picture source")?.getAttribute("srcset")
+      ).toContain("shop-gold-silk-mobile.webp");
+      expect(
         decodeURIComponent(
           screen
             .getByRole("img", { name: /BioHack, Glow and Powerhouse/i })

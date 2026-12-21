@@ -15,27 +15,33 @@ export function ShopHero({ products }: { products: Product[] }) {
       className="relative isolate overflow-hidden bg-bg text-fg border-b border-border/40"
     >
       {campaign && (
-        <Image
-          src="/heroes/shop-gold-silk.webp"
-          alt="BioHack, Glow and Powerhouse on marble against golden silk"
-          width={2172}
-          height={724}
-          loading="eager"
-          sizes="(min-width: 1024px) 100vw, 200vw"
-          className="absolute bottom-0 right-0 -z-10 h-auto w-[200%] max-w-none [mask-image:linear-gradient(transparent,black_12%)] lg:[mask-image:none] lg:h-full lg:w-full lg:object-cover lg:object-right"
-        />
+        <picture>
+          <source
+            media="(max-width: 1023px)"
+            srcSet="/heroes/shop-gold-silk-mobile.webp"
+          />
+          <Image
+            src="/heroes/shop-gold-silk.webp"
+            alt="BioHack, Glow and Powerhouse on marble against golden silk"
+            width={2172}
+            height={724}
+            loading="eager"
+            sizes="100vw"
+            className="absolute inset-0 -z-10 h-full w-full object-cover object-bottom lg:object-right"
+          />
+        </picture>
       )}
       <div
         className={
           campaign
-            ? "pb-[66.66%] lg:pb-0 lg:flex lg:items-center lg:min-h-[33.333vw]"
+            ? "pb-[68%] lg:pb-0 lg:flex lg:items-center lg:min-h-[33.333vw]"
             : "flex flex-col items-center lg:flex-row"
         }
       >
         <div
           className={
             campaign
-              ? "px-[6%] pt-7 pb-5 bg-gradient-to-b from-bg via-bg to-transparent lg:bg-gradient-to-r lg:self-stretch lg:flex lg:flex-col lg:justify-center lg:via-bg/80 lg:w-[53%] lg:py-6 lg:pr-[7%]"
+              ? "px-[6%] pt-7 pb-5 lg:from-bg lg:to-transparent lg:bg-gradient-to-r lg:self-stretch lg:flex lg:flex-col lg:justify-center lg:via-bg/80 lg:w-[53%] lg:py-6 lg:pr-[7%]"
               : "p-8"
           }
         >
