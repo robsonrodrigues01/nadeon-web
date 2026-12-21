@@ -4,6 +4,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   render,
+  within,
   screen,
   fireEvent,
   cleanup,
@@ -29,6 +30,44 @@ describe("W2-02 Route: /human (Home Human)", () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+  });
+
+  it("opens one label topic at a time and shows the matching BioHack detail", async () => {
+    render(await HumanPage());
+    const guide = within(
+      screen.getByRole("region", { name: /how to read the label/i })
+    );
+    const topics = guide.getAllByRole("button");
+    expect(topics).toHaveLength(5);
+    expect(topics[0].getAttribute("aria-expanded")).toBe("true");
+    expect(guide.getByText(/500 mg of NMN per two capsules/i)).toBeDefined();
+    for (const [i, detail] of [
+      "dose",
+      "testing",
+      "lot",
+      "facility",
+      "blend",
+    ].entries()) {
+      if (i) fireEvent.click(topics[i]);
+      expect(guide.getAllByRole("button", { expanded: true })).toEqual([
+        topics[i],
+      ]);
+      expect(guide.getByRole("img").getAttribute("alt")).toMatch(
+        new RegExp(detail, "i")
+      );
+      expect(
+        document.getElementById(topics[i].getAttribute("aria-controls")!)
+          ?.hidden
+      ).toBe(false);
+    }
+    fireEvent.click(topics[4]);
+    expect(guide.queryByRole("button", { expanded: true })).toBeNull();
+    expect(
+      guide.getByRole("link", { name: /lab results/i }).getAttribute("href")
+    ).toBe("/lab-results");
+    expect(
+      guide.getByRole("link", { name: /shop biohack/i }).getAttribute("href")
+    ).toBe("/human/products/biohack");
   });
 
   describe("Metadata & SEO", () => {
