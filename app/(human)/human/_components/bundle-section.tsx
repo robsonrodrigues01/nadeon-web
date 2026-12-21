@@ -9,6 +9,9 @@ import { useMarket } from "@/lib/market";
 import type { KitCartLine } from "./kit-lines";
 import { homeGrid } from "./home-grid";
 
+const PHOTO_SIZES =
+  "(min-width: 80rem) 9rem, (min-width: 64rem) 7rem, (min-width: 40rem) 9rem, 6rem";
+
 export interface BundleSectionProps {
   photos?: Record<string, string[]>;
   kit?: Kit | null;
@@ -118,7 +121,7 @@ export function BundleSection({
                     alt="BioHack NMN 500 mg"
                     width={144}
                     height={144}
-                    sizes="(min-width: 80rem) 9rem, (min-width: 64rem) 7rem, (min-width: 40rem) 9rem, 6rem"
+                    sizes={PHOTO_SIZES}
                     className="h-full w-full object-contain"
                   />
                 </div>
@@ -138,7 +141,7 @@ export function BundleSection({
                     alt="Renew NAD+ and Resveratrol"
                     width={144}
                     height={144}
-                    sizes="(min-width: 80rem) 9rem, (min-width: 64rem) 7rem, (min-width: 40rem) 9rem, 6rem"
+                    sizes={PHOTO_SIZES}
                     className="h-full w-full object-contain"
                   />
                 </div>

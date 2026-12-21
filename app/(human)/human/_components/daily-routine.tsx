@@ -266,7 +266,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
           id={PANEL_ID}
           role="tabpanel"
           aria-labelledby={`tab-${formatSlug(activeTab)}`}
-          className="relative mt-6 grid grid-flow-col auto-cols-[72%] gap-4 overflow-x-auto [overflow-anchor:none] [scrollbar-width:none] sm:auto-cols-[calc((100%+1rem)/var(--cards)-1rem)] sm:[--cards:3] lg:[--cards:4] min-[90rem]:[--cards:5] min-[110rem]:[--cards:6] min-[130rem]:[--cards:7] min-[150rem]:[--cards:8] min-[170rem]:auto-cols-[18rem]"
+          className="relative mt-6 grid grid-flow-col auto-cols-[72%] gap-4 overflow-x-auto [overflow-anchor:none] [scrollbar-width:none] sm:auto-cols-[calc((100%+1rem)/var(--cards)-1rem)] sm:[--cards:3] lg:[--cards:4] min-[90rem]:[--cards:5] min-[110rem]:[--cards:6] min-[130rem]:[--cards:7] min-[150rem]:[--cards:8] min-[170rem]:[--cards:9] min-[190rem]:[--cards:10] min-[210rem]:[--cards:11] min-[230rem]:[--cards:12] min-[230rem]:auto-cols-[min(19rem,calc((100%+1rem)/var(--cards)-1rem))]"
         >
           {ordered.map((product) => (
             <ProductCard

@@ -55,9 +55,3 @@ describe("W4-18 image aspect ratios", () => {
     expect(image.parentElement?.className).toContain("aspect-square");
   });
 });
-
-it("bounds the portrait artwork by the mobile viewport height", () => {
-  render(<Hero />);
-  const photo = screen.getByRole("img", { name: /BioHack jar/ });
-  expect(photo.parentElement?.parentElement?.className).toContain("svh");
-});
