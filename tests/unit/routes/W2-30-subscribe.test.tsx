@@ -29,8 +29,9 @@ import type { Product, SellingPlan } from "@/lib/contracts/catalog";
 import { catalogProvider } from "@/lib/providers";
 it("shows subscription formats with accessible pack photos", async () => {
   await renderSubscribe();
-  for (const name of ["BioHack pack", "Glow pack", "Powerhouse pack"])
-    expect(screen.getByRole("img", { name })).toBeTruthy();
+  expect(
+    screen.getByRole("img", { name: /BioHack, Glow and Powerhouse/i })
+  ).toBeTruthy();
 });
 it("keeps shopping available without eligible photos", async () => {
   const products = await catalogProvider.getProducts({ line: "human" });

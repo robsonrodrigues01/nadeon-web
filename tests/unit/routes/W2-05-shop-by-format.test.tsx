@@ -379,15 +379,12 @@ describe("VIS-04 tinctures", () => {
       const hero = within(
         screen.getByRole("heading", { level: 1 }).closest("section")!
       );
-      const names = available ? ["Powerhouse", "Daylight"] : ["Daylight"];
-      expect(hero.getAllByRole("img")).toHaveLength(names.length);
-      for (const name of names) {
-        const image = hero.getByRole("img", { name: name + " pack" });
-        expect(decodeURIComponent(image.getAttribute("src")!)).toContain(
-          "/products/" + name.toLowerCase() + ".webp"
-        );
-        expect(image.getAttribute("sizes")).toBe("168px");
-      }
+      const image = hero.getByRole("img", {
+        name: available ? /Powerhouse and Daylight/ : /Daylight pack/,
+      });
+      expect(decodeURIComponent(image.getAttribute("src")!)).toContain(
+        available ? "tinctures-d.webp" : "daylight.webp"
+      );
       expect(
         hero.getByRole("link", { name: /Capsules/ }).getAttribute("href")
       ).toBe("/human/shop/capsules");

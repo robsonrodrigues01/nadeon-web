@@ -28,7 +28,7 @@ it("shows available powder packs without substituting BioHack capsules", async (
   const hero = await powders();
   expect(
     hero.getAllByRole("img").map((img) => img.getAttribute("alt"))
-  ).toEqual(["Glow pack", "Prime pack"]);
+  ).toEqual(["Glow and Prime with a gold scoop"]);
   expect(
     hero.getByRole("link", { name: /Capsules/ }).getAttribute("href")
   ).toBe("/human/shop/capsules");
@@ -59,10 +59,10 @@ it.each([true, false])(
     const hero = await powders();
     expect(
       hero.getAllByRole("img").map((img) => img.getAttribute("alt"))
-    ).toEqual([
-      ...(hasCover ? ["BioHack Powder pack"] : []),
-      "Glow pack",
-      "Prime pack",
-    ]);
+    ).toEqual(
+      hasCover
+        ? ["BioHack Powder pack", "Glow pack", "Prime pack"]
+        : ["Glow and Prime with a gold scoop"]
+    );
   }
 );

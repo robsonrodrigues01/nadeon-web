@@ -1,3 +1,4 @@
+import { Campaign } from "@/components/commerce/campaign";
 import React from "react";
 import Link from "next/link";
 import { ProductPhoto } from "@/components/commerce/product-photo";
@@ -35,9 +36,10 @@ export function AgeBands({
   return (
     <section
       aria-labelledby="age-bands-title"
-      className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
+      className="w-full border-b border-border bg-bg text-fg pb-16 sm:pb-20 lg:pb-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <Campaign name="age">
+        {" "}
         <div className="max-w-2xl">
           <span className="inline-block rounded-full bg-bg-elevated px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent border border-border">
             FOR EVERY STAGE
@@ -49,7 +51,8 @@ export function AgeBands({
             Your age, your formula
           </h2>
         </div>
-
+      </Campaign>{" "}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {bands.map((band) => (
             <div
