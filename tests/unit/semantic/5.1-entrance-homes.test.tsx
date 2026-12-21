@@ -152,7 +152,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       const compareAll = screen.getByRole("link", {
         name: /compare all formulas/i,
       });
-      expect(compareAll.getAttribute("href")).toBe("/human/shop");
+      expect(compareAll.getAttribute("href")).toBe("/human/compare");
 
       const readScience = screen.getAllByRole("link", {
         name: /read the science/i,
