@@ -41,7 +41,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       primary: { label: "Shop BioHack", href: "/human/products/biohack" },
       secondary: { label: "Find my formula", href: "/human/quiz" },
       tone: "dark",
-      desktop: "/heroes/biohack-d.webp",
+      desktop: "/heroes/biohack-water.webp",
       mobile: "/heroes/biohack-m.webp",
       alt: "BioHack jar surrounded by a ring of glowing particles",
     },
@@ -119,7 +119,7 @@ export function Hero({
         aria-label={`${current + 1} of ${total}`}
         className="relative flex flex-col bg-bg text-fg lg:block lg:min-h-[clamp(600px,40.8vw,800px)]"
       >
-        {slide.id === "day-shift" ? (
+        {slide.id === "day-shift" || slide.id === "biohack" ? (
           <Image
             src={slide.desktop}
             fill

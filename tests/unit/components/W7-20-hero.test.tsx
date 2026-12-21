@@ -19,9 +19,8 @@ for (const Component of [Hero, HeroCarousel]) {
     const { container } = render(<Component />);
     if (Component === Hero)
       expect(
-        container.querySelector("[data-banner-subject]")?.parentElement?.dataset
-          .art
-      ).toContain("biohack");
+        container.querySelector("[data-banner-subject]")?.getAttribute("src")
+      ).toContain("biohack-water.webp");
     const slide = () =>
       container
         .querySelector('[aria-roledescription="slide"]')
