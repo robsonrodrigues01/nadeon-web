@@ -62,7 +62,7 @@ export function HowItWorks() {
                   alt=""
                   width={1860}
                   height={846}
-                  unoptimized
+                  sizes="(min-width: 1280px) 1184px, (min-width: 768px) 100vw, (min-width: 424px) 1152px, 300vw"
                   style={{ left: s.position }}
                   className="absolute top-[-43%] w-[300%] max-w-none h-auto [mask-image:linear-gradient(to_bottom,transparent_21%,black_25%,black_65%,transparent_69%)]"
                 />
