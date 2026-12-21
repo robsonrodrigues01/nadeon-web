@@ -1,4 +1,5 @@
 import React from "react";
+import { homeGrid } from "./home-grid";
 
 export function ReviewsSection() {
   return (
@@ -6,7 +7,7 @@ export function ReviewsSection() {
       aria-labelledby="reviews-section-title"
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 text-center">
+      <div className={`${homeGrid} text-center`}>
         <h2
           id="reviews-section-title"
           className="font-archivo text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg"

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { homeGrid } from "./home-grid";
 
 const topics = [
   {
@@ -52,14 +53,14 @@ export function LabelComparison() {
       aria-labelledby="label-comparison-title"
       className="scroll-mt-24 border-y border-border bg-bg-elevated text-fg"
     >
-      <div className="mx-auto grid max-w-7xl md:grid-cols-[53%_47%]">
-        <div className="px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+      <div className={`${homeGrid} grid md:grid-cols-[53%_47%]`}>
+        <div className="self-center py-8 md:pr-8 lg:pr-12 lg:py-12">
           <span className="text-xs font-bold tracking-[0.18em] text-accent-text">
             BUYING NMN?
           </span>
           <h2
             id="label-comparison-title"
-            className="mt-2 mb-6 font-archivo text-[min(6.1vw,2.6rem)] leading-tight font-black uppercase tracking-tight md:text-[min(2.95vw,2.4rem)]"
+            className="mt-2 mb-6 font-archivo text-2xl leading-tight font-black uppercase tracking-tight lg:text-[2.4rem]"
           >
             How to read the label
           </h2>
@@ -93,7 +94,7 @@ export function LabelComparison() {
                   <p
                     hidden={!open}
                     id={`label-${id}`}
-                    className="pb-4 pl-9 pr-2 text-sm leading-relaxed lg:pl-14 lg:text-base"
+                    className="max-w-prose pb-4 pl-9 pr-2 text-sm leading-relaxed lg:pl-14 lg:text-base"
                   >
                     {text}
                   </p>
@@ -116,14 +117,14 @@ export function LabelComparison() {
             </Link>
           </div>
         </div>
-        <div className="relative order-first aspect-[1.55] overflow-hidden md:order-last md:aspect-auto">
+        <div className="relative order-first w-full aspect-[897/855] max-h-[56rem] self-center md:order-last">
           <Image
             src="/heroes/biohack-label.webp"
             width={897}
             height={855}
-            sizes="(min-width:1280px) 602px, (min-width:768px) 47vw, 100vw"
+            sizes="(min-width: 48rem) 42.3vw, 90vw"
             alt={current.size ? "" : current.alt}
-            className="absolute inset-0 h-full w-full object-cover object-[55%_32%]"
+            className="absolute inset-0 h-full w-full object-contain"
           />
           {current.size && (
             <div className="absolute inset-0 flex items-center justify-center bg-fg/45 px-6 backdrop-blur-sm">
@@ -133,7 +134,7 @@ export function LabelComparison() {
                 width={current.size[0]}
                 height={current.size[1]}
                 alt={current.alt}
-                sizes="(min-width: 1280px) 550px, (min-width: 768px) calc(47vw - 48px), (min-width: 600px) 550px, calc(100vw - 48px)"
+                sizes="(min-width: 48rem) min(550px, 42.3vw - 3rem), min(550px, 90vw - 3rem)"
                 className="max-h-[85%] w-auto max-w-full border-2 border-bg-elevated shadow-elevated"
               />
             </div>
