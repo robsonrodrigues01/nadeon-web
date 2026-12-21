@@ -133,7 +133,7 @@ export function LabelComparison() {
                 width={current.size[0]}
                 height={current.size[1]}
                 alt={current.alt}
-                unoptimized
+                sizes="(min-width: 1280px) 550px, (min-width: 768px) calc(47vw - 48px), (min-width: 600px) 550px, calc(100vw - 48px)"
                 className="max-h-[85%] w-auto max-w-full border-2 border-bg-elevated shadow-elevated"
               />
             </div>
