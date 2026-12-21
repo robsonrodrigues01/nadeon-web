@@ -21,15 +21,3 @@
     );
   }
 }
-
-/* O centro do pote fica a 43% da altura da foto a partir da direita. */
-.subject[data-art="/heroes/biohack-d.webp"] {
-  right: max(0px, 50% - 43cqh - 270px);
-  mask-image: linear-gradient(
-    to right,
-    transparent 38%,
-    black 51%,
-    black 95%,
-    transparent
-  );
-}
