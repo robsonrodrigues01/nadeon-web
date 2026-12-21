@@ -99,12 +99,16 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
     const el = rail.current!;
     const max = el.scrollWidth - el.clientWidth;
     if (max < 1 || el.children.length < 2) return;
-    const step =
-      (el.children[1] as HTMLElement).offsetLeft -
-      (el.children[0] as HTMLElement).offsetLeft;
-    let left = el.scrollLeft + direction * step;
-    if (direction > 0 && el.scrollLeft >= max - 1) left = 0;
-    if (direction < 0 && el.scrollLeft <= 1) left = max;
+    const positions = Array.from(
+      el.children,
+      (card) => (card as HTMLElement).offsetLeft
+    );
+    const left =
+      direction > 0
+        ? (positions.find(
+            (x) => x > el.scrollLeft + 1 && el.scrollLeft < max - 1
+          ) ?? 0)
+        : (positions.reverse().find((x) => x < el.scrollLeft - 1) ?? max);
     el.scrollTo({
       left,
       behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches

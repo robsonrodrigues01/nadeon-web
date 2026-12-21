@@ -154,6 +154,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       });
       Object.defineProperty(rail.children[1], "offsetLeft", { value: 255 });
       rail.scrollTo = vi.fn();
+      rail.scrollLeft = 100;
       fireEvent.click(screen.getByRole("button", { name: "Next product" }));
       expect(rail.scrollTo).toHaveBeenCalledWith({
         left: 255,
