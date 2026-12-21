@@ -274,15 +274,13 @@ export function ShopCollection({
                         className="object-contain"
                       />
                     </Link>
-
-                    {/* Format badge */}
-                    <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-bg-elevated/90 px-3 py-1 text-xs font-bold text-fg border border-border/40 select-none">
-                      {product.format}
-                    </span>
                   </div>
 
                   {/* Product Details */}
                   <div className="p-3 sm:p-5 flex flex-col flex-1">
+                    <span className="mb-2 inline-flex items-center self-start rounded-full border border-border/40 bg-bg-elevated px-3 py-1 text-xs font-bold text-fg select-none">
+                      {product.format}
+                    </span>
                     <h2
                       id={`product-heading-${product.slug}`}
                       className="font-archivo text-base sm:text-xl font-extrabold uppercase leading-tight tracking-tight text-fg break-words"

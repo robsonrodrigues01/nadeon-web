@@ -79,7 +79,7 @@ export function ProductCard({
       aria-labelledby={`product-heading-${product.slug}`}
     >
       <div>
-        {/* Top media container with format badge */}
+        {/* Top media container */}
         <div
           className="relative aspect-square w-full overflow-hidden bg-bg flex items-center justify-center"
           style={
@@ -105,15 +105,13 @@ export function ProductCard({
               className="object-contain"
             />
           </Link>
-
-          {/* Format badge */}
-          <span className="label absolute left-3 top-3 inline-flex items-center rounded-pill bg-bg-elevated/90 px-3 py-1 text-xs font-bold text-fg border border-border backdrop-blur-xs select-none">
-            {product.format}
-          </span>
         </div>
 
         {/* Content details */}
         <div className="min-w-0 p-3 sm:p-6">
+          <span className="label mb-2 inline-flex items-center rounded-pill border border-border bg-bg-elevated px-3 py-1 text-xs font-bold text-fg select-none">
+            {product.format}
+          </span>
           <div className="mb-1 flex min-w-0 items-baseline justify-between gap-2">
             <ProductHeading
               id={`product-heading-${product.slug}`}
