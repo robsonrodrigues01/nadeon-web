@@ -208,10 +208,13 @@ describe("W2-02 Route: /human (Home Human)", () => {
         screen
           .getByRole("link", { name: /compare all formulas/i })
           .getAttribute("href")
-      ).toBe("/human/shop");
+      ).toBe("/human/compare");
 
-      expect(screen.getByText("25 to 34")).toBeDefined();
-      expect(screen.getByText("35 to 49")).toBeDefined();
+      expect(
+        screen.getByRole("heading", { name: "Shop by age" })
+      ).toBeDefined();
+      expect(screen.getByText("25–34")).toBeDefined();
+      expect(screen.getByText("35–49")).toBeDefined();
       expect(screen.getByText("50+")).toBeDefined();
 
       expect(

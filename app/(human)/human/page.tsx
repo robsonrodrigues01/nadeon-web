@@ -62,7 +62,7 @@ export default async function HumanPage() {
           hasNightShift={products.some((p) => p.slug === "night-shift")}
         />
         <DailyRoutine products={products.map(toProductCardData)} />
-        <AgeBands photos={photos} />
+        <AgeBands />
         <HowItWorks />
         <IngredientsSection />
         <LabelComparison />
