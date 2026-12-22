@@ -198,7 +198,8 @@ describe("VIS-46 contact and accessibility delivery", () => {
     await sendContact();
     await sendReport();
 
-    expect(errorLog).toHaveBeenCalledTimes(5);
+    // The last two also log that the counter failed.
+    expect(errorLog).toHaveBeenCalledTimes(7);
     const logged = errorLog.mock.calls
       .flat()
       .map((part: unknown) =>

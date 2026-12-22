@@ -1,6 +1,7 @@
 # Operação dos envios de formulário
 
-Os comandos rodam no SQL Editor do Neon, no banco certo (prévia ou produção).
+Os comandos rodam no SQL Editor do Neon, no banco certo: `nadeon_forms_preview` (prévia) ou
+`nadeon_forms` (produção), no projeto `nadeon-labs`. O `neondb` é de outro app: não mexa nele.
 Os arquivos numerados desta pasta criam a tabela e são aplicados em ordem, uma vez por banco.
 
 ## A rodada agendada
@@ -8,7 +9,7 @@ Os arquivos numerados desta pasta criam a tabela e são aplicados em ordem, uma 
 O `vercel.json` chama `GET /api/cron/forms` a cada 30 minutos (Vercel Schedules, em Beta).
 Cada rodada, nesta ordem:
 
-1. apaga o que venceu;
+1. apaga o que venceu, inclusive o contador de envios;
 2. reenvia até 20 pendências, da que espera há mais tempo para a mais recente;
 3. manda um resumo das falhas definitivas para `support@`.
 

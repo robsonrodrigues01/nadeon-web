@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { HoneypotField } from "@/components/brand/honeypot-field";
 import { SupportEmailLink } from "@/components/brand/support-email-link";
 import { Button } from "@/components/ui/button";
 import { ContactInputSchema } from "@/lib/contracts/forms";
@@ -34,7 +35,9 @@ export function ContactForm({ topics }: ContactFormProps) {
   useEffect(() => {
     if (
       !clientError &&
-      (state.status === "invalid" || state.status === "error")
+      (state.status === "invalid" ||
+        state.status === "limited" ||
+        state.status === "error")
     )
       statusRef.current?.focus();
   }, [clientError, state.status]);
@@ -175,6 +178,8 @@ export function ContactForm({ topics }: ContactFormProps) {
         />
       </div>
 
+      <HoneypotField />
+
       <Button type="submit" size="lg" className="w-full" disabled={isPending}>
         {isPending ? "Sending..." : "Send message"}
       </Button>
@@ -191,6 +196,12 @@ export function ContactForm({ topics }: ContactFormProps) {
         {!clientError &&
           state.status === "invalid" &&
           "Check the highlighted fields and try again."}
+        {!clientError && state.status === "limited" && (
+          <>
+            Message not sent: we have received too many messages from you in a
+            short time. Try again later. You can also email <SupportEmailLink />
+          </>
+        )}
         {!clientError && state.status === "error" && (
           <>
             Message not sent. Try again. You can also email <SupportEmailLink />

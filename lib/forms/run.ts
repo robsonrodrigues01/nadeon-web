@@ -8,6 +8,7 @@ import {
   markReported,
   newSubmissionId,
   postponeQueue,
+  purgeCounters,
 } from "./store";
 
 /** One email to support listing what failed for good. References only, no form content. */
@@ -43,6 +44,11 @@ async function reportFailures(): Promise<void> {
 /** The scheduled run: expire, retry, report. Safe to overlap with another run. */
 export async function runFormsQueue(): Promise<void> {
   await deleteExpired();
+  try {
+    await purgeCounters();
+  } catch {
+    console.error("[Forms] Counter failed", { code: "purge_failed" });
+  }
   if (!canSendMail()) return;
   for (const id of await listDueSubmissions()) {
     if (!(await deliver(id))) break;

@@ -54,6 +54,7 @@ function seed(row: Partial<FakeRow> & Pick<FakeRow, "id" | "kind">) {
   const now = Date.now();
   backend.rows.set(row.id, {
     payload: {},
+    suspicious: false,
     status: "delivered",
     attempts: 1,
     nextAttemptAt: now,
@@ -350,6 +351,28 @@ describe("VIS-47 scheduled forms run", () => {
       expect(await survives("privacy")).toBe(true);
       vi.setSystemTime(new Date("2032-03-15T10:00:00Z"));
       expect(await survives("privacy")).toBe(false);
+    });
+  });
+
+  describe("counters", () => {
+    it("deletes finished counters, even without new submissions", async () => {
+      await sendContact();
+      expect(backend.counters.size).toBeGreaterThan(0);
+      vi.advanceTimersByTime(DAY);
+      expect((await run()).status).toBe(204);
+      expect(backend.counters.size).toBe(0);
+    });
+
+    it("still delivers when the counters cannot be purged", async () => {
+      seed({
+        id: "waiting",
+        kind: "contact",
+        status: "pending",
+        payload: CONTACT,
+      });
+      backend.counterError = new Error("counter down");
+      expect((await run()).status).toBe(204);
+      expect(backend.rows.get("waiting")!.status).toBe("delivered");
     });
   });
 

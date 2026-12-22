@@ -1,6 +1,9 @@
 "use server";
 
 import { formsProvider } from "@/lib/providers";
+import type { ContactInput } from "@/lib/contracts/forms";
+import type { Guarded } from "@/lib/forms/guard";
+import { readHoneypot } from "@/lib/forms/honeypot";
 import { FeedbackInputSchema } from "./schema";
 
 export type FeedbackFormState =
@@ -47,12 +50,14 @@ export async function submitAccessibilityFeedback(
     .join("\n\n");
 
   try {
-    const res = await formsProvider.sendContact({
+    const report: Guarded<ContactInput> = {
       name: parsed.data.name,
       email: parsed.data.email,
       topic: "accessibility",
       message: details,
-    });
+      honeypot: readHoneypot(formData),
+    };
+    const res = await formsProvider.sendContact(report);
 
     if (res.success) {
       return { status: "success" };
