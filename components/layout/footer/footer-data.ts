@@ -145,12 +145,12 @@ export const LEGAL_LINKS: LegalLink[] = [
 ];
 
 export const PAYMENT_METHODS = [
-  "VISA",
-  "MC",
-  "AMEX",
-  "PAYPAL",
-  "APPLE PAY",
-  "SHOP PAY",
+  "Visa",
+  "Mastercard",
+  "American Express",
+  "PayPal",
+  "Apple Pay",
+  "Shop Pay",
 ] as const;
 
 export const REGULATORY_STATEMENTS = {
@@ -160,7 +160,7 @@ export const REGULATORY_STATEMENTS = {
 } as const;
 
 export const COMPANY_IDENTITY = {
-  copyrightYear: "2026",
+  copyrightYear: "2027",
   companyName: "Nadeon Labs",
   address: "1081 Paulison Ave, Suite 3B, Clifton, NJ 07011",
 } as const;

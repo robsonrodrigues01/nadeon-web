@@ -2,6 +2,7 @@ import { PhotoPlayback } from "@/components/commerce/product-photo";
 import { SocialIcon } from "./social-icon";
 import { BrandMark } from "@/components/brand/brand-mark";
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "./newsletter-form";
 import { CrossLineCard } from "./cross-line-card";
@@ -74,7 +75,7 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
           <BrandMark className="size-9" />
         </Link>
 
-        {/* Bottom Legal, Regulatory & Payment Badges */}
+        {/* Bottom Legal, Regulatory & Payment Logos */}
         <div className="border-t border-fg/15 pt-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-xs text-fg-muted">
           <div className="max-w-3xl space-y-2">
             <p className="leading-relaxed">{regulatoryText}</p>
@@ -101,19 +102,21 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
             </p>
           </div>
 
-          {/* Payment Badges */}
+          {/* Payment Logos */}
           <div
             role="region"
             aria-label="Accepted payment methods"
-            className="flex items-center gap-1.5 flex-wrap shrink-0"
+            className="grid max-w-full grid-cols-3 items-center gap-x-1 gap-y-2 min-[375px]:grid-cols-6 lg:shrink-0"
           >
-            {PAYMENT_METHODS.map((badge) => (
-              <span
-                key={badge}
-                className="border border-fg/25 rounded-md px-2 py-1 text-[10px] font-bold tracking-wider text-fg/80 uppercase select-none"
-              >
-                {badge}
-              </span>
+            {PAYMENT_METHODS.map((method) => (
+              <Image
+                key={method}
+                src={`/payments/${method.toLowerCase().replaceAll(" ", "-")}.svg`}
+                alt={method}
+                width={56}
+                sizes="56px"
+                height={32}
+              />
             ))}
           </div>
         </div>

@@ -193,12 +193,13 @@ describe("W1-04 Footer Component Suite", () => {
       }
     );
 
-    it("renders accepted payment badges", () => {
+    it("renders the 2027 copyright and accessible payment logos", () => {
       const html = renderToString(<Footer line="human" />);
       expect(html).toContain('aria-label="Accepted payment methods"');
 
+      expect(html).toContain("2027");
       for (const badge of PAYMENT_METHODS) {
-        expect(html).toContain(badge);
+        expect(html).toContain(`alt="${badge}"`);
       }
     });
 
