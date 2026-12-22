@@ -143,9 +143,13 @@ test("keyboard users can reach the last formula with visible focus", async ({
   const rail = page.getByRole("tabpanel");
   const cards = rail.getByRole("article");
   await page.getByRole("tab", { name: /^all\b/i }).focus();
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Tab");
-  const name = cards.first().getByRole("heading").getByRole("link");
+  const name = cards.last().getByRole("heading").getByRole("link");
+  const limit = await rail.locator("a, button").count();
+  for (let i = 0; i < limit; i++) {
+    await page.keyboard.press("Tab");
+    if (await name.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(name).toBeInViewport({ ratio: 0.99 });
   await expect(name).toBeFocused();
   expect(
     await name.evaluate((el) => {
@@ -156,8 +160,4 @@ test("keyboard users can reach the last formula with visible focus", async ({
       );
     })
   ).toBe(true);
-  const next = page.getByRole("button", { name: "Next product" });
-  for (let i = 1; i < (await cards.count()); i++) await next.press("Enter");
-  await rail.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  await expect(cards.last()).toBeInViewport({ ratio: 0.99 });
 });
