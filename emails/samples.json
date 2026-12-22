@@ -16,7 +16,7 @@
     {
       "title": "BioHack",
       "quantity": 1,
-      "image": "biohack",
+      "image": "biohack-1",
       "variant": { "title": "1 Jar" },
       "original_line_price": 5900,
       "final_line_price": 5015,
@@ -27,7 +27,7 @@
     {
       "title": "Golden Years",
       "quantity": 1,
-      "image": "golden-years",
+      "image": "golden-years-1",
       "variant": { "title": "1 Jar" },
       "original_line_price": 4400,
       "final_line_price": 4400

@@ -55,7 +55,7 @@ describe.each(emails)("$name", (email) => {
 it("refuses a missing header, an unknown notice and an unknown tag", () => {
   expect(() => parseEmail("<p>Hi</p>", "x")).toThrow("missing header");
   const head = (notices: string) =>
-    `---\nsubject: a\npreview: b\nfamily: order\nnotices: ${notices}\n---\n`;
+    `---\ntitle: t\nwhen: w\nsubject: a\npreview: b\nfamily: order\nnotices: ${notices}\n---\n`;
   expect(() => parseEmail(head("fdaa"), "x")).toThrow("unknown notice");
   expect(() =>
     renderEmail(parseEmail(`${head("")}[[buton A | b]]`, "x"))

@@ -1,4 +1,5 @@
-# Prévia dos e-mails com dados de exemplo. Rode antes: node scripts/build-emails.mjs
+# Galeria dos e-mails com dados de exemplo. Rode antes: node scripts/build-emails.mjs
+# A pasta build/emails/preview/ é a que vai para o artifact no Claude.
 require "json"
 require "fileutils"
 require "liquid"
@@ -6,35 +7,34 @@ require "liquid"
 module ShopifyFilters
   def money(cents) = format("$%.2f", cents.to_i / 100.0)
   def money_with_currency(cents) = "#{money(cents)} USD"
-  def img_url(line, _size = nil) = "https://www.nadeonlabs.com/products/#{line['image']}-1.webp"
+  def img_url(line, _size = nil) = "../products/#{line['image']}.webp"
   def format_address(address) = address["lines"].join("<br>")
 end
 
 root = File.expand_path("..", __dir__)
 out = File.join(root, "build/emails")
+preview = File.join(out, "preview")
 data = JSON.parse(File.read(File.join(root, "emails/samples.json")))
 env = Liquid::Environment.build { |e| e.register_filter(ShopifyFilters) }
+fill = ->(text) { Liquid::Template.parse(text, environment: env, error_mode: :strict).render!(data) }
+# Só na prévia: links abrem fora da galeria, e a página informa a própria altura.
+helper = '<base target="_blank"><script>addEventListener("load",()=>new ResizeObserver(()=>parent.postMessage({height:document.body.offsetHeight},"*")).observe(document.body))</script></head>'
 
 emails = JSON.parse(File.read(File.join(out, "manifest.json")))
 emails.each do |email|
-  html = Liquid::Template.parse(File.read(File.join(out, "#{email['name']}.html")), environment: env, error_mode: :strict).render!(data)
-  # As imagens ainda não estão no ar: a prévia usa as da pasta public/.
-  html = html.gsub("https://www.nadeonlabs.com/email/", "file://#{root}/public/email/")
-  file = File.join(out, "preview", "#{email['name']}.html")
+  html = fill.(File.read(File.join(out, "#{email['name']}.html")))
+  html = html.gsub("https://www.nadeonlabs.com/email/", "../email/").sub("</head>", helper)
+  file = File.join(preview, "#{email['name']}.html")
   FileUtils.mkdir_p(File.dirname(file))
   File.write(file, html)
+  email["subject"] = fill.(email["subject"])
+  email["preview"] = fill.(email["preview"])
 end
 
-# Uma página com todos: computador à esquerda, celular à direita.
-frames = emails.map do |email|
-  subject = Liquid::Template.parse(email["subject"], environment: env).render(data)
-  sizes = [[680, "Computador"], [375, "Celular"]].map do |width, label|
-    "<figure><figcaption>#{label}</figcaption><iframe title='#{email['name']}, #{label}' src='#{email['name']}.html' width='#{width}' height='900'></iframe></figure>"
-  end
-  "<section><h2>#{subject}</h2><p>#{email['preview']}</p><div>#{sizes.join}</div></section>"
+FileUtils.cp_r(File.join(root, "public/email"), preview)
+FileUtils.mkdir_p(File.join(preview, "products"))
+data["subtotal_line_items"].each do |line|
+  FileUtils.cp(File.join(root, "public/products/#{line['image']}.webp"), File.join(preview, "products"))
 end
-File.write(File.join(out, "preview/index.html"), <<~HTML)
-  <!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>E-mails da Nadeon</title>
-  <style>body{font:16px system-ui;margin:32px;background:#eee;color:#222}section{margin-bottom:56px}h2{margin:0}p{margin:4px 0 16px}div{display:flex;gap:24px;flex-wrap:wrap}figure{margin:0}iframe{border:0;background:#fff}</style>
-  <h1>E-mails da Nadeon</h1>#{frames.join}</html>
-HTML
+gallery = File.read(File.join(root, "emails/gallery.html"))
+File.write(File.join(preview, "index.html"), gallery.sub(%r{/\* EMAILS \*/ ?\[\]}) { JSON.generate(emails) })

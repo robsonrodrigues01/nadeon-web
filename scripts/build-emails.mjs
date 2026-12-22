@@ -10,6 +10,12 @@ const HEAD_FONT =
   "Archivo,'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif";
 const BODY_FONT = "'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif";
 
+// O Outlook ignora o gradiente e usa o marrom sólido do bgcolor.
+const BROWN =
+  "background-color:#2a1710;background-image:radial-gradient(ellipse 75% 170% at 0% 0%,rgba(224,166,60,.42),rgba(224,166,60,0) 72%),radial-gradient(ellipse 70% 180% at 100% 100%,rgba(224,90,138,.34),rgba(224,90,138,0) 72%),linear-gradient(115deg,#4b2a1b 0%,#2a1710 48%,#160b07 100%)";
+const BROWN_BUTTON =
+  "background-color:#2a1710;background-image:linear-gradient(100deg,#6b3d25 0%,#3a2016 45%,#1c0e09 100%)";
+
 const NOTICES = {
   fda: "*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.",
   pet: "For animal use only.",
@@ -47,14 +53,14 @@ body,.page{background:#16100c!important}
 .h1,.h2,.strong,.link{color:#fff6ea!important}
 .eyebrow{color:#e0a63c!important}
 .line{border-color:#5c4636!important}
-.btn-dark{background:#e0a63c!important}
+.btn-dark{background:linear-gradient(100deg,#f8dc86,#e0a63c 50%,#b97a22) #e0a63c!important}
 .btn-dark a{color:#2a1710!important}
 }`;
 
 /** `[[button Label | https://...]]`. `button-fixed` keeps its colors in dark mode. */
 function button(kind, label, href) {
   const cls = kind === "button" ? "btn-dark" : "";
-  return `<table role="presentation" class="full" cellpadding="0" cellspacing="0"><tr><td class="full ${cls}" bgcolor="#2a1710" style="background:#2a1710;border-radius:999px;text-align:center"><a data-cta href="${href}" class="full" style="display:inline-block;padding:16px 30px;font-family:${BODY_FONT};font-size:16px;line-height:20px;font-weight:700;color:#fff6ea;text-decoration:none">${label}</a></td></tr></table>`;
+  return `<table role="presentation" class="full" cellpadding="0" cellspacing="0"><tr><td class="full ${cls}" bgcolor="#2a1710" style="${BROWN_BUTTON};border-radius:999px;text-align:center"><a data-cta href="${href}" class="full" style="display:inline-block;padding:16px 30px;font-family:${BODY_FONT};font-size:16px;line-height:20px;font-weight:700;color:#fff6ea;text-decoration:none">${label}</a></td></tr></table>`;
 }
 
 function footer({ family, notices }) {
@@ -70,11 +76,11 @@ function footer({ family, notices }) {
     )
     .join(" ");
   const p = (html) =>
-    `<p style="margin:12px 0 0;font-size:13px;line-height:1.6;color:#d9cbbd">${html}</p>`;
+    `<p style="margin:12px 0 0;font-size:13px;line-height:1.6;color:#f3e9da">${html}</p>`;
   const a = (label, href) =>
     `<a href="${href}" style="color:#fff6ea;text-decoration:underline">${label}</a>`;
 
-  return `<tr><td class="pad" bgcolor="#2a1710" style="background:#2a1710;padding:26px 32px 32px;text-align:center;font-family:${BODY_FONT}">
+  return `<tr><td class="pad" bgcolor="#2a1710" style="${BROWN};padding:26px 32px 32px;text-align:center;font-family:${BODY_FONT}">
 ${links}
 ${p(`Questions? Reply to this email or write to ${a("support@nadeonlabs.com", "mailto:support@nadeonlabs.com")}`)}
 ${p("Nadeon Labs, 1081 Paulison Ave, Suite&nbsp;3B, Clifton,&nbsp;NJ&nbsp;07011")}
@@ -103,10 +109,19 @@ export function parseEmail(source, name) {
     if (!NOTICES[key]) throw new Error(`${name}: unknown notice "${key}"`);
   if (!["order", "marketing"].includes(meta.family))
     throw new Error(`${name}: unknown family "${meta.family}"`);
-  const { subject, preview, family } = meta;
-  if (!subject || !preview)
-    throw new Error(`${name}: missing subject or preview`);
-  return { name, subject, preview, family, notices, body: match[2] };
+  const { title, when, subject, preview, family } = meta;
+  if (!title || !when || !subject || !preview)
+    throw new Error(`${name}: missing title, when, subject or preview`);
+  return {
+    name,
+    title,
+    when,
+    subject,
+    preview,
+    family,
+    notices,
+    body: match[2],
+  };
 }
 
 export function renderEmail(email) {
@@ -134,7 +149,7 @@ export function renderEmail(email) {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${email.preview}${"&#847;&zwnj;&nbsp;".repeat(40)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fff6ea" style="max-width:600px;background:#fff6ea">
-<tr><td align="center" bgcolor="#2a1710" style="background:#2a1710;padding:24px 32px"><a href="${SITE}" style="display:inline-block"><img src="${SITE}/email/logo.png" width="210" height="36" alt="Nadeon Labs" style="color:#e0a63c;font-family:${BODY_FONT};font-size:20px;font-weight:700"></a></td></tr>
+<tr><td align="center" bgcolor="#2a1710" style="${BROWN};padding:26px 32px"><a href="${SITE}" style="display:inline-block"><img src="${SITE}/email/logo.png" width="210" height="36" alt="Nadeon Labs" style="color:#e0a63c;font-family:${BODY_FONT};font-size:20px;font-weight:700"></a></td></tr>
 ${body.trim()}
 ${footer(email)}
 </table>
@@ -172,11 +187,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   fs.writeFileSync(
     path.join(out, "manifest.json"),
     JSON.stringify(
-      emails.map(({ name, subject, preview, family }) => ({
+      emails.map(({ name, title, when, subject, preview }) => ({
         name,
+        title,
+        when,
         subject,
         preview,
-        family,
       })),
       null,
       2
