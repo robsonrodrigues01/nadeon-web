@@ -1,12 +1,12 @@
 export const homeGrid = "mx-auto w-[90%]";
 
-// Escala fluida das seções tipográficas da home, a mesma de Our story.
+// Escala fluida das seções finais da home, a mesma de Our story.
 export const sectionTitle =
   "text-balance font-archivo text-[clamp(1.75rem,1rem+4vw,2.75rem)] font-black uppercase leading-none tracking-tight md:text-[clamp(1.75rem,.5rem+3.25vw,6rem)]";
 export const sectionText =
   "text-base leading-relaxed lg:text-[clamp(1rem,.625rem+.6vw,2rem)]";
-export const rowTitle =
-  "text-balance font-archivo text-[clamp(1.25rem,1rem+1vw,1.5rem)] font-black uppercase leading-tight tracking-tight lg:text-[clamp(1.5rem,.75rem+1.1vw,3rem)]";
+export const itemTitle =
+  "text-base font-bold leading-snug lg:text-[clamp(1.125rem,.625rem+.7vw,2.25rem)]";
 const button =
   "inline-flex min-h-11 items-center justify-center rounded-full px-[1.75em] py-[.75em] text-sm font-bold uppercase tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ui lg:text-[clamp(.875rem,.5rem+.5vw,1.5rem)]";
 export const primaryButton = `${button} bg-accent text-accent-fg hover:brightness-105`;

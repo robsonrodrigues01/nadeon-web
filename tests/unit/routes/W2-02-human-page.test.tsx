@@ -349,7 +349,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       ).toBe("/human/subscribe");
     }, 15000);
 
-    it("renders lab results, customer reviews, journal, and accordion faqs", async () => {
+    it("hides reviews and renders lab results, journal, and accordion faqs", async () => {
       const PageComponent = await HumanPage();
       render(PageComponent);
 
@@ -369,7 +369,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       expect(
         screen.queryByRole("link", { name: /read all reviews/i })
       ).toBeNull();
-      expect(screen.getByText(/no reviews yet/i)).toBeDefined();
+      expect(screen.queryByText(/no reviews yet/i)).toBeNull();
       expect(screen.queryByRole("link", { name: /all articles/i })).toBeNull();
 
       expect(
