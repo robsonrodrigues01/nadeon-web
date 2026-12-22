@@ -245,7 +245,9 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       const shopGoldenYears = screen.getByRole("link", {
         name: /shop golden years/i,
       });
-      expect(shopGoldenYears.getAttribute("href")).toBe("/pet/dogs");
+      expect(shopGoldenYears.getAttribute("href")).toBe(
+        "/pet/products/golden-years"
+      );
 
       const seeJointBundle = screen.getByRole("link", {
         name: /see the joint bundle/i,
@@ -293,7 +295,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
 
       const chewsTab = screen.getByRole("tab", { name: "Chews" });
       const treatsTab = screen.getByRole("tab", { name: "Treats" });
-      const oilsTab = screen.getByRole("tab", { name: "Oils" });
+      const oilsTab = screen.getByRole("tab", { name: "Oils & drops" });
       const powderTab = screen.getByRole("tab", { name: "Powder" });
 
       expect(chewsTab).toBeDefined();
@@ -307,26 +309,15 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       expect(addToCartButtons.length).toBeGreaterThan(0);
     });
 
-    it("renders Try a jar, life stage, expectation, and bundle links", async () => {
+    it("renders expectation, lot and bundle links", async () => {
       const page = await PetPage();
       render(page);
-
-      const tryJar = screen.getByRole("link", { name: /try a jar/i });
-      expect(tryJar.getAttribute("href")).toBe("/pet/dogs");
-
-      const adultDogs = screen.getByRole("link", { name: /shop adult dogs/i });
-      expect(adultDogs.getAttribute("href")).toBe("/pet/dogs");
-
-      const seniorDogs = screen.getByRole("link", {
-        name: /shop senior dogs/i,
-      });
-      expect(seniorDogs.getAttribute("href")).toBe("/pet/dogs");
 
       const startToday = screen.getByRole("link", { name: /start today/i });
       expect(startToday.getAttribute("href")).toBe("/pet/dogs");
 
-      const lookupLot = screen.getByRole("link", { name: /look up your lot/i });
-      expect(lookupLot.getAttribute("href")).toBe("/lab-results");
+      const lookupLot = screen.getByRole("link", { name: /find.*lot/i });
+      expect(lookupLot.getAttribute("href")).toMatch(/^\/lab-results/);
 
       const getBundle = screen.getByRole("link", { name: /get the bundle/i });
       expect(getBundle.getAttribute("href")).toBe("/pet/kits");
@@ -336,7 +327,9 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       const page = await PetPage();
       render(page);
 
-      const tagLink = screen.getByRole("link", { name: /tag @nadeonlabs/i });
+      const tagLink = screen.getByRole("link", {
+        name: /share your pack @nadeonlabs/i,
+      });
       expect(tagLink.getAttribute("href")).toBe(
         "https://instagram.com/nadeonlabs"
       );
@@ -348,10 +341,11 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       const allFaqs = screen.getByRole("link", { name: /all faqs/i });
       expect(allFaqs.getAttribute("href")).toBe("/faq");
 
-      const faqBtn = screen.getByRole("button", {
-        name: /how many chews should my dog take\?/i,
-      });
-      expect(faqBtn).toBeDefined();
+      expect(
+        screen
+          .getByText(/how many chews should my dog take\?/i)
+          .closest("summary")
+      ).not.toBeNull();
 
       const visitHuman = screen.getByRole("link", {
         name: /visit nadeon human →/i,

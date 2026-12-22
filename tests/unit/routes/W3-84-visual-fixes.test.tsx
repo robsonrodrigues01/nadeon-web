@@ -56,11 +56,9 @@ describe("W3-84 Visual Fixes (Headings hierarchy, Unique Newsletter, Settings Pa
       expect(heading).toBeDefined();
       expect(heading.className).toContain("font-archivo");
       expect(heading.className).toContain("uppercase");
-      expect(heading.className).toContain("text-3xl");
-      expect(heading.className).toContain("max-[350px]:text-2xl");
-      expect(heading.className).toContain("xl:text-6xl");
-      expect(heading.className).toContain("font-extrabold");
-      expect(heading.className).toContain("leading-[0.95]");
+      expect(heading.className).toContain("text-[clamp(");
+      expect(heading.className).toContain("lg:text-[calc(");
+      expect(heading.className).toContain("font-black");
     });
 
     it("renders Track Order H1 with uppercase display scale matching the board (72px desktop / 38px mobile)", async () => {

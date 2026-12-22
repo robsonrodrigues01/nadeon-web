@@ -1,82 +1,73 @@
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  homeGrid,
+  sectionTitle,
+} from "@/app/(human)/human/_components/home-grid";
+
+const needs = [
+  {
+    title: "Longevity",
+    description: "NMN, CoQ10 and omega-3 for senior dogs",
+    slug: "more-good-years",
+    color:
+      "bg-[color-mix(in_srgb,color-mix(in_srgb,var(--color-product-mint),var(--color-product-amber)_35%)_50%,var(--bg-elevated))]",
+  },
+  {
+    title: "Joints",
+    description: "Glucosamine, MSM and NMN",
+    slug: "golden-years",
+    color:
+      "bg-[color-mix(in_srgb,var(--color-product-amber)_65%,var(--bg-elevated))]",
+  },
+  {
+    title: "Calm",
+    description: "L-theanine and chamomile",
+    slug: "still-sharp",
+    color:
+      "bg-[color-mix(in_srgb,var(--color-product-sky)_50%,var(--bg-elevated))]",
+  },
+  {
+    title: "Skin & coat",
+    description: "Salmon oil, biotin and zinc",
+    slug: "shine-on",
+    color:
+      "bg-[color-mix(in_srgb,var(--color-product-coral)_50%,var(--bg-elevated))]",
+  },
+];
 
 export function ShopByNeedSection() {
-  const needs = [
-    {
-      title: "Longevity",
-      products: "More Good Time chews + oil",
-      href: "/pet/dogs",
-      description:
-        "NAD+ replenishment for vitality, mitochondrial energy and cellular repair.",
-    },
-    {
-      title: "Joints",
-      products: "Golden Years chews + oil",
-      href: "/pet/dogs",
-      description:
-        "Glucosamine, MSM, and NMN for easy movement, flexibility and hips.",
-    },
-    {
-      title: "Calm",
-      products: "Still Sharp chews + oil",
-      href: "/pet/dogs",
-      description:
-        "L-theanine and chamomile for relaxed mood and quiet nights.",
-    },
-    {
-      title: "Skin & coat",
-      products: "Shine On chews + oil",
-      href: "/pet/dogs",
-      description:
-        "Omega-rich formula supporting lustrous coat and resilient skin barriers.",
-    },
-  ];
-
   return (
-    <section
-      className="w-full bg-bg text-fg py-14 sm:py-20 border-b border-border"
-      aria-labelledby="shop-by-need-heading"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="mb-10 text-left">
-          <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
-            SHOP BY NEED
-          </span>
-          <h2 id="shop-by-need-heading" className="mt-2 section-title text-fg">
-            What does your dog need?
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <section aria-labelledby="shop-by-need-heading" className="bg-bg text-fg">
+      <div className={`${homeGrid} py-12 md:py-[max(3.5rem,4.6vw)]`}>
+        <h2 id="shop-by-need-heading" className={sectionTitle}>
+          What does your dog need?
+        </h2>
+        <ul className="mt-6 grid grid-cols-2 gap-2.5 md:mt-[2vw] lg:grid-cols-4 lg:gap-[1vw]">
           {needs.map((need) => (
-            <Link
-              key={need.title}
-              href={need.href}
-              className="group p-6 rounded-none border border-border bg-bg-elevated shadow-card hover:border-accent transition-colors flex flex-col justify-between"
-            >
-              <div>
-                <h3 className="text-xl font-archivo font-extrabold uppercase leading-tight text-fg group-hover:text-accent transition-colors">
+            <li key={need.slug}>
+              <Link
+                href={`/pet/products/${need.slug}`}
+                className={`group flex h-full flex-col px-4 pb-4 pt-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ui md:px-[2vw] md:pb-[1.8vw] md:pt-[2.2vw] ${need.color}`}
+              >
+                <h3 className="font-archivo text-[clamp(1.25rem,.7rem+1.6vw,3.2rem)] font-black uppercase leading-none tracking-tight">
                   {need.title}
                 </h3>
-                <p className="mt-2 text-xs font-mono text-accent">
-                  {need.products}
-                </p>
-                <p className="mt-3 text-sm text-fg-muted leading-relaxed">
+                <p className="mb-4 mt-2.5 text-[clamp(.9375rem,.75rem+.35vw,1.4rem)] leading-snug">
                   {need.description}
                 </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-xs font-medium text-fg group-hover:text-accent">
-                <span>View products</span>
-                <ArrowRight
-                  className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
-                  aria-hidden="true"
+                <Image
+                  src={`/products/${need.slug}.webp`}
+                  alt=""
+                  width={700}
+                  height={1031}
+                  sizes="(min-width: 64rem) 20vw, 40vw"
+                  className="mx-auto mt-auto h-[50vw] md:h-[36vw] w-auto max-w-full object-contain transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none lg:h-[25vw]"
                 />
-              </div>
-            </Link>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

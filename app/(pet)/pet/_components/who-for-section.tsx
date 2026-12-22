@@ -1,76 +1,107 @@
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import {
+  homeGrid,
+  itemTitle,
+  primaryButton,
+  sectionTitle,
+} from "@/app/(human)/human/_components/home-grid";
+import type { Product } from "@/lib/contracts/catalog";
 
-export function WhoForSection() {
-  const cards = [
-    {
-      species: "Dogs",
-      subtitle: "10 formulas",
-      cta: "Shop dogs →",
-      href: "/pet/dogs",
-      description:
-        "Soft chews, treats and oils formulated for canine vitality and joint longevity.",
-    },
-    {
-      species: "Cats",
-      subtitle: "2 drops",
-      cta: "Shop cats →",
-      href: "/pet/cats",
-      description:
-        "Precision dropper formulations crafted specifically for feline metabolism.",
-    },
-    {
-      species: "Horses",
-      subtitle: "2 top-dress powders",
-      cta: "Shop horses →",
-      href: "/pet/horses",
-      description:
-        "Targeted equine top-dress powders supporting active joints and stamina.",
-    },
-  ];
+const cards = [
+  {
+    name: "Dogs",
+    species: "dog",
+    formats: "Chews, treats, oils and powder",
+    href: "/pet/dogs",
+    photo: { src: "/heroes/golden-years-d.webp", width: 1672, height: 941 },
+    position: "object-[78%_50%]",
+    pack: { src: "/products/golden-years.webp", width: 700, height: 1031 },
+  },
+  {
+    name: "Cats",
+    species: "cat",
+    formats: "Drops",
+    href: "/pet/cats",
+    photo: { src: "/heroes/purr-mode-d.webp", width: 1672, height: 941 },
+    position: "object-[88%_50%]",
+    pack: { src: "/products/purr-mode.webp", width: 700, height: 1850 },
+  },
+  {
+    name: "Horses",
+    species: "horse",
+    formats: "Top-dress powders",
+    href: "/pet/horses",
+    photo: { src: "/heroes/horses-d.webp", width: 2172, height: 724 },
+    position: "object-[72%_50%]",
+    pack: { src: "/products/long-stride.webp", width: 700, height: 751 },
+  },
+];
 
+export function WhoForSection({
+  products,
+}: {
+  products: Pick<Product, "species">[];
+}) {
   return (
-    <section
-      className="w-full bg-bg text-fg py-14 sm:py-20 border-b border-border"
-      aria-labelledby="who-for-heading"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="text-left mb-10">
-          <h2 id="who-for-heading" className="section-title text-fg">
+    <section aria-labelledby="who-for-heading" className="bg-bg text-fg">
+      <div className={`${homeGrid} pt-12 md:pt-[max(3.5rem,4.6vw)]`}>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 id="who-for-heading" className={sectionTitle}>
             Who are we shopping for?
           </h2>
+          <Link href="/pet/quiz" className={primaryButton}>
+            Take the quiz
+          </Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <ul className="mt-6 -mr-[5.5%] grid snap-x snap-mandatory auto-cols-[82%] grid-flow-col gap-3.5 overflow-x-auto [scrollbar-width:none] md:mr-0 md:mt-[2vw] md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:gap-[1vw]">
           {cards.map((card) => (
-            <div
-              key={card.species}
-              className="p-6 sm:p-8 rounded-none border border-border bg-bg-elevated shadow-card flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-xs font-mono uppercase text-accent">
-                  {card.subtitle}
+            <li key={card.name} className="snap-start">
+              <Link
+                href={card.href}
+                className="group block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-ui"
+              >
+                <span className="relative block aspect-square overflow-hidden">
+                  <Image
+                    src={card.photo.src}
+                    width={card.photo.width}
+                    height={card.photo.height}
+                    alt=""
+                    sizes="(min-width: 48rem) 55vw, 150vw"
+                    className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none ${card.position}`}
+                  />
+                  <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-fg/90 to-transparent px-5 pb-4 pt-20 font-archivo text-[clamp(2rem,3.6vw,5rem)] font-black leading-none tracking-tight text-bg md:px-[1.4vw]">
+                    <span className="sr-only">Shop</span> {card.name}
+                  </span>
                 </span>
-                <h3 className="text-2xl font-archivo font-extrabold uppercase leading-tight mt-1 text-fg">
-                  {card.species}
-                </h3>
-                <p className="mt-3 text-sm text-fg-muted leading-relaxed">
-                  {card.description}
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border">
-                <Link
-                  href={card.href}
-                  className="min-h-11 inline-flex items-center gap-2 text-sm font-medium text-fg hover:text-accent transition-colors"
-                >
-                  <span>{card.cta}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+                <span className="flex items-center gap-4 pt-3.5">
+                  <Image
+                    src={card.pack.src}
+                    width={card.pack.width}
+                    height={card.pack.height}
+                    alt=""
+                    sizes="4rem"
+                    className="h-20 w-14 shrink-0 object-contain"
+                  />
+                  <span>
+                    <span className={`${itemTitle} block`}>
+                      {
+                        products.filter((p) => p.species === card.species)
+                          .length
+                      }{" "}
+                      formulas
+                    </span>
+                    <span className="block text-fg-muted">{card.formats}</span>
+                  </span>
+                  <span className="ml-auto grid size-11 shrink-0 place-items-center rounded-full border border-fg group-hover:bg-accent">
+                    <ArrowRight className="size-5" aria-hidden="true" />
+                  </span>
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

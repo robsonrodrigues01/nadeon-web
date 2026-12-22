@@ -1,69 +1,69 @@
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
+import {
+  homeGrid,
+  sectionTitle,
+} from "@/app/(human)/human/_components/home-grid";
+import type { Product } from "@/lib/contracts/catalog";
+import {
+  getSubscriptionDiscountPercentage,
+  getUniqueSellingPlans,
+} from "@/lib/subscriptions/plan-utils";
 
-export function SubscribeSaveSection() {
+export function SubscribeSaveSection({ products }: { products: Product[] }) {
+  const discount = getSubscriptionDiscountPercentage(products);
+  const days = new Intl.ListFormat("en", {
+    type: "disjunction",
+    style: "short",
+  }).format(
+    getUniqueSellingPlans(products).map((plan) => String(plan.intervalDays))
+  );
   const steps = [
-    {
-      num: "1",
-      title: "Choose",
-      description: "Pick chews, treats or oils.",
-    },
-    {
-      num: "2",
-      title: "Save 15%",
-      description: "Delivered every 30, 60 or 90 days.",
-    },
-    {
-      num: "3",
-      title: "Stay flexible",
-      description: "Skip, pause or cancel anytime.",
-    },
-  ];
+    "Choose chews, treats or oils.",
+    [discount && `Save ${discount}%`, days && `delivered every ${days} days`]
+      .filter(Boolean)
+      .join(", ")
+      .replace(/^d/, "D")
+      .concat("."),
+    "Skip, pause or cancel anytime.",
+  ].filter((step) => step !== ".");
 
   return (
     <section
       id="how-it-works"
-      className="w-full bg-bg text-fg py-14 sm:py-20 border-b border-border"
       aria-labelledby="subscribe-save-heading"
+      className="relative isolate scroll-mt-24 bg-[color-mix(in_srgb,var(--bg-elevated),var(--accent)_12%)] text-fg"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="mb-10 text-left">
-          <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
-            SUBSCRIBE & SAVE
-          </span>
-          <h2
-            id="subscribe-save-heading"
-            className="mt-2 section-title text-fg"
-          >
-            Never run out
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <picture>
+        <source media="(width < 48rem)" srcSet="/heroes/pet-subscribe-m.webp" />
+        <Image
+          src="/heroes/pet-subscribe-d.webp"
+          alt="French bulldog peeking out of a delivery box with three Nadeon packs"
+          width={2172}
+          height={724}
+          sizes="100vw"
+          className="aspect-square w-full object-cover object-[50%_70%] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-right"
+        />
+      </picture>
+      <div
+        className={`${homeGrid} py-8 md:flex md:min-h-[33.333vw] md:flex-col md:items-start md:justify-center md:py-[2vw]`}
+      >
+        <h2 id="subscribe-save-heading" className={sectionTitle}>
+          Never run out
+        </h2>
+        <ol className="mt-3 divide-y divide-fg/25 font-semibold md:w-[37vw] lg:text-[clamp(1rem,.75rem+.6vw,1.8rem)]">
           {steps.map((step) => (
-            <div
-              key={step.num}
-              className="p-6 sm:p-8 rounded-none border border-border bg-bg-elevated shadow-card"
-            >
-              <span className="text-xs font-mono text-accent">0{step.num}</span>
-              <h3 className="text-xl font-archivo font-extrabold uppercase leading-tight mt-2 text-fg">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-sm text-fg-muted leading-relaxed">
-                {step.description}
-              </p>
-            </div>
+            <li key={step} className="py-3 md:py-[.8vw]">
+              {step}
+            </li>
           ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/pet/subscribe"
-            className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
-          >
-            Build a subscription
-          </Link>
-        </div>
+        </ol>
+        <Link
+          href="/pet/subscribe"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-fg px-6 py-3 text-sm font-bold uppercase tracking-wide text-bg-elevated hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ui lg:mt-[1.4vw] lg:px-[1.75em] lg:text-[clamp(.875rem,.5rem+.5vw,1.5rem)]"
+        >
+          Build a subscription
+        </Link>
       </div>
     </section>
   );

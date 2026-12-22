@@ -1,70 +1,75 @@
-import React from "react";
+import Image from "next/image";
+import {
+  homeGrid,
+  itemTitle,
+  sectionText,
+  sectionTitle,
+} from "@/app/(human)/human/_components/home-grid";
+
+const articles = [
+  {
+    tag: "Joints · 5 min",
+    title: "7 signs your dog's joints need support",
+    image: "/products/golden-years-oil-6.webp",
+    position: "object-[50%_45%]",
+  },
+  {
+    tag: "Calm · 6 min",
+    title: "Senior dog, anxious nights: what helps",
+    image: "/products/still-sharp-6.webp",
+    position: "object-[50%_20%]",
+  },
+  {
+    tag: "Guide · 4 min",
+    title: "How to dose supplements by weight",
+    image: "/products/good-days-6.webp",
+    position: "object-[40%_25%]",
+  },
+];
 
 export function JournalSection() {
-  const articles = [
-    {
-      category: "Joints",
-      readTime: "5 min",
-      title: "7 signs your dog's joints need support",
-      slug: "7-signs-your-dogs-joints-need-support",
-      description:
-        "Subtle early indicators that mobility is slowing down, and how cellular replenishment helps.",
-    },
-    {
-      category: "Calm",
-      readTime: "6 min",
-      title: "Senior dog, anxious nights: what helps",
-      slug: "senior-dog-anxious-nights-what-helps",
-      description:
-        "Practical nighttime routines and calming botanical pairings for restless older dogs.",
-    },
-    {
-      category: "Guide",
-      readTime: "4 min",
-      title: "How to dose supplements by weight",
-      slug: "how-to-dose-supplements-by-weight",
-      description:
-        "Understanding weight tiers and titration to maximize bioavailability and safety.",
-    },
-  ];
-
   return (
-    <section
-      className="w-full bg-bg text-fg py-14 sm:py-20 border-b border-border"
-      aria-labelledby="journal-heading"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
-              JOURNAL
-            </span>
-            <h2 id="journal-heading" className="mt-2 section-title text-fg">
-              For pet parents
-            </h2>
-          </div>
+    <section aria-labelledby="journal-heading" className="bg-bg text-fg">
+      <div className={`${homeGrid} py-12 md:py-[max(3.5rem,4.6vw)]`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <h2 id="journal-heading" className={sectionTitle}>
+            For pet parents
+          </h2>
+          <p className={`${sectionText} font-semibold text-accent-text`}>
+            Coming soon
+          </p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {articles.map((article) => (
+        <div className="mt-6 grid gap-3 md:mt-[2vw] md:grid-cols-[2fr_1fr] md:grid-rows-2 md:gap-[1vw]">
+          {articles.map(({ tag, title, image, position }, i) => (
             <article
-              key={article.slug}
-              className="group p-6 rounded-none border border-border bg-bg-elevated shadow-card hover:border-accent transition-colors flex flex-col justify-between"
+              key={title}
+              className={`relative isolate flex aspect-[4/3] min-w-0 items-end overflow-clip md:aspect-auto ${i ? "md:min-h-[21vw]" : "md:row-span-2"}`}
             >
-              <div>
-                <span className="text-xs font-mono text-accent uppercase">
-                  {article.category} · {article.readTime}
-                </span>
-                <h3 className="text-lg font-archivo font-extrabold uppercase leading-tight mt-2 text-fg group-hover:text-accent transition-colors">
-                  {article.title}
-                </h3>
-                <p className="mt-3 text-sm text-fg-muted leading-relaxed">
-                  {article.description}
+              <Image
+                src={image}
+                alt=""
+                width={1200}
+                height={1200}
+                sizes={
+                  i
+                    ? "(min-width: 48rem) 30vw, 90vw"
+                    : "(min-width: 48rem) 60vw, 90vw"
+                }
+                className={`absolute inset-0 -z-10 h-full w-full object-cover ${position}`}
+              />
+              <div className="w-full bg-linear-to-t from-fg via-fg/85 to-transparent px-5 pb-5 pt-20 text-bg-elevated md:px-[1.75vw] md:pb-[1.5vw] md:pt-[6vw]">
+                <p className="text-sm font-semibold lg:text-[clamp(.875rem,.5rem+.45vw,1.5rem)]">
+                  {tag}
                 </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-xs font-medium text-fg group-hover:text-accent">
-                <span>Read article</span>
-                <span>Coming soon</span>
+                <h3
+                  className={
+                    i
+                      ? `${itemTitle} mt-1`
+                      : "mt-1 text-balance font-archivo text-2xl font-extrabold leading-tight tracking-tight lg:text-[clamp(1.75rem,.75rem+1.75vw,4rem)]"
+                  }
+                >
+                  {title}
+                </h3>
               </div>
             </article>
           ))}

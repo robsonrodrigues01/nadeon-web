@@ -1,15 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
-import { extraFormats, formatSlug } from "@/lib/catalog/formats";
-import { ProductCard } from "@/components/commerce/product-card";
+import Link from "next/link";
+import { DailyRoutine } from "@/app/(human)/human/_components/daily-routine";
+import {
+  itemTitle,
+  outlineButton,
+  sectionText,
+} from "@/app/(human)/human/_components/home-grid";
 import type { ProductCardData } from "@/components/commerce/product-card/product-card-data";
 
 export interface BestSellersSectionProps {
   products: ProductCardData[];
 }
 
-const BASE_TABS = ["Chews", "Treats", "Oils", "Powder"];
+const TABS = ["All", "Chews", "Treats", "Oils & drops", "Powder"];
 
 function matchesTab(rawFormat: string, tab: string): boolean {
   const format = rawFormat.toLowerCase();
@@ -18,7 +22,7 @@ function matchesTab(rawFormat: string, tab: string): boolean {
       return format.includes("chew");
     case "Treats":
       return format.includes("treat");
-    case "Oils":
+    case "Oils & drops":
       return format.includes("oil") || format.includes("drop");
     case "Powder":
       return format.includes("powder") || format.includes("top-dress");
@@ -28,81 +32,27 @@ function matchesTab(rawFormat: string, tab: string): boolean {
 }
 
 export function BestSellersSection({ products }: BestSellersSectionProps) {
-  const [activeTab, setActiveTab] = useState("Chews");
-
-  // Known formats first, then any new one the catalog brings
-  const tabs = [
-    ...BASE_TABS,
-    ...extraFormats(products, (format) =>
-      BASE_TABS.some((tab) => matchesTab(format, tab))
-    ),
-  ];
-
-  const filteredProducts = products.filter((p) =>
-    matchesTab(p.format, activeTab)
-  );
-
   return (
-    <section
-      className="w-full bg-bg text-fg py-14 sm:py-20 border-b border-border"
-      aria-labelledby="best-sellers-heading"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <DailyRoutine
+      id="best-sellers"
+      eyebrow=""
+      title="Daily NMN for every pet"
+      products={products}
+      tabs={TABS}
+      matchesTab={matchesTab}
+      callout={
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-fg/25 pt-6">
           <div>
-            <span className="text-xs uppercase tracking-widest font-mono text-fg-muted">
-              BEST SELLERS
-            </span>
-            <h2
-              id="best-sellers-heading"
-              className="mt-2 section-title text-fg"
-            >
-              Daily NMN soft chews
-            </h2>
+            <h3 className={itemTitle}>Not sure where to start?</h3>
+            <p className={`${sectionText} text-fg-muted`}>
+              Answer a few questions about your pet and get a formula.
+            </p>
           </div>
-
-          {/* Format Tabs */}
-          <div
-            role="tablist"
-            aria-label="Product formats"
-            className="flex items-center gap-2 p-1 bg-bg-elevated rounded-none border border-border overflow-x-auto"
-          >
-            {tabs.map((tab) => {
-              const isSelected = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  id={`tab-${formatSlug(tab)}`}
-                  aria-selected={isSelected}
-                  aria-controls={`panel-${formatSlug(tab)}`}
-                  onClick={() => setActiveTab(tab)}
-                  className={`min-h-11 px-5 py-2 text-sm font-medium rounded transition-colors whitespace-nowrap ${
-                    isSelected
-                      ? "bg-accent text-accent-fg shadow-xs"
-                      : "text-fg-muted hover:text-fg"
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
-          </div>
+          <Link href="/pet/quiz" className={outlineButton}>
+            Find the right formula
+          </Link>
         </div>
-
-        {/* Tab Panel */}
-        <div
-          role="tabpanel"
-          id={`panel-${formatSlug(activeTab)}`}
-          aria-labelledby={`tab-${formatSlug(activeTab)}`}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
-        </div>
-      </div>
-    </section>
+      }
+    />
   );
 }

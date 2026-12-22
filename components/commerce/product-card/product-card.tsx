@@ -133,7 +133,7 @@ export function ProductCard({
           {/* Compliance notice for pets */}
           {isPet && (
             <div
-              className="mb-3 rounded-field border border-border bg-bg px-2.5 py-1.5 text-xs font-semibold text-accent"
+              className="mb-3 rounded-field border border-border bg-bg px-2.5 py-1.5 text-xs font-semibold text-accent-text"
               role="note"
             >
               For animal use only.

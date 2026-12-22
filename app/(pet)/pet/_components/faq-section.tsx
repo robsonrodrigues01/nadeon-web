@@ -1,77 +1,65 @@
-"use client";
-
-import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Plus, Minus, ArrowRight } from "lucide-react";
-import { PET_FAQS, type FaqItem } from "./faq-data";
-
-export { PET_FAQS, type FaqItem };
+import { Plus } from "lucide-react";
+import {
+  homeGrid,
+  itemTitle,
+  outlineButton,
+  sectionText,
+  sectionTitle,
+} from "@/app/(human)/human/_components/home-grid";
+import { PET_FAQS } from "./faq-data";
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   return (
-    <section
-      className="w-full bg-bg text-fg py-14 sm:py-20 border-b border-border"
-      aria-labelledby="faq-heading"
-    >
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <h2 id="faq-heading" className="section-title text-fg">
+    <section aria-labelledby="faq-heading" className="bg-bg-elevated text-fg">
+      <div
+        className={`${homeGrid} grid items-center gap-8 py-12 md:grid-cols-[37%_1fr] md:gap-[4vw] md:py-[max(3.5rem,4.6vw)]`}
+      >
+        <Image
+          src="/products/golden-years-6.webp"
+          alt="Woman hugging a senior black Labrador beside Golden Years soft chews"
+          width={1200}
+          height={1200}
+          sizes="(min-width: 48rem) 34vw, 90vw"
+          className="aspect-square w-full object-cover"
+        />
+        <div>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4 md:mb-[1.6vw]">
+            <h2 id="faq-heading" className={sectionTitle}>
               Pet parent FAQ
             </h2>
-          </div>
-          <div>
-            <Link
-              href="/faq"
-              className="min-h-11 px-6 py-2.5 inline-flex items-center gap-2 justify-center rounded border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
-            >
-              <span>All FAQs</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <Link href="/faq" className={outlineButton}>
+              All FAQs
             </Link>
           </div>
-        </div>
-
-        <div className="divide-y divide-border border-y border-border">
-          {PET_FAQS.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div key={idx} className="py-4">
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${idx}`}
-                  id={`faq-question-${idx}`}
-                  className="w-full min-h-11 py-2 flex items-center justify-between text-left gap-4 font-medium text-base sm:text-lg text-fg hover:text-accent transition-colors"
-                >
-                  <span>{faq.question}</span>
-                  <span className="shrink-0 text-accent">
-                    {isOpen ? (
-                      <Minus className="w-5 h-5" aria-hidden="true" />
-                    ) : (
-                      <Plus className="w-5 h-5" aria-hidden="true" />
-                    )}
-                  </span>
-                </button>
-                {isOpen && (
-                  <div
-                    id={`faq-answer-${idx}`}
-                    role="region"
-                    aria-labelledby={`faq-question-${idx}`}
-                    className="pt-2 pb-4 text-sm sm:text-base text-fg-muted leading-relaxed"
-                  >
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          <div className="divide-y divide-fg/25 border-y border-fg/25">
+            {PET_FAQS.map((faq) => (
+              <details key={faq.question} className="group">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-accent-ui md:py-[max(.75rem,1vw)] [&::-webkit-details-marker]:hidden">
+                  <span className={itemTitle}>{faq.question}</span>
+                  <Plus
+                    aria-hidden="true"
+                    className="size-[clamp(1.5rem,1.6vw,2.5rem)] shrink-0 text-accent-text transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                  />
+                </summary>
+                <p className={`${sectionText} max-w-prose pb-5 text-fg-muted`}>
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+          <p className={`${sectionText} mt-4 text-fg-muted`}>
+            Pet parent reviews: no reviews yet.{" "}
+            <a
+              href="https://instagram.com/nadeonlabs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center font-bold text-fg underline underline-offset-4"
+            >
+              Share your pack @nadeonlabs
+            </a>
+          </p>
         </div>
       </div>
     </section>
