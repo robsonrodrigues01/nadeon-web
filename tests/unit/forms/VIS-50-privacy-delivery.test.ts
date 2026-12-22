@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { backend, fakeFetch } from "@/tests/fixtures/forms-backend";
+import {
+  backend,
+  fakeFetch,
+  ROBOT_CHECK,
+} from "@/tests/fixtures/forms-backend";
 import { HONEYPOT_NAME } from "@/lib/forms/honeypot";
+import { TURNSTILE_FIELD } from "@/lib/forms/turnstile-field";
 
 vi.mock("@neondatabase/serverless", async () => ({
   neon: (await import("@/tests/fixtures/forms-backend")).neon,
@@ -124,6 +129,8 @@ describe("VIS-50 privacy requests", () => {
         payload: { requestType, email: PERSON.email },
       });
       expect(backend.sent).toEqual([]);
+      // Privacy never asks for the Turnstile check.
+      expect(backend.verified).toEqual([]);
 
       await backend.runAfterResponse();
 
@@ -383,6 +390,7 @@ describe("VIS-50 privacy requests", () => {
           topic: "Pets",
           message: "Hi",
           [HONEYPOT_NAME]: "x",
+          [TURNSTILE_FIELD]: ROBOT_CHECK,
         })
       );
       await backend.runAfterResponse();
