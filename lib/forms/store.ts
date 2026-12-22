@@ -6,6 +6,7 @@ export type Submission = {
   id: string;
   kind: "contact" | "accessibility";
   payload: ContactInput;
+  suspicious?: boolean;
 };
 
 /** Days a delivered submission is kept, counted from when it was sent. */
@@ -28,18 +29,23 @@ export function newSubmissionId(): string {
   return `web-${ulid}`;
 }
 
-function database() {
+function database(timeout = 10_000) {
   return neon(process.env.DATABASE_URL ?? "", {
-    fetchOptions: { signal: AbortSignal.timeout(10_000) },
+    fetchOptions: { signal: AbortSignal.timeout(timeout) },
   });
 }
 
 /** Resolves only once the submission is stored; throws otherwise. */
-export async function saveSubmission({ id, kind, payload }: Submission) {
+export async function saveSubmission({
+  id,
+  kind,
+  payload,
+  suspicious = false,
+}: Submission) {
   const sql = database();
   await sql`
-    insert into form_submissions (id, kind, payload)
-    values (${id}, ${kind}, ${JSON.stringify(payload)}::jsonb)`;
+    insert into form_submissions (id, kind, payload, suspicious)
+    values (${id}, ${kind}, ${JSON.stringify(payload)}::jsonb, ${suspicious})`;
 }
 
 /**
@@ -63,4 +69,42 @@ export async function markDelivered({ id, kind }: Submission) {
     set status = 'delivered', completed_at = now(),
       delete_after = created_at + make_interval(days => ${RETENTION_DAYS[kind]}::int)
     where id = ${id}`;
+}
+
+/**
+ * Counts one submission against `key`, or returns false when `max` were already
+ * accepted in the last `minutes`. One statement: the row lock keeps simultaneous
+ * submissions from passing together. Refused attempts are not counted.
+ */
+export async function countSubmission(
+  key: string,
+  max: number,
+  minutes: number
+): Promise<boolean> {
+  // The visitor is waiting and the counter is optional, so give up early.
+  const sql = database(3_000);
+  const rows = await sql`
+    insert into form_rate_limits as counter (key, hits, expires_at)
+    values (${key}, array[now()], now() + make_interval(mins => ${minutes}::int))
+    on conflict (key) do update
+    set hits = array_append(
+        array(select hit from unnest(counter.hits) as hit
+          where hit > now() - make_interval(mins => ${minutes}::int)),
+        now()),
+      expires_at = excluded.expires_at
+    where (select count(*) from unnest(counter.hits) as hit
+      where hit > now() - make_interval(mins => ${minutes}::int)) < ${max}::int
+    returning key`;
+  return rows.length > 0;
+}
+
+/**
+ * Deletes finished counters. The 47 hours cover an address that writes every day:
+ * its row is renewed each time, but no entry may reach 48 hours.
+ */
+export async function purgeCounters() {
+  const sql = database();
+  await sql`
+    delete from form_rate_limits
+    where expires_at <= now() or hits[1] <= now() - interval '47 hours'`;
 }

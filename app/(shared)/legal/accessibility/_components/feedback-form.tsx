@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { HoneypotField } from "@/components/brand/honeypot-field";
 import { SupportEmailLink } from "@/components/brand/support-email-link";
 import { submitAccessibilityFeedback, type FeedbackFormState } from "./actions";
 import { FeedbackInputSchema } from "./schema";
@@ -260,6 +261,8 @@ export function FeedbackForm() {
             />
           </div>
         </div>
+
+        <HoneypotField />
 
         {/* Submit button */}
         <div className="mt-2 flex items-center">

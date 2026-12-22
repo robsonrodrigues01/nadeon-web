@@ -1,13 +1,16 @@
 "use server";
 
 import { formsProvider, accountProvider } from "@/lib/providers";
-import { ContactInputSchema } from "@/lib/contracts/forms";
+import { ContactInputSchema, type ContactInput } from "@/lib/contracts/forms";
+import { SubmissionRefusedError, type Guarded } from "@/lib/forms/guard";
+import { readHoneypot } from "@/lib/forms/honeypot";
 import { TrackOrderSchema } from "@/app/(shared)/track/_components/schema";
 
 export type ContactState =
   | { status: "idle" }
   | { status: "sent" }
   | { status: "invalid" }
+  | { status: "limited" }
   | { status: "error" };
 
 export type TrackState =
@@ -35,14 +38,21 @@ export async function sendContactMessage(
     message: formData.get("message"),
     orderNumber: formData.get("orderNumber") || undefined,
   });
-  if (!parsed.success) {
+  // The provider reads this topic as an accessibility report, which is never
+  // refused. The form does not offer it, so only a forged request sends it here.
+  if (!parsed.success || parsed.data.topic === "accessibility") {
     return { status: "invalid" };
   }
 
   try {
-    const result = await formsProvider.sendContact(parsed.data);
+    const message: Guarded<ContactInput> = {
+      ...parsed.data,
+      honeypot: readHoneypot(formData),
+    };
+    const result = await formsProvider.sendContact(message);
     return result.success ? { status: "sent" } : { status: "error" };
-  } catch {
+  } catch (error) {
+    if (error instanceof SubmissionRefusedError) return { status: "limited" };
     console.error("[Contact] Submission failed", { code: "provider_error" });
     return { status: "error" };
   }
