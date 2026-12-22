@@ -739,8 +739,8 @@
       }
     ],
     "serving": "1 to 4 treats depending on canine weight",
-    "servingsPerJar": 60,
-    "netWeight": "60 treats",
+    "servingsPerJar": 50,
+    "netWeight": "50 treats",
     "variants": [
       {
         "id": "var_good_days_1",
