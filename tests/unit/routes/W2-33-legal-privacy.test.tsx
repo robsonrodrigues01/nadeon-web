@@ -122,6 +122,27 @@ describe("W2-33: /legal/privacy route", () => {
       expect(mainEl().textContent).toContain("Global Privacy Control");
     });
 
+    it("says what the forms store, for how long, and who checks for robots", () => {
+      const text = mainEl().textContent;
+      expect(text).toContain("We save a copy of what you send");
+      expect(text).toContain("90 days after you send them");
+      expect(text).toContain("24 months after we complete them");
+      expect(text).toContain("up to 48 hours");
+      expect(text).toContain("database backups");
+      expect(
+        within(mainEl())
+          .getByRole("link", { name: "Turnstile privacy policy" })
+          .getAttribute("href")
+      ).toBe("https://www.cloudflare.com/turnstile-privacy-policy/");
+    });
+
+    it("promises the same deadlines as the privacy request page", () => {
+      const text = mainEl().textContent;
+      expect(text).toContain("opt-out requests within 10 days");
+      expect(text).toContain("correct requests within 30 days");
+      expect(text).not.toContain("45 days");
+    });
+
     it("renders contact details for Nadeon Labs", () => {
       expect(mainEl().textContent).toContain("Nadeon Labs");
       expect(mainEl().textContent).toContain(

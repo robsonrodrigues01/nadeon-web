@@ -1,5 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import { SupportEmailLink } from "@/components/brand/support-email-link";
+import { OPT_OUT_DAYS, OTHER_REQUEST_DAYS } from "@/lib/forms/privacy";
 
 export const PRIVACY_SECTIONS = [
   { id: "introduction-and-scope", num: "1.", title: "Introduction and scope" },
@@ -270,10 +272,15 @@ export function PrivacyContent() {
                 identifiers).
               </p>
               <p>
-                Placeholder text. Duis aute irure dolor in reprehenderit in
-                voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                Excepteur sint occaecat cupidatat non proident, sunt in culpa
-                qui officia deserunt mollit anim id est laborum.
+                When you use our contact, accessibility or privacy request form,
+                we collect what you type in it, such as your name, email
+                address, order number and message.
+              </p>
+              <p>
+                To prevent abuse, our forms also count how many times they are
+                used from the same connection and with the same email address.
+                We keep these counts under a scrambled code, not your actual IP
+                address or email address.
               </p>
             </div>
           </section>
@@ -357,11 +364,22 @@ export function PrivacyContent() {
                 analytics.
               </p>
               <p>
-                Placeholder text. Lorem ipsum dolor sit amet, consectetur
-                adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris nisi ut aliquip ex ea commodo
-                consequat.
+                Service providers also host our website, store the database that
+                holds what you send through our forms, and deliver our email.
+              </p>
+              <p>
+                Our contact form uses Cloudflare Turnstile to tell people from
+                robots. It loads when you start filling in the form and sends
+                Cloudflare technical information, such as your IP address and
+                details about your browser. The{" "}
+                <a
+                  href="https://www.cloudflare.com/turnstile-privacy-policy/"
+                  className="py-3.5 underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                >
+                  Turnstile privacy policy
+                </a>{" "}
+                explains how Cloudflare uses it. Our accessibility and privacy
+                request forms do not use Turnstile.
               </p>
             </div>
           </section>
@@ -434,11 +452,13 @@ export function PrivacyContent() {
               request
             </h2>
             <p className="text-base sm:text-lg text-fg/90 leading-relaxed mb-5">
-              Use the privacy request form, email our privacy contact (To be
-              confirmed) or call our toll-free number (To be confirmed). We
-              verify your identity before acting and respond within 45 days. You
-              can use an authorized agent. Global Privacy Control (GPC) signals
-              are honored as an opt-out of sale and sharing.
+              Use the privacy request form, email <SupportEmailLink /> or call
+              our toll-free number (To be confirmed). We complete opt-out
+              requests within {OPT_OUT_DAYS} days, without an identity check. We
+              complete access, delete and correct requests within{" "}
+              {OTHER_REQUEST_DAYS} days, and may need to verify your identity
+              first. You can use an authorized agent. Global Privacy Control
+              (GPC) signals are honored as an opt-out of sale and sharing.
             </p>
 
             <div className="flex items-center gap-4 flex-wrap">
@@ -475,6 +495,30 @@ export function PrivacyContent() {
                 Placeholder text. We retain personal information for as long as
                 necessary to fulfill the purposes described in this policy,
                 unless a longer retention period is required by law.
+              </p>
+              <p>
+                We save a copy of what you send through our forms before we
+                confirm it, so that your message is not lost if our email is
+                down. We keep these copies for:
+              </p>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>
+                  Contact messages and accessibility reports: 90 days after you
+                  send them.
+                </li>
+                <li>
+                  Privacy requests: 24 months after we complete them, as a
+                  record of the request and our answer.
+                </li>
+                <li>Counts used to prevent abuse: up to 48 hours.</li>
+              </ul>
+              <p>
+                If a message could not be delivered to our team, we keep its
+                copy until we resolve the problem. Deleted copies can remain in
+                our database backups for a short time before they are erased.
+                Your message also reaches our support mailbox by email, where we
+                keep it for as long as we need it to help you and to meet our
+                legal obligations.
               </p>
               <p>
                 Placeholder text. We maintain reasonable technical and
@@ -558,7 +602,7 @@ export function PrivacyContent() {
                 1081 Paulison Ave, Suite 3B, Clifton, NJ 07011
               </div>
               <div className="text-fg/80 mt-1">
-                Email: To be confirmed (privacy contact placeholder)
+                Email: <SupportEmailLink />
               </div>
             </div>
           </section>
