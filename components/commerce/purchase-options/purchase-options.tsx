@@ -435,7 +435,7 @@ export function PurchaseOptions({
                     </div>
 
                     {shippingText && (
-                      <div className="text-[10px] font-medium text-fg-muted/80 mt-1">
+                      <div className="text-[10px] font-medium text-fg-muted mt-1">
                         {shippingText}
                       </div>
                     )}

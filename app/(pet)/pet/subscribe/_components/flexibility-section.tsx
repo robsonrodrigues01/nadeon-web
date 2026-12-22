@@ -192,7 +192,7 @@ export function FlexibilitySection({
             <span
               className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
                 isCancelled
-                  ? "bg-product-coral/20 text-product-coral"
+                  ? "bg-product-coral/20 text-red-700"
                   : isPaused
                     ? "bg-accent/20 text-accent-fg"
                     : "bg-product-mint/20 text-fg"

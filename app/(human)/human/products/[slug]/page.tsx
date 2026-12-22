@@ -271,7 +271,7 @@ export default async function ProductPage({ params }: PageProps) {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-2 text-[11px] font-semibold text-fg-muted/80 flex-wrap">
+                <div className="flex items-center justify-between gap-2 pt-2 text-[11px] font-semibold text-fg-muted flex-wrap">
                   <span>60-day guarantee</span>
                   <span>·</span>
                   <span>Made in Clifton, NJ</span>

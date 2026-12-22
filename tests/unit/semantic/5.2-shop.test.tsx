@@ -84,7 +84,7 @@ describe("5.2 Semantic Elements: Loja", () => {
 
       // Cards: Add to cart, Compare link
       const addToCartButtons = screen.getAllByRole("button", {
-        name: /add .* to cart/i,
+        name: /^add to cart: /i,
       });
       expect(addToCartButtons.length).toBeGreaterThan(0);
 
@@ -93,7 +93,7 @@ describe("5.2 Semantic Elements: Loja", () => {
 
       // Better together: Add the duo
       const addDuoButtons = screen.getAllByRole("button", {
-        name: /add .* to cart for/i,
+        name: /^add the duo: /i,
       });
       expect(addDuoButtons.length).toBeGreaterThan(0);
 
@@ -214,7 +214,7 @@ describe("5.2 Semantic Elements: Loja", () => {
 
       // Bundles: Add bundle
       const addBundleButtons = screen.getAllByRole("button", {
-        name: /add .* bundle/i,
+        name: /^add bundle: /i,
       });
       expect(addBundleButtons.length).toBeGreaterThan(0);
       expect(screen.getByRole("link", { name: "See bundles" })).toBeDefined();
@@ -230,7 +230,7 @@ describe("5.2 Semantic Elements: Loja", () => {
         screen.getByRole("heading", { level: 1, name: /shop for cats/i })
       ).toBeDefined();
       const addButtons = screen.getAllByRole("button", {
-        name: /add .* to cart/i,
+        name: /^add to cart: /i,
       });
       expect(addButtons.length).toBeGreaterThan(0);
       expect(
@@ -249,7 +249,7 @@ describe("5.2 Semantic Elements: Loja", () => {
         screen.getByRole("heading", { level: 1, name: /horses/i })
       ).toBeDefined();
       const addButtons = screen.getAllByRole("button", {
-        name: /add .* to cart/i,
+        name: /^add to cart: /i,
       });
       expect(addButtons.length).toBeGreaterThan(0);
       expect(

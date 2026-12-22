@@ -146,9 +146,8 @@ describe("W1-04 Footer Component Suite", () => {
       expect(html).toContain('href="/pet"');
       expect(html).toContain("Nadeon Pet");
       expect(html).toContain("NMN for dogs, cats &amp; horses");
-      expect(html).toContain(
-        'aria-label="Switch to Nadeon Pet: NMN for dogs, cats and horses"'
-      );
+      expect(html).toContain("Switch to");
+      expect(html).not.toContain("aria-label");
     });
 
     it("renders accessible link and gradient title for Pet line targeting Human", () => {
@@ -156,9 +155,8 @@ describe("W1-04 Footer Component Suite", () => {
       expect(html).toContain('href="/human"');
       expect(html).toContain("Nadeon Human");
       expect(html).toContain("Capsules, powders &amp; tinctures");
-      expect(html).toContain(
-        'aria-label="Switch to Nadeon Human: Capsules, powders and tinctures"'
-      );
+      expect(html).toContain("Switch to");
+      expect(html).not.toContain("aria-label");
       expect(html).toContain('data-brand-mark="gold"');
     });
   });

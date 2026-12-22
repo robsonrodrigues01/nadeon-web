@@ -98,8 +98,7 @@ export function AnnouncementBar({
       >
         <Link
           href={targetSaleHref}
-          className="w-full flex items-center justify-center gap-2 md:gap-3.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-1"
-          aria-label={`${bannerText} - Shop the sale`}
+          className="w-full flex flex-wrap items-center justify-center gap-2 md:gap-3.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-1"
         >
           <span className="whitespace-nowrap">{bannerText}</span>
 

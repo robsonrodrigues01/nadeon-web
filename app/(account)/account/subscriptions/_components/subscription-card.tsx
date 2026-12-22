@@ -266,7 +266,7 @@ export function SubscriptionCard({
           </p>
         ) : feedback.status === "error" ? (
           <p
-            className="text-sm text-product-coral"
+            className="text-sm text-red-700"
             role="alert"
             aria-live="assertive"
           >
@@ -281,7 +281,7 @@ export function SubscriptionCard({
               href={`/account/subscriptions/${encodeURIComponent(displayedSubscription.id)}/cancel`}
               variant="link"
               size="sm"
-              className="text-product-coral"
+              className="text-red-700"
             >
               Cancel subscription
             </Button>

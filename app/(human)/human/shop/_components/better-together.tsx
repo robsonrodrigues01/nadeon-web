@@ -172,7 +172,7 @@ export function BetterTogetherSection({ kits, market }: BetterTogetherProps) {
                       isLoading={isAdding}
                       loadingText="Adding..."
                       onClick={() => handleAddDuo(kit)}
-                      aria-label={`Add ${kit.name} to cart for ${formattedPrice}`}
+                      aria-label={`Add the duo: ${kit.name}, ${formattedPrice}`}
                       className="min-h-[44px] px-6 rounded-full font-bold text-sm"
                     >
                       Add the duo

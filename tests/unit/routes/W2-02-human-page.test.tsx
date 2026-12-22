@@ -247,7 +247,7 @@ describe("W2-02 Route: /human (Home Human)", () => {
       expect(tabAll.getAttribute("aria-selected")).toBe("false");
 
       const addToCartButtons = screen.getAllByRole("button", {
-        name: /add .* to cart/i,
+        name: /^add to cart: /i,
       });
       expect(addToCartButtons.length).toBeGreaterThan(0);
     }, 15000);

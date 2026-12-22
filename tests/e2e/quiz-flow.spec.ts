@@ -51,7 +51,7 @@ if (!process.env.VITEST) {
         timeout: 10000,
       });
       await expect(
-        page.getByRole("button", { name: /retake quiz/i })
+        page.getByRole("button", { name: /retake the quiz/i })
       ).toBeVisible();
     });
 
@@ -97,7 +97,9 @@ if (!process.env.VITEST) {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible({
         timeout: 10000,
       });
-      await expect(page.getByText(/for animal use only/i)).toBeVisible();
+      await expect(
+        page.getByTestId("quiz-result-pet").getByText(/for animal use only/i)
+      ).toBeVisible();
     });
   });
 }

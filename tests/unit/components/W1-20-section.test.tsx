@@ -75,7 +75,7 @@ describe("W1-20 Dev Kit Section - Shopify Handles & Renders", () => {
     expect(exportBtn.getAttribute("type")).toBe("button");
 
     const copyBiohackBtn = screen.getByRole("button", {
-      name: /copy handle for biohack/i,
+      name: /copy handle: biohack for biohack/i,
     });
     expect(copyBiohackBtn).toBeTruthy();
     expect(copyBiohackBtn.getAttribute("type")).toBe("button");
@@ -105,7 +105,7 @@ describe("W1-20 Dev Kit Section - Shopify Handles & Renders", () => {
     expect(exportPetBtn.getAttribute("type")).toBe("button");
 
     const copyMgyBtn = screen.getByRole("button", {
-      name: /^copy handle for more good time$/i,
+      name: /^copy handle: more-good-years for more good time$/i,
     });
     expect(copyMgyBtn).toBeTruthy();
     expect(copyMgyBtn.getAttribute("type")).toBe("button");

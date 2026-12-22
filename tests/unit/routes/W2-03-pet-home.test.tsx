@@ -213,7 +213,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
 
       // Default tab Chews has Add to cart buttons
       const addToCartButtons = screen.getAllByRole("button", {
-        name: /add .* to cart/i,
+        name: /^add to cart: /i,
       });
       expect(addToCartButtons.length).toBeGreaterThan(0);
 

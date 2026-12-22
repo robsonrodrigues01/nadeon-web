@@ -85,7 +85,7 @@ export function EmailPreferencesForm({
         {actionState.intent === "resubscribe" &&
           actionState.status !== "idle" &&
           actionState.status !== "success" && (
-            <p role="alert" className="mt-3 text-sm text-product-coral">
+            <p role="alert" className="mt-3 text-sm text-red-700">
               {actionState.message}
             </p>
           )}
@@ -291,7 +291,7 @@ export function EmailPreferencesForm({
               </select>
               {actionState.intent === "unsubscribe" &&
                 actionState.status !== "idle" && (
-                  <p role="alert" className="text-sm text-product-coral">
+                  <p role="alert" className="text-sm text-red-700">
                     {actionState.message}
                   </p>
                 )}
@@ -320,7 +320,7 @@ export function EmailPreferencesForm({
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="mt-5 min-h-11 rounded-full border border-product-coral px-5 font-bold uppercase text-product-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="mt-5 min-h-11 rounded-full border border-red-700 px-5 font-bold uppercase text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Unsubscribe from all
           </button>

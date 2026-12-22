@@ -81,7 +81,7 @@ test.describe("W3-51 deferred overlays", () => {
       name: /10% off your first order/i,
     });
     const close = dialog.getByRole("button", { name: "Close dialog" });
-    const last = dialog.getByRole("button", { name: "No thanks" });
+    const last = dialog.getByRole("link", { name: "Privacy Policy" });
     await expect(dialog.getByLabel("Email address")).toBeVisible();
     await expect(dialog.getByLabel("Email address")).toBeFocused();
     await close.focus();
@@ -115,7 +115,7 @@ test.describe("W3-51 deferred quiz results", () => {
       page.getByRole("heading", { level: 1, name: "Your Routine" })
     ).toBeVisible({ timeout: 10000 });
     await expect(
-      page.getByRole("button", { name: /retake quiz/i })
+      page.getByRole("button", { name: /retake the quiz/i })
     ).toBeVisible();
   });
 
@@ -155,10 +155,7 @@ test.describe("W3-51 account feedback", () => {
   }) => {
     await page.goto("/account/subscriptions");
 
-    const card = page
-      .getByRole("article")
-      .filter({ has: page.getByRole("button", { name: "Pause" }) })
-      .first();
+    const card = page.getByRole("article", { name: /biohack/i });
     await card.getByRole("button", { name: "Pause" }).click();
 
     await expect(card.getByRole("status")).toContainText(/paused/i);
@@ -169,9 +166,10 @@ test.describe("W3-51 account feedback", () => {
     page,
   }) => {
     await page.goto("/account/subscriptions");
+    // The mock server is shared: leave the first subscription for other specs.
     await page
       .getByRole("link", { name: "Cancel subscription" })
-      .first()
+      .last()
       .click();
 
     await page.getByRole("radio").first().check();

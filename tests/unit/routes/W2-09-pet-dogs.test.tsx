@@ -356,7 +356,7 @@ describe("W2-09: /pet/dogs Route Suite", () => {
       });
 
       const addButtons = screen.getAllByRole("button", {
-        name: /add .* bundle/i,
+        name: /^add bundle: /i,
       });
       expect(addButtons).toHaveLength(withKit.length);
 
@@ -376,7 +376,7 @@ describe("W2-09: /pet/dogs Route Suite", () => {
 
       const mgyBundle = DOG_BUNDLES[0];
       const button = screen.getByRole("button", {
-        name: /add more good time chew \+ oil/i,
+        name: /^add bundle: more good time chew \+ oil/i,
       });
 
       fireEvent.click(button);

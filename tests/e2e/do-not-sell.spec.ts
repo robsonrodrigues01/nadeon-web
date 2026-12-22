@@ -29,7 +29,7 @@ if (!process.env.VITEST) {
 
       // Verify page and form headings
       await expect(
-        page.getByRole("heading", { level: 1, name: /do not sell/i })
+        page.getByRole("heading", { level: 1, name: /your privacy choices/i })
       ).toBeVisible();
       await expect(
         page.getByRole("heading", { name: /submit a request/i })
@@ -38,7 +38,7 @@ if (!process.env.VITEST) {
       // Fill in user details but leave state unselected
       await page.getByLabel(/^first name/i).fill("Alex");
       await page.getByLabel(/^last name/i).fill("Morgan");
-      await page.getByLabel(/^email/i).fill("alex.morgan@example.com");
+      await page.locator("#user-email").fill("alex.morgan@example.com");
 
       // Check confirmation accuracy
       await page
@@ -82,7 +82,7 @@ if (!process.env.VITEST) {
       // Fill personal information
       await page.getByLabel(/^first name/i).fill("Alex");
       await page.getByLabel(/^last name/i).fill("Morgan");
-      await page.getByLabel(/^email/i).fill("alex.morgan@example.com");
+      await page.locator("#user-email").fill("alex.morgan@example.com");
 
       // Confirm accuracy
       await page

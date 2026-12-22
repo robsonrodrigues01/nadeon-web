@@ -95,7 +95,7 @@ describe("W5-01 semantic compare formulas route", () => {
     fireEvent.click(
       within(
         screen.getByRole("table", { name: "Formula comparison" })
-      ).getByRole("button", { name: "Add BioHack to cart" })
+      ).getByRole("button", { name: "Add to cart: BioHack" })
     );
 
     await waitFor(() =>

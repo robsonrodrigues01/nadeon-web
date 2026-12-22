@@ -249,7 +249,7 @@ export function DoseCalculator({
             <p
               id="dose-weight-error"
               role="alert"
-              className="text-sm font-bold text-product-coral"
+              className="text-sm font-bold text-red-700"
             >
               {error}
             </p>

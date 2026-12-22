@@ -186,7 +186,7 @@ export function BundlesSection({
                     isLoading={isAdding}
                     loadingText="Adding bundle..."
                     onClick={() => handleAddBundle(bundle, kit.slug)}
-                    aria-label={`Add ${bundle.name} bundle for ${formattedPrice}`}
+                    aria-label={`Add bundle: ${bundle.name}, ${formattedPrice}`}
                   >
                     Add bundle
                   </Button>

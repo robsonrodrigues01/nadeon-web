@@ -46,9 +46,11 @@ export default async function CancelSubscriptionPage({
     subscriptionProvider.capabilities(),
     accountProvider.getCustomer(),
   ]);
-  if (!subscription || subscription.status === "cancelled") {
+  if (!subscription) {
     notFound();
   }
+  // The cancel action refreshes this page, so it must still render afterwards.
+  const cancelled = subscription.status === "cancelled";
 
   const market =
     getMarket((await cookies()).get(MARKET_COOKIE_NAME)?.value) ??
@@ -125,34 +127,40 @@ export default async function CancelSubscriptionPage({
                   </p>
                   <p className="text-sm text-fg-muted">
                     {formatMoneyWithMarket(subscription.estimatedTotal, market)}{" "}
-                    per delivery · next charge{" "}
-                    {formatShortDate(
-                      subscription.nextBillingDate,
-                      market.locale
-                    )}
+                    per delivery
+                    {cancelled
+                      ? null
+                      : ` · next charge ${formatShortDate(
+                          subscription.nextBillingDate,
+                          market.locale
+                        )}`}
                   </p>
                 </div>
               </div>
 
-              <ol className="flex items-center gap-3 text-sm font-bold">
-                {STEPS.map((step, index) => (
-                  <li key={step} className="flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className={`flex h-7 w-7 items-center justify-center rounded-full border text-xs ${
-                        index === 0
-                          ? "border-accent bg-gradient-gold text-accent-fg"
-                          : "border-border text-fg-muted"
-                      }`}
-                    >
-                      {index + 1}
-                    </span>
-                    <span className={index === 0 ? "text-fg" : "text-fg-muted"}>
-                      {step}
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              {cancelled ? null : (
+                <ol className="flex items-center gap-3 text-sm font-bold">
+                  {STEPS.map((step, index) => (
+                    <li key={step} className="flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className={`flex h-7 w-7 items-center justify-center rounded-full border text-xs ${
+                          index === 0
+                            ? "border-accent bg-gradient-gold text-accent-fg"
+                            : "border-border text-fg-muted"
+                        }`}
+                      >
+                        {index + 1}
+                      </span>
+                      <span
+                        className={index === 0 ? "text-fg" : "text-fg-muted"}
+                      >
+                        {step}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              )}
 
               <CancelSteps
                 subscription={subscription}

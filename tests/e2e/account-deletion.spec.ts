@@ -102,7 +102,9 @@ if (!process.env.VITEST) {
         page.getByRole("heading", { name: /deletion request received/i })
       ).toBeVisible();
 
-      const statusMessage = page.getByRole("status");
+      const statusMessage = page
+        .getByRole("status")
+        .filter({ hasText: /reference #/i });
       await expect(statusMessage).toBeVisible();
       await expect(statusMessage).toContainText(/reference #/i);
     });

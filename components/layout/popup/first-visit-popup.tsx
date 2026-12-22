@@ -373,7 +373,7 @@ export function FirstVisitPopup({
                     "bg-fg/10 text-fg placeholder:text-fg-muted/70",
                     "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                     inputError
-                      ? "border border-product-coral"
+                      ? "border border-red-700"
                       : "border border-border hover:border-accent/50"
                   )}
                 />
@@ -409,7 +409,7 @@ export function FirstVisitPopup({
               <p
                 id={errorId}
                 role="alert"
-                className="text-xs text-product-coral font-medium mt-2 flex items-center gap-1.5"
+                className="text-xs text-red-700 font-medium mt-2 flex items-center gap-1.5"
               >
                 <AlertCircle
                   className="w-3.5 h-3.5 shrink-0"

@@ -494,7 +494,7 @@ function ProductActions({
         isLoading={addingSlug === product.slug}
         loadingText="Adding..."
         onClick={() => onAdd(product)}
-        aria-label={`Add ${product.name} to cart`}
+        aria-label={`Add to cart: ${product.name}`}
       >
         Add to cart
       </Button>

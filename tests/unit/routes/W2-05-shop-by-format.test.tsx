@@ -177,7 +177,7 @@ describe("W2-05 Route: Shop by format (/human/shop/[format])", () => {
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(3);
     const addButtons = screen.getAllByRole("button", {
-      name: /^Add .+ to cart/,
+      name: /^Add to cart: ./,
     });
     expect(addButtons).toHaveLength(3);
     addButtons.forEach((button) => {

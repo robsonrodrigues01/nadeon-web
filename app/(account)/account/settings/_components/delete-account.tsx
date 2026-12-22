@@ -165,7 +165,7 @@ export function DeleteAccount({ customer }: DeleteAccountProps) {
               <p
                 role="alert"
                 aria-live="assertive"
-                className="text-sm text-product-coral"
+                className="text-sm text-red-700"
               >
                 {state.error ?? "Unable to submit request. Please try again."}
               </p>

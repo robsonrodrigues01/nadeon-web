@@ -133,7 +133,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       expect(tabTinctures).toBeDefined();
 
       const addToCartButtons = screen.getAllByRole("button", {
-        name: /add .* to cart/i,
+        name: /^add to cart: /i,
       });
       expect(addToCartButtons.length).toBeGreaterThan(0);
     });
@@ -301,7 +301,7 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       expect(powderTab).toBeDefined();
 
       const addToCartButtons = screen.getAllByRole("button", {
-        name: /add .* to cart/i,
+        name: /^add to cart: /i,
       });
       expect(addToCartButtons.length).toBeGreaterThan(0);
     });

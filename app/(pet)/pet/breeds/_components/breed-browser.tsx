@@ -289,7 +289,7 @@ export function BreedBrowser({ initialBreeds, breedIndex }: BreedBrowserProps) {
                 <div className="pt-2 border-t border-border/40">
                   <Link
                     href="/pet/quiz"
-                    aria-label={`Take the pet quiz for ${breed.title}`}
+                    aria-label={`Take pet quiz for ${breed.title}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:underline group-hover:gap-2 transition-all"
                   >
                     Take pet quiz <span aria-hidden="true">→</span>

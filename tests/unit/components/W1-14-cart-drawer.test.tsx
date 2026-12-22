@@ -133,6 +133,20 @@ describe("CartDrawer Component (W1-14)", () => {
     expect(screen.getByText("$65.00")).toBeDefined();
   });
 
+  it("shows the delivery interval of the plan in the cart", () => {
+    mockCart.lines[0].sellingPlanTitle = "2 jars every 60 days (15% off)";
+    render(
+      <CartDrawer
+        isOpen={true}
+        theme="human"
+        cart={mockCart}
+        cartProvider={mockCartProvider}
+      />
+    );
+    expect(screen.getByText(/↻ delivered every 60 days/i)).toBeDefined();
+    expect(screen.queryByText(/delivered every 30 days/i)).toBeNull();
+  });
+
   it("handles subscription vs one-time purchase alternation, Change link and Switch link", async () => {
     render(
       <CartDrawer

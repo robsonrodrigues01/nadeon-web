@@ -19,6 +19,7 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
   const isSubscription = Boolean(item.sellingPlanId);
   // Desconto vem do plano no catálogo (via linha), nunca fixo aqui
   const discount = item.subscriptionDiscountPercentage;
+  const schedule = item.sellingPlanTitle?.match(/every \d+ days/i)?.[0];
 
   // Deriva o slug / handle para buscar o selling plan adequado
   const handleOrSlug = item.product.handle || item.product.id || "";
@@ -159,7 +160,7 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
           <div className="text-xs text-fg-muted mt-1.5 flex flex-wrap items-center gap-2">
             {isSubscription ? (
               <>
-                <span>↻ Delivered every 30 days</span>
+                {schedule && <span>↻ Delivered {schedule}</span>}
                 <button
                   type="button"
                   onClick={() => setShowPlanSelector((prev) => !prev)}

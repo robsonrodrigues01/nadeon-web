@@ -19,7 +19,6 @@ export function CrossLineCard({
   return (
     <Link
       href={data.href}
-      aria-label={data.ariaLabel}
       className={`group block rounded-card p-5 sm:p-6 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
         isPet
           ? "border border-accent/40 bg-[radial-gradient(ellipse_at_30%_40%,rgb(62,46,34),rgb(22,16,12)_75%)] text-fg hover:border-accent hover:shadow-card"
@@ -83,7 +82,7 @@ export function CrossLineCard({
                   : "text-accent-fg"
               }`}
             >
-              {data.title}
+              <span className="sr-only">Switch to</span> {data.title}
             </div>
             <div
               className={`text-xs ${

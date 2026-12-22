@@ -6,9 +6,8 @@ const ACCOUNT_NAV = [
   { label: "Overview", href: "/account" },
   { label: "Orders", href: "/account/orders" },
   { label: "Subscriptions", href: "/account/subscriptions" },
-  { label: "Addresses", href: "/account/addresses" },
-  { label: "Profile", href: "/account/profile" },
-  { label: "Rewards", href: "/rewards" },
+  { label: "Addresses", href: "/account/settings#addresses" },
+  { label: "Profile", href: "/account/settings" },
 ];
 
 export interface AccountSidebarProps {

@@ -145,7 +145,7 @@ export function ProfileForm({ customer }: ProfileFormProps) {
         <p
           role="alert"
           aria-live="assertive"
-          className="mt-4 text-sm text-product-coral"
+          className="mt-4 text-sm text-red-700"
         >
           {state.message}
         </p>

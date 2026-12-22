@@ -40,7 +40,8 @@ export default async function BuildYourBoxPage() {
   const boxProducts: BoxProduct[] = products
     .map((product) => {
       const single = product.variants.find((v) => v.jars === 1);
-      if (!single) return null;
+      // A formula without a selling plan cannot ship on a schedule.
+      if (!single || product.sellingPlans.length === 0) return null;
       return {
         slug: product.slug,
         name: product.name,

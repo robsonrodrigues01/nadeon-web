@@ -47,7 +47,7 @@ export function CancelSteps({
     cancelSubscriptionWithFeedback,
     initialActionState
   );
-  if (state.status === "success") {
+  if (state.status === "success" || subscription.status === "cancelled") {
     return (
       <section
         className={sectionClass}
@@ -58,9 +58,13 @@ export function CancelSteps({
         <h2 className="font-archivo text-2xl font-extrabold text-fg">
           Cancelled
         </h2>
-        <p className="text-sm text-fg-muted">{state.message}</p>
+        <p className="text-sm text-fg-muted">
+          {state.status === "success"
+            ? state.message
+            : "This subscription is cancelled."}
+        </p>
         <p className="text-sm font-bold text-fg">
-          Subscription status: {state.subscription.status}
+          Subscription status: cancelled
         </p>
         <Button href="/account/subscriptions" variant="primary">
           Back to subscriptions
@@ -89,11 +93,7 @@ export function CancelSteps({
       <input type="hidden" name="id" value={subscription.id} />
 
       {state.status === "error" ? (
-        <p
-          role="alert"
-          aria-live="assertive"
-          className="text-sm text-product-coral"
-        >
+        <p role="alert" aria-live="assertive" className="text-sm text-red-700">
           {state.message}
         </p>
       ) : null}
@@ -242,7 +242,7 @@ export function CancelSteps({
             type="submit"
             disabled={pending}
             variant="secondary"
-            className="border-product-coral text-product-coral"
+            className="border-red-700 text-red-700"
           >
             Cancel subscription
           </Button>

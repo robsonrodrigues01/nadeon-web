@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = process.env.PORT || 3000;
 const BASE_URL =
   process.env.PLAYWRIGHT_TEST_BASE_URL || `http://localhost:${PORT}`;
+const DEV_PORT = Number(PORT) + 1;
+const DEV_URL = `http://localhost:${DEV_PORT}`;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -18,13 +20,34 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: "dev-kit.spec.ts",
+      use: { ...devices["Desktop Chrome"] },
+      teardown: "sign-out",
+    },
+    {
+      name: "sign-out",
+      testMatch: "sign-out.teardown.ts",
       use: { ...devices["Desktop Chrome"] },
     },
+    {
+      // The dev kit answers 404 in production, so it needs the dev server.
+      name: "dev-kit",
+      testMatch: "dev-kit.spec.ts",
+      use: { ...devices["Desktop Chrome"], baseURL: DEV_URL },
+    },
   ],
-  webServer: {
-    command: "pnpm start",
-    url: BASE_URL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
-  },
+  webServer: [
+    {
+      command: "pnpm start",
+      url: BASE_URL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120 * 1000,
+    },
+    {
+      command: `pnpm dev --port ${DEV_PORT}`,
+      url: `${DEV_URL}/dev/kit`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120 * 1000,
+    },
+  ],
 });

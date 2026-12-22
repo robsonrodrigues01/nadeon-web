@@ -272,18 +272,16 @@ export function FeedbackForm() {
           className="text-sm"
         >
           {clientError && (
-            <span className="text-product-coral font-medium">
-              {clientError}
-            </span>
+            <span className="text-red-700 font-medium">{clientError}</span>
           )}
           {!clientError && activeState.status === "invalid" && (
-            <span className="text-product-coral font-medium">
+            <span className="text-red-700 font-medium">
               {activeState.error ||
                 "Please fill in all required fields and try again."}
             </span>
           )}
           {!clientError && activeState.status === "error" && (
-            <span className="text-product-coral font-medium">
+            <span className="text-red-700 font-medium">
               {activeState.error ||
                 "An error occurred while submitting feedback. Please try again."}
             </span>

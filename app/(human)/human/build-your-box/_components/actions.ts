@@ -1,7 +1,8 @@
 "use server";
 
 import { z } from "zod";
-import { cartProvider, catalogProvider } from "@/lib/providers";
+import type { AddCartLineInput } from "@/lib/contracts/cart";
+import { catalogProvider } from "@/lib/providers";
 import { MAX_JARS_PER_LINE } from "./box-math";
 
 const StartBoxInputSchema = z.object({
@@ -18,11 +19,12 @@ const StartBoxInputSchema = z.object({
 });
 
 export type StartBoxResult =
-  { ok: true; lineCount: number } | { ok: false; error: string };
+  { ok: true; lines: AddCartLineInput[] } | { ok: false; error: string };
 
 /**
  * Re-resolves every line against the catalog on the server: the client
  * only sends slugs, quantities and a frequency, never variant or plan ids.
+ * The cart lives in the browser, so the caller adds the returned lines to it.
  */
 export async function startBoxSubscription(
   input: unknown
@@ -35,7 +37,7 @@ export async function startBoxSubscription(
   const { intervalDays, items } = parsed.data;
   const products = await catalogProvider.getProducts({ line: "human" });
 
-  const lines = [];
+  const lines: AddCartLineInput[] = [];
   for (const item of items) {
     const product = products.find((p) => p.slug === item.slug);
     const variant = product?.variants.find((v) => v.jars === 1);
@@ -52,6 +54,5 @@ export async function startBoxSubscription(
     });
   }
 
-  await cartProvider.addLines(lines);
-  return { ok: true, lineCount: lines.length };
+  return { ok: true, lines };
 }

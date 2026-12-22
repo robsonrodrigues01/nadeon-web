@@ -4,7 +4,7 @@ import { customerInitial } from "./format";
 import { signOutAccount } from "./subscription-actions";
 
 export type AccountSection =
-  "overview" | "orders" | "subscriptions" | "addresses" | "profile" | "rewards";
+  "overview" | "orders" | "subscriptions" | "addresses" | "profile";
 
 const SECTIONS: { key: AccountSection; label: string; href: string }[] = [
   { key: "overview", label: "Overview", href: "/account" },
@@ -14,9 +14,8 @@ const SECTIONS: { key: AccountSection; label: string; href: string }[] = [
     label: "Subscriptions",
     href: "/account/subscriptions",
   },
-  { key: "addresses", label: "Addresses", href: "/account/profile#addresses" },
-  { key: "profile", label: "Profile", href: "/account/profile" },
-  { key: "rewards", label: "Rewards", href: "/rewards" },
+  { key: "addresses", label: "Addresses", href: "/account/settings#addresses" },
+  { key: "profile", label: "Profile", href: "/account/settings" },
 ];
 
 interface AccountNavProps {

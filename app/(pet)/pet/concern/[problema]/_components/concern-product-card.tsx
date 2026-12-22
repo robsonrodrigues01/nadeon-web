@@ -54,7 +54,7 @@ export function ConcernProductCard({
           loadingText="Add to cart"
           disabled={!variant}
           onClick={addToCart}
-          aria-label={`Add ${product.name} to cart`}
+          aria-label={`Add to cart: ${product.name}`}
         >
           Add to cart
         </Button>

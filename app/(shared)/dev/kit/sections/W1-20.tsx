@@ -245,7 +245,7 @@ export default async function W1_20Section() {
                   <div className="pt-2 border-t border-border flex gap-2">
                     <button
                       type="button"
-                      aria-label={`Copy handle for ${product.name}`}
+                      aria-label={`Copy handle: ${product.handle} for ${product.name}`}
                       className="min-h-11 w-full px-3 py-2 text-xs font-bold rounded border border-border text-fg hover:border-fg transition-colors"
                     >
                       Copy Handle: {product.handle}
@@ -473,7 +473,7 @@ export default async function W1_20Section() {
                   <div className="pt-2 border-t border-border flex gap-2">
                     <button
                       type="button"
-                      aria-label={`Copy handle for ${product.name}`}
+                      aria-label={`Copy handle: ${product.handle} for ${product.name}`}
                       className="min-h-11 w-full px-3 py-2 text-xs font-bold rounded border border-border text-fg hover:border-fg transition-colors"
                     >
                       Copy Handle: {product.handle}

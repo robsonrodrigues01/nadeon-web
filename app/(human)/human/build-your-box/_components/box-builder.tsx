@@ -3,6 +3,7 @@ import { ProductThumbnail } from "@/components/commerce/product-thumbnail";
 
 import React, { useState, useTransition } from "react";
 import { openCartDrawer } from "@/components/commerce/cart-drawer";
+import { cartProvider } from "@/lib/providers/client";
 import type { Market } from "@/lib/market/types";
 import type { BoxProduct } from "./types";
 import {
@@ -79,16 +80,21 @@ export function BoxBuilder({ products, frequencies, market }: BoxBuilderProps) {
   function startSubscription() {
     setStatus("idle");
     startTransition(async () => {
-      const result = await startBoxSubscription({
-        intervalDays,
-        items: selectedLines.map(({ product, quantity }) => ({
-          slug: product.slug,
-          quantity,
-        })),
-      });
-      if (result.ok) {
+      try {
+        const result = await startBoxSubscription({
+          intervalDays,
+          items: selectedLines.map(({ product, quantity }) => ({
+            slug: product.slug,
+            quantity,
+          })),
+        });
+        if (!result.ok) {
+          setStatus("error");
+          return;
+        }
+        await cartProvider.addLines(result.lines);
         openCartDrawer("human");
-      } else {
+      } catch {
         setStatus("error");
       }
     });

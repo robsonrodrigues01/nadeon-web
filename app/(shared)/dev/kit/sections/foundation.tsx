@@ -96,7 +96,6 @@ export async function FoundationSection() {
                   <div
                     className="w-14 h-14 rounded-full border border-border shadow-sm mb-2"
                     style={{ backgroundColor: color.varStyle }}
-                    aria-label={color.label}
                   />
                   <span className="text-xs font-bold text-fg">
                     {color.label}

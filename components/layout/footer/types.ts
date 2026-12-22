@@ -16,7 +16,6 @@ export interface CrossLineCardData {
   href: string;
   title: string;
   description: string;
-  ariaLabel: string;
 }
 
 export interface SocialLink {

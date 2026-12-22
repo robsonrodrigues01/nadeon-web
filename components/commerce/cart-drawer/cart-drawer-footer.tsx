@@ -123,9 +123,7 @@ export function CartDrawerFooter({
           cure or prevent any disease.
         </p>
         {isPet && (
-          <p className="mt-1 font-bold text-fg-muted/80">
-            For animal use only.
-          </p>
+          <p className="mt-1 font-bold text-fg-muted">For animal use only.</p>
         )}
       </div>
     </footer>

@@ -28,6 +28,8 @@ export function OrderLookup({
   const [clientError, setClientError] = useState("");
   const [serverError, setServerError] = useState("");
   const [invalidField, setInvalidField] = useState("");
+  // React resets the form to its default values once the action settles.
+  const [submitted, setSubmitted] = useState(initialValues);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const orderNumberRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -50,6 +52,7 @@ export function OrderLookup({
     if (parsed.success) {
       setClientError("");
       setInvalidField("");
+      setSubmitted(parsed.data);
       setIsPending(true);
       return;
     }
@@ -127,7 +130,7 @@ export function OrderLookup({
             autoComplete="off"
             autoCapitalize="characters"
             pattern="([Nn][Ll]-[0-9]{6}|[Tt][Ee][Ss][Tt]-[Nn][Ll]-[0-9]+)"
-            defaultValue={initialValues?.orderNumber ?? ""}
+            defaultValue={submitted?.orderNumber ?? ""}
             aria-describedby={
               activeError
                 ? "order-lookup-error order-number-hint"
@@ -152,7 +155,7 @@ export function OrderLookup({
             type="email"
             required
             autoComplete="email"
-            defaultValue={initialValues?.email ?? ""}
+            defaultValue={submitted?.email ?? ""}
             aria-describedby={
               activeError
                 ? "order-lookup-error order-email-hint"

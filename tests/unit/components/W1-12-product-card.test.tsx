@@ -77,7 +77,7 @@ describe("ProductCard component (W1-12)", () => {
 
     // Semantic button element
     const addToCartBtn = screen.getByRole("button", {
-      name: /add biohack to cart for \$65\.00/i,
+      name: /^add to cart: biohack, \$65\.00/i,
     });
     expect(addToCartBtn).toBeTruthy();
     expect(addToCartBtn.getAttribute("type")).toBe("button");
@@ -96,7 +96,7 @@ describe("ProductCard component (W1-12)", () => {
     );
 
     const addToCartBtn = screen.getByRole("button", {
-      name: /add biohack to cart for \$65\.00/i,
+      name: /^add to cart: biohack, \$65\.00/i,
     });
     fireEvent.click(addToCartBtn);
 

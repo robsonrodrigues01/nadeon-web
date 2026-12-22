@@ -23,7 +23,6 @@ const routes = [
   "/courses/30-day-longevity",
   "/experts",
   "/faq",
-  "/ingredients",
   "/journal",
   "/journal/nmn-vs-nad-what-is-the-difference",
   "/journal/category/dog-health",
@@ -53,13 +52,14 @@ async function mockExternalNetwork(page: Page) {
   });
 }
 
-// Kits e vale-presente ficam escondidos no lançamento (lib/launch.ts): as rotas respondem 404.
+// Páginas escondidas no lançamento (lib/launch.ts): as rotas respondem 404.
 const hiddenRoutes = [
   "/human/kits",
   "/human/kits/energy-duo",
   "/pet/kits",
   "/pet/kits/chew-oil",
   "/gift-card",
+  "/ingredients",
 ] as const;
 
 test.describe("W5-32 page route smoke and accessibility", () => {
@@ -68,9 +68,7 @@ test.describe("W5-32 page route smoke and accessibility", () => {
   });
 
   for (const route of hiddenRoutes) {
-    test(`${route} is hidden while kits and gift cards are off`, async ({
-      page,
-    }) => {
+    test(`${route} is hidden at launch`, async ({ page }) => {
       const response = await page.goto(route);
       expect(response?.status(), `${route} response status`).toBe(404);
     });

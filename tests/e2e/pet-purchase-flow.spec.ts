@@ -33,12 +33,14 @@ if (!process.env.VITEST) {
       ).toBeVisible();
 
       // Verify compliance disclaimer for pet products
-      await expect(page.getByText(/for animal use only/i)).toBeVisible();
+      await expect(
+        page.getByRole("note").getByText(/for animal use only/i)
+      ).toBeVisible();
 
       // Verify Add to cart button is present
-      const addToCartButton = page.getByRole("button", {
-        name: /add to cart/i,
-      });
+      const addToCartButton = page
+        .getByRole("button", { name: /^add to cart ·/i })
+        .first();
       await expect(addToCartButton).toBeVisible();
     });
 
@@ -71,9 +73,9 @@ if (!process.env.VITEST) {
       await expect(twoJarsRadio).toBeChecked();
 
       // Click Add to cart
-      const addToCartButton = page.getByRole("button", {
-        name: /add to cart/i,
-      });
+      const addToCartButton = page
+        .getByRole("button", { name: /^add to cart ·/i })
+        .first();
       await addToCartButton.click();
 
       // Verify live region feedback
@@ -85,7 +87,9 @@ if (!process.env.VITEST) {
         page.getByRole("heading", { level: 1, name: /your cart/i })
       ).toBeVisible();
       await expect(page.getByText(/more good time/i)).toBeVisible();
-      await expect(page.getByRole("link", { name: /checkout/i })).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /checkout securely/i })
+      ).toBeVisible();
     });
 
     test("subscribes to pet product and verifies subscription item in cart", async ({
@@ -105,9 +109,9 @@ if (!process.env.VITEST) {
       await plan30Radio.check();
       await expect(plan30Radio).toBeChecked();
 
-      const addToCartButton = page.getByRole("button", {
-        name: /add to cart/i,
-      });
+      const addToCartButton = page
+        .getByRole("button", { name: /^add to cart ·/i })
+        .first();
       await addToCartButton.click();
 
       await expect(page.getByText(/added .* to cart/i)).toBeVisible();

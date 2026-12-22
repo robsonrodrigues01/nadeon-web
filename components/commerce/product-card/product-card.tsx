@@ -194,7 +194,7 @@ export function ProductCard({
             isLoading={isAdding}
             loadingText="Adding..."
             onClick={handleAddToCart}
-            aria-label={`Add ${product.name} to cart for ${formattedPrice}`}
+            aria-label={`Add to cart: ${product.name}, ${formattedPrice}`}
           >
             Add to cart
           </Button>

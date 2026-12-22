@@ -48,7 +48,7 @@ test.describe("Journey regression coverage", () => {
       .fill(`e2e-${testInfo.testId}@example.invalid`);
     await lookup.getByRole("button", { name: /track order/i }).click();
 
-    await expect(lookup.getByRole("status")).toContainText(/no order found/i);
+    await expect(lookup.getByRole("alert")).toContainText(/no order found/i);
     await expect(lookup.getByLabel("Order number")).toHaveValue("NL-000000");
   });
 
@@ -95,9 +95,9 @@ test.describe("Journey regression coverage", () => {
   });
 
   test("shows shipping progress for a filled cart", async ({ page }) => {
-    await page.goto("/dev/kit");
+    await page.goto("/human/shop");
     await page
-      .getByRole("button", { name: /add to cart/i })
+      .getByRole("button", { name: /^add to cart: /i })
       .first()
       .click();
     await expect(

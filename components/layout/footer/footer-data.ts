@@ -51,7 +51,6 @@ export const HUMAN_FOOTER_COLUMNS: FooterNavColumn[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Lab Results", href: "/lab-results" },
-      { label: "Rewards", href: "/rewards" },
       { label: "Wholesale", href: "/wholesale" },
       { label: "Affiliates", href: "/affiliates" },
     ],
@@ -94,7 +93,6 @@ export const PET_FOOTER_COLUMNS: FooterNavColumn[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Lab Results", href: "/lab-results" },
-      { label: "Rewards", href: "/rewards" },
       { label: "Wholesale", href: "/wholesale" },
       { label: "Affiliates", href: "/affiliates" },
     ],
@@ -107,14 +105,12 @@ export const CROSS_PROMO_CARD: Record<FooterLine, CrossLineCardData> = {
     href: "/pet",
     title: "Nadeon Pet",
     description: "NMN for dogs, cats & horses",
-    ariaLabel: "Switch to Nadeon Pet: NMN for dogs, cats and horses",
   },
   pet: {
     targetLine: "human",
     href: "/human",
     title: "Nadeon Human",
     description: "Capsules, powders & tinctures",
-    ariaLabel: "Switch to Nadeon Human: Capsules, powders and tinctures",
   },
 };
 

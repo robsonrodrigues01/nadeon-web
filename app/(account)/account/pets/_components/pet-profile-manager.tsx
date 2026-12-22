@@ -164,7 +164,7 @@ function RemovePetForm({ petId }: { petId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-11 items-center rounded-full border border-product-coral px-4 font-bold text-product-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+        className="inline-flex min-h-11 items-center rounded-full border border-red-700 px-4 font-bold text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
       >
         Remove
       </button>

@@ -7,6 +7,7 @@ import {
   within,
   fireEvent,
   cleanup,
+  waitFor,
 } from "@testing-library/react";
 import BuildYourBoxPage, {
   generateMetadata,
@@ -19,7 +20,8 @@ import {
 } from "@/app/(human)/human/build-your-box/_components/box-math";
 import { startBoxSubscription } from "@/app/(human)/human/build-your-box/_components/actions";
 import type { BoxProduct } from "@/app/(human)/human/build-your-box/_components/types";
-import { cartProvider, catalogProvider } from "@/lib/providers";
+import { catalogProvider } from "@/lib/providers";
+import { cartProvider } from "@/lib/providers/client";
 import { DEFAULT_MARKET } from "@/lib/market/markets";
 import type { Market } from "@/lib/market/types";
 
@@ -156,8 +158,20 @@ describe("W2-08: /human/build-your-box route", () => {
     expect(text).not.toContain("(example)");
     const mockProducts = await catalogProvider.getProducts({ line: "human" });
     for (const product of mockProducts) {
-      expect(screen.getByRole("heading", { name: product.name })).toBeTruthy();
+      const heading = screen.queryByRole("heading", { name: product.name });
+      expect(Boolean(heading), product.name).toBe(
+        product.sellingPlans.length > 0
+      );
     }
+  });
+
+  it("offers frequencies even when the catalog has formulas without a selling plan", async () => {
+    const products = await catalogProvider.getProducts({ line: "human" });
+    expect(products.some((p) => p.sellingPlans.length === 0)).toBe(true);
+    render(await BuildYourBoxPage());
+    expect(
+      screen.getAllByRole("radio").map((r) => r.getAttribute("value"))
+    ).toEqual(["30", "60", "90"]);
   });
 });
 
@@ -257,6 +271,18 @@ describe("W2-08: /human/build-your-box controls (catalog section 5.2)", () => {
     ).toHaveProperty("disabled", true);
   });
 
+  it("puts the chosen formulas in the shopper's browser cart", async () => {
+    const addLines = vi
+      .spyOn(cartProvider, "addLines")
+      .mockResolvedValue({} as never);
+    renderWithTwoFormulas();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Start my subscription" })
+    );
+    await waitFor(() => expect(addLines).toHaveBeenCalledTimes(1));
+    expect(addLines.mock.calls[0][0]).toHaveLength(2);
+  });
+
   it("the FAQ item is a native disclosure with its answer", async () => {
     const page = await BuildYourBoxPage();
     render(page);
@@ -285,24 +311,24 @@ describe("W2-08: startBoxSubscription server action", () => {
     expect(result.ok).toBe(false);
   });
 
-  it("resolves variant and selling plan on the server and adds the lines", async () => {
-    const addLines = vi
-      .spyOn(cartProvider, "addLines")
-      .mockResolvedValue({} as never);
+  it("resolves variant and selling plan on the server", async () => {
     const result = await startBoxSubscription({
       intervalDays: 60,
       items: [{ slug: "biohack", quantity: 2 }],
     });
-    expect(result).toEqual({ ok: true, lineCount: 1 });
     const products = await catalogProvider.getProducts({ line: "human" });
     const biohack = products.find((p) => p.slug === "biohack")!;
-    expect(addLines).toHaveBeenCalledWith([
-      {
-        variantId: biohack.variants.find((v) => v.jars === 1)!.id,
-        quantity: 2,
-        sellingPlanId: biohack.sellingPlans.find((p) => p.intervalDays === 60)!
-          .id,
-      },
-    ]);
+    expect(result).toEqual({
+      ok: true,
+      lines: [
+        {
+          variantId: biohack.variants.find((v) => v.jars === 1)!.id,
+          quantity: 2,
+          sellingPlanId: biohack.sellingPlans.find(
+            (p) => p.intervalDays === 60
+          )!.id,
+        },
+      ],
+    });
   });
 });

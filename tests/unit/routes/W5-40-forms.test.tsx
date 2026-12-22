@@ -95,7 +95,27 @@ describe("W5-40 form visual states and compliance", () => {
     });
   });
 
-  it("Privacy request form uses token text-product-coral for server error status", () => {
+  it("Privacy request form asks for the state in plain words when none is selected", () => {
+    render(<PrivacyRequestForm />);
+    fireEvent.change(screen.getByLabelText(/^first name/i), {
+      target: { value: "Alex" },
+    });
+    fireEvent.change(screen.getByLabelText(/^last name/i), {
+      target: { value: "Morgan" },
+    });
+    fireEvent.change(document.querySelector("#user-email")!, {
+      target: { value: "alex@example.com" },
+    });
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: /i confirm that i am the person/i })
+    );
+    fireEvent.click(screen.getByRole("button", { name: /submit request/i }));
+    expect(
+      document.querySelector("#privacy-validation-error")?.textContent
+    ).toContain("Select your state of residence.");
+  });
+
+  it("Privacy request form shows server errors in a red that passes AA on light surfaces", () => {
     render(
       <PrivacyRequestForm
         initialFormState={{
@@ -105,7 +125,7 @@ describe("W5-40 form visual states and compliance", () => {
       />
     );
     const errorEl = screen.getByText("Simulated privacy error");
-    expect(errorEl.className).toContain("text-product-coral");
+    expect(errorEl.className).toContain("text-red-700");
     expect(errorEl.className).not.toContain("text-red-600");
   });
 

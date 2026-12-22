@@ -106,7 +106,7 @@ describe("W2-10 Route: /pet/cats", () => {
     ]);
 
     const addButtons = within(products).getAllByRole("button", {
-      name: /Add .* to cart/,
+      name: /^Add to cart: /,
     });
     expect(addButtons).toHaveLength(2);
     addButtons.forEach((b) => expect(b.getAttribute("type")).toBe("button"));

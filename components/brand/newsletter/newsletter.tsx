@@ -171,7 +171,7 @@ export function Newsletter({
                   "bg-fg/10 text-fg placeholder:text-fg-muted/70",
                   "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                   emailError
-                    ? "border border-product-coral"
+                    ? "border border-red-700"
                     : isPet
                       ? "border border-border/60 hover:border-border"
                       : "border border-border hover:border-accent/40"
@@ -207,7 +207,7 @@ export function Newsletter({
             <p
               id={errorId}
               role="alert"
-              className="text-xs text-product-coral font-medium mt-1.5 flex items-center gap-1.5"
+              className="text-xs text-red-700 font-medium mt-1.5 flex items-center gap-1.5"
             >
               <AlertCircle
                 className="w-3.5 h-3.5 shrink-0"
@@ -221,7 +221,7 @@ export function Newsletter({
             <p
               id={errorId}
               role="alert"
-              className="text-xs text-product-coral font-medium mt-2 flex items-center gap-1.5"
+              className="text-xs text-red-700 font-medium mt-2 flex items-center gap-1.5"
             >
               <AlertCircle
                 className="w-3.5 h-3.5 shrink-0"

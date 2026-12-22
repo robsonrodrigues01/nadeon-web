@@ -28,8 +28,12 @@ test.describe("W4-24 wave 4 customer flows", () => {
     page,
   }) => {
     await page.goto("/track");
-    await page.getByLabel("Order number").fill("TEST-NL-0001");
-    await page.getByLabel("Email").fill("test@example.com");
+    await page
+      .getByRole("textbox", { name: "Order number" })
+      .fill("TEST-NL-0001");
+    await page
+      .getByRole("textbox", { name: "Email", exact: true })
+      .fill("test.alex.morgan@example.com");
     await page.getByRole("button", { name: "Track order" }).click();
 
     await expect(
@@ -47,7 +51,7 @@ test.describe("W4-24 wave 4 customer flows", () => {
 
     const trackSection = page.locator("#track");
     await trackSection.getByLabel("Order number").fill("TEST-NL-0001");
-    await trackSection.getByLabel("Email").fill("test@example.com");
+    await trackSection.getByLabel("Email").fill("test.alex.morgan@example.com");
     await trackSection.getByRole("button", { name: "Track order" }).click();
     await expect(trackSection.getByRole("status")).toContainText(
       "Order #TEST-NL-0001"
@@ -61,7 +65,7 @@ test.describe("W4-24 wave 4 customer flows", () => {
     await contactSection.getByLabel("Email").fill("test@example.com");
     await contactSection.getByLabel("Topic").selectOption("Orders & Shipping");
     await contactSection
-      .getByLabel("Message")
+      .getByRole("textbox", { name: "Message" })
       .fill("Please send me a copy of this test message.");
     await contactSection
       .getByRole("checkbox", { name: "Send me a copy of this message" })

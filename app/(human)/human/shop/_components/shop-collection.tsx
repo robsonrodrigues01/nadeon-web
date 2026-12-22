@@ -331,7 +331,7 @@ export function ShopCollection({
                       isLoading={isAdding}
                       loadingText="Adding..."
                       onClick={() => handleAddToCart(product)}
-                      aria-label={`Add ${product.name} to cart for ${formattedPrice}`}
+                      aria-label={`Add to cart: ${product.name}, ${formattedPrice}`}
                       className="min-h-[44px] px-4 rounded-full font-bold text-xs sm:text-sm"
                     >
                       Add to cart

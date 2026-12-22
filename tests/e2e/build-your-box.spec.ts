@@ -77,7 +77,8 @@ if (!process.env.VITEST) {
 
       // Step 2: Change subscription frequency
       const radio90Days = page.getByLabel(/90 days/i);
-      await radio90Days.check();
+      // The input is visually hidden; people click its label.
+      await page.getByText("90 days", { exact: true }).click();
       await expect(radio90Days).toBeChecked();
 
       // Step 3: Verify review box pricing & subtotal reflect selections
@@ -103,6 +104,9 @@ if (!process.env.VITEST) {
       ).toBeVisible();
       await expect(cartDialog.getByText(/biohack/i)).toBeVisible();
       await expect(cartDialog.getByText(/renew/i)).toBeVisible();
+      await expect(
+        cartDialog.getByText(/delivered every 90 days/i)
+      ).toHaveCount(2);
     });
 
     test("completes pet build-your-box journey with pet profile, formulas, frequency, and cart confirmation", async ({
@@ -149,7 +153,8 @@ if (!process.env.VITEST) {
 
       // Step 2: Choose frequency (e.g. 60 days)
       const frequency60 = page.getByRole("radio", { name: /60 days/i });
-      await frequency60.check();
+      // The input is visually hidden; people click its label.
+      await page.getByText("60 days", { exact: true }).click();
       await expect(frequency60).toBeChecked();
 
       // Step 3: Review summary

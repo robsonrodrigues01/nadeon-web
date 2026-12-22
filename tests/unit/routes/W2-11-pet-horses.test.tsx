@@ -99,10 +99,11 @@ describe("W2-11: /pet/horses route", () => {
     it("each product card has an Add to cart button", async () => {
       render(await HorsesPage());
       expect(
-        screen.getByRole("button", { name: /add long stride to cart/i }).tagName
+        screen.getByRole("button", { name: /^add to cart: long stride/i })
+          .tagName
       ).toBe("BUTTON");
       expect(
-        screen.getByRole("button", { name: /add solid ground to cart/i })
+        screen.getByRole("button", { name: /^add to cart: solid ground/i })
           .tagName
       ).toBe("BUTTON");
     });

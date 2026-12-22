@@ -67,7 +67,7 @@ describe("W2-21 /account/subscriptions", () => {
         .getAttribute("aria-current")
     ).toBe("page");
     expect(within(nav).getByRole("link", { name: "Orders" })).toBeTruthy();
-    expect(within(nav).getByRole("link", { name: "Rewards" })).toBeTruthy();
+    expect(within(nav).queryByRole("link", { name: "Rewards" })).toBeNull();
     expect(within(nav).getByRole("button", { name: "Sign out" })).toBeTruthy();
   });
 
@@ -280,10 +280,18 @@ describe("W2-21 /account/subscriptions/[id]/cancel", () => {
     expect(mainText(container)).not.toMatch(PLACEHOLDERS);
   });
 
-  it("returns not found for an unknown or already cancelled subscription", async () => {
+  it("confirms an already cancelled subscription instead of offering to cancel it", async () => {
+    const { container } = await renderCancel("sub_cancelled_003");
+    expect(
+      screen.getByRole("heading", { name: "Cancelled", level: 2 })
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole("button", { name: "Cancel subscription" })
+    ).toBeNull();
+    expect(mainText(container)).not.toMatch(/next charge/i);
+  });
+
+  it("returns not found for an unknown subscription", async () => {
     await expect(renderCancel("sub_missing")).rejects.toThrow("NOT_FOUND");
-    await expect(renderCancel("sub_cancelled_003")).rejects.toThrow(
-      "NOT_FOUND"
-    );
   });
 });

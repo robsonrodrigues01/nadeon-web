@@ -20,8 +20,8 @@ if (!process.env.VITEST) {
         page.getByRole("heading", { level: 1, name: /nadeon dev kit/i })
       ).toBeVisible();
 
-      const humanSection = page.locator('[data-theme="human"]');
-      const petSection = page.locator('[data-theme="pet"]');
+      const humanSection = page.locator('[data-theme="human"]').first();
+      const petSection = page.locator('[data-theme="pet"]').first();
 
       await expect(humanSection).toBeVisible();
       await expect(petSection).toBeVisible();
@@ -86,16 +86,20 @@ if (!process.env.VITEST) {
     }) => {
       // Human product
       await expect(
-        page.getByRole("heading", { name: "BioHack" })
+        page.getByRole("heading", { name: "BioHack", exact: true }).first()
       ).toBeVisible();
       await expect(page.getByText("$65.00").first()).toBeVisible();
 
       // Pet product
       await expect(
-        page.getByRole("heading", { name: "More Good Time" })
+        page
+          .getByRole("heading", { name: "More Good Time", exact: true })
+          .first()
       ).toBeVisible();
       await expect(page.getByText("$44.00").first()).toBeVisible();
-      await expect(page.getByText(/for animal use only/i)).toBeVisible();
+      await expect(
+        page.getByText(/for animal use only/i).first()
+      ).toBeVisible();
     });
 
     test("passes accessibility checks with Axe without violations", async ({

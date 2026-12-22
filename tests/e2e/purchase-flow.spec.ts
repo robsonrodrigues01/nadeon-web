@@ -15,12 +15,14 @@ if (!process.env.VITEST) {
       await expect(
         page.getByRole("heading", { level: 1, name: /biohack/i })
       ).toBeVisible();
-      await expect(page.getByText(/NMN 500 mg/i)).toBeVisible();
+      await expect(
+        page.getByText(/500 mg NMN per serving/i).first()
+      ).toBeVisible();
 
       // Verify purchase options container is present
-      const addToCartButton = page.getByRole("button", {
-        name: /add to cart/i,
-      });
+      const addToCartButton = page
+        .getByRole("button", { name: /^add to cart ·/i })
+        .first();
       await expect(addToCartButton).toBeVisible();
     });
 
@@ -50,7 +52,7 @@ if (!process.env.VITEST) {
       await expect(subscriptionRadio).not.toBeChecked();
 
       // Verify jar options are available
-      await expect(page.getByRole("radio", { name: /1 jar/i })).toBeVisible();
+      await expect(page.getByRole("radio", { name: /^1 jar/i })).toBeVisible();
       await expect(page.getByRole("radio", { name: /2 jars/i })).toBeVisible();
 
       // Switch back to subscription
@@ -73,9 +75,9 @@ if (!process.env.VITEST) {
       await subscriptionRadio.check();
 
       // Click add to cart
-      const addToCartButton = page.getByRole("button", {
-        name: /add to cart/i,
-      });
+      const addToCartButton = page
+        .getByRole("button", { name: /^add to cart ·/i })
+        .first();
       await addToCartButton.click();
 
       // Live feedback appears
@@ -96,9 +98,9 @@ if (!process.env.VITEST) {
       await oneTimeRadio.check();
 
       // Click add to cart
-      const addToCartButton = page.getByRole("button", {
-        name: /add to cart/i,
-      });
+      const addToCartButton = page
+        .getByRole("button", { name: /^add to cart ·/i })
+        .first();
       await addToCartButton.click();
       await expect(page.getByText(/added .* to cart/i)).toBeVisible();
 
@@ -117,7 +119,10 @@ if (!process.env.VITEST) {
     }) => {
       // Add product first
       await page.goto("/human/products/biohack");
-      await page.getByRole("button", { name: /add to cart/i }).click();
+      await page
+        .getByRole("button", { name: /^add to cart ·/i })
+        .first()
+        .click();
       await expect(page.getByText(/added .* to cart/i)).toBeVisible();
 
       // Go to cart
@@ -153,7 +158,10 @@ if (!process.env.VITEST) {
       page: Page;
     }) => {
       await page.goto("/human/products/biohack");
-      await page.getByRole("button", { name: /add to cart/i }).click();
+      await page
+        .getByRole("button", { name: /^add to cart ·/i })
+        .first()
+        .click();
       await expect(page.getByText(/added .* to cart/i)).toBeVisible();
 
       await page.goto("/cart");
@@ -179,7 +187,10 @@ if (!process.env.VITEST) {
 
       // Add product to ensure cart is not empty
       await page.goto("/human/products/biohack");
-      await page.getByRole("button", { name: /add to cart/i }).click();
+      await page
+        .getByRole("button", { name: /^add to cart ·/i })
+        .first()
+        .click();
       await expect(page.getByText(/added .* to cart/i)).toBeVisible();
 
       // Navigate to cart

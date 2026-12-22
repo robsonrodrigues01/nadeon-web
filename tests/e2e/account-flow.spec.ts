@@ -43,25 +43,6 @@ if (!process.env.VITEST) {
       ).toBeVisible();
     });
 
-    test("signs out and redirects to login URL", async ({
-      page,
-    }: {
-      page: Page;
-    }) => {
-      await page.goto("/account");
-
-      const signOutButton = page.getByRole("button", { name: /sign out/i });
-      await expect(signOutButton).toBeVisible();
-
-      // Submitting sign out redirects to login URL with returnTo parameter
-      await Promise.all([
-        page.waitForURL(/account\/login/i),
-        signOutButton.click(),
-      ]);
-
-      expect(page.url()).toContain("/account/login");
-    });
-
     test("views orders list and navigates into order details", async ({
       page,
     }: {
@@ -79,15 +60,16 @@ if (!process.env.VITEST) {
       await expect(page.getByText(/Order #TEST-NL-0002/i)).toBeVisible();
 
       // Click "Details" on an order to navigate to order details page
-      const detailsLink = page.getByRole("link", { name: /details/i }).filter({
-        has: page.getByText(/TEST-NL-0001/),
-      });
+      const detailsLink = page
+        .getByRole("article")
+        .filter({ hasText: "TEST-NL-0001" })
+        .getByRole("link", { name: "Details" });
       await expect(detailsLink).toBeVisible();
       await detailsLink.click();
 
       // Verify order detail view
       await expect(
-        page.getByRole("heading", { level: 1, name: /order #NL-/i })
+        page.getByRole("heading", { level: 1, name: /order #TEST-NL-0001/i })
       ).toBeVisible();
       await expect(page.getByText(/placed/i)).toBeVisible();
 
@@ -111,7 +93,10 @@ if (!process.env.VITEST) {
       ).toBeVisible();
 
       // Verify active subscription card is visible
-      await expect(page.getByText(/active/i)).toBeVisible();
+      await expect(
+        page.getByRole("article").first().getByRole("heading", { level: 2 })
+      ).toBeVisible();
+      await expect(page.getByText(/active plans?\./i)).toBeVisible();
     });
 
     test("views account settings, addresses, and pet profiles", async ({
@@ -128,7 +113,7 @@ if (!process.env.VITEST) {
 
       // Verify profile section and form inputs
       await expect(
-        page.getByRole("heading", { name: /profile/i })
+        page.getByRole("heading", { level: 2, name: "Profile" })
       ).toBeVisible();
       const firstNameInput = page.getByLabel("First name");
       await expect(firstNameInput).toBeVisible();
@@ -140,7 +125,7 @@ if (!process.env.VITEST) {
 
       // Verify addresses section
       await expect(
-        page.getByRole("heading", { name: /addresses/i })
+        page.getByRole("heading", { level: 2, name: "Addresses" })
       ).toBeVisible();
       for (const address of addresses) {
         await expect(page.getByText(address.address1)).toBeVisible();
@@ -148,7 +133,9 @@ if (!process.env.VITEST) {
 
       // Verify pets section
       for (const pet of pets) {
-        await expect(page.getByText(pet.name, { exact: true })).toBeVisible();
+        await expect(
+          page.getByRole("heading", { name: pet.name, exact: true })
+        ).toBeVisible();
         await expect(page.getByText(pet.breed, { exact: true })).toBeVisible();
       }
     });

@@ -3,11 +3,14 @@
   flex: 1;
   min-width: 0;
   overflow: clip;
+  background: inherit;
 }
 .group {
   display: flex;
   flex: none;
   white-space: nowrap;
+  /* Accessibility checkers need the bar color on copies clipped off-screen. */
+  background: inherit;
   animation: scroll var(--period, 0s) linear infinite;
 }
 .group a {

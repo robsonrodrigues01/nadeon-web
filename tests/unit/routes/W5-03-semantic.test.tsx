@@ -109,12 +109,12 @@ describe("W5-03 semantic concern collection route", () => {
       .mockResolvedValue({} as never);
     expect(
       screen.getByRole("button", {
-        name: new RegExp(`Add ${product.name} to cart`),
+        name: new RegExp(`Add to cart: ${product.name}`),
       })
     ).toBeTruthy();
     fireEvent.click(
       screen.getByRole("button", {
-        name: new RegExp(`Add ${product.name} to cart`),
+        name: new RegExp(`Add to cart: ${product.name}`),
       })
     );
     await waitFor(() =>

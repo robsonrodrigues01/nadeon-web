@@ -252,7 +252,7 @@ export function KitAndPairs({
                       loadingText="Adding..."
                       onClick={() => handleAddProduct(product)}
                       className="w-full text-xs font-bold"
-                      aria-label={`Add ${product.name} to cart`}
+                      aria-label={`Add to cart: ${product.name}`}
                     >
                       Add to cart
                     </Button>

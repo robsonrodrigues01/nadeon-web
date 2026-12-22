@@ -53,7 +53,7 @@ test("the routine shows more complete cards on larger screens and keeps the sele
 
   await cards
     .first()
-    .getByRole("button", { name: /add .* to cart/i })
+    .getByRole("button", { name: /^add to cart: /i })
     .click();
   await expect(page.getByRole("link", { name: "Cart (1)" })).toBeVisible();
 });

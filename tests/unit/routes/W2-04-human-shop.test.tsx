@@ -310,7 +310,7 @@ describe("W2-04: /human/shop Route & Components", () => {
 
       // Verify Add to cart button
       const addBiohackBtn = screen.getByRole("button", {
-        name: /add biohack to cart/i,
+        name: /^add to cart: biohack/i,
       });
       expect(addBiohackBtn).toBeTruthy();
       expect(addBiohackBtn.getAttribute("type")).toBe("button");
@@ -377,10 +377,10 @@ describe("W2-04: /human/shop Route & Components", () => {
 
       // Add the duo buttons
       const addEnergyDuoBtn = screen.getByRole("button", {
-        name: /add energy duo to cart/i,
+        name: /^add the duo: energy duo/i,
       });
       const addBeautyDuoBtn = screen.getByRole("button", {
-        name: /add beauty duo to cart/i,
+        name: /^add the duo: beauty duo/i,
       });
       expect(addEnergyDuoBtn).toBeTruthy();
       expect(addBeautyDuoBtn).toBeTruthy();
