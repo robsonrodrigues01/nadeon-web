@@ -18,7 +18,7 @@ Cada rodada, nesta ordem:
 3. envia até 20 mensagens e até 20 inscrições da newsletter, da que espera há mais tempo para a mais recente;
 4. manda um resumo das falhas definitivas para `support@`.
 
-Mensagens e inscrições são duas filas separadas, porque o formulário do Mailyte tem limites próprios. Se uma
+Mensagens e inscrições são duas filas separadas: as mensagens saem pelo Mailyte e as inscrições vão para a Shopify. Se uma
 encontra limite ou falha temporária, só ela espera; a outra e o resumo de falhas seguem. O resumo de falhas sai
 como mensagem, então espera junto com elas.
 
@@ -104,20 +104,28 @@ where id = 'web-...';
 
 ## Newsletter
 
-Quem assina entra pela rota de formulário do Mailyte (`MAILYTE_NEWSLETTER_FORM_ID`), que não reativa quem cancelou.
-Nunca cadastre à mão, pela rota de contatos, um endereço que falhou aqui. Códigos próprios no alerta:
+Quem assina vira cliente na Shopify, com e-mail de marketing aceito, a etiqueta `newsletter-<origem>` (por exemplo
+`newsletter-pet-popup`) e o campo `nadeon.newsletter_consent`, que guarda o texto aceito, a origem e a data. Esse campo é a
+prova da inscrição: a cópia do site vence em 30 dias.
 
-- `held_limit`: o plano do Mailyte chegou ao limite de contatos. O Mailyte guardou a inscrição. Não reenvie:
-  aumente o plano, libere as inscrições retidas no formulário e encerre os registros com o comando acima,
-  trocando 90 por 30 dias.
-- `form_not_live` ou `mailyte_410`: o formulário está em rascunho ou fechado. Publique e reenvie depois de 24 horas.
-- `mailyte_403`: falta o acesso `forms:submit` na chave.
-- `mailyte_404`: o id do formulário está errado.
-- `mailyte_422`: o formulário exige algum campo que o site não manda. O site manda só e-mail, consentimento e origem.
-- `unknown_outcome`: resposta nova do Mailyte. Veja a inscrição no painel antes de reenviar.
+Só entra quem é novo ou nunca escolheu. Quem cancelou continua cancelado, porque qualquer pessoa pode digitar o e-mail de
+outra. Se ela escrever ao `support@` pedindo para voltar, ligue o marketing na ficha dela na Shopify.
 
-Endereço que o Mailyte recusa (inválido, inexistente ou descartável) não gera alerta: o registro fecha e vence em 30 dias.
-Se `MAILYTE_NEWSLETTER_FORM_ID` faltar, o site recusa a inscrição e registra `missing_form_id` no log.
+O acesso é de um app próprio da loja (`SHOPIFY_ADMIN_CLIENT_ID` e `SHOPIFY_ADMIN_CLIENT_SECRET`), com `read_customers`,
+`write_customers` e o acesso a dados de cliente liberado. A Shopify só dá esse acesso do plano Grow para cima.
+O app e a loja precisam estar na mesma organização. Se faltar uma chave, o site recusa a inscrição e registra
+`shopify_not_configured` no log.
+
+Códigos no alerta. Corrija a causa e reenvie com o comando acima; aqui não precisa esperar 24 horas:
+
+- `shopify_access_denied`: o plano, a permissão ou o acesso a dados de cliente não está liberado.
+- `shopify_token_400`, `shopify_token_401` ou `shopify_token_403`: chave errada, ou app fora da organização da loja.
+- `shopify_401`: a Shopify recusou o acesso logo depois de concedê-lo. Reinstale o app.
+- `shopify_402`: a loja está congelada por falta de pagamento.
+- `shopify_refused`: a Shopify recusou algum campo. Veja a inscrição antes de reenviar.
+- outro `shopify_...`: erro novo. Procure o código na documentação da Admin API.
+
+Endereço que a Shopify recusa não gera alerta: o registro fecha e vence em 30 dias.
 
 ## Pedidos de privacidade
 
