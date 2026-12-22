@@ -4,6 +4,10 @@ Os comandos rodam no SQL Editor do Neon, no banco certo: `nadeon_forms_preview` 
 `nadeon_forms` (produção), no projeto `nadeon-labs`. O `neondb` é de outro app: não mexa nele.
 Os arquivos numerados desta pasta criam a tabela e são aplicados em ordem, uma vez por banco.
 
+O site entra com um usuário limitado por banco: `nadeon_forms_app` (produção) e `nadeon_forms_preview_app`
+(prévia). Eles só leem, gravam e apagam linhas dessas tabelas. Se um arquivo novo criar outra tabela, dê o acesso:
+`grant select, insert, update, delete on <tabela> to <usuário>;`.
+
 ## A rodada agendada
 
 O `vercel.json` chama `GET /api/cron/forms` a cada 30 minutos (Vercel Schedules, em Beta).
