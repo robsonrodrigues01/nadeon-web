@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Garantir texto ampliável, alinhamento e controles legíveis.
-- [ ] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.
+- [x] Garantir texto ampliável, alinhamento e controles legíveis.
+- [x] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.

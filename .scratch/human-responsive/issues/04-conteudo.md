@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Manter tabelas, avisos e ações legíveis de 320 px a 4K.
-- [ ] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.
+- [x] Manter tabelas, avisos e ações legíveis de 320 px a 4K.
+- [x] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.

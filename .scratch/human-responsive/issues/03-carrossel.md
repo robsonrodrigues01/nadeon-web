@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Preservar filtro no resize, navegação, pausa, acessibilidade e compra. Parar sem overflow.
-- [ ] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.
+- [x] Preservar filtro no resize, navegação, pausa, acessibilidade e compra. Parar sem overflow.
+- [x] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.

@@ -4,7 +4,7 @@
 
 **Blocked by:** 02, 03, 04, 05
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Adicionar testes comportamentais no CI e registrar validação visual conforme spec.
-- [ ] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.
+- [x] Adicionar testes comportamentais no CI e registrar validação visual conforme spec.
+- [x] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.

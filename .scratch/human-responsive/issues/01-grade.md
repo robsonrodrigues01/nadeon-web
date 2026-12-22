@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Criar referência reutilizável local da home e validar leitura, zoom e imagens nas duas seções.
-- [ ] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.
+- [x] Criar referência reutilizável local da home e validar leitura, zoom e imagens nas duas seções.
+- [x] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.

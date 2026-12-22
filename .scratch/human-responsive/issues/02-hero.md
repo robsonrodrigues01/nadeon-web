@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Verificar estabilidade da altura ao trocar slides, inclusive celular e ultrawide.
-- [ ] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.
+- [x] Verificar estabilidade da altura ao trocar slides, inclusive celular e ultrawide.
+- [x] Verificar os cenários aplicáveis da especificação, com evidências e sem regressões.
