@@ -1,40 +1,40 @@
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { PawIcon } from "@/components/brand/trust-strip/icons";
-import { homeGrid } from "./home-grid";
+import {
+  homeGrid,
+  primaryButton,
+  sectionText,
+  sectionTitle,
+} from "./home-grid";
 
 export function CrossLineBanner() {
   return (
     <section
       aria-labelledby="cross-line-title"
-      className="w-full border-b border-border bg-bg-elevated text-fg py-14 sm:py-16"
+      data-theme="dark"
+      className="relative isolate overflow-clip bg-bg-elevated text-fg"
     >
-      <div className={homeGrid}>
-        <div className="rounded-card border border-border bg-bg p-4 sm:p-12 shadow-card flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-          <div className="flex flex-col sm:flex-row items-center gap-6">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent text-accent-fg">
-              <PawIcon className="h-8 w-8" />
-            </span>
-            <div>
-              <h2
-                id="cross-line-title"
-                className="font-archivo text-2xl sm:text-3xl font-black uppercase text-fg"
-              >
-                Your dog ages too
-              </h2>
-              <p className="mt-2 text-sm sm:text-base text-fg-muted max-w-xl">
-                NMN soft chews, oils and drops for dogs, cats and horses.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/pet"
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-accent px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            Visit Nadeon Pet →
-          </Link>
-        </div>
+      <Image
+        src="/heroes/pet-border-collie-wide.webp"
+        alt="Border collie running through a meadow at dusk"
+        width={1933}
+        height={814}
+        sizes="(min-width: 48rem) 100vw, 240vw"
+        className="aspect-square w-full object-cover object-[95%_50%] mask-b-from-80% md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-right md:mask-none"
+      />
+      <div
+        className={`${homeGrid} flex flex-col items-start justify-center pb-12 pt-4 md:min-h-[42vw] md:py-[4vw]`}
+      >
+        <h2 id="cross-line-title" className={`${sectionTitle} md:max-w-[36vw]`}>
+          Your dog ages too
+        </h2>
+        <p className={`${sectionText} mt-4 md:mt-[1.5vw] md:max-w-[32vw]`}>
+          NMN soft chews, oils and drops for dogs, cats and horses. For animal
+          use only.
+        </p>
+        <Link href="/pet" className={`${primaryButton} mt-6 md:mt-[2vw]`}>
+          Visit Nadeon Pet →
+        </Link>
       </div>
     </section>
   );

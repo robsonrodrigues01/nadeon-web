@@ -19,7 +19,6 @@ import { BundleSection } from "./_components/bundle-section";
 import { SubscribeSection } from "./_components/subscribe-section";
 import { LabResultsSection } from "./_components/lab-results-section";
 import { OurStory } from "./_components/our-story";
-import { ReviewsSection } from "./_components/reviews-section";
 import { JournalSection } from "./_components/journal-section";
 import { FaqAccordion } from "./_components/faq-accordion";
 import { HUMAN_FAQS } from "./_components/faqs-data";
@@ -86,10 +85,9 @@ export default async function HumanPage() {
             (lot) => lot.coaUrl && lot.status !== "pending"
           )}
         />
-        <ReviewsSection />
         <JournalSection />
-        <FaqAccordion />
         <CrossLineBanner />
+        <FaqAccordion />
         <BottomCta />
       </main>
     </>

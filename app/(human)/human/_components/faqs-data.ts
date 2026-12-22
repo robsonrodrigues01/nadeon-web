@@ -12,7 +12,7 @@ export const HUMAN_FAQS: FaqItem[] = [
   {
     question: "How long until I notice a difference?",
     answer:
-      "Most customers report feeling sustained daily energy and mental clarity within 2 to 4 weeks of consistent morning use. Long-term cellular benefits compound over 60 to 90 days.",
+      "It varies from person to person. Take it at the same time each day and give the routine a full 12 weeks before you judge it.",
   },
   {
     question: "Can I take BioHack and Renew together?",
@@ -27,6 +27,6 @@ export const HUMAN_FAQS: FaqItem[] = [
   {
     question: "Where are your products made and tested?",
     answer:
-      "All Nadeon formulas are manufactured in our own cGMP-compliant, FDA-registered facility in Clifton, New Jersey. Every lot is independently third-party tested with certificates of analysis publicly available.",
+      "All Nadeon formulas are manufactured in our own cGMP-compliant, FDA-registered facility in Clifton, New Jersey. Every lot is tested by an independent third-party lab. Results are published by lot number, and the first lots are publishing soon.",
   },
 ];
