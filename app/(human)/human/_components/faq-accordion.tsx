@@ -33,11 +33,11 @@ export function FaqAccordion({ faqs = HUMAN_FAQS }: FaqAccordionProps) {
         <picture className="mt-10 block md:my-[3vw] md:self-center">
           <source
             media="(width < 48rem)"
-            srcSet="/heroes/faq-prime-kitchen-m.webp"
+            srcSet="/heroes/faq-prime-window-m.webp"
           />
           <Image
-            src="/heroes/faq-prime-kitchen-d.webp"
-            alt="Woman smiling toward a kitchen window with a glass of water in her hand and a jar of Prime on the counter"
+            src="/heroes/faq-prime-window-d.webp"
+            alt="Man smiling toward a kitchen window with a glass of water in his hand and a jar of Prime on the counter"
             width={1254}
             height={1254}
             sizes="(min-width: 48rem) 35vw, 90vw"
