@@ -11,6 +11,12 @@ import contentData from "@/data/content.json";
 import HumanJournalPage from "@/app/(shared)/journal/page";
 import PetJournalPage from "@/app/(pet)/pet/journal/page";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 const { contentProviderMock } = vi.hoisted(() => ({
   contentProviderMock: {
     getJournalPage: vi.fn(),

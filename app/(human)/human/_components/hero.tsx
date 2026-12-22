@@ -3,6 +3,7 @@
 import React from "react";
 import { useHeroSwipe } from "@/components/hero-swipe";
 import Link from "next/link";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import Image from "next/image";
 
 const HERO_ACTION =
@@ -86,7 +87,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       id: "quiz",
       eyebrow: "60-second quiz",
       title: "Find your formula.",
-      body: "Answer a few questions about your age, goals and routine. Get your formula, plus 10% off your first order.",
+      body: `Answer a few questions about your age, goals and routine. Get your formula${NEWSLETTER_ENABLED ? ", plus 10% off your first order" : ""}.`,
       primary: { label: "Take the 60-second quiz", href: "/human/quiz" },
       secondary: { label: "Shop all formulas", href: "/human/shop" },
       tone: "human",

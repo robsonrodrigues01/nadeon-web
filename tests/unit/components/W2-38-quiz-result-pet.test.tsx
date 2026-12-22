@@ -16,6 +16,7 @@ import { getAllProducts, getAllKits } from "@/data/products";
 
 // Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
 vi.mock("@/lib/launch", () => ({
+  NEWSLETTER_ENABLED: true,
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
   PENDING_CONTENT_PAGES_ENABLED: true,
@@ -319,11 +320,9 @@ describe("QuizResultPet Component (W2-38)", () => {
       expect(screen.getAllByText("To be confirmed").length).toBeGreaterThan(0);
 
       // Email section
-      expect(screen.getByText("Send Max's plan to my inbox")).toBeDefined();
+      expect(screen.getByText("Get 10% off your first order")).toBeDefined();
       expect(
-        screen.getByText(
-          /Dose chart, reminders and 10% off your first single-formula order/
-        )
+        screen.getByText(/code for 10% off your first one-time order/)
       ).toBeDefined();
     });
 
@@ -435,7 +434,7 @@ describe("QuizResultPet Component (W2-38)", () => {
       const input = screen.getByLabelText("Email address");
       fireEvent.change(input, { target: { value: "max.owner@example.com" } });
 
-      const emailBtn = screen.getByRole("button", { name: "Email my plan" });
+      const emailBtn = screen.getByRole("button", { name: "Get 10% off" });
       fireEvent.click(emailBtn);
 
       await waitFor(() =>

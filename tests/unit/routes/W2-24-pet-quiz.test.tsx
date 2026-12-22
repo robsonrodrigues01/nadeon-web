@@ -10,6 +10,12 @@ import {
 import PetQuizPage, { metadata } from "@/app/(pet-quiz)/pet/quiz/page";
 import { getQuiz } from "@/lib/quiz";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 const pushMock = vi.fn();
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -238,12 +244,12 @@ describe("Route /pet/quiz (W2-24)", () => {
       expect(email.tagName).toBe("INPUT");
       expect(email.getAttribute("type")).toBe("email");
 
-      expect(
-        screen.getByRole("button", { name: "Email my plan" }).tagName
-      ).toBe("BUTTON");
+      expect(screen.getByRole("button", { name: "Get 10% off" }).tagName).toBe(
+        "BUTTON"
+      );
     });
 
-    it("sends the plan e-mail through the newsletter action for the dog line", async () => {
+    it("signs up through the newsletter action for the dog line", async () => {
       await answerAllAndReachResult();
       await screen.findByTestId("quiz-result-pet", {}, { timeout: 5000 });
 
@@ -253,7 +259,7 @@ describe("Route /pet/quiz (W2-24)", () => {
           target: { value: "dog.owner@example.com" },
         }
       );
-      fireEvent.click(screen.getByRole("button", { name: "Email my plan" }));
+      fireEvent.click(screen.getByRole("button", { name: "Get 10% off" }));
 
       await vi.waitFor(() => expect(subscribeMock).toHaveBeenCalled());
       expect(subscribeMock.mock.calls[0][0]).toBe("dog-quiz-plan");

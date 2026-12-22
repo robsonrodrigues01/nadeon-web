@@ -1,6 +1,7 @@
 "use server";
 
 import { formsProvider } from "@/lib/providers";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import type { FormSubmissionResult } from "@/lib/contracts/forms";
 
 export async function subscribeNewsletter(
@@ -8,6 +9,13 @@ export async function subscribeNewsletter(
   email: string,
   consent = true
 ): Promise<FormSubmissionResult> {
+  if (!NEWSLETTER_ENABLED) {
+    return {
+      success: false,
+      id: "",
+      message: "Newsletter signup is not open yet.",
+    };
+  }
   try {
     const result = await formsProvider.subscribe(list, email, consent);
     if (!result.success) {

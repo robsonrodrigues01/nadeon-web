@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 
 export function QuizBanner() {
   return (
@@ -23,7 +24,7 @@ export function QuizBanner() {
 
           <p className="body mt-3 text-base sm:text-lg text-fg-muted leading-relaxed">
             Answer 5 questions about your age, goals and routine. Get your
-            formula, plus 10% off your first order.
+            formula{NEWSLETTER_ENABLED && ", plus 10% off your first order"}.
           </p>
         </div>
 

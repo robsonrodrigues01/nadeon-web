@@ -16,6 +16,12 @@ import { ConsentProvider } from "@/lib/consent";
 import * as newsletterActions from "@/components/brand/newsletter/actions";
 import W109Section from "@/app/(shared)/dev/kit/sections/W1-09";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 describe("W1-09 First Visit 10% Popup Component", () => {
   let subscribeSpy: ReturnType<typeof vi.spyOn>;
 

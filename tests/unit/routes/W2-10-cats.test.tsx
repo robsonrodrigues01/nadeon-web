@@ -12,6 +12,7 @@ import { CatFilters } from "@/app/(pet)/pet/cats/_components/cat-filters";
 
 // Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
 vi.mock("@/lib/launch", () => ({
+  NEWSLETTER_ENABLED: true,
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
   PENDING_CONTENT_PAGES_ENABLED: true,

@@ -20,6 +20,7 @@ import { PetPurchaseCard } from "@/app/(pet)/pet/products/[slug]/_components/pet
 
 // Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
 vi.mock("@/lib/launch", () => ({
+  NEWSLETTER_ENABLED: true,
   KITS_ENABLED: true,
   GIFT_CARD_ENABLED: true,
   PENDING_CONTENT_PAGES_ENABLED: true,

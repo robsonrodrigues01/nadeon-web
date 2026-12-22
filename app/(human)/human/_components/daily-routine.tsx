@@ -3,6 +3,7 @@
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import { extraFormats, formatSlug } from "@/lib/catalog/formats";
 import { ProductCard } from "@/components/commerce/product-card";
 import type { ProductCardData } from "@/components/commerce/product-card/product-card-data";
@@ -292,7 +293,8 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
               Not sure where to start?
             </h3>
             <p className="mt-2 text-sm sm:text-base text-fg-muted max-w-lg">
-              Answer 5 questions and get your routine, plus 10% off.
+              Answer 5 questions and get your routine
+              {NEWSLETTER_ENABLED && ", plus 10% off"}.
             </p>
           </div>
           <Link

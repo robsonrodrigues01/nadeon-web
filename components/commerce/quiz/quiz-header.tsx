@@ -2,6 +2,7 @@
 
 import { BrandMark } from "@/components/brand/brand-mark";
 import { cn } from "@/lib/utils";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import React from "react";
 import Link from "next/link";
 
@@ -12,7 +13,7 @@ export interface QuizHeaderProps {
 }
 
 export function QuizHeader({
-  statusText = "Takes about 1 minute · 10% off at the end",
+  statusText = `Takes about 1 minute${NEWSLETTER_ENABLED ? " · 10% off at the end" : ""}`,
   exitHref = "/human",
   line = "human",
 }: QuizHeaderProps) {

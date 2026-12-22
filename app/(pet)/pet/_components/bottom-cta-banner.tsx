@@ -2,6 +2,7 @@
 
 import { useMarket } from "@/lib/market/context";
 import { formatFreeShippingLabel } from "@/lib/market/shipping";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import React from "react";
 import Link from "next/link";
 
@@ -15,10 +16,12 @@ export function BottomCtaBanner() {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="p-8 sm:p-14 rounded-none border border-border bg-bg-elevated shadow-card text-center max-w-4xl mx-auto">
-          <span className="text-xs uppercase tracking-widest font-mono text-accent">
-            10% OFF THEIR FIRST JAR
-          </span>
-          <h2 id="bottom-cta-heading" className="mt-3 section-title text-fg">
+          {NEWSLETTER_ENABLED && (
+            <span className="mb-3 inline-block text-xs uppercase tracking-widest font-mono text-accent">
+              10% OFF THEIR FIRST JAR
+            </span>
+          )}
+          <h2 id="bottom-cta-heading" className="section-title text-fg">
             Give them more good years.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-fg-muted">

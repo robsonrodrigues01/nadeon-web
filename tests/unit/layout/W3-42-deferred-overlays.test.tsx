@@ -20,6 +20,12 @@ import {
   useCartDrawerStore,
 } from "@/components/commerce/cart-drawer";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 const dynamicControl = vi.hoisted(() => ({
   defer: false,
   resolvers: [] as Array<() => void>,

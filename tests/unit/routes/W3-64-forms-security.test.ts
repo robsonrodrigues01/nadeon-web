@@ -3,6 +3,12 @@ import { MockFormsProvider } from "@/lib/providers/mock/forms";
 import { subscribeNewsletter } from "@/components/brand/newsletter/actions";
 import { formsProvider } from "@/lib/providers";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 describe("W3-64 mock provider error and data leakage prevention", () => {
   it("does not leak email or personal data in MockFormsProvider error exceptions", async () => {
     const provider = new MockFormsProvider();

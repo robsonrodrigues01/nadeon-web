@@ -5,6 +5,7 @@ import Link from "next/link";
 import { subscribeNewsletter } from "@/components/brand/newsletter/actions";
 import { newsletterSchema } from "@/components/brand/newsletter/schema";
 import type { FormsProvider } from "@/lib/contracts/forms";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import type { FooterLine } from "./types";
 
 export interface NewsletterFormProps {
@@ -62,6 +63,8 @@ export function NewsletterForm({
       requestAnimationFrame(() => statusRef.current?.focus());
     }
   }
+
+  if (!NEWSLETTER_ENABLED) return null;
 
   return (
     <div id="newsletter" className={`flex flex-col ${className}`}>
