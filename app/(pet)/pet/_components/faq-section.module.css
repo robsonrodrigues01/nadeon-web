@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: no-preference) {
+  .answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease-out;
+  }
+  .item[open] .answer {
+    grid-template-rows: 1fr;
+    @starting-style {
+      grid-template-rows: 0fr;
+    }
+  }
+  /* Keeps the answer on screen while it closes. */
+  .item::details-content {
+    transition: content-visibility 0.3s allow-discrete;
+  }
+}

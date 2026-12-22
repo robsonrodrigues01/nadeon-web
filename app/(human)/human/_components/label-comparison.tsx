@@ -6,46 +6,78 @@ import Image from "next/image";
 import Link from "next/link";
 import { homeGrid } from "./home-grid";
 
-const topics = [
+interface Lens {
+  /** Center and width of the magnifier, in % of the photo. */
+  x: number;
+  y: number;
+  width: number;
+  ratio: number;
+  crop: string;
+  /** Vertical point of the crop shown when the lens is shorter than it. */
+  focus?: number;
+}
+
+const crops = [
+  { id: "blend", width: 524, height: 354 },
+  { id: "testing", width: 550, height: 250 },
+  { id: "lot", width: 284, height: 116 },
+];
+
+const topics: {
+  id: string;
+  title: string;
+  text: string;
+  alt: string;
+  lens: Lens;
+}[] = [
   {
     id: "dose",
+    lens: { x: 52, y: 45, width: 68, crop: "blend", ratio: 2.9, focus: 76 },
     title: "Dose per serving",
     text: "Check the serving size first. BioHack lists 500 mg of NMN per two capsules.",
     alt: "BioHack Supplement Facts showing a dose of 500 mg of NMN per two capsules.",
   },
   {
     id: "testing",
+    lens: { x: 50, y: 70, width: 84, crop: "testing", ratio: 550 / 250 },
     title: "Third-party testing",
     text: "Look for a certificate of analysis from an independent lab. Check the lab’s name, test date and results for the batch on your bottle.",
     alt: "BioHack label with the batch field used to identify the matching testing report.",
-    size: [550, 250],
   },
   {
     id: "lot",
+    lens: { x: 42, y: 76, width: 58, crop: "lot", ratio: 284 / 116 },
     title: "Lot number and lab report",
     text: "Find LOT next to the expiration date. When a report is available, match its lot number to the one printed on your bottle.",
     alt: "The LOT and EXP fields on the BioHack label, shown before batch printing.",
-    size: [284, 116],
   },
   {
     id: "facility",
+    lens: {
+      x: 48,
+      y: 82,
+      width: 86,
+      crop: "testing",
+      ratio: 550 / 134,
+      focus: 0,
+    },
     title: "Manufacturing facility",
     text: "Read the origin statement separately from the distributor’s address. BioHack lists U.S. manufacturing with globally sourced ingredients.",
     alt: "BioHack’s origin statement and distributor address. The manufacturing facility is not named.",
-    size: [550, 118],
   },
   {
     id: "blend",
+    lens: { x: 50, y: 46, width: 74, crop: "blend", ratio: 524 / 354 },
     title: "Proprietary blends",
     text: "A blend total can hide individual doses. On BioHack, NMN has its own amount and the capsule material is listed under Other Ingredients.",
     alt: "BioHack lists NMN individually rather than as a proprietary blend.",
-    size: [524, 354],
   },
 ];
 
 export function LabelComparison() {
   const [active, setActive] = useState<number | null>(0);
   const current = topics[active ?? 0];
+  const { lens } = current;
 
   return (
     <section
@@ -123,22 +155,37 @@ export function LabelComparison() {
             width={897}
             height={855}
             sizes="(min-width: 48rem) 42.3vw, 90vw"
-            alt={current.size ? "" : current.alt}
+            alt={active ? "" : topics[0].alt}
             className="absolute inset-0 h-full w-full object-contain"
           />
-          {current.size && (
-            <div className="absolute inset-0 flex items-center justify-center bg-fg/45 px-6 backdrop-blur-sm">
-              <Image
-                key={current.id}
-                src={`/heroes/biohack-${current.id}.webp`}
-                width={current.size[0]}
-                height={current.size[1]}
-                alt={current.alt}
-                sizes="(min-width: 48rem) min(550px, 42.3vw - 3rem), min(550px, 90vw - 3rem)"
-                className="max-h-[85%] w-auto max-w-full border-2 border-bg-elevated shadow-elevated"
-              />
+          <div
+            className="absolute -translate-1/2 transition-[left,top,width,height] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+            style={{
+              left: `${lens.x}%`,
+              top: `${lens.y}%`,
+              width: `${lens.width}%`,
+              height: `${(lens.width * 897) / 855 / lens.ratio}%`,
+            }}
+          >
+            <span
+              aria-hidden="true"
+              className="absolute -right-4 -bottom-4 h-2 w-8 md:-right-7 md:-bottom-7 md:h-3.5 md:w-14 rotate-45 rounded-full bg-accent-fg shadow-elevated"
+            />
+            <div className="absolute inset-0 overflow-hidden rounded-2xl border-4 border-bg-elevated bg-bg-elevated shadow-elevated ring-1 ring-fg/30">
+              {crops.map((crop) => (
+                <Image
+                  key={crop.id}
+                  src={`/heroes/biohack-${crop.id}.webp`}
+                  width={crop.width}
+                  height={crop.height}
+                  alt={active && crop.id === lens.crop ? current.alt : ""}
+                  sizes="(min-width: 48rem) min(550px, 36vw), min(550px, 76vw)"
+                  className={`absolute inset-0 size-full object-cover transition-[opacity,object-position] duration-600 motion-reduce:transition-none ${crop.id === lens.crop ? "" : "opacity-0"}`}
+                  style={{ objectPosition: `50% ${lens.focus ?? 50}%` }}
+                />
+              ))}
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>

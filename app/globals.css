@@ -143,3 +143,9 @@
       linear-gradient(120deg, transparent 42%, rgb(0 0 0 / 28%));
   }
 }
+
+/* Human / Pet switch, see components/layout/line-transition.tsx */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+}

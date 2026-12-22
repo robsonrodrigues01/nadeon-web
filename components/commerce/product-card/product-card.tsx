@@ -8,6 +8,7 @@ import { cartProvider as defaultCartProvider } from "@/lib/providers/client";
 import { useMarket } from "@/lib/market/context";
 import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import { Button } from "@/components/ui/button";
+import { flyToCart } from "../fly-to-cart";
 import { Claim } from "./claim";
 import type { ProductCardData } from "./product-card-data";
 
@@ -50,8 +51,9 @@ export function ProductCard({
     product.images[0] ||
     (isPet ? "/products/more-good-years.webp" : "/products/biohack.webp");
 
-  const handleAddToCart = async () => {
+  const handleAddToCart = async (event: React.MouseEvent<HTMLElement>) => {
     if (!primaryVariant) return;
+    const card = event.currentTarget.closest("article");
     setIsAdding(true);
     setFeedback(null);
     try {
@@ -62,6 +64,7 @@ export function ProductCard({
         },
       ]);
       setFeedback(`Added ${product.name} to cart`);
+      flyToCart(card);
       if (onAddToCartSuccess) {
         onAddToCartSuccess(updatedCart);
       }

@@ -15,6 +15,7 @@ import {
   sectionText,
   sectionTitle,
 } from "./home-grid";
+import styles from "./bottom-cta.module.css";
 
 export interface BottomCtaProps {
   market?: Market;
@@ -34,7 +35,7 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
       data-theme="dark"
       className="bg-bg text-fg"
     >
-      <div className="relative isolate md:min-h-[max(40rem,51vw)]">
+      <div className="relative isolate overflow-clip md:min-h-[max(40rem,51vw)]">
         <div
           className={`${homeGrid} flex flex-col items-center pt-12 text-center md:pt-[max(2.5rem,3.25vw)]`}
         >
@@ -72,6 +73,7 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
             className="relative -z-10 -mt-[56vw] aspect-[1024/1400] w-full object-cover object-top mask-t-from-55% md:absolute md:inset-0 md:mt-0 md:aspect-auto md:h-full md:mask-none"
           />
         </picture>
+        <div aria-hidden="true" className={styles.night} />
       </div>
     </section>
   );

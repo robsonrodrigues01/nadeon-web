@@ -201,6 +201,32 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       expect(calculator.getAttribute("href")).toBe("/pet/dose-calculator");
     });
 
+    it("How many chews a day?: the weight slider follows the tiers", () => {
+      const { container } = render(<DoseByWeightSection />);
+      const slider = screen.getByLabelText(/my dog weighs/i);
+      const dropped = () =>
+        container.querySelectorAll('img[src*="pathway-chew"]:not(.opacity-0)')
+          .length;
+      expect(slider.getAttribute("aria-valuetext")).toBe(
+        "35 lbs, 2 chews a day"
+      );
+      for (const [weight, chews] of [
+        [5, 1],
+        [20, 1],
+        [21, 2],
+        [50, 2],
+        [51, 3],
+        [90, 3],
+        [91, 4],
+      ]) {
+        fireEvent.change(slider, { target: { value: String(weight) } });
+        expect(dropped()).toBe(chews);
+        expect(slider.getAttribute("aria-valuetext")).toBe(
+          `${weight} lbs, ${chews} ${chews > 1 ? "chews" : "chew"} a day`
+        );
+      }
+    });
+
     it("Best sellers: format tabs (Chews, Treats, Oils, Powder) and Add to cart buttons", async () => {
       const products = await mockCatalogProvider.getProducts({ line: "pet" });
       render(<BestSellersSection products={products} />);

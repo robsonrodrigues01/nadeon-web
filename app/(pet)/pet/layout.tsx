@@ -2,6 +2,7 @@ import type React from "react";
 import { campaignConfig } from "@/lib/providers";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
+import { LineTransition } from "@/components/layout/line-transition";
 import { TrustStrip } from "@/components/brand/trust-strip";
 import { Footer } from "@/components/layout/footer";
 import { DeferredCartDrawer } from "@/components/commerce/cart-drawer/deferred-cart-drawer";
@@ -24,6 +25,7 @@ export default async function PetLayout({
         data-theme="pet"
         className="min-h-full flex-1 flex flex-col bg-bg text-fg"
       >
+        <LineTransition line="pet" />
         <AnnouncementBar line="pet" campaign={campaign} />
         <Header variant="pet" />
         <div className="flex-1">{children}</div>
