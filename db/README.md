@@ -80,6 +80,9 @@ select * from form_submissions where status = 'failed' order by created_at;
 Reenviar, depois de corrigir a causa. Espere 24 horas desde a falha: o Mailyte guarda a resposta de
 cada mensagem por esse tempo e pode repetir a recusa.
 
+`mailyte_422` em mensagem costuma ser o remetente: o endereço de `FORMS_FROM_EMAIL` precisa estar em
+Sending > Senders do Mailyte, verificado.
+
 ```sql
 update form_submissions
 set status = 'pending', next_attempt_at = now(), failure_code = null, alerted_at = null
