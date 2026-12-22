@@ -1,6 +1,13 @@
 "use client";
 
-import React, { useActionState, useEffect, useRef, useState } from "react";
+import React, {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { SupportEmailLink } from "@/components/brand/support-email-link";
 import { Button } from "@/components/ui/button";
 import { ContactInputSchema } from "@/lib/contracts/forms";
 import { sendContactMessage, type ContactState } from "./actions";
@@ -21,6 +28,7 @@ export function ContactForm({ topics }: ContactFormProps) {
   );
   const [clientError, setClientError] = useState("");
   const [invalidField, setInvalidField] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -31,25 +39,29 @@ export function ContactForm({ topics }: ContactFormProps) {
       statusRef.current?.focus();
   }, [clientError, state.status]);
 
+  useEffect(() => {
+    if (state.status === "sent") formRef.current?.reset();
+  }, [state]);
+
   function validate(event: React.FormEvent<HTMLFormElement>) {
     const form = event.currentTarget;
     const data = new FormData(form);
-    const rawCopy = data.get("copy");
     const parsed = ContactInputSchema.safeParse({
       name: data.get("name"),
       email: data.get("email"),
       topic: data.get("topic"),
       message: data.get("message"),
       orderNumber: data.get("orderNumber") || undefined,
-      copy: rawCopy === "on" || rawCopy === "true" ? true : undefined,
     });
+    // React clears a form after its `action` runs, even on error, so dispatch by hand.
+    event.preventDefault();
     if (parsed.success) {
       setClientError("");
       setInvalidField("");
+      startTransition(() => formAction(data));
       return;
     }
 
-    event.preventDefault();
     const field = String(parsed.error.issues[0]?.path[0] ?? "name");
     setInvalidField(field);
     setClientError(
@@ -67,6 +79,7 @@ export function ContactForm({ topics }: ContactFormProps) {
 
   return (
     <form
+      ref={formRef}
       action={formAction}
       onSubmit={validate}
       onChange={() => {
@@ -162,11 +175,6 @@ export function ContactForm({ topics }: ContactFormProps) {
         />
       </div>
 
-      <label className="flex min-h-11 items-center gap-3 text-sm text-fg-muted">
-        <input type="checkbox" name="copy" className="size-5 accent-accent" />
-        Send me a copy of this message
-      </label>
-
       <Button type="submit" size="lg" className="w-full" disabled={isPending}>
         {isPending ? "Sending..." : "Send message"}
       </Button>
@@ -183,9 +191,11 @@ export function ContactForm({ topics }: ContactFormProps) {
         {!clientError &&
           state.status === "invalid" &&
           "Check the highlighted fields and try again."}
-        {!clientError &&
-          state.status === "error" &&
-          "Message not sent. Try again."}
+        {!clientError && state.status === "error" && (
+          <>
+            Message not sent. Try again. You can also email <SupportEmailLink />
+          </>
+        )}
       </p>
     </form>
   );

@@ -306,11 +306,11 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
       });
     });
 
-    it("Send me a copy propaga copy: true para formsProvider.sendContact", async () => {
+    it("envia o contato por formsProvider.sendContact e ignora o campo copy", async () => {
       mockSendContact.mockResolvedValue({
         success: true,
         id: "contact_mock_123",
-        message: "Contact message sent successfully (copy requested)",
+        message: "Contact message sent successfully",
       });
 
       const formData = new FormData();
@@ -329,7 +329,6 @@ describe("W4-00b: Routes Integration & Contract Bindings", () => {
         topic: "order_help",
         message: "Inquiry regarding my shipment.",
         orderNumber: "TEST-NL-0001",
-        copy: true,
       });
       expect(result).toEqual({ status: "sent" });
     });

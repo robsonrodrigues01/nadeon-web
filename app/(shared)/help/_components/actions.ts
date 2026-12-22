@@ -28,16 +28,12 @@ export async function sendContactMessage(
   _previous: ContactState,
   formData: FormData
 ): Promise<ContactState> {
-  const rawCopy = formData.get("copy");
-  const copy = rawCopy === "on" || rawCopy === "true" ? true : undefined;
-
   const parsed = ContactInputSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
     topic: formData.get("topic"),
     message: formData.get("message"),
     orderNumber: formData.get("orderNumber") || undefined,
-    copy,
   });
   if (!parsed.success) {
     return { status: "invalid" };
@@ -47,6 +43,7 @@ export async function sendContactMessage(
     const result = await formsProvider.sendContact(parsed.data);
     return result.success ? { status: "sent" } : { status: "error" };
   } catch {
+    console.error("[Contact] Submission failed", { code: "provider_error" });
     return { status: "error" };
   }
 }

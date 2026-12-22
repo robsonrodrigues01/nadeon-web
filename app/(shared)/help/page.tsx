@@ -5,6 +5,7 @@ import { getLiveProviderKeys } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
+import { SupportEmailLink } from "@/components/brand/support-email-link";
 import { TrustStrip } from "@/components/brand/trust-strip";
 import { Newsletter } from "@/components/brand/newsletter";
 import { Footer } from "@/components/layout/footer";
@@ -109,7 +110,8 @@ export default function HelpPage() {
               </h2>
               <p className="mt-3 text-sm text-fg-muted">
                 Questions about a formula, your order or your pet? Our small
-                team in Clifton, NJ reads every message.
+                team in Clifton, NJ reads every message. You can also email{" "}
+                <SupportEmailLink />
               </p>
               <ContactForm topics={TOPICS} />
             </section>

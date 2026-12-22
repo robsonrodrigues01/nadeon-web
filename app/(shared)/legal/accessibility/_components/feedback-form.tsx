@@ -1,6 +1,13 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useActionState } from "react";
+import React, {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { SupportEmailLink } from "@/components/brand/support-email-link";
 import { submitAccessibilityFeedback, type FeedbackFormState } from "./actions";
 import { FeedbackInputSchema } from "./schema";
 
@@ -41,13 +48,15 @@ export function FeedbackForm() {
       preferredReply: data.get("preferredReply") || undefined,
       assistiveTech: data.get("assistiveTech") || undefined,
     });
+    // React clears a form after its `action` runs, even on error, so dispatch by hand.
+    event.preventDefault();
     if (parsed.success) {
       setClientError("");
       setInvalidField("");
+      startTransition(() => formAction(data));
       return;
     }
 
-    event.preventDefault();
     const field = String(parsed.error.issues[0]?.path[0] ?? "name");
     setClientError(
       parsed.error.issues[0]?.message ||
@@ -283,7 +292,8 @@ export function FeedbackForm() {
           {!clientError && activeState.status === "error" && (
             <span className="text-red-700 font-medium">
               {activeState.error ||
-                "An error occurred while submitting feedback. Please try again."}
+                "An error occurred while submitting feedback. Please try again."}{" "}
+              You can also email <SupportEmailLink />
             </span>
           )}
         </p>

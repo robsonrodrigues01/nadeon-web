@@ -167,11 +167,13 @@ describe("W2-27: /help route", () => {
       ]);
     });
 
-    it("renders the Send me a copy checkbox", () => {
-      const copy = within(mainEl()).getByRole("checkbox", {
-        name: "Send me a copy of this message",
-      });
-      expect(copy.tagName).toBe("INPUT");
+    it("does not offer a copy of the message and shows the support address", () => {
+      expect(within(mainEl()).queryByRole("checkbox")).toBeNull();
+      expect(
+        within(mainEl())
+          .getByRole("link", { name: "support@nadeonlabs.com" })
+          .getAttribute("href")
+      ).toBe("mailto:support@nadeonlabs.com");
     });
 
     it("renders Send message as a submit button", () => {
@@ -232,11 +234,10 @@ describe("W2-27: /help route", () => {
       expect(sendContact).toHaveBeenCalledWith({
         ...valid,
         orderNumber: undefined,
-        copy: undefined,
       });
     });
 
-    it("forwards copy: true when 'Send me a copy' is checked", async () => {
+    it("ignores a copy field sent straight to the action", async () => {
       sendContact.mockResolvedValue({ success: true, id: "c2" });
       const result = await sendContactMessage(
         { status: "idle" },
@@ -246,7 +247,6 @@ describe("W2-27: /help route", () => {
       expect(sendContact).toHaveBeenCalledWith({
         ...valid,
         orderNumber: undefined,
-        copy: true,
       });
     });
 

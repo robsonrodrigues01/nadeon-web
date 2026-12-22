@@ -99,8 +99,8 @@ describe("5.7 Semantic Elements: Conteúdo e páginas de apoio", () => {
     }
     expect(screen.getAllByRole("textbox", { name: "Email" })).toHaveLength(2);
     expect(
-      screen.getByRole("checkbox", { name: "Send me a copy of this message" })
-    ).toBeDefined();
+      screen.queryByRole("checkbox", { name: "Send me a copy of this message" })
+    ).toBeNull();
     expect(screen.getByRole("textbox", { name: "Order number" })).toBeDefined();
     expect(screen.getByRole("button", { name: "Track order" })).toBeDefined();
     expect(

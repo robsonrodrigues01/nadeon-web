@@ -44,7 +44,7 @@ test.describe("W4-24 wave 4 customer flows", () => {
     expect(new URL(page.url()).search).toBe("");
   });
 
-  test("tracks a TEST order from Help and sends a copy of the message", async ({
+  test("tracks a TEST order from Help and sends a message", async ({
     page,
   }) => {
     await page.goto("/help");
@@ -66,10 +66,7 @@ test.describe("W4-24 wave 4 customer flows", () => {
     await contactSection.getByLabel("Topic").selectOption("Orders & Shipping");
     await contactSection
       .getByRole("textbox", { name: "Message" })
-      .fill("Please send me a copy of this test message.");
-    await contactSection
-      .getByRole("checkbox", { name: "Send me a copy of this message" })
-      .check();
+      .fill("This is a test message.");
     await contactSection.getByRole("button", { name: "Send message" }).click();
 
     await expect(contactSection.getByRole("status")).toHaveText(

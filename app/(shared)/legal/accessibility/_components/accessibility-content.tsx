@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { SupportEmailLink } from "@/components/brand/support-email-link";
 import { FeedbackForm } from "./feedback-form";
 
 export const ACCESSIBILITY_SECTIONS = [
@@ -539,8 +540,8 @@ export function AccessibilityContent() {
                 <span className="text-sm sm:text-base text-fg-muted">
                   Email
                 </span>
-                <span className="font-bold text-sm sm:text-base text-fg text-right">
-                  To be confirmed
+                <span className="text-sm sm:text-base text-right">
+                  <SupportEmailLink />
                 </span>
               </div>
               <div className="p-4 sm:p-5 flex items-center justify-between gap-4">
