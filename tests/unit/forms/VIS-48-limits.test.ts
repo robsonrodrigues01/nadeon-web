@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { backend, fakeFetch } from "@/tests/fixtures/forms-backend";
+import { TURNSTILE_FIELD } from "@/lib/forms/turnstile-field";
+import {
+  backend,
+  fakeFetch,
+  ROBOT_CHECK,
+} from "@/tests/fixtures/forms-backend";
 
 vi.mock("@neondatabase/serverless", async () => ({
   neon: (await import("@/tests/fixtures/forms-backend")).neon,
@@ -28,6 +33,7 @@ async function sendContact(values: Record<string, string> = {}) {
       email: "ana@example.com",
       topic: "Pets",
       message: "My jar arrived open.",
+      [TURNSTILE_FIELD]: ROBOT_CHECK,
       ...values,
     })
   );

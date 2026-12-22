@@ -6,7 +6,8 @@ import { vi } from "vitest";
  * lib/forms/store.ts; an unknown query throws, so extend `runQuery` with the store.
  *
  * Importing this file also fakes `next/headers`: set `backend.ip` to change the
- * visitor. `reset()` sets CRON_SECRET, the key of the counter hashes.
+ * visitor. `reset()` sets CRON_SECRET, the key of the counter hashes, and the
+ * Turnstile keys. A contact submission then needs `[TURNSTILE_FIELD]: ROBOT_CHECK`.
  */
 vi.mock("next/headers", () => ({
   headers: async () =>
@@ -36,16 +37,23 @@ export interface SentRequest {
 }
 
 const MINUTE = 60_000;
+/** The token the fake Siteverify accepts. */
+export const ROBOT_CHECK = "valid-token";
 
 export const backend = {
   rows: new Map<string, FakeRow>(),
   counters: new Map<string, { hits: number[]; expiresAt: number }>(),
   counterError: null as Error | null,
   ip: "203.0.113.7" as string | null,
+  /** Requests to Mailyte. */
   sent: [] as SentRequest[],
+  /** Requests to Siteverify. */
+  verified: [] as SentRequest[],
   databaseError: null as Error | null,
   /** What Mailyte answers next; throw to simulate a network failure. */
   mailyte: (): Response => Response.json({ success: true }),
+  /** What Siteverify answers next; throw to simulate a network failure. */
+  siteverify: siteverify as (token: unknown) => Response | Promise<Response>,
   jobs: [] as (() => unknown)[],
 
   reset() {
@@ -54,7 +62,11 @@ export const backend = {
     this.counterError = null;
     this.ip = "203.0.113.7";
     vi.stubEnv("CRON_SECRET", "test-cron-secret");
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "test-site-key");
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "test-turnstile-secret");
     this.sent = [];
+    this.verified = [];
+    this.siteverify = siteverify;
     this.databaseError = null;
     this.mailyte = () => Response.json({ success: true });
     this.jobs = [];
@@ -269,11 +281,35 @@ export function after(job: () => unknown) {
   backend.jobs.push(job);
 }
 
+/** Answers copied from the Cloudflare docs, "Validate the token". */
+function siteverify(token: unknown): Response {
+  return Response.json(
+    token === ROBOT_CHECK
+      ? {
+          success: true,
+          "error-codes": [],
+          hostname: "nadeonlabs.com",
+          action: "contact",
+        }
+      : {
+          success: false,
+          "error-codes": [
+            token ? "invalid-input-response" : "missing-input-response",
+          ],
+        }
+  );
+}
+
 export async function fakeFetch(url: string | URL, init?: RequestInit) {
-  backend.sent.push({
+  const request = {
     url: String(url),
     headers: Object.fromEntries(new Headers(init?.headers)),
     body: JSON.parse(String(init?.body)),
-  });
+  };
+  if (new URL(request.url).hostname === "challenges.cloudflare.com") {
+    backend.verified.push(request);
+    return backend.siteverify(request.body.response);
+  }
+  backend.sent.push(request);
   return backend.mailyte();
 }
