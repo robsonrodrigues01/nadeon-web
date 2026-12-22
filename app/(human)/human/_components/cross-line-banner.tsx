@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MobileSource } from "./mobile-source";
 import Link from "next/link";
 import {
   homeGrid,
@@ -14,14 +15,17 @@ export function CrossLineBanner() {
       data-theme="dark"
       className="relative isolate overflow-clip bg-bg-elevated text-fg"
     >
-      <Image
-        src="/heroes/pet-border-collie-wide.webp"
-        alt="Border collie running through a meadow at dusk"
-        width={1933}
-        height={814}
-        sizes="(min-width: 48rem) 100vw, 240vw"
-        className="aspect-square w-full object-cover object-[95%_50%] mask-b-from-80% md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-right md:mask-none"
-      />
+      <picture>
+        <MobileSource src="/heroes/human-dog-square.webp" />
+        <Image
+          src="/heroes/pet-border-collie-wide.webp"
+          alt="Border collie running through a meadow at dusk"
+          width={1933}
+          height={814}
+          sizes="100vw"
+          className="aspect-square w-full object-cover object-[95%_50%] mask-b-from-80% md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-right md:mask-none"
+        />
+      </picture>
       <div
         className={`${homeGrid} flex flex-col items-start justify-center pb-12 pt-4 md:min-h-[42vw] md:py-[4vw]`}
       >

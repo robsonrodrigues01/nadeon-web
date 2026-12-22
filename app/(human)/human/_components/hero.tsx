@@ -5,9 +5,10 @@ import { useHeroSwipe } from "@/components/hero-swipe";
 import Link from "next/link";
 import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import Image from "next/image";
+import { MobileSource } from "./mobile-source";
 
 const HERO_ACTION =
-  "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-5 py-2.5 text-xs text-center lg:px-[1.4vw] lg:py-[0.85vw] lg:text-[calc(0.625rem+0.3vw)] font-bold uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-accent";
+  "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-5 py-2.5 min-[20rem]:max-lg:flex-1 min-[20rem]:max-lg:px-2 min-[20rem]:max-lg:py-1.5 text-xs text-center lg:px-[1.4vw] lg:py-[0.85vw] lg:text-[calc(0.625rem+0.3vw)] font-bold uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-accent";
 
 interface HeroAction {
   label: string;
@@ -24,7 +25,7 @@ interface HeroSlide {
   /** Dark photos get light text, light photos get dark text. */
   tone: "dark" | "human";
   desktop: string;
-  mobile: { src: string; width: number; height: number };
+  mobile: string;
   alt: string;
 }
 
@@ -45,8 +46,8 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       secondary: { label: "Find my formula", href: "/human/quiz" },
       tone: "dark",
       desktop: "/heroes/biohack-water.webp",
-      mobile: { src: "/heroes/biohack-m.webp", width: 941, height: 1672 },
-      alt: "BioHack jar surrounded by a ring of glowing particles",
+      mobile: "/heroes/biohack-portrait.webp",
+      alt: "BioHack jar surrounded by purple and gold splashes of water",
     },
     {
       id: "full-charge",
@@ -63,8 +64,8 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       },
       tone: "human",
       desktop: "/heroes/full-charge-kitchen.webp",
-      mobile: { src: "/heroes/full-charge-m.webp", width: 900, height: 1600 },
-      alt: "Full Charge bottle in warm golden studio lighting",
+      mobile: "/heroes/full-charge-portrait.webp",
+      alt: "Full Charge bottle on a sunlit kitchen counter",
     },
     {
       id: "day-shift",
@@ -80,8 +81,8 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       },
       tone: "dark",
       desktop: "/heroes/day-shift-spa.webp",
-      mobile: { src: "/heroes/day-shift-m.webp", width: 900, height: 1600 },
-      alt: "Day Shift hydrating gel-cream bottle in warm golden studio lighting",
+      mobile: "/heroes/day-shift-portrait.webp",
+      alt: "Woman applying skin care beside a bottle of Day Shift",
     },
     {
       id: "quiz",
@@ -92,7 +93,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       secondary: { label: "Shop all formulas", href: "/human/shop" },
       tone: "human",
       desktop: "/heroes/quiz-olive.webp",
-      mobile: { src: "/heroes/quiz-m.webp", width: 900, height: 1613 },
+      mobile: "/heroes/quiz-portrait.webp",
       alt: "BioHack, Powerhouse, Full Charge and Double Shot side by side",
     },
   ];
@@ -117,22 +118,26 @@ export function Hero({
     >
       <div
         data-theme={slide.tone}
-        data-mobile-theme="dark"
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${total}`}
-        className="relative flex flex-col bg-bg text-fg lg:min-h-[40.9vw] lg:justify-center"
+        className="relative flex flex-col bg-bg text-fg sm:min-h-[40.9vw] sm:justify-center"
       >
-        <Image
-          src={slide.desktop}
-          fill
-          sizes="100vw"
-          alt=""
-          data-banner-subject=""
-          className="hidden object-contain lg:block"
-        />
-        <div className="absolute inset-0 hidden bg-linear-to-r from-bg/75 via-bg/60 via-35% to-transparent to-46% lg:block" />
+        <picture className="absolute inset-0 max-sm:mt-auto max-sm:max-h-[164vw] max-sm:mask-t-from-90%">
+          <MobileSource src={slide.mobile} media="(width < 40rem)" />
+          <Image
+            src={slide.desktop}
+            fill
+            sizes="100vw"
+            alt={slide.alt}
+            loading="eager"
+            fetchPriority={current === 0 ? "high" : "auto"}
+            data-banner-subject=""
+            className="object-cover object-[center_92%] sm:object-[60%_center] lg:object-contain lg:object-center"
+          />
+        </picture>
+        <div className="absolute inset-0 max-sm:bg-linear-to-b max-sm:from-bg/45 max-sm:via-bg/20 max-sm:via-35% max-sm:to-transparent max-sm:to-55% sm:bg-linear-to-r sm:from-bg/75 sm:via-bg/60 sm:via-35% sm:to-transparent sm:to-46%" />
 
-        <div className="relative flex flex-col px-5 pt-6 lg:py-5 lg:pr-0 lg:pl-[8%]">
+        <div className="relative flex flex-col px-5 pt-6 sm:max-lg:w-[46%] sm:max-lg:pt-3 lg:py-5 lg:pr-0 lg:pl-[8%]">
           {/* The longest slide sets the shared row height at each zoom level. */}
           <div className="mx-auto grid w-full max-w-lg text-center lg:mx-0 lg:w-[39%] lg:max-w-none lg:text-left">
             {slides.map((item, i) => {
@@ -144,18 +149,18 @@ export function Hero({
                   inert={i !== current}
                   className={`col-start-1 row-start-1 self-center ${i === current ? "" : "invisible"}`}
                 >
-                  <span className="inline-block mx-10 text-[0.6875rem] lg:mx-0 font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-[calc(0.5rem+0.32vw)] lg:tracking-widest lg:text-accent-text">
+                  <span className="inline-block max-sm:mx-9 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-[calc(0.5rem+0.32vw)] lg:tracking-widest lg:text-accent-text">
                     {item.eyebrow}
                   </span>
-                  <Heading className="mt-2.5 font-archivo text-[clamp(1.75rem,calc(1.25rem+3vw),2.5rem)] font-black uppercase leading-[0.98] tracking-tight text-fg lg:mt-[1.2vw] lg:text-[calc(1.3rem+2.65vw)]">
+                  <Heading className="mt-2 font-archivo text-[clamp(1.75rem,calc(1.25rem+3vw),2.5rem)] sm:max-lg:text-[4vw] font-black uppercase leading-[0.98] tracking-tight text-fg lg:mt-[1.2vw] lg:text-[calc(1.3rem+2.65vw)]">
                     {item.title}
                   </Heading>
                   {item.body && (
-                    <p className="mx-auto mt-2.5 max-w-[34ch] text-sm leading-relaxed text-fg-muted lg:mx-0 lg:mt-[1vw] lg:max-w-none lg:text-[calc(0.875rem+0.45vw)] lg:text-fg">
+                    <p className="mx-auto mt-2 max-w-[34ch] text-sm leading-relaxed sm:max-lg:leading-snug text-fg/90 lg:mx-0 lg:mt-[1vw] lg:max-w-none lg:text-[calc(0.875rem+0.45vw)] lg:text-fg">
                       {item.body}
                     </p>
                   )}
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:mt-[1.5vw] lg:justify-start lg:gap-[1vw]">
+                  <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5 lg:mt-[1.5vw] lg:justify-start lg:gap-[1vw]">
                     <Link
                       href={item.primary.href}
                       className={`${HERO_ACTION} bg-accent text-accent-fg shadow-card transition-transform hover:scale-105`}
@@ -174,22 +179,7 @@ export function Hero({
             })}
           </div>
 
-          <div className="relative -mx-5 mt-3 aspect-[4/5] max-h-[58svh] w-[calc(100%+2.5rem)] overflow-hidden [mask-image:linear-gradient(transparent,black_8%)] lg:hidden">
-            {/* All mobile products start below the upper third of the portrait. */}
-            <div className="absolute inset-x-0 bottom-0 h-[143%]">
-              <Image
-                src={slide.mobile.src}
-                width={slide.mobile.width}
-                height={slide.mobile.height}
-                alt={slide.alt}
-                sizes="100vw"
-                preload={current === 0}
-                className="h-full w-full object-contain object-bottom"
-              />
-            </div>
-          </div>
-
-          <div className="relative z-10 flex items-center justify-center gap-1 pb-1 lg:mt-[1.2vw] lg:w-[39%] lg:justify-start lg:gap-3 lg:pb-0">
+          <div className="relative z-10 max-sm:bg-linear-to-t max-sm:from-bg/80 max-sm:to-transparent max-sm:mt-[calc(100vw-3rem)] max-sm:-mx-5 flex items-center justify-center gap-1 pt-1 pb-1 lg:pt-0 lg:mt-[1.2vw] lg:w-[39%] lg:justify-start lg:gap-3 lg:pb-0">
             <ol
               className="flex items-center lg:ml-2 lg:gap-1"
               aria-label="Slides"
