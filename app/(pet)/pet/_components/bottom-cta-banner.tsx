@@ -1,53 +1,58 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+import {
+  homeGrid,
+  outlineButton,
+  primaryButton,
+  sectionText,
+  sectionTitle,
+} from "@/app/(human)/human/_components/home-grid";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import { useMarket } from "@/lib/market/context";
 import { formatFreeShippingLabel } from "@/lib/market/shipping";
-import { NEWSLETTER_ENABLED } from "@/lib/launch";
-import React from "react";
-import Link from "next/link";
 
 export function BottomCtaBanner() {
   const { market } = useMarket();
   const shipping = formatFreeShippingLabel(market, "pet");
   return (
     <section
-      className="w-full bg-bg text-fg py-16 sm:py-24 border-b border-border"
       aria-labelledby="bottom-cta-heading"
+      data-theme="dark"
+      className="relative isolate overflow-clip bg-bg text-fg md:min-h-[max(65vw,calc(45.6vw+17rem))]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="p-8 sm:p-14 rounded-none border border-border bg-bg-elevated shadow-card text-center max-w-4xl mx-auto">
+      <div
+        className={`${homeGrid} flex flex-col items-center pt-12 text-center md:pt-[max(2.5rem,3.4vw)]`}
+      >
+        <h2 id="bottom-cta-heading" className={sectionTitle}>
+          Give them more good years.
+        </h2>
+        <p className={`${sectionText} mt-3`}>
           {NEWSLETTER_ENABLED && (
-            <span className="mb-3 inline-block text-xs uppercase tracking-widest font-mono text-accent">
-              10% OFF THEIR FIRST JAR
-            </span>
+            <strong className="block text-accent-text">
+              10% off your first order
+            </strong>
           )}
-          <h2 id="bottom-cta-heading" className="section-title text-fg">
-            Give them more good years.
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-fg-muted">
-            {shipping && `${shipping} · `}Vet-reviewed · Cancel anytime
-          </p>
-
-          <div className="mt-4 text-xs font-mono text-fg-muted">
-            More Good Time · Golden Years · Still Sharp · Shine On
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/pet/dogs"
-              className="min-h-11 px-8 py-3.5 inline-flex items-center justify-center rounded bg-gradient-gold text-accent-fg font-medium shadow-card hover:brightness-105 active:scale-[0.98] transition-transform"
-            >
-              Shop dog chews
-            </Link>
-            <Link
-              href="/pet/quiz"
-              className="min-h-11 px-6 py-3 inline-flex items-center justify-center rounded border border-border text-fg hover:border-accent hover:text-accent font-medium active:scale-[0.98] transition-colors"
-            >
-              Find the right formula
-            </Link>
-          </div>
+          {shipping && `${shipping} · `}Cancel anytime
+        </p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link href="/pet/dogs" className={primaryButton}>
+            Shop dog chews
+          </Link>
+          <Link href="/pet/quiz" className={outlineButton}>
+            Find the right formula
+          </Link>
         </div>
       </div>
+      <Image
+        src="/heroes/pet-family.webp"
+        alt="Beagle and tabby cat resting behind Golden Years, Purr Mode and More Good Time"
+        width={1672}
+        height={941}
+        sizes="(min-width: 48rem) 100vw, 180vw"
+        className="-z-10 -mt-[6vw] h-[100vw] w-full object-cover mask-t-from-78% md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:h-auto md:mask-t-from-74%"
+      />
     </section>
   );
 }
