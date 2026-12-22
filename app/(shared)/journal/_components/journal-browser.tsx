@@ -293,7 +293,7 @@ export function JournalBrowser({
               title="One good read a week"
               subtitle={
                 page.audience === "pet"
-                  ? "Vet-reviewed tips for dogs, cats and horses, new guides and 10% off their first jar. No spam, unsubscribe anytime."
+                  ? "Tips for dogs, cats and horses, new guides and 10% off their first jar. No spam, unsubscribe anytime."
                   : "New articles, research summaries and routine tips. Plus 10% off your first order. No spam, unsubscribe anytime."
               }
               buttonText="Subscribe"
