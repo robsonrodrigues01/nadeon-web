@@ -5,7 +5,14 @@ import Link from "next/link";
 import type { Market } from "@/lib/market";
 import { DEFAULT_MARKET, useMarket } from "@/lib/market";
 import { formatFreeShippingLabel } from "@/lib/market/shipping";
-import { homeGrid } from "./home-grid";
+import {
+  homeGrid,
+  outlineButton,
+  primaryButton,
+  rowTitle,
+  sectionText,
+  sectionTitle,
+} from "./home-grid";
 
 export interface BottomCtaProps {
   market?: Market;
@@ -37,50 +44,45 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
   return (
     <section
       aria-labelledby="bottom-cta-title"
-      className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
+      data-theme="dark"
+      className="bg-bg text-fg"
     >
-      <div className={`${homeGrid} text-center`}>
-        <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
-          10% OFF YOUR FIRST ORDER
-        </span>
-        <h2
-          id="bottom-cta-title"
-          className="mt-6 font-archivo text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg"
-        >
-          Start your routine today.
-        </h2>
-        <p className="mt-4 text-xs sm:text-sm font-semibold uppercase tracking-wider text-fg-muted">
-          {subtext}
-        </p>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          {formulas.map((f) => (
-            <Link
-              key={f.name}
-              href={f.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-bg-elevated px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-fg transition-colors hover:border-accent hover:text-accent"
-            >
-              <span>{f.name}</span>
-              <span className="text-fg-muted">·</span>
-              <span className="text-fg-muted">{f.sub}</span>
+      <div
+        className={`${homeGrid} grid gap-10 py-14 md:grid-cols-2 md:items-center md:gap-[6vw] md:py-[max(5rem,7vw)]`}
+      >
+        <div>
+          <h2 id="bottom-cta-title" className={sectionTitle}>
+            Start your routine today.
+          </h2>
+          <p
+            className={`${sectionText} mt-5 font-bold text-accent-text md:mt-[2vw]`}
+          >
+            10% off your first order
+          </p>
+          <p className={`${sectionText} mt-1 text-fg-muted`}>{subtext}</p>
+          <div className="mt-6 flex flex-wrap gap-4 md:mt-[2vw]">
+            <Link href="/human/shop" className={primaryButton}>
+              Shop all formulas
             </Link>
-          ))}
+            <Link href="/human/quiz" className={outlineButton}>
+              Take the 60-second quiz
+            </Link>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link
-            href="/human/shop"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-8 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            Shop all formulas
-          </Link>
-          <Link
-            href="/human/quiz"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-border px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            Take the 60-second quiz
-          </Link>
-        </div>
+        <ul className="divide-y divide-fg/25 border-y border-fg/25">
+          {formulas.map((f) => (
+            <li key={f.name}>
+              <Link
+                href={f.href}
+                className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5 hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:py-[max(1.25rem,1.6vw)]"
+              >
+                <span className={rowTitle}>{f.name}</span>
+                <span className={`${sectionText} text-fg-muted`}>{f.sub}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
