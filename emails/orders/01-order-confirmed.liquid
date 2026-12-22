@@ -1,0 +1,61 @@
+---
+subject: Thanks for your order{% if shipping_address.first_name %}, {{ shipping_address.first_name }}{% endif %}
+preview: We are getting it ready. Tracking comes in the next email.
+family: order
+notices:
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">Thanks for your order{% if shipping_address.first_name %}, {{ shipping_address.first_name }}{% endif %}</h1>
+<p style="margin:14px 0 24px">We are getting it ready. You will get another email with tracking as soon as it ships.</p>
+[[button View your order | {{ order_status_url }}]]
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:30px">
+{% assign has_subscription = false %}
+{% for line in subtotal_line_items %}
+{% if line.selling_plan_allocation %}{% assign has_subscription = true %}{% endif %}
+<tr><td class="line" style="padding:20px 0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td width="76" valign="top">{% if line.image %}<img src="{{ line | img_url: 'compact_cropped' }}" width="76" height="76" alt="" style="background:#ffffff">{% endif %}</td>
+<td valign="top" class="small" style="padding:0 14px">
+<span class="strong" style="font-size:16px">{{ line.title }}</span><br>
+{% if line.variant.title != 'Default Title' %}{{ line.variant.title }}, {% endif %}Qty {{ line.quantity }}
+{% if line.selling_plan_allocation %}<br>{{ line.selling_plan_allocation.selling_plan.name }}{% endif %}
+</td>
+<td valign="top" align="right" class="small" style="white-space:nowrap">
+{% if line.original_line_price != line.final_line_price %}<s>{{ line.original_line_price | money }}</s><br>{% endif %}
+<span class="strong" style="font-size:16px">{% if line.final_line_price > 0 %}{{ line.final_line_price | money }}{% else %}Free{% endif %}</span>
+</td>
+</tr></table>
+</td></tr>
+{% endfor %}
+</table>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="line" style="font-size:16px">
+<tr><td style="padding:18px 0 5px">Subtotal</td><td align="right" style="padding:18px 0 5px">{{ subtotal_price | money }}</td></tr>
+<tr><td style="padding:5px 0">Shipping</td><td align="right" style="padding:5px 0">{% if shipping_price > 0 %}{{ shipping_price | money }}{% else %}Free{% endif %}</td></tr>
+<tr><td style="padding:5px 0">Taxes</td><td align="right" style="padding:5px 0">{{ tax_price | money }}</td></tr>
+<tr><td class="strong" style="padding:14px 0 0;font-size:20px">Total</td><td class="strong" align="right" style="padding:14px 0 0;font-size:24px">{{ total_price | money_with_currency }}</td></tr>
+</table>
+
+{% if has_subscription %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px"><tr><td class="panel" bgcolor="#f6ebdb" style="background:#f6ebdb;padding:20px 22px">
+<h2 class="strong" style="margin:0 0 4px;font-size:16px">Your subscription is active</h2>
+We email you 3 days before every charge, so you can skip, pause or cancel in time.<br>
+<a class="link" href="[[site]]/account/subscriptions" style="display:inline-block;padding:12px 0;font-weight:700">Manage your subscription</a>
+</td></tr></table>
+{% endif %}
+
+{% if requires_shipping %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px"><tr>
+<td class="stack" width="50%" valign="top">
+<h2 class="strong" style="margin:0 0 4px;font-size:16px">Shipping to</h2>
+{{ shipping_address | format_address }}
+</td>
+<td class="stack stack-gap" width="50%" valign="top" style="padding-left:16px">
+<h2 class="strong" style="margin:0 0 4px;font-size:16px">Shipping method</h2>
+{{ shipping_method.title }}
+</td>
+</tr></table>
+{% endif %}
+</td></tr>

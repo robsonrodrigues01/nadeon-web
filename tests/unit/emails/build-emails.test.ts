@@ -1,0 +1,63 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  loadEmails,
+  parseEmail,
+  renderEmail,
+} from "../../../scripts/build-emails.mjs";
+
+const emails = loadEmails();
+
+describe.each(emails)("$name", (email) => {
+  const html = renderEmail(email);
+  const count = (pattern: RegExp) => (html.match(pattern) ?? []).length;
+
+  it("has a short subject and preview, without em dash", () => {
+    const subject = email.subject.replace(/{%.*?%}/g, "");
+    expect(subject.length).toBeGreaterThan(0);
+    expect(subject.replace(/{{.*?}}/g, "Alexandra").length).toBeLessThan(51);
+    expect(email.preview.length).toBeGreaterThan(0);
+    expect(email.preview.length).toBeLessThan(91);
+    expect(html).not.toContain("\u2014");
+  });
+
+  it("has one title, one main button, the address and a small size", () => {
+    expect(count(/<h1/g)).toBe(1);
+    expect(count(/data-cta/g)).toBe(1);
+    expect(html).toContain("1081 Paulison Ave");
+    expect(Buffer.byteLength(html)).toBeLessThan(100_000);
+  });
+
+  it("offers unsubscribe only in marketing emails", () => {
+    expect(html.includes("{{ unsubscribe_url }}")).toBe(
+      email.family === "marketing"
+    );
+  });
+
+  it("carries the notices its content needs", () => {
+    if (/\w\.?\*/.test(email.body.replace(/<[^>]+>/g, "")))
+      expect(email.notices).toContain("fda");
+    if (/Long Stride|Solid Ground|horse/i.test(email.body))
+      expect(email.notices).toContain("equine");
+    if (/\/pet\b/.test(email.body))
+      expect(html).toContain("For animal use only.");
+  });
+
+  it("uses published images with alt text", () => {
+    for (const [tag] of html.matchAll(/<img[^>]*>/g))
+      expect(tag).toMatch(/ alt="/);
+    for (const [, file] of html.matchAll(/nadeonlabs\.com\/(email\/[^"]+)/g))
+      expect(fs.existsSync(path.join("public", file)), file).toBe(true);
+  });
+});
+
+it("refuses a missing header, an unknown notice and an unknown tag", () => {
+  expect(() => parseEmail("<p>Hi</p>", "x")).toThrow("missing header");
+  const head = (notices: string) =>
+    `---\nsubject: a\npreview: b\nfamily: order\nnotices: ${notices}\n---\n`;
+  expect(() => parseEmail(head("fdaa"), "x")).toThrow("unknown notice");
+  expect(() =>
+    renderEmail(parseEmail(`${head("")}[[buton A | b]]`, "x"))
+  ).toThrow("unknown [[tag]]");
+});
