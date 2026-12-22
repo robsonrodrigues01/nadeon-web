@@ -4,6 +4,8 @@ import { formsProvider, accountProvider } from "@/lib/providers";
 import { ContactInputSchema, type ContactInput } from "@/lib/contracts/forms";
 import { SubmissionRefusedError, type Guarded } from "@/lib/forms/guard";
 import { readHoneypot } from "@/lib/forms/honeypot";
+import { NotVerifiedError } from "@/lib/forms/turnstile";
+import { readTurnstileToken } from "@/lib/forms/turnstile-field";
 import { TrackOrderSchema } from "@/app/(shared)/track/_components/schema";
 
 export type ContactState =
@@ -11,6 +13,7 @@ export type ContactState =
   | { status: "sent" }
   | { status: "invalid" }
   | { status: "limited" }
+  | { status: "unverified" }
   | { status: "error" };
 
 export type TrackState =
@@ -48,11 +51,13 @@ export async function sendContactMessage(
     const message: Guarded<ContactInput> = {
       ...parsed.data,
       honeypot: readHoneypot(formData),
+      turnstileToken: readTurnstileToken(formData),
     };
     const result = await formsProvider.sendContact(message);
     return result.success ? { status: "sent" } : { status: "error" };
   } catch (error) {
     if (error instanceof SubmissionRefusedError) return { status: "limited" };
+    if (error instanceof NotVerifiedError) return { status: "unverified" };
     console.error("[Contact] Submission failed", { code: "provider_error" });
     return { status: "error" };
   }

@@ -62,6 +62,27 @@ describe("W3-29 production security", () => {
     expect(csp).toContain("connect-src 'self' https://store.myshopify.com");
   });
 
+  it("opens the CSP for Turnstile only when its site key is set (VIS-49)", async () => {
+    (process.env as Record<string, string | undefined>).NODE_ENV = "production";
+    const directives = async () => {
+      const rules = await nextConfig.headers?.();
+      const csp = rules?.[0]?.headers.find(
+        ({ key }) => key === "Content-Security-Policy"
+      );
+      return csp!.value.split("; ");
+    };
+    delete process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+    const closed = await directives();
+    expect(closed.join("; ")).not.toContain("cloudflare");
+
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "site-key";
+    const open = await directives();
+    expect(open.filter((directive) => !closed.includes(directive))).toEqual([
+      "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+      "frame-src 'self' https://challenges.cloudflare.com",
+    ]);
+  });
+
   it("omits CSP in development so Next HMR remains usable", async () => {
     (process.env as Record<string, string | undefined>).NODE_ENV =
       "development";

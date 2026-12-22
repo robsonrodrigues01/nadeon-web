@@ -56,7 +56,8 @@ const linkButtonClass =
 
 export default function HelpPage() {
   // /account/orders sends visitors without a session to sign in first.
-  const isLive = getLiveProviderKeys().has("account");
+  const live = getLiveProviderKeys();
+  const isLive = live.has("account");
 
   return (
     <>
@@ -113,7 +114,7 @@ export default function HelpPage() {
                 team in Clifton, NJ reads every message. You can also email{" "}
                 <SupportEmailLink />
               </p>
-              <ContactForm topics={TOPICS} />
+              <ContactForm topics={TOPICS} robotCheck={live.has("forms")} />
             </section>
 
             <section

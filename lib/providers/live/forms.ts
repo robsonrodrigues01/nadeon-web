@@ -16,6 +16,7 @@ import {
 } from "@/lib/forms/guard";
 import { deliver } from "@/lib/forms/deliver";
 import { newSubmissionId, saveSubmission } from "@/lib/forms/store";
+import { checkTurnstile } from "@/lib/forms/turnstile";
 import { NOT_IMPLEMENTED_MSG } from "./browser";
 
 export class LiveFormsProvider implements FormsProvider {
@@ -29,13 +30,16 @@ export class LiveFormsProvider implements FormsProvider {
 
   /**
    * Succeeds once the message is stored; delivery runs after the response.
-   * Throws SubmissionRefusedError over the limit.
+   * Throws SubmissionRefusedError over the limit and NotVerifiedError when the
+   * robot check fails. Accessibility reports have no robot check.
    */
   async sendContact(
     payload: Guarded<ContactInput>
   ): Promise<FormSubmissionResult> {
     const data = ContactInputSchema.parse(payload);
     const kind = data.topic === "accessibility" ? "accessibility" : "contact";
+    // Before the counter, so a refusal does not use up the person's limit.
+    if (kind === "contact") await checkTurnstile(kind, payload.turnstileToken);
     const verdict = await checkAbuse(kind, {
       email: data.email,
       honeypot: payload.honeypot,

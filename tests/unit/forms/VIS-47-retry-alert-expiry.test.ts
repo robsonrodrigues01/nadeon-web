@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { TURNSTILE_FIELD } from "@/lib/forms/turnstile-field";
 import {
   backend,
   fakeFetch,
+  ROBOT_CHECK,
   type FakeRow,
 } from "@/tests/fixtures/forms-backend";
 
@@ -35,6 +37,7 @@ async function sendContact() {
     await import("@/app/(shared)/help/_components/actions");
   const data = new FormData();
   for (const [key, value] of Object.entries(CONTACT)) data.set(key, value);
+  data.set(TURNSTILE_FIELD, ROBOT_CHECK);
   expect(await sendContactMessage({ status: "idle" }, data)).toEqual({
     status: "sent",
   });

@@ -29,8 +29,8 @@ const RULES = {
   },
 } satisfies Record<string, Rule>;
 
-/** A form payload plus what the honeypot held; only the live provider reads it. */
-export type Guarded<T> = T & { honeypot?: string };
+/** A form payload plus the robot checks; only the live provider reads them. */
+export type Guarded<T> = T & { honeypot?: string; turnstileToken?: string };
 
 /** Thrown when a form refuses a submission. Nothing was stored. */
 export class SubmissionRefusedError extends Error {}
