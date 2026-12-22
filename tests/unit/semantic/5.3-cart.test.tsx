@@ -28,6 +28,14 @@ const mockCart: Cart = {
       quantity: 1,
       sellingPlanId: "plan_30d",
       sellingPlanTitle: "1 jar every 30 days (15% off)",
+      sellingPlans: [
+        {
+          id: "plan_30d",
+          name: "1 jar every 30 days (15% off)",
+          intervalDays: 30,
+          discountPercentage: 15,
+        },
+      ],
       subscriptionDiscountPercentage: 15,
       product: {
         id: "biohack",
@@ -44,6 +52,14 @@ const mockCart: Cart = {
       variantId: "var_renew",
       quantity: 1,
       sellingPlanId: null,
+      sellingPlans: [
+        {
+          id: "plan_30d",
+          name: "1 jar every 30 days (15% off)",
+          intervalDays: 30,
+          discountPercentage: 15,
+        },
+      ],
       subscriptionDiscountPercentage: 15,
       product: {
         id: "renew",

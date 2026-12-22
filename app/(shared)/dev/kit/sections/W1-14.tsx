@@ -4,6 +4,14 @@ import React, { useState } from "react";
 import { CartDrawer, openCartDrawer } from "@/components/commerce/cart-drawer";
 import { useCartStore, cartProvider, type Cart } from "@/lib/providers/client";
 
+const demoPlans = (prefix: string) =>
+  [30, 60, 90].map((intervalDays) => ({
+    id: `plan_${prefix}_${intervalDays}d`,
+    name: `Delivery every ${intervalDays} days (15% off)`,
+    intervalDays,
+    discountPercentage: 15,
+  }));
+
 const mockHumanCart: Cart = {
   id: "cart_human_demo",
   lines: [
@@ -12,6 +20,7 @@ const mockHumanCart: Cart = {
       variantId: "var_biohack_1",
       quantity: 1,
       sellingPlanId: "plan_biohack_30d",
+      sellingPlans: demoPlans("biohack"),
       subscriptionDiscountPercentage: 15,
       sellingPlanTitle: "1 jar every 30 days (15% off)",
       product: {
@@ -28,6 +37,7 @@ const mockHumanCart: Cart = {
       variantId: "var_renew_1",
       quantity: 1,
       sellingPlanId: null,
+      sellingPlans: demoPlans("renew"),
       subscriptionDiscountPercentage: 15,
       product: {
         id: "renew",
@@ -55,6 +65,7 @@ const mockPetCart: Cart = {
       variantId: "var_mgy_1",
       quantity: 1,
       sellingPlanId: "plan_more_good_years_30d",
+      sellingPlans: demoPlans("more_good_years"),
       subscriptionDiscountPercentage: 15,
       sellingPlanTitle: "Delivery every 30 days (15% off)",
       product: {
@@ -71,6 +82,7 @@ const mockPetCart: Cart = {
       variantId: "var_good_days_1",
       quantity: 1,
       sellingPlanId: null,
+      sellingPlans: demoPlans("good_days"),
       subscriptionDiscountPercentage: 15,
       product: {
         id: "good-days",

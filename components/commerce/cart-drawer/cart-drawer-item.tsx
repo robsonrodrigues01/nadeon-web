@@ -19,12 +19,12 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
   const isSubscription = Boolean(item.sellingPlanId);
   // Desconto vem do plano no catálogo (via linha), nunca fixo aqui
   const discount = item.subscriptionDiscountPercentage;
-  const schedule = item.sellingPlanTitle?.match(/every \d+ days/i)?.[0];
-
-  // Deriva o slug / handle para buscar o selling plan adequado
-  const handleOrSlug = item.product.handle || item.product.id || "";
-  const planPrefix = handleOrSlug.replace(/-/g, "_");
-  const defaultSellingPlanId = `plan_${planPrefix}_30d`;
+  const plans = item.sellingPlans ?? [];
+  const currentPlan = plans.find((plan) => plan.id === item.sellingPlanId);
+  // Carrinhos salvos no navegador antes de `sellingPlans` existir só têm o título.
+  const schedule = currentPlan
+    ? `every ${currentPlan.intervalDays} days`
+    : item.sellingPlanTitle?.match(/every \d+ days/i)?.[0];
 
   const handleQuantityChange = async (newQuantity: number) => {
     if (isUpdating) return;
@@ -52,12 +52,11 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
     }
   };
 
-  const handleSwitchToSubscription = async (planId?: string) => {
+  const handleSwitchToSubscription = async (planId: string) => {
     if (isUpdating) return;
     setIsUpdating(true);
     try {
-      const chosenPlan = planId || defaultSellingPlanId;
-      await cartProvider.setLineSellingPlan(item.id, chosenPlan);
+      await cartProvider.setLineSellingPlan(item.id, planId);
       setShowPlanSelector(false);
     } finally {
       setIsUpdating(false);
@@ -155,8 +154,8 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
           )}
         </div>
 
-        {/* Action link: Change or Switch to subscription. Kit lines have no selling plans in the catalog yet, so the switch is hidden. */}
-        {!item.kit && discount !== undefined && (
+        {/* Action link: Change or Switch to subscription. Hidden for kits and for products without selling plans. */}
+        {!item.kit && (isSubscription || plans.length > 0) && (
           <div className="text-xs text-fg-muted mt-1.5 flex flex-wrap items-center gap-2">
             {isSubscription ? (
               <>
@@ -174,7 +173,7 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
             ) : (
               <button
                 type="button"
-                onClick={() => handleSwitchToSubscription()}
+                onClick={() => handleSwitchToSubscription(plans[0].id)}
                 aria-label={`Switch ${item.product.title} to subscription and save ${discount}%`}
                 className="underline text-fg hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-colors cursor-pointer min-h-[30px] inline-flex items-center"
               >
@@ -189,34 +188,22 @@ export function CartDrawerItem({ item, cartProvider }: CartDrawerItemProps) {
           <div className="mt-2 p-2.5 rounded-lg bg-bg-elevated border border-border/50 text-xs space-y-2">
             <p className="font-bold text-fg">Select delivery schedule:</p>
             <div className="flex flex-col gap-1.5">
-              <button
-                type="button"
-                onClick={() =>
-                  handleSwitchToSubscription(`plan_${planPrefix}_30d`)
-                }
-                className="text-left px-2 py-1.5 rounded hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent flex items-center justify-between"
-              >
-                <span>Delivery every 30 days ({discount}% off)</span>
-                <span className="text-accent font-bold">Standard</span>
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  handleSwitchToSubscription(`plan_${planPrefix}_60d`)
-                }
-                className="text-left px-2 py-1.5 rounded hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                Delivery every 60 days ({discount}% off)
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  handleSwitchToSubscription(`plan_${planPrefix}_90d`)
-                }
-                className="text-left px-2 py-1.5 rounded hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                Delivery every 90 days ({discount}% off)
-              </button>
+              {plans.map((plan) => (
+                <button
+                  key={plan.id}
+                  type="button"
+                  onClick={() => handleSwitchToSubscription(plan.id)}
+                  className="text-left px-2 py-1.5 rounded hover:bg-fg/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent flex items-center justify-between"
+                >
+                  <span>
+                    Delivery every {plan.intervalDays} days (
+                    {plan.discountPercentage}% off)
+                  </span>
+                  {plan.intervalDays === 30 && (
+                    <span className="text-accent font-bold">Standard</span>
+                  )}
+                </button>
+              ))}
               <button
                 type="button"
                 onClick={handleSwitchToOneTime}

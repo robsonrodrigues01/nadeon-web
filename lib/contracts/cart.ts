@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MoneySchema, ProductLineSchema } from "./catalog";
+import { MoneySchema, ProductLineSchema, SellingPlanSchema } from "./catalog";
 
 export const CartKitSchema = z.object({
   slug: z.string(),
@@ -19,6 +19,8 @@ export const CartLineItemSchema = z.object({
   quantity: z.number().int().positive(),
   sellingPlanId: z.string().nullable().optional(),
   sellingPlanTitle: z.string().optional(),
+  // Planos que o produto oferece, com os ids do catálogo; a gaveta só troca para um destes.
+  sellingPlans: z.array(SellingPlanSchema).optional(),
   product: z.object({
     id: z.string(),
     title: z.string(),

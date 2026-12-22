@@ -228,6 +228,7 @@ export class MockCartProvider implements CartProvider {
           quantity: input.quantity,
           sellingPlanId: input.sellingPlanId || null,
           sellingPlanTitle,
+          sellingPlans: matchedProduct.sellingPlans,
           compareAtPrice: sellingPlanTitle ? matchedVariant.price : undefined,
           subscriptionDiscountPercentage,
           product: {
@@ -386,6 +387,7 @@ export class MockCartProvider implements CartProvider {
       // recalculate price based on variant and selling plan
       let unitPrice = currentLine.price.amount;
       let sellingPlanTitle = currentLine.sellingPlanTitle;
+      let sellingPlans = currentLine.sellingPlans;
       let compareAtPrice: CartLineItem["compareAtPrice"];
       let subscriptionDiscountPercentage: number | undefined;
 
@@ -396,6 +398,7 @@ export class MockCartProvider implements CartProvider {
         );
         if (v) {
           unitPrice = v.price.amount;
+          sellingPlans = prod.sellingPlans;
           subscriptionDiscountPercentage =
             prod.sellingPlans[0]?.discountPercentage;
           if (newSellingPlanId) {
@@ -425,6 +428,7 @@ export class MockCartProvider implements CartProvider {
         quantity: newQty,
         sellingPlanId: newSellingPlanId || null,
         sellingPlanTitle,
+        sellingPlans,
         compareAtPrice,
         subscriptionDiscountPercentage,
         price: { amount: unitPrice, currencyCode: "USD" },

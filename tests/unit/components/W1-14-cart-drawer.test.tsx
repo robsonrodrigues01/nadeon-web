@@ -18,6 +18,14 @@ import {
 import type { Cart, CartProvider } from "@/lib/providers/client";
 import W114Section from "@/app/(shared)/dev/kit/sections/W1-14";
 
+// Ids in Shopify's format: the drawer must use them as given, never build its own.
+const PLANS = [30, 60, 90].map((intervalDays) => ({
+  id: `gid://shopify/SellingPlan/${intervalDays}`,
+  name: `Delivery every ${intervalDays} days (15% off)`,
+  intervalDays,
+  discountPercentage: 15,
+}));
+
 describe("CartDrawer Component (W1-14)", () => {
   let mockCart: Cart;
   let mockCartProvider: CartProvider;
@@ -32,7 +40,8 @@ describe("CartDrawer Component (W1-14)", () => {
           id: "line_biohack_1",
           variantId: "var_biohack_1",
           quantity: 1,
-          sellingPlanId: "plan_biohack_30d",
+          sellingPlanId: PLANS[0].id,
+          sellingPlans: PLANS,
           sellingPlanTitle: "1 jar every 30 days (15% off)",
           subscriptionDiscountPercentage: 15,
           product: {
@@ -50,6 +59,7 @@ describe("CartDrawer Component (W1-14)", () => {
           variantId: "var_renew_1",
           quantity: 1,
           sellingPlanId: null,
+          sellingPlans: PLANS,
           subscriptionDiscountPercentage: 15,
           product: {
             id: "renew",
@@ -134,7 +144,7 @@ describe("CartDrawer Component (W1-14)", () => {
   });
 
   it("shows the delivery interval of the plan in the cart", () => {
-    mockCart.lines[0].sellingPlanTitle = "2 jars every 60 days (15% off)";
+    mockCart.lines[0].sellingPlanId = PLANS[1].id;
     render(
       <CartDrawer
         isOpen={true}
@@ -208,9 +218,47 @@ describe("CartDrawer Component (W1-14)", () => {
     await waitFor(() => {
       expect(mockCartProvider.setLineSellingPlan).toHaveBeenCalledWith(
         "line_renew_1",
-        "plan_renew_30d"
+        PLANS[0].id
       );
     });
+  });
+
+  it("changes the frequency to the plan the product really has", async () => {
+    render(
+      <CartDrawer
+        isOpen={true}
+        theme="human"
+        cart={mockCart}
+        cartProvider={mockCartProvider}
+      />
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /change subscription frequency for biohack/i,
+      })
+    );
+    fireEvent.click(screen.getByRole("button", { name: /every 60 days/i }));
+    await waitFor(() => {
+      expect(mockCartProvider.setLineSellingPlan).toHaveBeenCalledWith(
+        "line_biohack_1",
+        PLANS[1].id
+      );
+    });
+  });
+
+  it("offers no subscription for a product without plans", () => {
+    mockCart.lines[1].sellingPlans = [];
+    render(
+      <CartDrawer
+        isOpen={true}
+        theme="human"
+        cart={mockCart}
+        cartProvider={mockCartProvider}
+      />
+    );
+    expect(
+      screen.queryByRole("button", { name: /switch renew to subscription/i })
+    ).toBeNull();
   });
 
   it("handles quantity decrease, increase and item removal via semantic buttons", async () => {

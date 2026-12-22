@@ -15,6 +15,7 @@ import type {
   Species,
 } from "@/lib/contracts/catalog";
 import { canonicalFormat } from "@/lib/catalog/formats";
+import { type ShopifySellingPlanNode, toSellingPlan } from "./selling-plans";
 
 const STOREFRONT_API_VERSION = "2026-10";
 
@@ -42,17 +43,6 @@ interface ShopifyVariantNode {
   price?: ShopifyMoney | null;
   compareAtPrice?: ShopifyMoney | null;
   selectedOptions?: ShopifySelectedOption[];
-}
-
-interface ShopifySellingPlanNode {
-  id: string;
-  name: string;
-  options?: Array<{ name: string; value: string }>;
-  priceAdjustments?: Array<{
-    adjustmentValue?: {
-      adjustmentPercentage?: number;
-    };
-  }>;
 }
 
 interface ShopifySellingPlanGroupNode {
@@ -204,41 +194,6 @@ function parseJsonList(val?: string | null): string[] {
   } catch {
     return [];
   }
-}
-
-function parseIntervalDays(
-  name: string,
-  options?: { name: string; value: string }[]
-): number {
-  const combined = [
-    name,
-    ...(options?.map((o) => `${o.name}: ${o.value}`) ?? []),
-  ].join(" ");
-
-  const monthMatch = combined.match(/(\d+)\s*months?/i);
-  if (monthMatch) {
-    return Number(monthMatch[1]) * 30;
-  }
-
-  const weekMatch = combined.match(/(\d+)\s*weeks?/i);
-  if (weekMatch) {
-    return Number(weekMatch[1]) * 7;
-  }
-
-  const dayMatch = combined.match(/(\d+)\s*days?/i);
-  if (dayMatch) {
-    return Number(dayMatch[1]);
-  }
-
-  const freqOpt = options?.find((o) =>
-    /frequency|delivery/i.test(o.name)
-  )?.value;
-  if (freqOpt) {
-    const digits = freqOpt.match(/\d+/);
-    if (digits) return Number(digits[0]);
-  }
-
-  return 30;
 }
 
 function parseSpecies(text: string): Species {
@@ -409,19 +364,7 @@ function normalizeShopifyProduct(raw: ShopifyRawProduct): Product {
   if (raw.sellingPlanGroups?.nodes) {
     for (const group of raw.sellingPlanGroups.nodes) {
       for (const plan of group.sellingPlans?.nodes ?? []) {
-        const intervalDays = parseIntervalDays(plan.name, plan.options);
-        const adj = plan.priceAdjustments?.[0]?.adjustmentValue;
-        const discountPercentage =
-          typeof adj?.adjustmentPercentage === "number"
-            ? adj.adjustmentPercentage
-            : 0;
-
-        sellingPlans.push({
-          id: plan.id,
-          name: plan.name,
-          intervalDays,
-          discountPercentage,
-        });
+        sellingPlans.push(toSellingPlan(plan));
       }
     }
   }

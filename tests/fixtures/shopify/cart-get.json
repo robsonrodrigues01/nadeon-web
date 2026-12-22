@@ -107,6 +107,48 @@
                     }
                   ]
                 }
+              },
+              "sellingPlanAllocations": {
+                "nodes": [
+                  {
+                    "sellingPlan": {
+                      "id": "gid://shopify/SellingPlan/plan-1",
+                      "name": "1 jar every 30 days (15% off)",
+                      "options": [
+                        {
+                          "name": "Delivery every",
+                          "value": "30 days"
+                        }
+                      ],
+                      "priceAdjustments": [
+                        {
+                          "adjustmentValue": {
+                            "adjustmentPercentage": 15
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "sellingPlan": {
+                      "id": "gid://shopify/SellingPlan/plan-2",
+                      "name": "2 jars every 60 days (15% off)",
+                      "options": [
+                        {
+                          "name": "Delivery every",
+                          "value": "60 days"
+                        }
+                      ],
+                      "priceAdjustments": [
+                        {
+                          "adjustmentValue": {
+                            "adjustmentPercentage": 15
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             },
             "attributes": [
@@ -160,6 +202,29 @@
                     }
                   ]
                 }
+              },
+              "sellingPlanAllocations": {
+                "nodes": [
+                  {
+                    "sellingPlan": {
+                      "id": "gid://shopify/SellingPlan/plan-1",
+                      "name": "1 jar every 30 days (15% off)",
+                      "options": [
+                        {
+                          "name": "Delivery every",
+                          "value": "30 days"
+                        }
+                      ],
+                      "priceAdjustments": [
+                        {
+                          "adjustmentValue": {
+                            "adjustmentPercentage": 15
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             },
             "attributes": []

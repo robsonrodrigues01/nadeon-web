@@ -110,6 +110,9 @@ describe("CartProvider Contract", () => {
       { variantId: "var_biohack_1", quantity: 1 },
     ]);
     const lineId = initial.lines[0].id;
+    expect(initial.lines[0].sellingPlans?.map((plan) => plan.id)).toContain(
+      "plan_biohack_30d"
+    );
 
     // Switch to subscription plan
     const updated = await cartProvider.setLineSellingPlan(

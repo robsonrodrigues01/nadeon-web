@@ -8,6 +8,7 @@ import {
   CartSchema,
 } from "@/lib/contracts/cart";
 import { useCartStore } from "../cart-store";
+import { type ShopifySellingPlanNode, toSellingPlan } from "./selling-plans";
 
 const STOREFRONT_API_VERSION = "2026-10";
 export const CART_STORAGE_KEY = "nadeon-shopify-cart-id";
@@ -28,16 +29,7 @@ interface ShopifyCartLineNode {
   id: string;
   quantity: number;
   sellingPlanAllocation?: {
-    sellingPlan?: {
-      id: string;
-      name: string;
-      options?: Array<{ name: string; value: string }>;
-      priceAdjustments?: Array<{
-        adjustmentValue?: {
-          adjustmentPercentage?: number;
-        };
-      }>;
-    } | null;
+    sellingPlan?: ShopifySellingPlanNode | null;
     compareAtPrice?: ShopifyMoney | null;
     price?: ShopifyMoney | null;
     perDeliveryPrice?: ShopifyMoney | null;
@@ -55,6 +47,9 @@ interface ShopifyCartLineNode {
     sku?: string | null;
     price?: ShopifyMoney | null;
     compareAtPrice?: ShopifyMoney | null;
+    sellingPlanAllocations?: {
+      nodes?: Array<{ sellingPlan: ShopifySellingPlanNode }>;
+    } | null;
     product?: {
       id: string;
       title: string;
@@ -185,6 +180,25 @@ fragment CartFragment on Cart {
           compareAtPrice {
             amount
             currencyCode
+          }
+          sellingPlanAllocations(first: 10) {
+            nodes {
+              sellingPlan {
+                id
+                name
+                options {
+                  name
+                  value
+                }
+                priceAdjustments {
+                  adjustmentValue {
+                    ... on SellingPlanPercentagePriceAdjustment {
+                      adjustmentPercentage
+                    }
+                  }
+                }
+              }
+            }
           }
           product {
             id
@@ -407,10 +421,15 @@ export function normalizeShopifyCart(raw: ShopifyRawCart): Cart {
 
     let subscriptionDiscountPercentage: number | undefined;
     const plan = line.sellingPlanAllocation?.sellingPlan;
+    const sellingPlans = (merchandise?.sellingPlanAllocations?.nodes ?? []).map(
+      (node) => toSellingPlan(node.sellingPlan)
+    );
     const planAdjustment =
       plan?.priceAdjustments?.[0]?.adjustmentValue?.adjustmentPercentage;
     if (typeof planAdjustment === "number" && planAdjustment > 0) {
       subscriptionDiscountPercentage = planAdjustment;
+    } else if (!plan && sellingPlans[0]) {
+      subscriptionDiscountPercentage = sellingPlans[0].discountPercentage;
     } else if (compareAtPriceAmount && compareAtPriceAmount > unitPriceAmount) {
       subscriptionDiscountPercentage = Math.min(
         100,
@@ -440,6 +459,7 @@ export function normalizeShopifyCart(raw: ShopifyRawCart): Cart {
       quantity: line.quantity,
       sellingPlanId: plan?.id ?? null,
       ...(plan?.name ? { sellingPlanTitle: plan.name } : {}),
+      sellingPlans,
       product: {
         id: product?.id ?? "",
         title: product?.title ?? merchandise?.title ?? "",

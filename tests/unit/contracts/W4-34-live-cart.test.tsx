@@ -229,6 +229,20 @@ describe("W4-34 LiveCartProvider", () => {
       expect(line1.variantId).toBe("gid://shopify/ProductVariant/2000000001");
       expect(line1.sellingPlanId).toBe("gid://shopify/SellingPlan/plan-1");
       expect(line1.sellingPlanTitle).toBe("1 jar every 30 days (15% off)");
+      expect(line1.sellingPlans).toEqual([
+        {
+          id: "gid://shopify/SellingPlan/plan-1",
+          name: "1 jar every 30 days (15% off)",
+          intervalDays: 30,
+          discountPercentage: 15,
+        },
+        {
+          id: "gid://shopify/SellingPlan/plan-2",
+          name: "2 jars every 60 days (15% off)",
+          intervalDays: 60,
+          discountPercentage: 15,
+        },
+      ]);
       expect(line1.subscriptionDiscountPercentage).toBe(15);
       expect(line1.compareAtPrice).toEqual({ amount: 59, currencyCode: "USD" });
       expect(line1.price).toEqual({ amount: 50.15, currencyCode: "USD" });
@@ -241,6 +255,8 @@ describe("W4-34 LiveCartProvider", () => {
       expect(line2.variantId).toBe("gid://shopify/ProductVariant/2000000002");
       expect(line2.sellingPlanId).toBeNull();
       expect(line2.compareAtPrice).toBeUndefined();
+      // One-time line: the discount shown on "Switch to subscription" is the plan's.
+      expect(line2.subscriptionDiscountPercentage).toBe(15);
       expect(line2.product.line).toBe("pet");
 
       // Verify store updated
