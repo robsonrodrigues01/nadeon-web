@@ -130,3 +130,16 @@
     @apply font-sans;
   }
 }
+
+@layer components {
+  :where(section, footer, aside)[data-theme="dark"],
+  section.bg-fg {
+    background-image:
+      radial-gradient(
+        ellipse 85% 125% at 8% 0%,
+        color-mix(in srgb, var(--accent) 14%, transparent),
+        transparent 80%
+      ),
+      linear-gradient(120deg, transparent 42%, rgb(0 0 0 / 28%));
+  }
+}
