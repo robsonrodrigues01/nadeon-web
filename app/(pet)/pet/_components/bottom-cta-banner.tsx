@@ -46,7 +46,7 @@ export function BottomCtaBanner() {
         </div>
       </div>
       <Image
-        src="/heroes/pet-family.webp"
+        src="/heroes/pet-beagle-cat.webp"
         alt="Beagle and tabby cat resting behind Golden Years, Purr Mode and More Good Time"
         width={1672}
         height={941}
