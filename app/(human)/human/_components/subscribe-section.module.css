@@ -1,0 +1,38 @@
+/* Cut to the jars and the ribbon, with the same fit as the photo below it. */
+.shine {
+  mask: url("/heroes/human-subscribe-m-shine.webp") 50% 65% / cover no-repeat;
+}
+@media (min-width: 48rem) {
+  .shine {
+    mask: url("/heroes/human-subscribe-d-shine.webp") right / cover no-repeat;
+  }
+}
+@media (min-width: 64rem) {
+  .shine {
+    mask-position: center;
+  }
+}
+.shine::before {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, white 95%, transparent) 45%,
+    color-mix(in srgb, white 95%, transparent) 55%,
+    transparent
+  );
+  transform: translateX(-120%) rotate(16deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shine[data-seen]::before {
+    animation: sweep 3s 0.3s ease-in-out;
+  }
+}
+@keyframes sweep {
+  to {
+    transform: translateX(320%) rotate(16deg);
+  }
+}

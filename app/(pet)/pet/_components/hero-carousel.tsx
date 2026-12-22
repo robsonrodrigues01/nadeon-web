@@ -9,7 +9,9 @@ import {
   primaryButton,
 } from "@/app/(human)/human/_components/home-grid";
 import { Claim } from "@/components/commerce/product-card/claim";
+import motion from "@/components/hero-motion.module.css";
 import { useHeroSwipe } from "@/components/hero-swipe";
+import { Motes } from "@/components/motes";
 import { KITS_ENABLED } from "@/lib/launch";
 
 // Light slides use the "human" tone: the "pet" one would override the black
@@ -57,12 +59,15 @@ const slides = [
 ];
 
 export function HeroCarousel() {
-  const { current, move, root, touch, playback } = useHeroSwipe(slides.length);
+  const { current, move, root, touch, playback, paused } = useHeroSwipe(
+    slides.length
+  );
   const slide = slides[current];
   return (
     <section
       ref={root}
       {...touch}
+      data-paused={paused}
       aria-roledescription="carousel"
       aria-label="Hero Carousel"
       className="relative w-full overflow-hidden bg-bg text-fg"
@@ -126,6 +131,24 @@ export function HeroCarousel() {
             className="mt-3 aspect-[9/10] max-h-[70svh] w-full object-cover object-bottom md:object-[50%_72%] mask-t-from-85% lg:absolute lg:inset-0 lg:-z-10 lg:mt-0 lg:aspect-auto lg:h-full lg:max-h-none lg:object-right lg:mask-none"
           />
         </picture>
+        {current === 0 && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 -z-10 aspect-[9/10] max-h-[70svh] lg:inset-0 lg:aspect-auto lg:max-h-none"
+          >
+            <picture className={`${motion.grass} absolute inset-0`}>
+              <source media="(width < 64rem)" srcSet={slide.mobile} />
+              <Image
+                src={slide.desktop.src}
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover object-bottom md:object-[50%_72%] lg:object-right"
+              />
+            </picture>
+            <Motes kind="dust" className="inset-0" />
+          </div>
+        )}
 
         <div
           className={`${homeGrid} absolute inset-x-0 bottom-1 flex justify-center lg:bottom-[1vw] lg:justify-start`}

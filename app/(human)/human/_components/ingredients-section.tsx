@@ -1,9 +1,24 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { homeGrid } from "./home-grid";
 
+// Photo width and height in px, then height on the shelf in %.
+const jars: Record<string, [number, number, number]> = {
+  biohack: [700, 1359, 56],
+  "full-charge": [623, 1252, 56],
+  glow: [700, 738, 34],
+  renew: [623, 1252, 56],
+  prime: [700, 701, 34],
+  powerhouse: [700, 1816, 58],
+  daylight: [700, 1670, 56],
+};
+
 export function IngredientsSection() {
+  const [active, setActive] = useState("NMN");
   const ingredients = [
     {
       name: "NMN",
@@ -86,8 +101,33 @@ export function IngredientsSection() {
               width={562}
               height={662}
               sizes="(min-width: 64rem) 31.5vw, 90vw"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover md:mask-b-from-45% md:mask-b-to-90%"
             />
+            {/* The formulas with the active ingredient, named in the table. */}
+            {ingredients.map((item) => (
+              <div
+                key={item.name}
+                aria-hidden="true"
+                className="absolute inset-0 hidden items-end justify-center gap-[3%] px-[4%] pb-[3%] md:flex"
+              >
+                {item.dosing.map((dose, i) => (
+                  <Image
+                    key={dose.slug}
+                    src={`/products/${dose.slug}.webp`}
+                    alt=""
+                    width={jars[dose.slug][0]}
+                    height={jars[dose.slug][1]}
+                    sizes="(min-width: 64rem) 11vw, 15vw"
+                    style={{
+                      height: `${jars[dose.slug][2]}%`,
+                      transitionDelay:
+                        item.name === active ? `${120 + i * 80}ms` : "0ms",
+                    }}
+                    className={`w-auto min-w-0 object-contain object-bottom drop-shadow-xl transition-[translate,opacity] motion-reduce:transition-none ${item.name === active ? "duration-600 ease-out" : "translate-y-[12%] opacity-0 duration-200"}`}
+                  />
+                ))}
+              </div>
+            ))}
           </div>
           <table
             aria-labelledby="ingredients-title"
@@ -95,26 +135,31 @@ export function IngredientsSection() {
           >
             <thead className="font-archivo text-sm uppercase tracking-wide">
               <tr>
-                <th scope="col" className="pb-3">
+                <th scope="col" className="pb-3 pl-3">
                   Ingredient
                 </th>
                 <th scope="col" className="pb-3">
                   Formula
                 </th>
-                <th scope="col" className="pb-3 text-right">
+                <th scope="col" className="pb-3 pr-3 text-right">
                   Amount
                 </th>
               </tr>
             </thead>
             {ingredients.map((item) => (
-              <tbody key={item.name} className="border-t border-fg/30">
+              <tbody
+                key={item.name}
+                onPointerEnter={() => setActive(item.name)}
+                onFocus={() => setActive(item.name)}
+                className={`border-t border-fg/30 transition-colors duration-300 motion-reduce:transition-none ${item.name === active ? "bg-accent/25" : ""}`}
+              >
                 {item.dosing.map((dose, index) => (
                   <tr key={dose.slug}>
                     {index === 0 && (
                       <th
                         scope="rowgroup"
                         rowSpan={item.dosing.length}
-                        className="w-1/2 py-3 pr-4 align-top"
+                        className="w-1/2 py-3 pl-3 pr-4 align-top"
                       >
                         <span className="font-archivo text-xl font-black xl:text-2xl">
                           {item.name}
@@ -132,7 +177,7 @@ export function IngredientsSection() {
                         {dose.name}
                       </Link>
                     </td>
-                    <td className="text-right font-bold tabular-nums">
+                    <td className="pr-3 text-right font-bold tabular-nums">
                       {dose.amount}
                     </td>
                   </tr>
@@ -161,9 +206,17 @@ export function IngredientsSection() {
                   <Link
                     key={dose.slug}
                     href={`/human/products/${dose.slug}`}
-                    className="flex min-h-11 items-center justify-between gap-2 text-sm"
+                    className="flex min-h-11 items-center justify-between gap-2 py-1 text-sm"
                   >
-                    <span className="underline underline-offset-4">
+                    <span className="flex items-center gap-3 underline underline-offset-4">
+                      <Image
+                        src={`/products/${dose.slug}.webp`}
+                        alt=""
+                        width={jars[dose.slug][0]}
+                        height={jars[dose.slug][1]}
+                        sizes="48px"
+                        className="h-16 w-10 object-contain transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none starting:translate-y-4 starting:opacity-0"
+                      />
                       {dose.name}
                     </span>
                     <strong className="text-right tabular-nums">

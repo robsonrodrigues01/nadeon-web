@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import motion from "@/components/hero-motion.module.css";
 import { useHeroSwipe } from "@/components/hero-swipe";
+import { Motes } from "@/components/motes";
 import Link from "next/link";
 import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import Image from "next/image";
@@ -106,12 +108,20 @@ export function Hero({
 }: HeroProps) {
   const slides = buildSlides(hasDayShift, hasNightShift);
   const total = slides.length;
-  const { current, move: go, root, touch, playback } = useHeroSwipe(total);
+  const {
+    current,
+    move: go,
+    root,
+    touch,
+    playback,
+    paused,
+  } = useHeroSwipe(total);
   const slide = slides[current];
   return (
     <section
       ref={root}
       {...touch}
+      data-paused={paused}
       aria-label="Hero showcase"
       aria-roledescription="carousel"
       className="relative w-full overflow-hidden border-b border-border bg-bg text-fg"
@@ -135,6 +145,26 @@ export function Hero({
             className="object-cover object-[center_92%] sm:object-[60%_center] lg:object-contain lg:object-center"
           />
         </picture>
+        {slide.id === "biohack" && (
+          <>
+            <picture
+              className={`${motion.water} absolute inset-0 max-sm:mt-auto max-sm:max-h-[164vw]`}
+            >
+              <MobileSource src={slide.mobile} media="(width < 40rem)" />
+              <Image
+                src={slide.desktop}
+                fill
+                sizes="100vw"
+                alt=""
+                className="object-cover object-[center_92%] sm:object-[60%_center] lg:object-contain lg:object-center"
+              />
+            </picture>
+            <Motes
+              kind="drops"
+              className="inset-x-0 bottom-0 h-[110vw] sm:left-[42%] sm:h-full"
+            />
+          </>
+        )}
         <div className="absolute inset-0 max-sm:bg-linear-to-b max-sm:from-bg/45 max-sm:via-bg/20 max-sm:via-35% max-sm:to-transparent max-sm:to-55% sm:bg-linear-to-r sm:from-bg/75 sm:via-bg/60 sm:via-35% sm:to-transparent sm:to-46%" />
 
         <div className="relative flex flex-col px-5 pt-6 sm:max-lg:w-[46%] sm:max-lg:pt-3 lg:py-5 lg:pr-0 lg:pl-[8%]">

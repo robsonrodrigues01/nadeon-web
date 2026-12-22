@@ -1,0 +1,57 @@
+/* A second copy of the hero photo, cut to the part that moves. */
+.water,
+.grass {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .water {
+    display: block;
+    mix-blend-mode: lighten;
+    mask-image: linear-gradient(transparent 82%, black 91%);
+    transform-origin: 50% 100%;
+    animation: ripple 5s ease-in-out infinite alternate;
+  }
+  .grass {
+    display: block;
+    transform-origin: 50% 78%;
+    mask-image:
+      linear-gradient(90deg, transparent 86%, black 91%),
+      linear-gradient(transparent 32%, black 40%, black 62%, transparent 74%);
+    mask-composite: intersect;
+    animation: sway 4.5s ease-in-out infinite alternate;
+  }
+  @media (min-width: 64rem) {
+    .grass {
+      mask-image:
+        linear-gradient(
+          90deg,
+          black 50%,
+          transparent 57%,
+          transparent 92%,
+          black 95%
+        ),
+        linear-gradient(transparent 28%, black 36%, black 66%, transparent 78%);
+    }
+  }
+  :global([data-paused="true"]) :is(.water, .grass) {
+    animation-play-state: paused;
+  }
+}
+@keyframes ripple {
+  from {
+    transform: translateX(-0.5%) scaleY(1.02);
+    opacity: 0.45;
+  }
+  to {
+    transform: translateX(0.6%) scaleY(1.1);
+    opacity: 1;
+  }
+}
+@keyframes sway {
+  from {
+    transform: skewX(0.5deg);
+  }
+  to {
+    transform: skewX(-1.6deg);
+  }
+}

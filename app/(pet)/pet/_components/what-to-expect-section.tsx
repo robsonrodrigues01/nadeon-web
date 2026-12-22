@@ -6,6 +6,7 @@ import {
   sectionTitle,
 } from "@/app/(human)/human/_components/home-grid";
 import styles from "@/app/(human)/human/_components/what-to-expect.module.css";
+import breath from "./what-to-expect-section.module.css";
 import { Claim } from "@/components/commerce/product-card/claim";
 
 const steps = [
@@ -45,6 +46,15 @@ export function WhatToExpectSection() {
         height={941}
         sizes="(min-width: 48rem) 100vw, 140vw"
         className="h-[78vw] w-full object-cover object-right mask-b-from-78% md:absolute md:inset-x-0 md:top-0 md:-z-20 md:h-auto md:mask-b-from-84%"
+      />
+      {/* The same photo, cut to the ribs of the dog, so only they rise. */}
+      <Image
+        src="/heroes/pet-sleeping-beagle.webp"
+        alt=""
+        width={1672}
+        height={941}
+        sizes="(min-width: 48rem) 100vw, 140vw"
+        className={`${breath.ribs} absolute inset-x-0 top-0 h-[78vw] w-full object-cover object-right md:-z-20 md:h-auto`}
       />
       <div
         aria-hidden="true"

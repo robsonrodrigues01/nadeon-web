@@ -142,5 +142,5 @@ export function useHeroSwipe(total: number) {
       )}
     </button>
   );
-  return { root, touch, playback, current, move };
+  return { root, touch, playback, paused, current, move };
 }
