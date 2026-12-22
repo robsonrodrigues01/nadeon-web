@@ -13,6 +13,12 @@ import {
 import HumanLayout from "@/app/(human)/human/layout";
 import { useCartStore } from "@/lib/providers/client";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 describe("Human Layout (W1-22)", () => {
   beforeEach(() => {
     useCartStore.getState().resetCart();

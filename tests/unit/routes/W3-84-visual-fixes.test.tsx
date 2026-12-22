@@ -3,6 +3,12 @@ import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: () => undefined,

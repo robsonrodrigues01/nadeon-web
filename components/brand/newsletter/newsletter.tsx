@@ -9,6 +9,7 @@ import type {
   FormSubmissionResult,
 } from "@/lib/contracts/forms";
 import { cn } from "@/lib/utils";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import { newsletterSchema } from "./schema";
 
 export type NewsletterVariant = "human" | "pet";
@@ -98,6 +99,8 @@ export function Newsletter({
   };
 
   const isPet = variant === "pet";
+
+  if (!NEWSLETTER_ENABLED) return null;
 
   return (
     <div

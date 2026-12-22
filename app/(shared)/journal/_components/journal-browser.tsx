@@ -4,6 +4,7 @@ import { JournalCover } from "../_components/journal-cover";
 import { useState } from "react";
 import Link from "next/link";
 import { Newsletter } from "@/components/brand/newsletter";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import type {
   JournalArticleSummary,
   JournalCategory,
@@ -278,7 +279,7 @@ export function JournalBrowser({
             </Link>
           </div>
         </section>
-      ) : !categoryPage ? (
+      ) : !categoryPage && NEWSLETTER_ENABLED ? (
         <section className="px-5 py-14 sm:px-8 lg:px-12">
           <div
             data-theme="pet"

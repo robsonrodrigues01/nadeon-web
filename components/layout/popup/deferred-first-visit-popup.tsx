@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState, useSyncExternalStore, type RefObject } from "react";
 import { readCookie, useConsent, writeCookie } from "@/lib/consent";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import { FIRST_VISIT_POPUP_COOKIE_NAME } from "./constants";
 import type { PopupVariant } from "./first-visit-popup";
 import {
@@ -47,7 +48,8 @@ export function DeferredFirstVisitPopup({
   );
   const consentResolved = Boolean(record?.explicit) && !isBannerOpen;
 
-  if (!consentResolved || cookieDismissed || dismissed) return null;
+  if (!NEWSLETTER_ENABLED || !consentResolved || cookieDismissed || dismissed)
+    return null;
 
   return (
     <DeferredOverlayBoundary

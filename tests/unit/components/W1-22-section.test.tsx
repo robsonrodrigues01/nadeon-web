@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import React from "react";
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   render,
   screen,
@@ -12,6 +12,12 @@ import {
 } from "@testing-library/react";
 import W122Section from "@/app/(shared)/dev/kit/sections/W1-22";
 import { useCartStore } from "@/lib/providers/client";
+
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
 
 describe("W1-22 DevKit Showcase Section", () => {
   beforeEach(() => {
