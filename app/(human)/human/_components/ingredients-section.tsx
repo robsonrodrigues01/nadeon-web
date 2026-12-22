@@ -126,7 +126,7 @@ export function IngredientsSection() {
                     )}
                     <td>
                       <Link
-                        className="inline-flex min-h-11 items-center hover:underline underline-offset-4"
+                        className="inline-flex min-h-11 min-w-11 items-center hover:underline underline-offset-4"
                         href={`/human/products/${dose.slug}`}
                       >
                         {dose.name}

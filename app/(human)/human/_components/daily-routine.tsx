@@ -174,7 +174,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
             </span>
             <h2
               id="daily-routine-title"
-              className="mt-4 font-archivo text-[clamp(1.25rem,5.7vw,3rem)] font-black uppercase tracking-tight text-fg"
+              className="mt-4 font-archivo text-[clamp(1.125rem,0.625rem+2.8vw,3rem)] font-black uppercase tracking-tight text-fg"
             >
               Build your daily routine
             </h2>
@@ -272,7 +272,7 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
             <ProductCard
               key={product.slug}
               product={product}
-              className="h-full [&>div:first-child>div:last-child]:p-3 [&>div:last-child]:m-0 [&>div:last-child]:p-3 [&>div:last-child>div:first-child]:m-0 [&>div:last-child>div:first-child]:pt-0 [&_[aria-live]:empty]:hidden [&_h3]:text-lg"
+              className="h-full [&>div:first-child>div:last-child]:p-3 [&>div:last-child]:m-0 [&>div:last-child]:p-3 [&>div:last-child>div:first-child]:m-0 [&>div:last-child>div:first-child]:pt-0 [&_[aria-live]:empty]:hidden [&_h3]:text-lg [&_h3_a]:inline-flex [&_h3_a]:min-h-11 [&_h3_a]:min-w-11 [&_h3_a]:items-center"
             />
           ))}
         </div>

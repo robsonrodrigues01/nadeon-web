@@ -5,6 +5,9 @@ import { useHeroSwipe } from "@/components/hero-swipe";
 import Link from "next/link";
 import Image from "next/image";
 
+const HERO_ACTION =
+  "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-5 py-2.5 text-xs text-center lg:px-[1.4vw] lg:py-[0.85vw] lg:text-[calc(0.625rem+0.3vw)] font-bold uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-accent";
+
 interface HeroAction {
   label: string;
   href: string;
@@ -20,7 +23,7 @@ interface HeroSlide {
   /** Dark photos get light text, light photos get dark text. */
   tone: "dark" | "human";
   desktop: string;
-  mobile: string;
+  mobile: { src: string; width: number; height: number };
   alt: string;
 }
 
@@ -41,7 +44,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       secondary: { label: "Find my formula", href: "/human/quiz" },
       tone: "dark",
       desktop: "/heroes/biohack-water.webp",
-      mobile: "/heroes/biohack-m.webp",
+      mobile: { src: "/heroes/biohack-m.webp", width: 941, height: 1672 },
       alt: "BioHack jar surrounded by a ring of glowing particles",
     },
     {
@@ -59,7 +62,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       },
       tone: "human",
       desktop: "/heroes/full-charge-kitchen.webp",
-      mobile: "/heroes/full-charge-m.webp",
+      mobile: { src: "/heroes/full-charge-m.webp", width: 900, height: 1600 },
       alt: "Full Charge bottle in warm golden studio lighting",
     },
     {
@@ -76,7 +79,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       },
       tone: "dark",
       desktop: "/heroes/day-shift-spa.webp",
-      mobile: "/heroes/day-shift-m.webp",
+      mobile: { src: "/heroes/day-shift-m.webp", width: 900, height: 1600 },
       alt: "Day Shift hydrating gel-cream bottle in warm golden studio lighting",
     },
     {
@@ -88,7 +91,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       secondary: { label: "Shop all formulas", href: "/human/shop" },
       tone: "human",
       desktop: "/heroes/quiz-olive.webp",
-      mobile: "/heroes/quiz-m.webp",
+      mobile: { src: "/heroes/quiz-m.webp", width: 900, height: 1613 },
       alt: "BioHack, Powerhouse, Full Charge and Double Shot side by side",
     },
   ];
@@ -154,13 +157,13 @@ export function Hero({
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:mt-[1.5vw] lg:justify-start lg:gap-[1vw]">
                     <Link
                       href={item.primary.href}
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-accent px-5 py-2.5 text-xs text-center lg:px-[1.4vw] lg:py-[0.85vw] lg:text-[calc(0.625rem+0.3vw)] font-bold uppercase tracking-wider text-accent-fg shadow-card transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-accent"
+                      className={`${HERO_ACTION} bg-accent text-accent-fg shadow-card transition-transform hover:scale-105`}
                     >
                       {item.primary.label}
                     </Link>
                     <Link
                       href={item.secondary.href}
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-bg/50 px-5 py-2.5 text-xs text-center lg:border-2 lg:bg-bg/60 lg:px-[1.4vw] lg:py-[0.85vw] lg:text-[calc(0.625rem+0.3vw)] font-bold uppercase tracking-wider text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+                      className={`${HERO_ACTION} border border-border bg-bg/50 lg:border-2 lg:bg-bg/60 text-fg transition-colors hover:border-fg`}
                     >
                       {item.secondary.label}
                     </Link>
@@ -174,12 +177,11 @@ export function Hero({
             {/* All mobile products start below the upper third of the portrait. */}
             <div className="absolute inset-x-0 bottom-0 h-[143%]">
               <Image
-                src={slide.mobile}
+                {...slide.mobile}
                 alt={slide.alt}
-                fill
                 sizes="100vw"
                 preload={current === 0}
-                className="object-contain object-bottom"
+                className="h-full w-full object-contain object-bottom"
               />
             </div>
           </div>

@@ -9,6 +9,8 @@ import { useMarket } from "@/lib/market";
 import type { KitCartLine } from "./kit-lines";
 import { homeGrid } from "./home-grid";
 
+const PHOTO_FRAME =
+  "relative flex size-24 items-center justify-center sm:size-36 lg:size-28 xl:size-36";
 const PHOTO_SIZES =
   "(min-width: 80rem) 9rem, (min-width: 64rem) 7rem, (min-width: 40rem) 9rem, 6rem";
 
@@ -114,7 +116,7 @@ export function BundleSection({
 
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row xl:gap-6">
               <div className="flex min-w-0 flex-col items-center rounded-card border border-border bg-bg p-4 sm:p-6 shadow-card">
-                <div className="h-24 w-24 sm:h-36 sm:w-36 lg:size-28 xl:size-36 relative flex items-center justify-center">
+                <div className={PHOTO_FRAME}>
                   <ProductPhoto
                     images={photos["biohack"]}
                     src="/products/biohack.webp"
@@ -134,7 +136,7 @@ export function BundleSection({
               </div>
               <span className="text-3xl font-black text-accent">+</span>
               <div className="flex min-w-0 flex-col items-center rounded-card border border-border bg-bg p-4 sm:p-6 shadow-card">
-                <div className="h-24 w-24 sm:h-36 sm:w-36 lg:size-28 xl:size-36 relative flex items-center justify-center">
+                <div className={PHOTO_FRAME}>
                   <ProductPhoto
                     images={photos["renew"]}
                     src="/products/renew.webp"

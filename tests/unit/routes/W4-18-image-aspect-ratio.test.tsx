@@ -26,7 +26,8 @@ describe("W4-18 image aspect ratios", () => {
     const photo = screen.getByRole("img", {
       name: "BioHack jar surrounded by a ring of glowing particles",
     });
-    expect(photo.dataset.nimg).toBe("fill");
+    expect(photo.getAttribute("width")).toBe("941");
+    expect(photo.getAttribute("height")).toBe("1672");
     expect(photo.className).toContain("object-contain");
     expect(
       document.querySelector("img[data-banner-subject]")?.className

@@ -107,3 +107,57 @@ test("the quiz artwork fits at extreme width and slide changes keep the routine 
     )
     .toBe(true);
 });
+
+test("routine title grows under magnification and home controls have room for touch", async ({
+  page,
+}) => {
+  const title = page.getByRole("heading", {
+    name: /build your daily routine/i,
+  });
+  const fontSize = () =>
+    title.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  await page.setViewportSize({ width: 800, height: 900 });
+  const original = await fontSize();
+  for (const width of [400, 320, 768, 1280, 3840]) {
+    await page.setViewportSize({ width, height: 900 });
+    // Half the CSS viewport models 2x zoom. Native zoom is verified in Chrome.
+    if (width === 400) expect(2 * (await fontSize())).toBeGreaterThan(original);
+    const small = await page
+      .locator("main :is(a, button, summary, input):visible")
+      .evaluateAll((controls) =>
+        controls
+          .filter((el) => {
+            const { width, height } = el.getBoundingClientRect();
+            return width < 44 || height < 44;
+          })
+          .map((el) => el.getAttribute("aria-label") || el.textContent)
+      );
+    expect(small).toEqual([]);
+  }
+});
+
+test("keyboard users can reach the last formula with visible focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const rail = page.getByRole("tabpanel");
+  const cards = rail.getByRole("article");
+  await page.getByRole("tab", { name: /^all\b/i }).focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const name = cards.first().getByRole("heading").getByRole("link");
+  await expect(name).toBeFocused();
+  expect(
+    await name.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return (
+        el.matches(":focus-visible") &&
+        (style.outlineStyle !== "none" || style.boxShadow !== "none")
+      );
+    })
+  ).toBe(true);
+  const next = page.getByRole("button", { name: "Next product" });
+  for (let i = 1; i < (await cards.count()); i++) await next.press("Enter");
+  await rail.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await expect(cards.last()).toBeInViewport({ ratio: 0.99 });
+});
