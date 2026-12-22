@@ -262,7 +262,15 @@ export function DailyRoutine({ products }: DailyRoutineProps) {
         <div
           ref={rail}
           onPointerDown={() => setPaused(true)}
-          onFocus={() => setPaused(true)}
+          onFocus={({ target }) => {
+            setPaused(true);
+            if (target.matches(":focus-visible")) {
+              target.closest("article")?.scrollIntoView?.({
+                block: "nearest",
+                inline: "nearest",
+              });
+            }
+          }}
           id={PANEL_ID}
           role="tabpanel"
           aria-labelledby={`tab-${formatSlug(activeTab)}`}
