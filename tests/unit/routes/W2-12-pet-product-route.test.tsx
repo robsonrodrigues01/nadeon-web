@@ -288,7 +288,7 @@ describe("Route W2-12: /pet/products/[slug]", () => {
     });
   }, 15000);
 
-  it("renders inside section, science, audience, comparison, and vet sections", async () => {
+  it("renders inside section, science, audience, and comparison sections, with no vet claim", async () => {
     const pageJsx = await PetProductDetailPage({
       params: Promise.resolve({ slug: "more-good-years" }),
     });
@@ -327,10 +327,10 @@ describe("Route W2-12: /pet/products/[slug]", () => {
       screen.queryByRole("heading", { name: /similar formulas/i })
     ).toBeNull();
 
-    // Vet section
-    expect(
-      screen.getByRole("heading", { name: /formulated with a veterinarian/i })
-    ).toBeTruthy();
+    // No vet review claim until a named veterinarian signs off
+    expect(document.body.textContent).not.toMatch(
+      /vet[- ]reviewed|(formulated with|reviewed by) a (licensed )?veterinarian/i
+    );
   });
 
   it("renders Featured kits with Add the kit buttons", async () => {

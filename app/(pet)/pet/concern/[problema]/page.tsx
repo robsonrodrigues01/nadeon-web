@@ -242,24 +242,6 @@ export default async function ConcernPage({
           </section>
 
           <section
-            aria-labelledby="vet-note-heading"
-            className="grid gap-4 rounded-card bg-bg-elevated p-6 sm:grid-cols-[1fr_2fr] sm:p-8"
-          >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
-                A NOTE FROM OUR VET
-              </p>
-              <h2
-                id="vet-note-heading"
-                className="mt-2 font-archivo text-2xl font-extrabold uppercase text-fg"
-              >
-                To be confirmed
-              </h2>
-            </div>
-            <p className="text-fg-muted">To be confirmed.</p>
-          </section>
-
-          <section
             id="related-concerns"
             aria-labelledby="related-heading"
             className="py-12 sm:py-16"

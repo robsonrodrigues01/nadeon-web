@@ -130,25 +130,24 @@ export default async function BreedGuidePage({ params }: BreedGuidePageProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <div
-                aria-hidden="true"
-                className="w-10 h-10 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center font-bold text-accent text-xs"
-              >
-                DVM
-              </div>
-              <div>
-                <div className="font-bold text-fg">
-                  Reviewed by{" "}
-                  {breed.reviewer !== "To be confirmed"
-                    ? breed.reviewer
-                    : "Veterinary Advisory Board (To be confirmed)"}
+            {breed.reviewer !== "To be confirmed" && (
+              <div className="flex items-center gap-3">
+                <div
+                  aria-hidden="true"
+                  className="w-10 h-10 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center font-bold text-accent text-xs"
+                >
+                  DVM
                 </div>
-                <div className="text-xs opacity-75">
-                  License # To be confirmed · Date To be confirmed
+                <div>
+                  <div className="font-bold text-fg">
+                    Reviewed by {breed.reviewer}
+                  </div>
+                  <div className="text-xs opacity-75">
+                    License # To be confirmed · Date To be confirmed
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
