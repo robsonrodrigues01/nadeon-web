@@ -153,14 +153,15 @@ jobs:
               config="$RUNNER_TEMP/mobile.json"
               jq 'del(.ci.collect.settings.preset)' lighthouserc.json > "$config"
             fi
-            pnpm dlx @lhci/cli@0.14.0 collect --config="$config" --url="$url" --startServerCommand="pnpm start"
-            jq -es --arg device "$device" --arg url "$url" '
-              length == 3 and all(.configSettings.formFactor == $device and
+            pnpm dlx @lhci/cli@0.18.0 collect --config="$config" --url="$url" --startServerCommand="pnpm start"
+            jq -es --arg device "$device" --arg url "$url" --argjson runs "$(jq .ci.collect.numberOfRuns "$config")" '
+              length == $runs and all(.configSettings.formFactor == $device and
                 .finalUrl == $url and .runtimeError == null and
-                .categories.performance.score != null)
+                .categories.performance.score != null and
+                all(.audits[]; .scoreDisplayMode != "error"))
             ' .lighthouseci/lhr-*.json
             jq -c '[.configSettings.formFactor, (.categories[] | {id, score})]' .lighthouseci/lhr-*.json
-            pnpm dlx @lhci/cli@0.14.0 assert
+            pnpm dlx @lhci/cli@0.18.0 assert
             mv .lighthouseci "lighthouse-$device"
           done
 
