@@ -92,7 +92,7 @@ export function TrustStrip({
       >
         <ul
           role="list"
-          className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-6 lg:grid-cols-4 lg:gap-6"
+          className="grid grid-cols-2 max-[320px]:grid-cols-1 max-[320px]:wrap-anywhere gap-x-4 gap-y-6 sm:gap-6 lg:grid-cols-4 lg:gap-6"
         >
           {resolvedItems.map((item, index) => {
             const defaultIcon = isPet ? (

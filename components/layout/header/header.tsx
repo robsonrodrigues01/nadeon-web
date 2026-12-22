@@ -118,12 +118,12 @@ export function Header({
       role="banner"
       data-theme={variant}
       className={cn(
-        "sticky top-0 z-40 w-full transition-colors border-b border-border",
+        "max-[320px]:static sticky top-0 z-40 w-full transition-colors border-b border-border",
         isPet ? "bg-bg text-fg" : "bg-bg-elevated text-fg",
         className
       )}
     >
-      <div className="mx-auto flex h-18 sm:h-20 w-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-[320px]:h-auto max-[320px]:flex-col max-[320px]:gap-0 max-[320px]:px-0 h-18 sm:h-20 w-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-8 lg:px-12">
         {/* Brand Logo */}
         <div className="flex min-w-0 items-center">
           <Logo variant={variant} />
@@ -203,7 +203,7 @@ export function Header({
         </div>
 
         {/* Mobile Action Controls */}
-        <div className="flex xl:hidden items-center gap-2">
+        <div className="flex xl:hidden items-center gap-2 max-[320px]:gap-0">
           <Link
             href="/search"
             aria-label="Search products"

@@ -161,3 +161,19 @@ test("keyboard users can reach the last formula with visible focus", async ({
     })
   ).toBe(true);
 });
+
+test("narrow desktop windows reflow at 400% zoom", async ({ page }) => {
+  // 800 x 900 at 400% browser zoom.
+  await page.setViewportSize({ width: 200, height: 225 });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(200);
+  for (const control of await page
+    .getByRole("banner")
+    .locator("a:visible, button:visible")
+    .all()) {
+    const box = await control.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+  }
+});
