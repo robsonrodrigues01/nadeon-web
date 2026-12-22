@@ -3,33 +3,24 @@
  */
 import React from "react";
 import { describe, it, expect, afterEach, vi } from "vitest";
-import {
-  render,
-  screen,
-  within,
-  fireEvent,
-  cleanup,
-} from "@testing-library/react";
+import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import PetPage, { metadata } from "@/app/(pet)/pet/page";
 import { HeroCarousel } from "@/app/(pet)/pet/_components/hero-carousel";
 import { WhoForSection } from "@/app/(pet)/pet/_components/who-for-section";
 import { ShopByNeedSection } from "@/app/(pet)/pet/_components/shop-by-need-section";
 import { DoseByWeightSection } from "@/app/(pet)/pet/_components/dose-by-weight-section";
 import { BestSellersSection } from "@/app/(pet)/pet/_components/best-sellers-section";
-import { TasteTestSection } from "@/app/(pet)/pet/_components/taste-test-section";
-import { ByLifeStageSection } from "@/app/(pet)/pet/_components/by-life-stage-section";
 import { WhyNmnSection } from "@/app/(pet)/pet/_components/why-nmn-section";
 import { WhatToExpectSection } from "@/app/(pet)/pet/_components/what-to-expect-section";
 import { QualityInNumbersSection } from "@/app/(pet)/pet/_components/quality-in-numbers-section";
 import { ChewOrOilSection } from "@/app/(pet)/pet/_components/chew-or-oil-section";
 import { SubscribeSaveSection } from "@/app/(pet)/pet/_components/subscribe-save-section";
-import { ReviewsSection } from "@/app/(pet)/pet/_components/reviews-section";
-import { PackUgcSection } from "@/app/(pet)/pet/_components/pack-ugc-section";
 import { JournalSection } from "@/app/(pet)/pet/_components/journal-section";
 import { FaqSection } from "@/app/(pet)/pet/_components/faq-section";
 import { AndForYouSection } from "@/app/(pet)/pet/_components/and-for-you-section";
 import { BottomCtaBanner } from "@/app/(pet)/pet/_components/bottom-cta-banner";
 import { PetRegulatoryNotice } from "@/app/(pet)/pet/_components/pet-regulatory-notice";
+import { Footer } from "@/components/layout/footer";
 import { mockCatalogProvider } from "@/lib/providers/mock/catalog";
 
 // Kits e vale-presente ficam escondidos no lançamento; estes testes cobrem o código com eles ligados.
@@ -55,39 +46,40 @@ describe("W2-03 Pet Home Route (/pet)", () => {
     render(pageJsx);
 
     expect(screen.getByRole("main")).toBeDefined();
-    expect(screen.getByText("NMN FOR DOGS · CATS · HORSES")).toBeDefined();
-    expect(screen.getByText("Who are we shopping for?")).toBeDefined();
-    expect(screen.getByText("What does your dog need?")).toBeDefined();
-    expect(screen.getByText("How many chews a day?")).toBeDefined();
-    expect(screen.getByText("Daily NMN soft chews")).toBeDefined();
-    expect(screen.getByText("A chew they actually want")).toBeDefined();
-    expect(screen.getByText("Right for their age")).toBeDefined();
-    expect(screen.getByText("Why NMN for pets?")).toBeDefined();
-    expect(screen.getByText("Good things take a few weeks")).toBeDefined();
-    expect(screen.getByText("Release specs for every lot")).toBeDefined();
-    expect(screen.getByText("Pick the format that fits")).toBeDefined();
-    expect(screen.getByText("Never run out")).toBeDefined();
-    expect(screen.getByText("Happy tails")).toBeDefined();
-    expect(screen.getByText("Share your pack")).toBeDefined();
-    const pack = within(
-      screen.getByRole("region", { name: "Share your pack" })
-    );
-    expect(
-      pack.getByRole("link", { name: "Tag @nadeonlabs" }).getAttribute("href")
-    ).toBe("https://instagram.com/nadeonlabs");
-    expect(pack.queryAllByText("@nadeonlabs")).toHaveLength(0);
-    expect(pack.queryByText(/fill this grid/i)).toBeNull();
-    expect(screen.getByText("For pet parents")).toBeDefined();
-    expect(screen.getByText("Pet parent FAQ")).toBeDefined();
-    expect(screen.getByText("And for you")).toBeDefined();
-    expect(screen.getByText("Give them more good years.")).toBeDefined();
+    for (const name of [
+      "More good years together.",
+      "Who are we shopping for?",
+      "Daily NMN for every pet",
+      "What does your dog need?",
+      "How many chews a day?",
+      "Why NMN for pets?",
+      "Pick the format that fits",
+      "Good things take a few weeks",
+      "Release specs for every lot",
+      "Never run out",
+      "For pet parents",
+      "And for you",
+      "Pet parent FAQ",
+      "Give them more good years.",
+    ])
+      expect(screen.getByRole("heading", { name })).toBeDefined();
+  });
 
-    // Regulatory notice check
+  it("invents no ratings, verified buyers or vet review", async () => {
+    render(await PetPage());
+    expect(screen.getByText(/no reviews yet/i)).toBeDefined();
+    expect(document.body.textContent).not.toMatch(
+      /out of 5|verified|vet-reviewed|third-party tested/i
+    );
+  });
+
+  it("leaves the FDA, animal use and equine notices to the pet footer", () => {
+    render(<Footer line="pet" />);
     expect(
-      screen.getAllByText(
-        /For animal use only\. Equine products: not for horses intended for food\./i
-      ).length
-    ).toBeGreaterThanOrEqual(1);
+      screen.getByText(
+        /Food and Drug Administration.*For animal use only\. Equine products: not for horses intended for food\./i
+      )
+    ).toBeDefined();
   });
 
   describe("Section 5.1 Catálogo Buttons and Fields Coverage", () => {
@@ -126,7 +118,9 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       const shopGoldenYears = screen.getByRole("link", {
         name: /shop golden years/i,
       });
-      expect(shopGoldenYears.getAttribute("href")).toBe("/pet/dogs");
+      expect(shopGoldenYears.getAttribute("href")).toBe(
+        "/pet/products/golden-years"
+      );
       const jointBundle = screen.getByRole("link", {
         name: /see the joint bundle/i,
       });
@@ -138,7 +132,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
           .getByRole("group", { name: /of 3:/i })
           .querySelector("img")
           ?.getAttribute("src")
-      ).toContain("pet-golden-years");
+      ).toContain("golden-years-d");
       // Go to Slide 3
       fireEvent.click(screen.getByRole("button", { name: /^Go to slide 3/i }));
       checkBanner();
@@ -147,7 +141,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
           .getByRole("group", { name: /of 3:/i })
           .querySelector("img")
           ?.getAttribute("src")
-      ).toContain("pet-purr-mode");
+      ).toContain("purr-mode-d");
       const buildSub = screen.getByRole("link", {
         name: /build a subscription/i,
       });
@@ -156,8 +150,10 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       expect(howItWorks.getAttribute("href")).toBe("#how-it-works");
     });
 
-    it("Who are we shopping for?: Dogs, Cats and Horses links", () => {
-      render(<WhoForSection />);
+    it("Who are we shopping for?: Dogs, Cats and Horses links", async () => {
+      const products = await mockCatalogProvider.getProducts({ line: "pet" });
+      render(<WhoForSection products={products} />);
+      expect(screen.getByText("10 formulas")).toBeDefined();
 
       const shopDogs = screen.getByRole("link", { name: /shop dogs/i });
       expect(shopDogs.getAttribute("href")).toBe("/pet/dogs");
@@ -178,7 +174,12 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       expect(screen.getByText("Skin & coat")).toBeDefined();
 
       const links = screen.getAllByRole("link");
-      expect(links.length).toBe(4);
+      expect(links.map((link) => link.getAttribute("href"))).toEqual([
+        "/pet/products/more-good-years",
+        "/pet/products/golden-years",
+        "/pet/products/still-sharp",
+        "/pet/products/shine-on",
+      ]);
     });
 
     it("How many chews a day?: weight tiers and action buttons", () => {
@@ -194,8 +195,10 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       });
       expect(shopChews.getAttribute("href")).toBe("/pet/dogs");
 
-      const quizLink = screen.getByRole("link", { name: /take the quiz/i });
-      expect(quizLink.getAttribute("href")).toBe("/pet/quiz");
+      const calculator = screen.getByRole("link", {
+        name: /calculate my pet's dose/i,
+      });
+      expect(calculator.getAttribute("href")).toBe("/pet/dose-calculator");
     });
 
     it("Best sellers: format tabs (Chews, Treats, Oils, Powder) and Add to cart buttons", async () => {
@@ -204,7 +207,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
 
       const chewsTab = screen.getByRole("tab", { name: "Chews" });
       const treatsTab = screen.getByRole("tab", { name: "Treats" });
-      const oilsTab = screen.getByRole("tab", { name: "Oils" });
+      const oilsTab = screen.getByRole("tab", { name: "Oils & drops" });
       const powderTab = screen.getByRole("tab", { name: "Powder" });
 
       expect(chewsTab).toBeDefined();
@@ -212,7 +215,7 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       expect(oilsTab).toBeDefined();
       expect(powderTab).toBeDefined();
 
-      // Default tab Chews has Add to cart buttons
+      // Default tab All has Add to cart buttons
       const addToCartButtons = screen.getAllByRole("button", {
         name: /^add to cart: /i,
       });
@@ -229,25 +232,6 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       expect(powderTab.getAttribute("aria-selected")).toBe("true");
     });
 
-    it("Taste test: Try a jar CTA link", () => {
-      render(<TasteTestSection />);
-
-      const tryJar = screen.getByRole("link", { name: /try a jar/i });
-      expect(tryJar.getAttribute("href")).toBe("/pet/dogs");
-    });
-
-    it("By life stage: Shop adult dogs and Shop senior dogs", () => {
-      render(<ByLifeStageSection />);
-
-      const adultDogs = screen.getByRole("link", { name: /shop adult dogs/i });
-      expect(adultDogs.getAttribute("href")).toBe("/pet/dogs");
-
-      const seniorDogs = screen.getByRole("link", {
-        name: /shop senior dogs/i,
-      });
-      expect(seniorDogs.getAttribute("href")).toBe("/pet/dogs");
-    });
-
     it("Why NMN for pets: 3 pillars with Claim", () => {
       render(<WhyNmnSection />);
 
@@ -256,23 +240,29 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       expect(screen.getByText("Dose by weight")).toBeDefined();
     });
 
-    it("What to expect: Start today and Subscribe & save 15%", () => {
+    it("What to expect: Start today and Subscribe & save", () => {
       render(<WhatToExpectSection />);
 
       const startToday = screen.getByRole("link", { name: /start today/i });
       expect(startToday.getAttribute("href")).toBe("/pet/dogs");
 
       const subSave = screen.getByRole("link", {
-        name: /subscribe & save 15%/i,
+        name: /subscribe & save/i,
       });
       expect(subSave.getAttribute("href")).toBe("/pet/subscribe");
     });
 
-    it("Quality in numbers: Look up your lot link", () => {
-      render(<QualityInNumbersSection />);
+    it("Quality in numbers: explains the lot number until reports exist", () => {
+      const { rerender } = render(
+        <QualityInNumbersSection hasReports={false} />
+      );
+      const link = () => screen.getByRole("link").getAttribute("href");
+      expect(screen.getByText(/first lots publishing soon/i)).toBeDefined();
+      expect(link()).toBe("/lab-results#lot-number-hint");
 
-      const lookupLot = screen.getByRole("link", { name: /look up your lot/i });
-      expect(lookupLot.getAttribute("href")).toBe("/lab-results");
+      rerender(<QualityInNumbersSection hasReports />);
+      expect(screen.queryByText(/publishing soon/i)).toBeNull();
+      expect(link()).toBe("/lab-results");
     });
 
     it("Chew or oil?: Shop soft chews, Shop oils and Get the bundle", () => {
@@ -288,30 +278,20 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       expect(getBundle.getAttribute("href")).toBe("/pet/kits");
     });
 
-    it("Subscribe & save: Build a subscription link", () => {
-      render(<SubscribeSaveSection />);
+    it("Subscribe & save: Build a subscription link, terms from the catalog", async () => {
+      const products = await mockCatalogProvider.getProducts({ line: "pet" });
+      const { rerender } = render(<SubscribeSaveSection products={products} />);
+      expect(
+        screen.getByText("Save 15%, delivered every 30, 60, or 90 days.")
+      ).toBeDefined();
+
+      rerender(<SubscribeSaveSection products={[]} />);
+      expect(screen.getAllByRole("listitem")).toHaveLength(2);
 
       const buildSub = screen.getByRole("link", {
         name: /build a subscription/i,
       });
       expect(buildSub.getAttribute("href")).toBe("/pet/subscribe");
-    });
-
-    it("Reviews: does not link to the growth-stage reviews page", () => {
-      render(<ReviewsSection />);
-      expect(
-        screen.queryByRole("link", { name: /read all reviews/i })
-      ).toBeNull();
-    });
-
-    it("Pack UGC: Tag @nadeonlabs external link", () => {
-      render(<PackUgcSection />);
-
-      const tagLink = screen.getByRole("link", { name: /tag @nadeonlabs/i });
-      expect(tagLink.getAttribute("href")).toBe(
-        "https://instagram.com/nadeonlabs"
-      );
-      expect(tagLink.getAttribute("target")).toBe("_blank");
     });
 
     it("Journal: does not link to the growth-stage journal page", () => {
@@ -325,16 +305,15 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       const allFaqs = screen.getByRole("link", { name: /all faqs/i });
       expect(allFaqs.getAttribute("href")).toBe("/faq");
 
-      const faqBtn = screen.getByRole("button", {
-        name: /how many chews should my dog take\?/i,
-      });
-      expect(faqBtn.getAttribute("aria-expanded")).toBe("false");
-
-      fireEvent.click(faqBtn);
-      expect(faqBtn.getAttribute("aria-expanded")).toBe("true");
-
-      fireEvent.click(faqBtn);
-      expect(faqBtn.getAttribute("aria-expanded")).toBe("false");
+      const answer = screen.getByText(/dosing is based on weight/i);
+      expect(answer.closest("details")?.open).toBe(false);
+      fireEvent.click(screen.getByText(/how many chews should my dog take\?/i));
+      expect(answer.closest("details")?.open).toBe(true);
+      expect(
+        screen
+          .getByRole("link", { name: /share your pack @nadeonlabs/i })
+          .getAttribute("href")
+      ).toBe("https://instagram.com/nadeonlabs");
     });
 
     it("And for you: Visit Nadeon Human link", () => {

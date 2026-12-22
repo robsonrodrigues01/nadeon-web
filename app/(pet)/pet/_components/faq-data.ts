@@ -12,21 +12,20 @@ export const PET_FAQS: FaqItem[] = [
   {
     question: "Is NMN safe for senior dogs?",
     answer:
-      "Yes. NMN is a naturally occurring precursor to NAD+, which diminishes with age. Our senior dog formulations are vet-reviewed and third-party tested for purity and microbiological safety.",
+      "NMN is a building block of NAD+, which dogs make less of as they get older. Ask your vet before you start, especially if your dog takes medication or has a health condition.",
   },
   {
     question: "Can I combine chews and oils?",
     answer:
-      "Yes. Many pet parents start with daily soft chews and add our targeted oils for extra joint or calming support during periods of higher activity or stiffness.",
+      "Yes. Many pet parents start with daily soft chews and add our targeted oils.",
   },
   {
-    question: "Are the cat drops flavored?",
-    answer:
-      "Our cat formulas are crafted with a subtle salmon note that blends seamlessly with wet food or can be applied directly via the calibrated dropper.",
+    question: "How do I give the cat drops?",
+    answer: "Add 5 drops a day directly onto your cat's food.",
   },
   {
     question: "How do I use the horse top-dress?",
     answer:
-      "Simply top-dress onto your horse's normal morning or evening grain ration using the included measured scoop. Formulated for equine palatability.",
+      "Top-dress onto your horse's normal morning or evening grain ration using the included measured scoop.",
   },
 ];

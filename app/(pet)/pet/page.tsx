@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { catalogProvider } from "@/lib/providers";
+import { catalogProvider, labsProvider } from "@/lib/providers";
 import {
   buildMetadata,
   buildFaqJsonLd,
@@ -11,23 +11,18 @@ import { PET_FAQS } from "./_components/faq-data";
 import {
   HeroCarousel,
   WhoForSection,
+  BestSellersSection,
   ShopByNeedSection,
   DoseByWeightSection,
-  BestSellersSection,
-  TasteTestSection,
-  ByLifeStageSection,
   WhyNmnSection,
+  ChewOrOilSection,
   WhatToExpectSection,
   QualityInNumbersSection,
-  ChewOrOilSection,
   SubscribeSaveSection,
-  ReviewsSection,
-  PackUgcSection,
   JournalSection,
-  FaqSection,
   AndForYouSection,
+  FaqSection,
   BottomCtaBanner,
-  PetRegulatoryNotice,
 } from "./_components";
 import { toProductCardData } from "@/components/commerce/product-card/product-card-data";
 
@@ -39,7 +34,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function PetPage() {
-  const petProducts = await catalogProvider.getProducts({ line: "pet" });
+  const [petProducts, lots] = await Promise.all([
+    catalogProvider.getProducts({ line: "pet" }),
+    labsProvider.listLots(),
+  ]);
 
   const faqSchema = buildFaqJsonLd(PET_FAQS);
   const breadcrumbSchema = buildBreadcrumbJsonLd([
@@ -64,24 +62,24 @@ export default async function PetPage() {
         tabIndex={-1}
       >
         <HeroCarousel />
-        <WhoForSection />
+        <WhoForSection products={petProducts} />
+        <BestSellersSection products={petProducts.map(toProductCardData)} />
         <ShopByNeedSection />
         <DoseByWeightSection />
-        <BestSellersSection products={petProducts.map(toProductCardData)} />
-        <TasteTestSection />
-        <ByLifeStageSection />
         <WhyNmnSection />
-        <WhatToExpectSection />
-        <QualityInNumbersSection />
         <ChewOrOilSection />
-        <SubscribeSaveSection />
-        <ReviewsSection />
-        <PackUgcSection />
+        <WhatToExpectSection />
+        <QualityInNumbersSection
+          hasReports={lots.some(
+            (lot) => lot.coaUrl && lot.status !== "pending"
+          )}
+        />
+        <SubscribeSaveSection products={petProducts} />
         <JournalSection />
-        <FaqSection />
         <AndForYouSection />
+        <FaqSection />
+        {/* The pet footer carries the FDA, animal use and equine notices. */}
         <BottomCtaBanner />
-        <PetRegulatoryNotice />
       </main>
     </>
   );
