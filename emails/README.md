@@ -3,6 +3,7 @@
 Cada arquivo `.liquid` tem no topo o assunto, a prévia, a família e os avisos. O resto é o miolo. Topo, rodapé, estilos e botão vêm de `scripts/build-emails.mjs`.
 
 - `node scripts/build-emails.mjs` gera em `build/emails/` o arquivo pronto para colar na Shopify, mais `manifest.json` com assunto e prévia.
+- Os e-mails de marketing saem também como `*.section.html`, só com o miolo. É essa versão que vai na Shopify: no editor do Messaging, Adicionar seção > Liquid personalizado. Assunto e prévia vão nos campos do editor.
 - `ruby scripts/preview-emails.rb` preenche os modelos com os dados de `emails/samples.json` e monta a galeria em `build/emails/preview/`. É essa pasta que vai para o artifact "E-mails da Nadeon" no Claude. Precisa da gem `liquid` (`gem install liquid`), que não entra no projeto.
 
 Famílias: `order` (pedido, assinatura e conta, sem propaganda nem cancelamento) e `marketing` (com cancelamento e preferências).
@@ -32,5 +33,8 @@ Promoção para tudo (4 de julho e Black Friday) vai para quem está inscrito, s
 - 14 (código de acesso) não tem modelo aqui: o painel só deve permitir logo e cores.
 - 15: as variáveis `gift_card.*` não estão na lista oficial de notificações.
 - 17 a 21: confirmar quais modelos existem. A lista pública não diz se há um para pausa e cancelamento feitos pelo cliente.
-- Jornadas: confirmar se a automação aceita e-mail com código próprio e se a variável de abertura é `open_tracking_block` ou `open_tracking` (a documentação usa os dois nomes).
+- Jornadas: o editor aceita o nosso código (conferido em 22/12/2026). Ele não deixa apagar o cabeçalho nem o rodapé da Shopify, então o nome da loja e o link de cancelar aparecem duas vezes: decidir como esconder ou combinar com o nosso marrom.
+- O rodapé da Shopify usa o endereço da loja, que hoje aparece como "NY 07011". O certo é Clifton, NJ.
+- Editar os passos de uma automação pede o app Shopify Flow, que não está instalado.
+- A variável de abertura pode ser `open_tracking_block` ou `open_tracking`: a documentação usa os dois nomes.
 - `10-review` só liga quando o formulário de avaliação abrir. `13-inactive-1` leva à página de preferências, que abre junto com a newsletter (`NEWSLETTER_ENABLED`).
