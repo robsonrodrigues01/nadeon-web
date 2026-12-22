@@ -62,6 +62,15 @@ const hiddenRoutes = [
   "/ingredients",
 ] as const;
 
+// Formulários fechados no lançamento (lib/launch.ts): o aviso entra no lugar.
+const closedForms = [
+  ["/professionals", "Applications opening soon"],
+  ["/affiliates", "Applications opening soon"],
+  ["/wholesale", "Applications opening soon"],
+  ["/courses/30-day-longevity", "Course sign-ups opening soon"],
+  ["/courses/senior-dog-care", "Course sign-ups opening soon"],
+] as const;
+
 test.describe("W5-32 page route smoke and accessibility", () => {
   test.beforeEach(async ({ page }) => {
     await mockExternalNetwork(page);
@@ -71,6 +80,18 @@ test.describe("W5-32 page route smoke and accessibility", () => {
     test(`${route} is hidden at launch`, async ({ page }) => {
       const response = await page.goto(route);
       expect(response?.status(), `${route} response status`).toBe(404);
+    });
+  }
+
+  for (const [route, notice] of closedForms) {
+    test(`${route} shows the notice in place of the form`, async ({ page }) => {
+      await page.goto(route);
+      await expect(page.getByText(notice)).toBeVisible();
+      await expect(
+        page.getByRole("button", {
+          name: /submit application|send me the free course/i,
+        })
+      ).toHaveCount(0);
     });
   }
 

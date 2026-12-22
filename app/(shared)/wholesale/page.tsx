@@ -3,7 +3,9 @@ import Link from "next/link";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { OpeningSoon } from "@/components/brand/opening-soon";
 import { TrustStrip } from "@/components/brand/trust-strip";
+import { APPLICATION_FORMS_ENABLED } from "@/lib/launch";
 import { MarketProvider } from "@/lib/market/context";
 import { getVisitorMarket } from "@/lib/market/visitor";
 import { buildMetadata } from "@/lib/seo";
@@ -246,7 +248,16 @@ export default async function WholesalePage() {
                 <h3 className="font-archivo text-2xl font-extrabold text-fg">
                   Wholesale application
                 </h3>
-                <WholesaleApplicationForm />
+                {APPLICATION_FORMS_ENABLED ? (
+                  <WholesaleApplicationForm />
+                ) : (
+                  <div className="mt-8">
+                    <OpeningSoon title="Applications opening soon">
+                      We&apos;re not taking applications yet. Please check back
+                      later.
+                    </OpeningSoon>
+                  </div>
+                )}
               </div>
             </div>
           </div>

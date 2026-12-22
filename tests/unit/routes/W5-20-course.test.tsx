@@ -10,6 +10,12 @@ const { contentProviderMock, notFoundMock } = vi.hoisted(() => ({
   }),
 }));
 
+// These cases cover the open form; VIS-51 covers it closed at launch.
+vi.mock("@/lib/launch", async (importActual) => ({
+  ...(await importActual<typeof import("@/lib/launch")>()),
+  APPLICATION_FORMS_ENABLED: true,
+}));
+
 vi.mock("@/lib/providers", () => ({ contentProvider: contentProviderMock }));
 vi.mock("next/navigation", () => ({ notFound: notFoundMock }));
 vi.mock("@/components/layout/announcement-bar", () => ({
