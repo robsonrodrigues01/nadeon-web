@@ -130,7 +130,7 @@
     .down {
       animation: draw-down linear both;
       animation-timeline: view();
-      animation-range: cover 18% cover 58%;
+      animation-range: cover 16% cover 50%;
     }
     @media (min-width: 48rem) {
       .across {
@@ -179,6 +179,6 @@
     clip-path: inset(0 -5% 100% -5%);
   }
   to {
-    clip-path: inset(-2% -5%);
+    clip-path: inset(-2% -5% -20%);
   }
 }
