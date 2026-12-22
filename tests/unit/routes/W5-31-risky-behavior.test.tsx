@@ -27,6 +27,12 @@ import { Claim } from "@/components/commerce/product-card/claim";
 import type { Cart } from "@/lib/providers/client";
 import { accountProvider } from "@/lib/providers";
 
+// These tests cover the cart with checkout open (live cart on).
+vi.mock("@/lib/providers/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/providers/client")>()),
+  CHECKOUT_ENABLED: true,
+}));
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();

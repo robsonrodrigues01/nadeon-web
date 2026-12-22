@@ -10,26 +10,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Regras do projeto Nadeon
 
-Antes de qualquer tarefa, leia este arquivo, o briefing e as seções 0 e 1.4 do
-plano v3 em `/Users/robsoncoffy/Documents/Nadeon/Website/plano-v3-nadeon-web.md`.
+Antes de qualquer tarefa, leia este arquivo e as seções 0 e 1.4 do plano v3 em
+`/Users/robsoncoffy/Documents/Nadeon/Website/plano-v3-nadeon-web.md`.
 Documentação interna em português do Brasil, sem travessão; código, rotas e textos
 do site em inglês. Preserve o bloco gerado pelo Next acima.
 
 ### 1. Fluxo
 
-Reserve com `node scripts/maestri-task.mjs claim <task_id> <agent_id>` e trabalhe
-somente no worktree e branch da tarefa. Use `MAESTRI_HOME` apontando para
-`/Users/robsoncoffy/Documents/Nadeon/Website/nadeon-web/.maestri`, o estado central.
-A cada 60 s, renove a reserva pelo comando `heartbeat <task_id>` do mesmo CLI e
-grave `status/<task_id>/heartbeat` no estado central com data, passo e último
-comando. Se travar, registre `BLOCKED` nessa pasta com motivo e o que destrava,
-e use `block <task_id> <motivo>`; se o CLI faltar, registre o bloqueio no arquivo.
-Por decisão do Robson, o fluxo vigente é local e prevalece sobre o fluxo GitHub
-do plano: faça commit no próprio branch `agy/<task_id>`, sem `git push`, sem abrir
-PR e sem usar `gh pr`. Cumprida a entrega do autor na regra 12, grave `DONE` com
-o SHA do commit, a saída do `pnpm verify`, resumo, riscos e evidências; salve
-checkpoint em `agents/states/<agent_id>.json` no estado central. O Maestro atribui
-a revisão e faz o merge no `main` local após aprovação.
+O projeto não usa mais o Maestri: não há reserva, heartbeat, `BLOCKED`, `DONE` nem
+estado em `.maestri/`. Trabalhe em um branch próprio, em worktree separado
+(`/Users/robsoncoffy/Documents/Nadeon/Website/worktrees/<ID>`), e faça commit nele.
+O merge no `main` exige autorização explícita do Robson: o hook `post-merge` do
+checkout central envia o `main` ao GitHub, e isso publica o site em produção.
+Se algo impedir a tarefa, pare e explique ao Robson o motivo e o que destrava.
 Deploys de produção, domínio, DNS, credenciais, pagamentos reais e gastos
 exigem aprovação explícita do Robson. Segredos ficam fora do Git.
 
@@ -38,24 +31,24 @@ sua área (`pnpm vitest run <pasta>`), lint e typecheck. Comando pesado (`pnpm g
 `pnpm build`, `next build`, suíte completa do Vitest) só um por vez no Mac inteiro:
 `until mkdir /tmp/nadeon-heavy.lock 2>/dev/null; do sleep 15; done`, rode o comando
 e depois `rmdir /tmp/nadeon-heavy.lock`, mesmo se falhar. O gate completo roda uma
-vez, no merge, pelo Maestro.
+vez, antes do merge.
 
-- Certo: reservar `W0-06`, renovar heartbeat e entregar commit local com SHA e verify no `DONE`.
-- Errado: trabalhar no checkout de outro agente ou marcar `DONE` com gate falhando.
+- Certo: entregar o commit no branch da tarefa e pedir autorização para o merge.
+- Errado: fazer merge no `main` sem autorização ou dizer que está pronto com o gate falhando.
 
 ### 2. Escopo
 
-Escreva só nos caminhos autorizados no briefing. `package.json`, lockfile,
+Altere só o que a tarefa pede. `package.json`, lockfile,
 configs, `lib/contracts/`, `styles/tokens.css` e layout raiz (`app/layout.tsx`)
-são compartilhados e exigem tarefa específica que autorize a alteração.
+são compartilhados e exigem autorização específica do Robson.
 
 - Certo: alterar apenas a rota e os testes listados na tarefa.
 - Errado: ajustar `package.json` para resolver uma tarefa que só autoriza uma página.
 
 ### 3. Bibliotecas
 
-Use só bibliotecas presentes no `package.json`. Se precisar de outra, registre
-`BLOCKED` com a justificativa e aguarde a autorização e a tarefa específica.
+Use só bibliotecas presentes no `package.json`. Se precisar de outra, justifique
+e aguarde a autorização do Robson.
 
 - Certo: reutilizar uma biblioteca já declarada.
 - Errado: instalar um pacote novo por conveniência, inclusive como dependência de desenvolvimento.
@@ -63,7 +56,7 @@ Use só bibliotecas presentes no `package.json`. Se precisar de outra, registre
 ### 4. Visual
 
 Use os tokens de `styles/tokens.css`, sem cores hex soltas. As referências são
-as telas desktop e mobile de `design/boards/` indicadas no briefing; confira ambas.
+as telas desktop e mobile de `design/boards/` da página em questão; confira ambas.
 
 - Certo: `color: var(--fg)` seguindo as duas telas da tarefa.
 - Errado: `color: #fff` ou implementar só a referência desktop.
@@ -136,18 +129,15 @@ se alguma faltar, registre a ausência e siga as regras do projeto.
 
 ### 12. Pronto
 
-Para a entrega do autor, exija `pnpm verify` verde no worktree, diff dentro do
-escopo e `DONE` com SHA do commit local e saída da verificação. A revisão por outro
-agente é atribuída pelo Maestro e exige aprovação antes do merge local. Revisores
-usam `git -C /Users/robsoncoffy/Documents/Nadeon/Website/nadeon-web diff main...agy/<task_id>`
-e respondem `APROVADO` ou `MUDANÇAS`, com os achados, somente ao Maestro.
-Para interface, anexe screenshots em 375, 768 e 1280 px em
-`status/<task_id>/shots` no estado central. Playwright, Lighthouse e axe continuam
-restritos ao CI; enquanto indisponível, registre a evidência pendente sem afirmar
-que foi executada. Documentação exige o diff como evidência, sem screenshots.
+Exija `pnpm verify` verde no worktree, diff dentro do escopo e revisão do diff
+(`git diff main...<branch>`) antes de pedir o merge. Na entrega, informe o SHA, o
+resultado da verificação, um resumo e os riscos.
+Para interface, confira a tela em 375, 768 e 1280 px. Playwright, Lighthouse e axe
+rodam no CI; se não rodaram, diga isso sem afirmar que foram executados.
+Documentação exige só o diff como evidência.
 
-- Certo: `DONE` com SHA, verify verde e evidências; Maestro obtém revisão antes do merge local.
-- Errado: declarar verify verde sem executar, fazer merge sem revisão ou usar mocks como prova de integração real.
+- Certo: verify verde, diff revisado, telas conferidas e merge só depois da autorização.
+- Errado: declarar verify verde sem executar ou usar mocks como prova de integração real.
 
 ### 13. Providers no cliente
 

@@ -2,7 +2,12 @@
 
 import React, { useState } from "react";
 import { Lock } from "lucide-react";
-import { cartProvider, type Cart } from "@/lib/providers/client";
+import { CheckoutSoon } from "@/components/commerce/checkout-soon";
+import {
+  CHECKOUT_ENABLED,
+  cartProvider,
+  type Cart,
+} from "@/lib/providers/client";
 import { getInternationalShippingNotice, useMarket } from "@/lib/market";
 import { KITS_ENABLED } from "@/lib/launch";
 import type { CartCatalogProduct, RunCartAction } from "./types";
@@ -151,26 +156,32 @@ export function CartSummary({ cart, catalog, pending, run }: CartSummaryProps) {
       </form>
 
       <div className="mt-6">
-        <button
-          type="button"
-          onClick={handleCheckout}
-          disabled={pending || checkingOut}
-          className="min-h-11 w-full rounded-pill bg-gradient-gold px-6 py-3 text-sm font-bold text-accent-fg hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
-        >
-          Checkout securely
-        </button>
-        {checkoutError && (
-          <p
-            role="alert"
-            className="mt-3 text-center text-sm font-bold text-fg"
-          >
-            Could not update your cart. Try again.
-          </p>
+        {CHECKOUT_ENABLED ? (
+          <>
+            <button
+              type="button"
+              onClick={handleCheckout}
+              disabled={pending || checkingOut}
+              className="min-h-11 w-full rounded-pill bg-gradient-gold px-6 py-3 text-sm font-bold text-accent-fg hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+            >
+              Checkout securely
+            </button>
+            {checkoutError && (
+              <p
+                role="alert"
+                className="mt-3 text-center text-sm font-bold text-fg"
+              >
+                Could not update your cart. Try again.
+              </p>
+            )}
+            <p className="mt-3 flex items-center justify-center gap-2 text-xs text-fg-muted">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              Secure checkout · Skip or cancel subscriptions anytime
+            </p>
+          </>
+        ) : (
+          <CheckoutSoon />
         )}
-        <p className="mt-3 flex items-center justify-center gap-2 text-xs text-fg-muted">
-          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-          Secure checkout · Skip or cancel subscriptions anytime
-        </p>
         {internationalNotice ? (
           <p
             role="note"

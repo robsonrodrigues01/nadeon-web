@@ -22,6 +22,12 @@ import {
   type CartLineItem,
 } from "@/lib/providers/client";
 
+// These tests cover the cart with checkout open (live cart on).
+vi.mock("@/lib/providers/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/providers/client")>()),
+  CHECKOUT_ENABLED: true,
+}));
+
 vi.mock("@/app/(shared)/cart/_components/checkout", () => ({
   redirectToCheckout: vi.fn(),
 }));

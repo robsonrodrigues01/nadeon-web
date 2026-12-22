@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import type { Cart } from "@/lib/providers/client";
+import { CheckoutSoon } from "@/components/commerce/checkout-soon";
+import { CHECKOUT_ENABLED, type Cart } from "@/lib/providers/client";
 import { getInternationalShippingNotice, useMarket } from "@/lib/market";
 import { formatMoney } from "./money";
 
@@ -51,18 +52,22 @@ export function CartDrawerFooter({
       )}
 
       {/* Checkout button */}
-      <button
-        type="button"
-        onClick={handleCheckoutClick}
-        aria-label={`Checkout ${formattedTotal}`}
-        className={`w-full min-h-[48px] rounded-full font-bold text-sm sm:text-base text-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-          isPet
-            ? "bg-fg text-bg hover:opacity-90"
-            : "bg-gradient-gold text-accent-fg hover:brightness-105"
-        }`}
-      >
-        Checkout · {formattedTotal}
-      </button>
+      {CHECKOUT_ENABLED ? (
+        <button
+          type="button"
+          onClick={handleCheckoutClick}
+          aria-label={`Checkout ${formattedTotal}`}
+          className={`w-full min-h-[48px] rounded-full font-bold text-sm sm:text-base text-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            isPet
+              ? "bg-fg text-bg hover:opacity-90"
+              : "bg-gradient-gold text-accent-fg hover:brightness-105"
+          }`}
+        >
+          Checkout · {formattedTotal}
+        </button>
+      ) : (
+        <CheckoutSoon />
+      )}
 
       {/* Taxes & shipping note */}
       {internationalNotice ? (
@@ -80,40 +85,42 @@ export function CartDrawerFooter({
       )}
 
       {/* Express checkout buttons */}
-      <div
-        className="flex gap-1.5 flex-wrap justify-center items-center"
-        aria-label="Express checkout options"
-        role="group"
-      >
-        <button
-          type="button"
-          aria-label="Pay with Apple Pay"
-          className="h-7 min-w-11 px-2.5 rounded-md border border-border/50 bg-fg/5 hover:bg-fg/10 text-fg text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      {CHECKOUT_ENABLED && (
+        <div
+          className="flex gap-1.5 flex-wrap justify-center items-center"
+          aria-label="Express checkout options"
+          role="group"
         >
-          Apple Pay
-        </button>
-        <button
-          type="button"
-          aria-label="Pay with Google Pay"
-          className="h-7 min-w-11 px-2.5 rounded-md border border-border/50 bg-fg/5 hover:bg-fg/10 text-fg text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          Google Pay
-        </button>
-        <button
-          type="button"
-          aria-label="Pay with PayPal"
-          className="h-7 min-w-11 px-2.5 rounded-md border border-border/50 bg-fg/5 hover:bg-fg/10 text-fg text-[11px] font-bold italic flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          PayPal
-        </button>
-        <button
-          type="button"
-          aria-label="Pay with Shop Pay"
-          className="h-7 min-w-11 px-2.5 rounded-md border border-border/50 bg-fg/5 hover:bg-fg/10 text-fg text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          Shop Pay
-        </button>
-      </div>
+          <button
+            type="button"
+            aria-label="Pay with Apple Pay"
+            className="h-7 min-w-11 px-2.5 rounded-md border border-border/50 bg-fg/5 hover:bg-fg/10 text-fg text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            Apple Pay
+          </button>
+          <button
+            type="button"
+            aria-label="Pay with Google Pay"
+            className="h-7 min-w-11 px-2.5 rounded-md border border-border/50 bg-fg/5 hover:bg-fg/10 text-fg text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            Google Pay
+          </button>
+          <button
+            type="button"
+            aria-label="Pay with PayPal"
+            className="h-7 min-w-11 px-2.5 rounded-md border border-border/50 bg-fg/5 hover:bg-fg/10 text-fg text-[11px] font-bold italic flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            PayPal
+          </button>
+          <button
+            type="button"
+            aria-label="Pay with Shop Pay"
+            className="h-7 min-w-11 px-2.5 rounded-md border border-border/50 bg-fg/5 hover:bg-fg/10 text-fg text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            Shop Pay
+          </button>
+        </div>
+      )}
 
       {/* Regulatory FDA & Pet Disclaimers */}
       <div className="text-[10px] text-fg-muted leading-normal mt-4 text-center">

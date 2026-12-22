@@ -22,6 +22,12 @@ import cartUserErrorsFixture from "../../fixtures/shopify/cart-user-errors.json"
 import cartExpiredFixture from "../../fixtures/shopify/cart-expired.json";
 import graphqlErrorFixture from "../../fixtures/shopify/graphql-error.json";
 
+// These tests cover the cart with checkout open (live cart on).
+vi.mock("@/lib/providers/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/providers/client")>()),
+  CHECKOUT_ENABLED: true,
+}));
+
 class MockStorage implements Storage {
   private store: Record<string, string> = {};
   get length() {

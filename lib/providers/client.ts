@@ -22,6 +22,9 @@ export const cartProvider: CartProvider = live.has("cart")
   ? liveCartProvider
   : mockCartProvider;
 
+// O carrinho simulado não tem checkout real: o botão só aparece com o carrinho live.
+export const CHECKOUT_ENABLED: boolean = live.has("cart");
+
 export const giftCardProvider: GiftCardProvider = live.has("gift-card")
   ? liveGiftCardProvider
   : mockGiftCardProvider;

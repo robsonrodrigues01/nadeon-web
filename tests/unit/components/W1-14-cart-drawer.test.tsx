@@ -18,6 +18,12 @@ import {
 import type { Cart, CartProvider } from "@/lib/providers/client";
 import W114Section from "@/app/(shared)/dev/kit/sections/W1-14";
 
+// These tests cover the cart with checkout open (live cart on).
+vi.mock("@/lib/providers/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/providers/client")>()),
+  CHECKOUT_ENABLED: true,
+}));
+
 // Ids in Shopify's format: the drawer must use them as given, never build its own.
 const PLANS = [30, 60, 90].map((intervalDays) => ({
   id: `gid://shopify/SellingPlan/${intervalDays}`,

@@ -10,6 +10,12 @@ import { mockCatalogProvider } from "@/lib/providers/mock/catalog";
 import { toCartCatalogProduct } from "@/app/(shared)/cart/_components/types";
 import { cartProvider, type Cart } from "@/lib/providers/client";
 
+// These tests cover the cart with checkout open (live cart on).
+vi.mock("@/lib/providers/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/providers/client")>()),
+  CHECKOUT_ENABLED: true,
+}));
+
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),
 }));

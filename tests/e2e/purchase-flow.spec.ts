@@ -172,19 +172,11 @@ if (!process.env.VITEST) {
       await page.getByRole("button", { name: /apply/i }).click();
     });
 
-    test("proceeds to checkout and triggers redirection to mock checkout URL", async ({
+    test("shows the opening soon notice instead of a checkout button", async ({
       page,
     }: {
       page: Page;
     }) => {
-      await page.route("https://checkout.nadeon.com/**", (route) => {
-        route.fulfill({
-          status: 200,
-          contentType: "text/html",
-          body: "<html><body><h1>Mock Checkout</h1></body></html>",
-        });
-      });
-
       // Add product to ensure cart is not empty
       await page.goto("/human/products/biohack");
       await page
@@ -199,18 +191,11 @@ if (!process.env.VITEST) {
         page.getByRole("heading", { level: 1, name: /your cart/i })
       ).toBeVisible();
 
-      const checkoutButton = page.getByRole("button", {
-        name: /checkout securely/i,
-      });
-      await expect(checkoutButton).toBeVisible();
-
-      // Click checkout and wait for redirection
-      await Promise.all([
-        page.waitForURL(/checkout\.nadeon\.com\/mock/i, { timeout: 15000 }),
-        checkoutButton.click(),
-      ]);
-
-      expect(page.url()).toMatch(/checkout\.nadeon\.com\/mock/);
+      // The test build uses the simulated cart, which has no real checkout
+      await expect(page.getByText("Checkout opening soon")).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /checkout|pay with/i })
+      ).toHaveCount(0);
     });
   });
 }

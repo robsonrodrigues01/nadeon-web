@@ -87,9 +87,7 @@ if (!process.env.VITEST) {
         page.getByRole("heading", { level: 1, name: /your cart/i })
       ).toBeVisible();
       await expect(page.getByText(/more good time/i)).toBeVisible();
-      await expect(
-        page.getByRole("button", { name: /checkout securely/i })
-      ).toBeVisible();
+      await expect(page.getByText("Checkout opening soon")).toBeVisible();
     });
 
     test("subscribes to pet product and verifies subscription item in cart", async ({
