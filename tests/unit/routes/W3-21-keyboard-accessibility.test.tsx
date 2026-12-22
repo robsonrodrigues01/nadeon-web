@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   cleanup,
   fireEvent,
@@ -15,6 +15,12 @@ import { CookieSettingsModal } from "@/components/layout/cookie-banner";
 import { FirstVisitPopup } from "@/components/layout/popup";
 import { ConsentProvider } from "@/lib/consent";
 import type { Cart } from "@/lib/providers/client";
+
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
 
 afterEach(cleanup);
 

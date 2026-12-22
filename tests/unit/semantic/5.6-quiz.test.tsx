@@ -6,6 +6,12 @@ import { HumanQuizClient } from "@/app/(human-quiz)/human/quiz/_components/human
 import { QuizAnalyzing } from "@/components/commerce/quiz";
 import { getQuiz } from "@/lib/quiz";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 // Mock next/navigation
 const pushMock = vi.fn();
 vi.mock("next/navigation", () => ({
@@ -228,7 +234,7 @@ describe("5.6 Semantic Elements: Quiz", () => {
         screen.getByLabelText("Email address", { selector: "input" })
       ).toBeDefined();
       expect(
-        screen.getByRole("button", { name: /email my results/i })
+        screen.getByRole("button", { name: /get 10% off/i })
       ).toBeDefined();
     });
   });
@@ -283,7 +289,7 @@ describe("5.6 Semantic Elements: Quiz", () => {
         screen.getByLabelText("Email address", { selector: "input" })
       ).toBeDefined();
       expect(
-        screen.getByRole("button", { name: /email my plan/i })
+        screen.getByRole("button", { name: /get 10% off/i })
       ).toBeDefined();
     });
   });

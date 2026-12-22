@@ -1,5 +1,6 @@
 import process from "node:process";
 import { expect, test, type Page } from "@playwright/test";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 
 async function mockExternalNetwork(page: Page) {
   const appOrigin = new URL(
@@ -73,6 +74,9 @@ test.describe("W3-51 deferred overlays", () => {
   test("loads the first-visit popup, traps focus, and closes it with Escape", async ({
     page,
   }) => {
+    // O caso desligado está em newsletter-switch.spec.ts.
+    test.skip(!NEWSLETTER_ENABLED, "The popup only exists with the newsletter");
+
     await page.goto("/human");
 
     await page.getByRole("button", { name: "Accept all" }).click();

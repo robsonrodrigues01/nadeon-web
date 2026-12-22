@@ -18,6 +18,12 @@ import {
 import W104Section from "@/app/(shared)/dev/kit/sections/W1-04";
 import { formsProvider } from "@/lib/providers";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;");
 }

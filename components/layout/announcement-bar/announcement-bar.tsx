@@ -5,6 +5,7 @@ import { Pause, Play } from "lucide-react";
 import styles from "./ticker.module.css";
 import Link from "next/link";
 import type { Campaign } from "@/lib/contracts/campaign";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import { useMarket } from "@/lib/market/context";
 import { formatFreeShippingLabel } from "@/lib/market/shipping";
 import { CountdownTimer } from "./countdown-timer";
@@ -158,10 +159,14 @@ export function AnnouncementBar({
               ]
             : []),
           { href: targetSubscribeHref, label: "SUBSCRIBE & SAVE 15%" },
-          {
-            href: `/${line}#newsletter`,
-            label: "GET 10% OFF YOUR FIRST ORDER",
-          },
+          ...(NEWSLETTER_ENABLED
+            ? [
+                {
+                  href: `/${line}#newsletter`,
+                  label: "GET 10% OFF YOUR FIRST ORDER",
+                },
+              ]
+            : []),
           { href: targetQuizHref, label: quizText },
           isHuman
             ? { href: "/human/shop", label: "EXPLORE OUR FORMULAS" }

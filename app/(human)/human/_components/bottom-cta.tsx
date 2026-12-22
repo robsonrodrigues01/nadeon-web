@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import type { Market } from "@/lib/market";
 import { DEFAULT_MARKET, useMarket } from "@/lib/market";
 import { formatFreeShippingLabel } from "@/lib/market/shipping";
@@ -40,12 +41,14 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
       className="w-full border-b border-border bg-bg text-fg py-16 sm:py-20 lg:py-24"
     >
       <div className={`${homeGrid} text-center`}>
-        <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
-          10% OFF YOUR FIRST ORDER
-        </span>
+        {NEWSLETTER_ENABLED && (
+          <span className="mb-6 inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-fg">
+            10% OFF YOUR FIRST ORDER
+          </span>
+        )}
         <h2
           id="bottom-cta-title"
-          className="mt-6 font-archivo text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg"
+          className="font-archivo text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-fg"
         >
           Start your routine today.
         </h2>

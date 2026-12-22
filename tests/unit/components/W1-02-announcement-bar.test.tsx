@@ -5,6 +5,12 @@ import { render, screen, act } from "@testing-library/react";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import type { Campaign, CampaignConfig } from "@/lib/contracts/campaign";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 describe("AnnouncementBar (W1-02)", () => {
   beforeEach(() => {
     vi.useRealTimers();

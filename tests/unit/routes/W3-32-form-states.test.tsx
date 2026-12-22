@@ -10,6 +10,12 @@ import {
   waitFor,
 } from "@testing-library/react";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 const sendContact = vi.fn();
 const lookupOrder = vi.fn();
 const subscribeNewsletter = vi.fn();
