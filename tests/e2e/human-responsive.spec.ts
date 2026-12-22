@@ -122,6 +122,12 @@ test("routine title grows under magnification and home controls have room for to
     await page.setViewportSize({ width, height: 900 });
     // Half the CSS viewport models 2x zoom. Native zoom is verified in Chrome.
     if (width === 400) expect(2 * (await fontSize())).toBeGreaterThan(original);
+    // Wait for ResizeObserver to remove the arrows when the full catalog fits.
+    if (width === 3840) {
+      await expect(
+        page.getByRole("button", { name: "Next product" })
+      ).toBeHidden();
+    }
     const small = await page
       .locator("main :is(a, button, summary, input):visible")
       .evaluateAll((controls) =>
@@ -168,10 +174,11 @@ test("narrow desktop windows reflow at 400% zoom", async ({ page }) => {
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(200);
-  for (const control of await page
+  const controls = page
     .getByRole("banner")
-    .locator("a:visible, button:visible")
-    .all()) {
+    .locator("a:visible, button:visible");
+  await expect(controls).toHaveCount(4);
+  for (const control of await controls.all()) {
     const box = await control.boundingBox();
     expect(box!.width).toBeGreaterThanOrEqual(44);
     expect(box!.height).toBeGreaterThanOrEqual(44);
