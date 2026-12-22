@@ -27,8 +27,8 @@ describe("W4-18 image aspect ratios", () => {
     expect(screen.getAllByRole("img")).toHaveLength(1);
     expect(photo.getAttribute("src")).toContain("biohack-water.webp");
     const mobile = photo.closest("picture")?.querySelector("source");
-    expect(mobile?.media).toBe("(width < 64rem)");
-    expect(mobile?.srcset).toContain("biohack-m.webp");
+    expect(mobile?.media).toBe("(width < 40rem)");
+    expect(mobile?.srcset).toContain("biohack-portrait.webp");
     expect(mobile?.sizes).toContain("100vw");
     expect(photo.className).toContain("object-contain");
     expect(

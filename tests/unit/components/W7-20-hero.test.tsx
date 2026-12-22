@@ -46,7 +46,7 @@ for (const Component of [Hero, HeroCarousel]) {
       expect(screen.getAllByRole("heading")).toHaveLength(1);
       expect(screen.getByRole("heading").textContent).toBe("Four in one.");
       expect(
-        container.querySelector('source[srcset*="full-charge-m.webp"]')
+        container.querySelector('source[srcset*="full-charge-portrait.webp"]')
       ).toBeTruthy();
     }
     fireEvent.click(screen.getByLabelText("Pause slideshow"));
@@ -67,7 +67,7 @@ for (const Component of [Hero, HeroCarousel]) {
         container.querySelector("[data-banner-subject]")?.getAttribute("src")
       ).toContain("quiz-olive.webp");
       expect(
-        container.querySelector('source[srcset*="quiz-m.webp"]')
+        container.querySelector('source[srcset*="quiz-portrait.webp"]')
       ).toBeTruthy();
     }
   });

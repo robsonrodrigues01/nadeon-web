@@ -46,7 +46,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       secondary: { label: "Find my formula", href: "/human/quiz" },
       tone: "dark",
       desktop: "/heroes/biohack-water.webp",
-      mobile: "/heroes/biohack-m.webp",
+      mobile: "/heroes/biohack-portrait.webp",
       alt: "BioHack jar surrounded by purple and gold splashes of water",
     },
     {
@@ -64,7 +64,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       },
       tone: "human",
       desktop: "/heroes/full-charge-kitchen.webp",
-      mobile: "/heroes/full-charge-m.webp",
+      mobile: "/heroes/full-charge-portrait.webp",
       alt: "Full Charge bottle on a sunlit kitchen counter",
     },
     {
@@ -81,7 +81,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       },
       tone: "dark",
       desktop: "/heroes/day-shift-spa.webp",
-      mobile: "/heroes/day-shift-m.webp",
+      mobile: "/heroes/day-shift-portrait.webp",
       alt: "Woman applying skin care beside a bottle of Day Shift",
     },
     {
@@ -93,7 +93,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       secondary: { label: "Shop all formulas", href: "/human/shop" },
       tone: "human",
       desktop: "/heroes/quiz-olive.webp",
-      mobile: "/heroes/quiz-m.webp",
+      mobile: "/heroes/quiz-portrait.webp",
       alt: "BioHack, Powerhouse, Full Charge and Double Shot side by side",
     },
   ];
@@ -108,7 +108,6 @@ export function Hero({
   const total = slides.length;
   const { current, move: go, root, touch, playback } = useHeroSwipe(total);
   const slide = slides[current];
-  const sizes = "(min-width: 64rem) 100vw, (min-width: 40rem) 50vw, 100vw";
   return (
     <section
       ref={root}
@@ -121,30 +120,26 @@ export function Hero({
         data-theme={slide.tone}
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${total}`}
-        className="relative flex flex-col bg-bg text-fg sm:max-lg:flex-row-reverse sm:max-lg:items-center lg:min-h-[40.9vw] lg:justify-center"
+        className="relative flex flex-col bg-bg text-fg sm:min-h-[40.9vw] sm:justify-center"
       >
-        <picture className="relative max-sm:order-1 block aspect-4/3 w-full sm:max-lg:w-1/2 sm:max-lg:shrink-0 lg:absolute lg:inset-0 lg:aspect-auto">
-          <MobileSource
-            src={slide.mobile}
-            media="(width < 64rem)"
-            sizes={sizes}
-          />
+        <picture className="absolute inset-0 max-sm:mt-auto max-sm:max-h-[164vw] max-sm:mask-t-from-90%">
+          <MobileSource src={slide.mobile} media="(width < 40rem)" />
           <Image
             src={slide.desktop}
             fill
-            sizes={sizes}
+            sizes="100vw"
             alt={slide.alt}
             loading="eager"
             fetchPriority={current === 0 ? "high" : "auto"}
             data-banner-subject=""
-            className="object-contain"
+            className="object-cover object-[center_92%] sm:object-[60%_center] lg:object-contain lg:object-center"
           />
         </picture>
-        <div className="absolute inset-0 hidden bg-linear-to-r from-bg/75 via-bg/60 via-35% to-transparent to-46% lg:block" />
+        <div className="absolute inset-0 max-sm:bg-linear-to-b max-sm:from-bg/45 max-sm:via-bg/20 max-sm:via-35% max-sm:to-transparent max-sm:to-55% sm:bg-linear-to-r sm:from-bg/75 sm:via-bg/60 sm:via-35% sm:to-transparent sm:to-46%" />
 
-        <div className="relative flex flex-col max-sm:contents px-5 pt-3 sm:max-lg:w-1/2 lg:py-5 lg:pr-0 lg:pl-[8%]">
+        <div className="relative flex flex-col px-5 pt-6 sm:max-lg:w-[46%] sm:max-lg:pt-3 lg:py-5 lg:pr-0 lg:pl-[8%]">
           {/* The longest slide sets the shared row height at each zoom level. */}
-          <div className="mx-auto grid w-full max-sm:px-5 max-sm:pt-5 max-sm:pb-4 max-w-lg text-center lg:mx-0 lg:w-[39%] lg:max-w-none lg:text-left">
+          <div className="mx-auto grid w-full max-w-lg text-center lg:mx-0 lg:w-[39%] lg:max-w-none lg:text-left">
             {slides.map((item, i) => {
               const Heading = i === 0 ? "h1" : "h2";
               return (
@@ -157,11 +152,11 @@ export function Hero({
                   <span className="inline-block max-sm:mx-9 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-[calc(0.5rem+0.32vw)] lg:tracking-widest lg:text-accent-text">
                     {item.eyebrow}
                   </span>
-                  <Heading className="mt-2 font-archivo text-[clamp(1.75rem,calc(1.25rem+3vw),2.5rem)] font-black uppercase leading-[0.98] tracking-tight text-fg lg:mt-[1.2vw] lg:text-[calc(1.3rem+2.65vw)]">
+                  <Heading className="mt-2 font-archivo text-[clamp(1.75rem,calc(1.25rem+3vw),2.5rem)] sm:max-lg:text-[4vw] font-black uppercase leading-[0.98] tracking-tight text-fg lg:mt-[1.2vw] lg:text-[calc(1.3rem+2.65vw)]">
                     {item.title}
                   </Heading>
                   {item.body && (
-                    <p className="mx-auto mt-2 max-w-[34ch] text-sm leading-relaxed text-fg-muted lg:mx-0 lg:mt-[1vw] lg:max-w-none lg:text-[calc(0.875rem+0.45vw)] lg:text-fg">
+                    <p className="mx-auto mt-2 max-w-[34ch] text-sm leading-relaxed sm:max-lg:leading-snug text-fg/90 lg:mx-0 lg:mt-[1vw] lg:max-w-none lg:text-[calc(0.875rem+0.45vw)] lg:text-fg">
                       {item.body}
                     </p>
                   )}
@@ -184,7 +179,7 @@ export function Hero({
             })}
           </div>
 
-          <div className="relative z-10 max-sm:order-2 flex items-center justify-center gap-1 pt-1 pb-1 lg:pt-0 lg:mt-[1.2vw] lg:w-[39%] lg:justify-start lg:gap-3 lg:pb-0">
+          <div className="relative z-10 max-sm:bg-linear-to-t max-sm:from-bg/80 max-sm:to-transparent max-sm:mt-[calc(100vw-3rem)] max-sm:-mx-5 flex items-center justify-center gap-1 pt-1 pb-1 lg:pt-0 lg:mt-[1.2vw] lg:w-[39%] lg:justify-start lg:gap-3 lg:pb-0">
             <ol
               className="flex items-center lg:ml-2 lg:gap-1"
               aria-label="Slides"

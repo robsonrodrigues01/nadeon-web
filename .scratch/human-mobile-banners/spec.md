@@ -41,7 +41,7 @@ Adaptar as quatro campanhas aprovadas para telas menores, com produtos visíveis
 - Preservar a aparência do desktop a partir de 1024 px, inclusive as imagens, o alinhamento e o comportamento. Manter a ordem, os destinos, os dados do catálogo e a lógica de ofertas.
 - Usar as fotos horizontais como referências de cena e de embalagem. Produzir versões verticais com textura natural e iluminação coerente. Buscar largura útil de 1320 px nos originais, sem ampliar arquivos pequenos para simular nitidez. Revisar rótulos e anatomia.
 - Fazer a seleção responsiva antes do download. Priorizar apenas o slide inicial aplicável. Ajustar a largura solicitada à área real de exibição e à densidade do dispositivo.
-- Reduzir os vazios e antecipar a imagem. No celular em retrato, colocar o texto e os botões acima da foto. Abaixo de 1024 px, exibir o aviso compacto de cookies somente após rolar, sem alterar as preferências de consentimento. Buscar controles na primeira tela sem aviso. Em telas curtas, permitir rolagem vertical para preservar leitura e alvos de toque. Usar composição lateral em paisagem quando houver espaço.
+- Reduzir os vazios e antecipar a imagem. No celular em retrato, usar uma fotografia contínua de ponta a ponta, com texto e botões sobre a área livre do cenário e produtos abaixo deles. Abaixo de 1024 px, exibir o aviso compacto de cookies somente após rolar, sem alterar as preferências de consentimento. Buscar controles na primeira tela sem aviso. Em telas curtas, permitir rolagem vertical para preservar leitura e alvos de toque. Usar composição lateral em paisagem quando houver espaço.
 - Otimizar as fotos móveis de assinatura e encerramento e criar recorte quadrado do cão. Preservar as cenas de What to expect e da FAQ.
 
 ## Testing Decisions
