@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { getLiveProviderKeys } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
@@ -26,7 +27,8 @@ export default function DoNotSellPage() {
 
       <main id="main-content" className="flex-1" tabIndex={-1}>
         <DoNotSellHero />
-        <DoNotSellContent />
+        {/* While forms are off nobody receives the request, so no deadline is promised. */}
+        <DoNotSellContent live={getLiveProviderKeys().has("forms")} />
       </main>
 
       <TrustStrip line="human" />

@@ -2,6 +2,7 @@
 import { after } from "next/server";
 import {
   ContactInputSchema,
+  PrivacyRequestInputSchema,
   type ApplicationInput,
   type ApplicationType,
   type ContactInput,
@@ -53,11 +54,43 @@ export class LiveFormsProvider implements FormsProvider {
     return { success: true, id };
   }
 
+  /**
+   * Succeeds once the request is stored, whatever the abuse check says. The
+   * person's email is a submission of its own, with its own key and retries. A
+   * suspicious request sends nothing now: the scheduled run puts it in a digest.
+   */
   async sendPrivacyRequest(
-    _payload: PrivacyRequestInput
+    payload: Guarded<PrivacyRequestInput>
   ): Promise<FormSubmissionResult> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
+    const data = PrivacyRequestInputSchema.parse(payload);
+    const verdict = await checkAbuse("privacy", {
+      email: data.email,
+      honeypot: payload.honeypot,
+    });
+
+    const id = newSubmissionId();
+    const request = { id, kind: "privacy", payload: data } as const;
+    if (verdict !== "ok") {
+      await saveSubmission({ ...request, suspicious: true });
+      return { success: true, id };
+    }
+
+    const confirmationId = newSubmissionId();
+    await saveSubmission(request, {
+      id: confirmationId,
+      kind: "privacy_confirmation",
+      payload: {
+        request: id,
+        email: data.email,
+        requestType: data.requestType,
+      },
+    });
+    after(async () => {
+      if (await deliver(id)) await deliver(confirmationId);
+    });
+    return { success: true, id };
   }
+
   async sendApplication(
     _type: ApplicationType,
     _payload: ApplicationInput

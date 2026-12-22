@@ -27,6 +27,12 @@ const RULES = {
     onExcess: "suspicious",
     onHoneypot: "suspicious",
   },
+  // A legal right: always stored, never refused.
+  privacy: {
+    perConnection: 10,
+    onExcess: "suspicious",
+    onHoneypot: "suspicious",
+  },
 } satisfies Record<string, Rule>;
 
 /** A form payload plus what the honeypot held; only the live provider reads it. */

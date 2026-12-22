@@ -1,15 +1,35 @@
 import { randomBytes } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
-import type { ContactInput } from "@/lib/contracts/forms";
+import type {
+  ContactInput,
+  PrivacyRequestInput,
+  PrivacyRequestType,
+} from "@/lib/contracts/forms";
 
-export type Submission = {
-  id: string;
-  kind: "contact" | "accessibility";
-  payload: ContactInput;
-  suspicious?: boolean;
-};
+type Form =
+  | { kind: "contact" | "accessibility"; payload: ContactInput }
+  | { kind: "privacy"; payload: PrivacyRequestInput };
 
-type StoredKind = Submission["kind"] | "newsletter" | "privacy";
+/** Rows that are only an email to send, created by the site itself. */
+type Notice =
+  | {
+      kind: "privacy_confirmation";
+      payload: {
+        /** The request it confirms. */
+        request: string;
+        email: string;
+        requestType: PrivacyRequestType;
+      };
+    }
+  | { kind: "suspicious_digest"; payload: Record<string, never> };
+
+export type Submission = { id: string; suspicious?: boolean } & (Form | Notice);
+
+type Stored = { id: string; suspicious: boolean; created_at: Date };
+export type StoredForm = Stored & Form;
+export type StoredSubmission = Stored & (Form | Notice);
+
+type StoredKind = Submission["kind"] | "newsletter";
 
 /** Days a delivered submission is kept, counted from when it was sent. */
 const RETENTION_DAYS: Record<StoredKind, number | null> = {
@@ -18,6 +38,9 @@ const RETENTION_DAYS: Record<StoredKind, number | null> = {
   newsletter: 30,
   // Not by delivery: 24 months from completed_at, set by hand. See deleteExpired.
   privacy: null,
+  // Together with the request it confirms.
+  privacy_confirmation: null,
+  suspicious_digest: 90,
 };
 
 const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -40,31 +63,40 @@ function database(timeout = 10_000) {
   });
 }
 
-/** Resolves only once the submission is stored; throws otherwise. */
-export async function saveSubmission({
-  id,
-  kind,
-  payload,
-  suspicious = false,
-}: Submission) {
+/** Resolves only once every submission is stored; throws, storing none, otherwise. */
+export async function saveSubmission(...submissions: Submission[]) {
   const sql = database();
+  const entries = submissions.map(
+    ({ id, kind, payload, suspicious = false }) => ({
+      id,
+      kind,
+      payload,
+      suspicious,
+    })
+  );
   await sql`
     insert into form_submissions (id, kind, payload, suspicious)
-    values (${id}, ${kind}, ${JSON.stringify(payload)}::jsonb, ${suspicious})`;
+    select id, kind, payload, suspicious
+    from jsonb_to_recordset(${JSON.stringify(entries)}::jsonb)
+      as entry(id text, kind text, payload jsonb, suspicious boolean)`;
 }
 
 /**
  * Reserves a due submission for one delivery, or returns null when it is taken,
  * delivered or not due yet. An abandoned reservation is due again in 10 minutes.
+ * Suspicious privacy and accessibility requests only leave inside a digest.
  */
-export async function claimSubmission(id: string): Promise<Submission | null> {
+export async function claimSubmission(
+  id: string
+): Promise<StoredSubmission | null> {
   const sql = database();
   const rows = await sql`
     update form_submissions
     set attempts = attempts + 1, next_attempt_at = now() + interval '10 minutes'
     where id = ${id} and status = 'pending' and next_attempt_at <= now()
-    returning id, kind, payload`;
-  return (rows[0] as Submission | undefined) ?? null;
+      and not (suspicious and kind in ('privacy', 'accessibility'))
+    returning id, kind, payload, suspicious, created_at`;
+  return (rows[0] as StoredSubmission | undefined) ?? null;
 }
 
 export async function markDelivered({
@@ -75,6 +107,17 @@ export async function markDelivered({
   kind: StoredKind;
 }) {
   const sql = database();
+  if (kind === "suspicious_digest") {
+    // The digest and its requests in one statement. For privacy, delivered is not complete.
+    await sql`
+      update form_submissions
+      set status = 'delivered',
+        completed_at = case when kind <> 'privacy' then now() end,
+        delete_after = case when kind <> 'privacy'
+          then created_at + make_interval(days => ${RETENTION_DAYS[kind]}::int) end
+      where status = 'pending' and (id = ${id} or digest_id = ${id})`;
+    return;
+  }
   const days = RETENTION_DAYS[kind];
   if (days === null) {
     await sql`
@@ -114,8 +157,43 @@ export async function listDueSubmissions(): Promise<string[]> {
   const rows = await sql`
     select id from form_submissions
     where status = 'pending' and next_attempt_at <= now()
+      and not (suspicious and kind in ('privacy', 'accessibility'))
     order by next_attempt_at limit 20`;
   return rows.map((row) => row.id as string);
+}
+
+/**
+ * Puts the suspicious requests that wait for a digest in a new one, stored under
+ * `id` and delivered like any submission: a retry has the same key and content.
+ * One statement, so overlapping runs cannot take the same request. Waits while
+ * another digest is pending, so an outage does not end in a pile of them.
+ */
+export async function createSuspiciousDigest(id: string) {
+  const sql = database();
+  // shortcut: 50 per run keeps the email readable; raise it if robots ever send more than 2,400 a day.
+  await sql`
+    with batch as (
+      update form_submissions set digest_id = ${id}
+      where digest_id is null and id in (
+        select id from form_submissions
+        where suspicious and kind in ('privacy', 'accessibility')
+          and status = 'pending' and digest_id is null
+          and not exists (
+            select from form_submissions
+            where kind = 'suspicious_digest' and status = 'pending')
+        order by created_at limit 50)
+      returning id)
+    insert into form_submissions (id, kind, payload)
+    select ${id}, 'suspicious_digest', '{}'::jsonb
+    where exists (select from batch)`;
+}
+
+export async function listDigest(id: string): Promise<StoredForm[]> {
+  const sql = database();
+  const rows = await sql`
+    select id, kind, payload, suspicious, created_at from form_submissions
+    where digest_id = ${id} order by created_at, id`;
+  return rows as StoredForm[];
 }
 
 /**
@@ -146,7 +224,10 @@ export async function deleteExpired() {
     delete from form_submissions
     where status = 'delivered' and (
       delete_after <= now()
-      or (kind = 'privacy' and completed_at <= now() - interval '24 months'))`;
+      or (kind = 'privacy' and completed_at <= now() - interval '24 months')
+      or (kind = 'privacy_confirmation' and not exists (
+        select from form_submissions as request
+        where request.id = form_submissions.payload->>'request')))`;
 }
 
 /**

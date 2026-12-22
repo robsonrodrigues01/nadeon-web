@@ -1,29 +1,20 @@
-import { SUPPORT_EMAIL } from "@/lib/support";
 import { FormMailError, sendMail } from "./mail";
+import { confirmationMail, digestMail, supportMail } from "./messages";
 import {
   claimSubmission,
+  listDigest,
   markDelivered,
   markFailed,
   postponeQueue,
-  type Submission,
+  type StoredSubmission,
 } from "./store";
 
-function subjectFor({ kind, payload }: Submission): string {
-  if (kind === "accessibility") return "[Accessibility] Barrier report";
-  // The topic comes from the browser, so keep it to one short line.
-  return `[Contact] ${payload.topic.replace(/\s+/g, " ").slice(0, 150)}`;
-}
-
-function textFor({ id, payload }: Submission): string {
-  return [
-    `Name: ${payload.name}`,
-    `Email: ${payload.email}`,
-    `Topic: ${payload.topic}`,
-    ...(payload.orderNumber ? [`Order number: ${payload.orderNumber}`] : []),
-    `Reference: ${id}`,
-    "",
-    payload.message,
-  ].join("\n");
+async function mailFor(submission: StoredSubmission) {
+  if (submission.kind === "privacy_confirmation")
+    return confirmationMail(submission);
+  if (submission.kind === "suspicious_digest")
+    return digestMail(await listDigest(submission.id));
+  return supportMail(submission);
 }
 
 /**
@@ -35,14 +26,9 @@ export async function deliver(id: string): Promise<boolean> {
   try {
     const submission = await claimSubmission(id);
     if (!submission) return true;
+    const mail = await mailFor(submission);
     try {
-      await sendMail({
-        idempotencyKey: submission.id,
-        to: SUPPORT_EMAIL,
-        replyTo: submission.payload.email,
-        subject: subjectFor(submission),
-        text: textFor(submission),
-      });
+      await sendMail({ idempotencyKey: submission.id, ...mail });
     } catch (error) {
       if (!(error instanceof FormMailError)) throw error;
       const { code, permanent, retryAfter } = error;

@@ -10,8 +10,9 @@ O `vercel.json` chama `GET /api/cron/forms` a cada 30 minutos (Vercel Schedules,
 Cada rodada, nesta ordem:
 
 1. apaga o que venceu, inclusive o contador de envios;
-2. reenvia até 20 pendências, da que espera há mais tempo para a mais recente;
-3. manda um resumo das falhas definitivas para `support@`.
+2. junta em um resumo até 50 pedidos suspeitos de privacidade e acessibilidade;
+3. envia até 20 pendências, da que espera há mais tempo para a mais recente;
+4. manda um resumo das falhas definitivas para `support@`.
 
 Resposta 204 é normal, inclusive com os formulários desligados ou sem `DATABASE_URL`.
 Sem as chaves do Mailyte, ou sem `FORMS_TEST_RECIPIENT` fora de produção, a rodada só apaga o
@@ -44,6 +45,8 @@ No plano grátis o Cron roda só uma vez por dia; `*/30 * * * *` faz o deploy fa
 | `contact`, `accessibility`  | 90 dias após o envio do formulário, se entregue |
 | `newsletter`                | 30 dias após o envio do formulário, se entregue |
 | `privacy`                   | 24 meses após a conclusão marcada à mão         |
+| `privacy_confirmation`      | junto com o pedido que confirma                 |
+| `suspicious_digest`         | 90 dias após a criação, se entregue             |
 | qualquer um, pendente/falho | não vence                                       |
 
 ## Resolver uma falha definitiva
@@ -63,7 +66,8 @@ set status = 'pending', next_attempt_at = now(), failure_code = null, alerted_at
 where id = 'web-...';
 ```
 
-Encerrar, se você já respondeu por outro meio. O registro passa a vencer normalmente. Não use em `privacy`:
+Encerrar, se você já respondeu por outro meio. O registro passa a vencer normalmente. Não use em `privacy`
+nem em `suspicious_digest`, que carrega pedidos ainda abertos:
 
 ```sql
 update form_submissions
@@ -71,10 +75,57 @@ set status = 'delivered', completed_at = now(), delete_after = created_at + inte
 where id = 'web-...';
 ```
 
-## Marcar um pedido de privacidade como concluído
+## Pedidos de privacidade
+
+`delivered` só diz que o e-mail chegou ao `support@`. O pedido continua aberto até você marcar a conclusão.
+O prazo conta do envio do formulário: 10 dias para não venda, 30 para os outros.
+
+Ver os pedidos abertos, do prazo mais curto ao mais longo:
+
+```sql
+select id, payload->>'requestType' as tipo, payload->>'email' as email, suspicious,
+  (created_at at time zone 'Pacific/Honolulu')::date
+    + case when payload->>'requestType' in ('do_not_sell', 'opt_out') then 10 else 30 end as prazo
+from form_submissions
+where kind = 'privacy' and completed_at is null
+order by prazo;
+```
+
+### Marcar um pedido como concluído
+
+Faça só depois de atender o pedido e responder à pessoa. Troque `web-...` pelo protocolo do assunto do e-mail:
 
 ```sql
 update form_submissions
 set status = 'delivered', completed_at = now()
-where id = 'web-...' and kind = 'privacy';
+where id = 'web-...' and kind = 'privacy' and completed_at is null
+returning id, completed_at;
 ```
+
+Tem de voltar uma linha. Nenhuma linha quer dizer protocolo errado ou pedido já concluído.
+A partir daí contam os 24 meses de guarda. Se marcou por engano, desfaça:
+
+```sql
+update form_submissions set completed_at = null
+where id = 'web-...' and kind = 'privacy'
+returning id;
+```
+
+O banco não guarda o que foi respondido. Mantenha a resposta no `support@` pelos mesmos 24 meses.
+
+## Suspeitos
+
+Isca preenchida ou muitos envios seguidos só marcam o envio como suspeito.
+
+- Privacidade e acessibilidade: chegam em um resumo por rodada, com protocolo e prazo. A pessoa **não** recebe
+  e-mail automático. Escreva a quem for real em até 5 dias úteis.
+- Contato: chega na hora, sozinho, com `[Suspicious]` no assunto.
+
+Se um resumo falhar de vez, o alerta mostra o protocolo dele, com o tipo `suspicious_digest`. Os pedidos ficam guardados. Para ver:
+
+```sql
+select * from form_submissions where digest_id = 'web-...' order by created_at;
+```
+
+Reenvie o resumo com o comando da seção de falhas. Um alerta com `privacy_confirmation` quer dizer que a pessoa
+não recebeu a confirmação: em geral, o endereço está errado.

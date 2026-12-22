@@ -1,6 +1,14 @@
 import React from "react";
 import Link from "next/link";
+import { SupportEmailLink } from "@/components/brand/support-email-link";
+import {
+  OPT_OUT_DAYS,
+  OTHER_REQUEST_DAYS,
+  PRIVACY_CONFIRMATION_DAYS,
+} from "@/lib/forms/privacy";
 import { PrivacyRequestForm } from "./privacy-form";
+
+// Legal copy on this page is a proposal, waiting for the lawyer's review: docs/legal-do-not-sell-proposta.md
 
 export const LEGAL_PAGES = [
   { label: "Terms of Service", href: "/legal/terms", current: false },
@@ -99,7 +107,7 @@ export function DoNotSellHero() {
   );
 }
 
-export function DoNotSellSidebar() {
+export function DoNotSellSidebar({ live = false }: { live?: boolean }) {
   return (
     <aside
       aria-label="Privacy Information and Guidance"
@@ -136,17 +144,9 @@ export function DoNotSellSidebar() {
         <div className="text-xs font-bold tracking-widest uppercase text-accent">
           Other ways to submit
         </div>
-        <div className="mt-3 space-y-2 text-sm text-fg leading-relaxed">
-          <div>
-            Email: <b>To be confirmed</b>
-          </div>
-          <div>
-            Call: <b>To be confirmed</b>
-          </div>
-          <div>
-            Mail: <b>To be confirmed</b>
-          </div>
-        </div>
+        <p className="mt-3 text-sm text-fg leading-relaxed">
+          Email: <SupportEmailLink />
+        </p>
       </div>
 
       {/* What happens next Card */}
@@ -163,7 +163,8 @@ export function DoNotSellSidebar() {
               1
             </span>
             <span className="pt-0.5">
-              We confirm receipt within To be confirmed business days.
+              We confirm receipt
+              {live && ` within ${PRIVACY_CONFIRMATION_DAYS} business days`}.
             </span>
           </div>
           <div className="flex items-start gap-3">
@@ -173,7 +174,10 @@ export function DoNotSellSidebar() {
             >
               2
             </span>
-            <span className="pt-0.5">We verify your identity if needed.</span>
+            <span className="pt-0.5">
+              We verify your identity if needed. Opt-out requests skip this
+              step.
+            </span>
           </div>
           <div className="flex items-start gap-3">
             <span
@@ -183,7 +187,9 @@ export function DoNotSellSidebar() {
               3
             </span>
             <span className="pt-0.5">
-              We complete your request within To be confirmed days.
+              {live
+                ? `We complete opt-out requests within ${OPT_OUT_DAYS} days, and access, delete and correct requests within ${OTHER_REQUEST_DAYS} days.`
+                : "We complete your request."}
             </span>
           </div>
         </div>
@@ -200,7 +206,7 @@ export function DoNotSellSidebar() {
   );
 }
 
-export function DoNotSellContent() {
+export function DoNotSellContent({ live }: { live: boolean }) {
   return (
     <div
       data-theme="pet"
@@ -208,9 +214,9 @@ export function DoNotSellContent() {
     >
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
         <div className="flex-1 w-full min-w-0">
-          <PrivacyRequestForm />
+          <PrivacyRequestForm live={live} />
         </div>
-        <DoNotSellSidebar />
+        <DoNotSellSidebar live={live} />
       </div>
     </div>
   );

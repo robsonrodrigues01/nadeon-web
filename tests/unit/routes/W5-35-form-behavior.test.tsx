@@ -164,6 +164,7 @@ describe("W5-35 form behavior", () => {
   it("announces privacy-request validation, pending, server error, and success", async () => {
     const user = userEvent.setup();
     render(<PrivacyRequestForm />);
+    await user.click(screen.getByRole("radio", { name: /^access my/i }));
 
     await user.click(screen.getByRole("button", { name: "Submit request" }));
     expect(screen.getByRole("checkbox").getAttribute("aria-invalid")).toBe(

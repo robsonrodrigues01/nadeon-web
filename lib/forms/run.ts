@@ -3,6 +3,7 @@ import { deliver } from "./deliver";
 import { canSendMail, FormMailError, sendMail } from "./mail";
 import {
   claimUnreportedFailures,
+  createSuspiciousDigest,
   deleteExpired,
   listDueSubmissions,
   markReported,
@@ -41,7 +42,7 @@ async function reportFailures(): Promise<void> {
   await markReported(failures.map(({ id }) => id));
 }
 
-/** The scheduled run: expire, retry, report. Safe to overlap with another run. */
+/** The scheduled run: expire, group the suspicious ones, retry, report. Safe to overlap with another run. */
 export async function runFormsQueue(): Promise<void> {
   await deleteExpired();
   try {
@@ -50,6 +51,7 @@ export async function runFormsQueue(): Promise<void> {
     console.error("[Forms] Counter failed", { code: "purge_failed" });
   }
   if (!canSendMail()) return;
+  await createSuspiciousDigest(newSubmissionId());
   for (const id of await listDueSubmissions()) {
     if (!(await deliver(id))) break;
   }

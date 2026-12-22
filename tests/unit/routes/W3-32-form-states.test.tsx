@@ -128,8 +128,9 @@ describe("W3-32 form states", () => {
     expect(message?.textContent).toMatch(/name is required/i);
   });
 
-  it("focuses and describes the first invalid Do Not Sell field", async () => {
+  it("focuses and describes the first invalid privacy request field", async () => {
     render(<PrivacyRequestForm />);
+    fireEvent.click(screen.getByRole("radio", { name: /^access my/i }));
     const confirmation = screen.getByRole("checkbox");
     fireEvent.click(screen.getByRole("button", { name: "Submit request" }));
 
@@ -142,12 +143,13 @@ describe("W3-32 form states", () => {
     expect(message?.textContent).toMatch(/confirm that the information/i);
   });
 
-  it("blocks a Do Not Sell request without a state and focuses the state field", async () => {
+  it("blocks an access request without a state and focuses the state field", async () => {
     submitPrivacyRequest.mockResolvedValueOnce({
       status: "invalid",
       error: "Select your state of residence.",
     });
     render(<PrivacyRequestForm />);
+    fireEvent.click(screen.getByRole("radio", { name: /^access my/i }));
     fireEvent.change(screen.getByLabelText("First name"), {
       target: { value: "Alex" },
     });
