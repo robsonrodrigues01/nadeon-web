@@ -34,7 +34,7 @@ export function WhatToExpect() {
       id="what-to-expect"
       data-theme="dark"
       aria-labelledby="what-to-expect-title"
-      className="relative isolate scroll-mt-20 bg-bg text-fg"
+      className="relative isolate scroll-mt-20 overflow-clip bg-bg text-fg"
     >
       <Image
         src="/heroes/morning-routine.webp"
@@ -46,7 +46,7 @@ export function WhatToExpect() {
       />
       <div className={`${homeGrid} pb-8 md:pb-[3%]`}>
         <div className="relative md:min-h-[34vw] md:max-w-[34vw] md:pt-[4vw]">
-          <span className="text-xs font-bold tracking-widest text-accent lg:text-sm">
+          <span className="text-xs font-bold tracking-widest text-accent lg:text-[clamp(.875rem,.5rem+.45vw,1.5rem)]">
             WHAT TO EXPECT
           </span>
           <h2
@@ -56,10 +56,10 @@ export function WhatToExpect() {
             Consistency is <br />
             the formula
           </h2>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-bold md:mt-[2.5vw] xl:text-base">
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-bold md:mt-[2.5vw] xl:text-[clamp(1rem,.625rem+.5vw,1.75rem)]">
             <Link
               href="#daily-routine"
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 uppercase tracking-wide text-accent-fg hover:brightness-105 xl:px-7"
+              className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 uppercase tracking-wide text-accent-fg hover:brightness-105 xl:px-[1.75em] xl:py-[.6em]"
             >
               Start your routine
             </Link>
@@ -68,26 +68,26 @@ export function WhatToExpect() {
               className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4 hover:text-accent"
             >
               Subscribe &amp; save 15%{" "}
-              <ArrowUpRight size={16} aria-hidden="true" />
+              <ArrowUpRight className="size-[1em]" aria-hidden="true" />
             </Link>
           </div>
         </div>
         <ol className={styles.timeline}>
           {timeline.map((item) => (
             <li key={item.week} className="relative">
-              <span className="font-archivo text-sm font-black uppercase lg:text-base xl:text-lg">
+              <span className="font-archivo text-sm font-black uppercase lg:text-base xl:text-[clamp(1.125rem,.625rem+.6vw,2rem)]">
                 {item.week}
               </span>
-              <h3 className="mt-1 font-bold lg:text-lg xl:text-xl">
+              <h3 className="mt-1 font-bold lg:text-lg xl:text-[clamp(1.25rem,.625rem+.8vw,2.5rem)]">
                 {item.title}
               </h3>
-              <p className="mt-1 max-w-[34ch] text-sm leading-relaxed 2xl:text-base">
+              <p className="mt-1 max-w-[34ch] text-sm leading-relaxed xl:text-[clamp(.875rem,.5rem+.5vw,1.75rem)]">
                 {item.description}
               </p>
             </li>
           ))}
         </ol>
-        <p className="mt-6 max-w-[75ch] text-xs leading-relaxed lg:mt-8 xl:text-sm">
+        <p className="mt-6 max-w-[75ch] text-xs leading-relaxed lg:mt-8 xl:text-[clamp(.875rem,.5rem+.4vw,1.25rem)]">
           <Claim>
             Individual results vary. These statements have not been evaluated by
             the FDA.*

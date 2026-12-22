@@ -72,6 +72,7 @@ export default async function HumanPage() {
         <IngredientsSection />
         <LabelComparison />
         <WhatToExpect />
+        <OurStory />
         {KITS_ENABLED && (
           <BundleSection
             photos={photos}
@@ -85,7 +86,6 @@ export default async function HumanPage() {
             (lot) => lot.coaUrl && lot.status !== "pending"
           )}
         />
-        <OurStory />
         <ReviewsSection />
         <JournalSection />
         <FaqAccordion />
