@@ -214,7 +214,7 @@ export function Newsletter({
             </p>
           )}
 
-          <ConsentText className="text-[11px] text-fg-muted mt-2.5 leading-normal" />
+          <ConsentText className="text-[11px] text-fg-muted mt-2.5 pb-4 leading-normal" />
         </form>
       )}
     </div>

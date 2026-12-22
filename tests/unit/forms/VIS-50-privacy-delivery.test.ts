@@ -114,6 +114,27 @@ describe("VIS-50 privacy requests", () => {
     vi.restoreAllMocks();
   });
 
+  it("tells support the state once", async () => {
+    const id = await ask("access", { phone: "555 0100" });
+    await backend.runAfterResponse();
+    const text = String(toSupport()[0].body.text);
+    expect(text.match(/State: NJ/g)).toHaveLength(1);
+    expect(text).toContain("Phone: 555 0100");
+    expect(row(id).payload.state).toBe("NJ");
+  });
+
+  it("stores a request with NUL characters, which Postgres refuses, without them", async () => {
+    const typed = String.raw`C:\u0000 stays`;
+    const request = await ask("correct", {
+      correctionDetails: `Name\0 is wrong. ${typed}`,
+    });
+    const barrier = await report({ description: `No\0 focus. ${typed}` });
+    expect(row(request).payload.details).toBe(
+      `Correction: Name is wrong. ${typed}`
+    );
+    expect(row(barrier).payload.message).toContain(`No focus. ${typed}`);
+  });
+
   it.each([
     ["do_not_sell", "Do not sell", "2027-01-01", "January 1, 2027"],
     ["access", "Access", "2027-01-21", "January 21, 2027"],

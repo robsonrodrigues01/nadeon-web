@@ -48,6 +48,15 @@ const RETENTION_DAYS: Record<StoredKind, number | null> = {
   suspicious_digest: 90,
 };
 
+/**
+ * What waits together when Mailyte asks for time. Its form has limits of its
+ * own, apart from the ones for sending; those also hold the failure alert.
+ */
+export type Queue = "newsletter" | "mail";
+
+export const queueOf = (kind: StoredKind): Queue =>
+  kind === "newsletter" ? "newsletter" : "mail";
+
 const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
 /** `<app>-<ULID>`, the only shape Mailyte accepts as an Idempotency-Key. */
@@ -68,6 +77,13 @@ function database(timeout = 10_000) {
   });
 }
 
+/**
+ * Suspicious privacy and accessibility requests, which only leave inside a
+ * digest. A fragment to embed in a query, never to await.
+ */
+const onlyInDigest = (sql: ReturnType<typeof database>) =>
+  sql`(suspicious and kind in ('privacy', 'accessibility'))`;
+
 /** Resolves only once every submission is stored; throws, storing none, otherwise. */
 export async function saveSubmission(...submissions: Submission[]) {
   const sql = database();
@@ -79,17 +95,20 @@ export async function saveSubmission(...submissions: Submission[]) {
       suspicious,
     })
   );
+  // jsonb refuses NUL characters, and nobody types one on purpose.
+  const json = JSON.stringify(entries, (_key, value) =>
+    typeof value === "string" ? value.replaceAll("\0", "") : value
+  );
   await sql`
     insert into form_submissions (id, kind, payload, suspicious)
     select id, kind, payload, suspicious
-    from jsonb_to_recordset(${JSON.stringify(entries)}::jsonb)
+    from jsonb_to_recordset(${json}::jsonb)
       as entry(id text, kind text, payload jsonb, suspicious boolean)`;
 }
 
 /**
  * Reserves a due submission for one delivery, or returns null when it is taken,
  * delivered or not due yet. An abandoned reservation is due again in 10 minutes.
- * Suspicious privacy and accessibility requests only leave inside a digest.
  */
 export async function claimSubmission(
   id: string
@@ -99,7 +118,7 @@ export async function claimSubmission(
     update form_submissions
     set attempts = attempts + 1, next_attempt_at = now() + interval '10 minutes'
     where id = ${id} and status = 'pending' and next_attempt_at <= now()
-      and not (suspicious and kind in ('privacy', 'accessibility'))
+      and not ${onlyInDigest(sql)}
     returning id, kind, payload, suspicious, created_at`;
   return (rows[0] as StoredSubmission | undefined) ?? null;
 }
@@ -145,24 +164,26 @@ export async function markFailed(id: string, code: string) {
     where id = ${id}`;
 }
 
-/** Mailyte limits the whole key, so nothing goes out before the time it asked for. */
-export async function postponeQueue(seconds: number) {
+/** Nothing in this queue goes out before the time Mailyte asked for. */
+export async function postponeQueue(queue: Queue, seconds: number) {
   const sql = database();
   await sql`
     update form_submissions
     set next_attempt_at =
       greatest(next_attempt_at, now() + make_interval(secs => ${seconds}::int))
-    where status <> 'delivered'`;
+    where status <> 'delivered'
+      and (kind = 'newsletter' and status = 'pending') = ${queue === "newsletter"}::boolean`;
 }
 
 /** Longest waiting first, so one that keeps failing cannot block the others. */
-export async function listDueSubmissions(): Promise<string[]> {
+export async function listDueSubmissions(queue: Queue): Promise<string[]> {
   const sql = database();
-  // shortcut: 20 per run fits the 300 s function limit; raise it if the queue ever grows.
+  // shortcut: 20 per queue and run fits the 300 s function limit; raise it if the queue ever grows.
   const rows = await sql`
     select id from form_submissions
     where status = 'pending' and next_attempt_at <= now()
-      and not (suspicious and kind in ('privacy', 'accessibility'))
+      and (kind = 'newsletter') = ${queue === "newsletter"}::boolean
+      and not ${onlyInDigest(sql)}
     order by next_attempt_at limit 20`;
   return rows.map((row) => row.id as string);
 }
@@ -181,7 +202,7 @@ export async function createSuspiciousDigest(id: string) {
       update form_submissions set digest_id = ${id}
       where digest_id is null and id in (
         select id from form_submissions
-        where suspicious and kind in ('privacy', 'accessibility')
+        where ${onlyInDigest(sql)}
           and status = 'pending' and digest_id is null
           and not exists (
             select from form_submissions

@@ -19,6 +19,11 @@ export const PrivacyRequestTypeSchema = z.enum([
 ]);
 export type PrivacyRequestType = z.infer<typeof PrivacyRequestTypeSchema>;
 
+/** Opt-outs need only an email and must never wait for an identity check. */
+export function isOptOut(type: unknown): boolean {
+  return type === "do_not_sell" || type === "opt_out";
+}
+
 /** An opt-out needs only the email; every other request also needs the name. */
 export const PrivacyRequestInputSchema = z
   .object({
@@ -34,7 +39,7 @@ export const PrivacyRequestInputSchema = z
     details: z.string().optional(),
   })
   .superRefine(({ requestType, ...input }, context) => {
-    if (requestType === "do_not_sell" || requestType === "opt_out") return;
+    if (isOptOut(requestType)) return;
     for (const field of ["firstName", "lastName"] as const)
       if (!input[field])
         context.addIssue({

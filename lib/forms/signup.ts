@@ -17,6 +17,7 @@ const SETTLED = [
   "pending_confirmation",
   "refused_suppressed",
   "refused_check",
+  "refused_bot",
 ];
 
 /** The address itself is no good, so neither a retry nor support can help. */

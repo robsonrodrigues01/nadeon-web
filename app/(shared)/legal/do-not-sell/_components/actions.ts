@@ -3,6 +3,7 @@
 import { formsProvider } from "@/lib/providers";
 import { z } from "zod";
 import {
+  isOptOut,
   PrivacyRequestInputSchema,
   type PrivacyRequestInput,
   type PrivacyRequestType,
@@ -72,8 +73,7 @@ export async function submitPrivacyRequest(
   );
   const form = PrivacyFormSchema.safeParse(rawValues);
   if (!form.success) {
-    return rawValues.confirmAccuracy === "on" ||
-      rawValues.requestType === "do_not_sell"
+    return rawValues.confirmAccuracy === "on" || isOptOut(rawValues.requestType)
       ? { status: "invalid" }
       : {
           status: "invalid",
@@ -84,7 +84,6 @@ export async function submitPrivacyRequest(
   const { email, firstName, lastName, requestType, state } = form.data;
   const { phone, requestorType, correctionDetails } = form.data;
   const details = [
-    state && `State: ${state}`,
     phone && `Phone: ${phone}`,
     requestorType && `Requestor: ${requestorType}`,
     correctionDetails && `Correction: ${correctionDetails}`,

@@ -439,7 +439,7 @@ export function FirstVisitPopup({
             <ConsentText className="text-[11px] text-fg-muted mt-3 text-center leading-normal" />
 
             {/* "No thanks" action */}
-            <div className="mt-3 text-center">
+            <div className="mt-4 text-center">
               <button
                 type="button"
                 onClick={handleDismiss}

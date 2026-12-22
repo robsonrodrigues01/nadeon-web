@@ -11,14 +11,11 @@ import Link from "next/link";
 import { HoneypotField } from "@/components/brand/honeypot-field";
 import { SupportEmailLink } from "@/components/brand/support-email-link";
 import {
+  isOptOut,
   PrivacyRequestInputSchema,
   type PrivacyRequestType,
 } from "@/lib/contracts/forms";
-import {
-  isOptOut,
-  PRIVACY_CONFIRMATION_DAYS,
-  privacyDays,
-} from "@/lib/forms/privacy";
+import { PRIVACY_CONFIRMATION_DAYS, privacyDays } from "@/lib/forms/privacy";
 import { submitPrivacyRequest, type PrivacyFormState } from "./actions";
 
 // Legal copy on this page is a proposal, waiting for the lawyer's review: docs/legal-do-not-sell-proposta.md
@@ -219,7 +216,7 @@ export function PrivacyRequestForm({
         <h2
           ref={confirmationRef}
           tabIndex={-1}
-          className="title text-2xl sm:text-4xl font-extrabold text-fg uppercase mt-4 sm:mt-5 focus-visible:outline-none"
+          className="title text-2xl sm:text-4xl font-extrabold text-fg uppercase mt-4 sm:mt-5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Request received
         </h2>

@@ -127,7 +127,6 @@ describe("VIS-47 scheduled forms run", () => {
         "forms are off and nothing is set",
         { PROVIDERS_LIVE: "", CRON_SECRET: undefined, DATABASE_URL: undefined },
       ],
-      ["forms are off but the database exists", { PROVIDERS_LIVE: "" }],
       ["there is no database", { DATABASE_URL: undefined }],
     ])("does nothing, quietly, when %s", async (_name, env) => {
       for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
@@ -135,6 +134,29 @@ describe("VIS-47 scheduled forms run", () => {
       const authorized = "CRON_SECRET" in env ? null : undefined;
       expect((await run(authorized)).status).toBe(204);
       expect(errorLog).not.toHaveBeenCalled();
+    });
+
+    /** What Postgres answers when a table does not exist. */
+    const noTables = () =>
+      Object.assign(new Error("relation does not exist"), { code: "42P01" });
+
+    it("stays quiet when forms are off and the tables do not exist yet", async () => {
+      vi.stubEnv("PROVIDERS_LIVE", "");
+      backend.databaseError = noTables();
+      expect((await run()).status).toBe(204);
+      expect(errorLog).not.toHaveBeenCalled();
+    });
+
+    it("reports missing tables when forms are on", async () => {
+      backend.databaseError = noTables();
+      expect((await run()).status).toBe(500);
+      expect(errorLog).toHaveBeenCalledTimes(1);
+    });
+
+    it("reports any other database failure when forms are off", async () => {
+      vi.stubEnv("PROVIDERS_LIVE", "");
+      backend.databaseError = new Error("down");
+      expect((await run()).status).toBe(500);
     });
 
     it.each([
@@ -157,6 +179,22 @@ describe("VIS-47 scheduled forms run", () => {
         expect(errorLog).not.toHaveBeenCalled();
       }
     );
+  });
+
+  describe("after the forms are switched off", () => {
+    it("still delivers what was accepted and expires data", async () => {
+      const row = await sendContact();
+      seed({ id: "old", kind: "contact", deleteAfter: Date.now() - 1 });
+      vi.stubEnv("PROVIDERS_LIVE", "");
+      expect((await run()).status).toBe(204);
+      expect(row.status).toBe("delivered");
+      expect(backend.rows.has("old")).toBe(false);
+    });
+
+    it("still asks for the secret", async () => {
+      vi.stubEnv("PROVIDERS_LIVE", "");
+      expect((await run(null)).status).toBe(401);
+    });
   });
 
   describe("retry", () => {

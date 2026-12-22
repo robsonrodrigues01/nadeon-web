@@ -11,13 +11,33 @@ Cada rodada, nesta ordem:
 
 1. apaga o que venceu, inclusive o contador de envios;
 2. junta em um resumo até 50 pedidos suspeitos de privacidade e acessibilidade;
-3. envia até 20 pendências, da que espera há mais tempo para a mais recente;
+3. envia até 20 mensagens e até 20 inscrições da newsletter, da que espera há mais tempo para a mais recente;
 4. manda um resumo das falhas definitivas para `support@`.
 
-Resposta 204 é normal, inclusive com os formulários desligados ou sem `DATABASE_URL`.
-Sem as chaves do Mailyte, ou sem `FORMS_TEST_RECIPIENT` fora de produção, a rodada só apaga o
-que venceu. Com os formulários ligados, 401 indica `CRON_SECRET` ausente ou errado, e 500, banco
-fora do ar. Com os formulários desligados (`PROVIDERS_LIVE` sem `forms`) nada roda, nem a exclusão.
+Mensagens e inscrições são duas filas separadas, porque o formulário do Mailyte tem limites próprios. Se uma
+encontra limite ou falha temporária, só ela espera; a outra e o resumo de falhas seguem. O resumo de falhas sai
+como mensagem, então espera junto com elas.
+
+A rodada acontece sempre que existem `DATABASE_URL` e `CRON_SECRET`, mesmo com os formulários desligados
+(`PROVIDERS_LIVE` sem `forms`): o que já foi aceito ainda é entregue e os dados vencem no prazo.
+
+- 204: normal. Também sem `DATABASE_URL`, ou com os formulários desligados e a tabela ainda não criada.
+- 401: `CRON_SECRET` ausente ou errado.
+- 500: banco fora do ar, ou formulários ligados sem a tabela criada.
+
+Sem as chaves do Mailyte, ou sem `FORMS_TEST_RECIPIENT` fora de produção, a rodada só apaga o que venceu.
+
+### Parar todos os envios
+
+Desligar os formulários só impede envios novos. Para nada mais sair, nem o que está na fila:
+
+1. tire `forms` de `PROVIDERS_LIVE` e apague `FORMS_FROM_EMAIL` na Vercel;
+2. faça um novo deploy: sem ele, nada muda.
+
+A fila fica guardada e a exclusão por prazo continua. Ao devolver `FORMS_FROM_EMAIL` e publicar de novo, tudo o que
+esperava é enviado, mesmo com os formulários desligados. Os prazos de privacidade continuam correndo: atenda os pedidos
+pela consulta abaixo. Não apague `MAILYTE_API_KEY` para isso, porque outras partes do site usam a mesma chave, nem
+desligue o agendamento, porque aí os dados também param de vencer.
 
 `CRON_SECRET`: texto aleatório com 16 caracteres ou mais, sem espaço nem quebra de linha (o build
 falha se houver). Uma troca só vale depois de um novo deploy.

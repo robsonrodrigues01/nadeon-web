@@ -114,7 +114,13 @@ function runQuery(text: string, values: unknown[]) {
   const now = Date.now();
 
   if (text.startsWith("insert into form_submissions")) {
-    for (const entry of JSON.parse(values[0] as string)) insertRow(entry);
+    for (const entry of JSON.parse(values[0] as string, (_key, value) => {
+      // As jsonb does with an escaped NUL character.
+      if (typeof value === "string" && value.includes("\0"))
+        throw new Error("unsupported Unicode escape sequence");
+      return value;
+    }))
+      insertRow(entry);
     return [];
   }
 
@@ -185,9 +191,13 @@ function runQuery(text: string, values: unknown[]) {
   }
 
   if (text.includes("greatest(next_attempt_at")) {
-    const until = now + (values[0] as number) * 1000;
+    const [seconds, newsletter] = values as [number, boolean];
+    const until = now + seconds * 1000;
     for (const row of backend.rows.values())
-      if (row.status !== "delivered")
+      if (
+        row.status !== "delivered" &&
+        (row.kind === "newsletter" && row.status === "pending") === newsletter
+      )
         row.nextAttemptAt = Math.max(row.nextAttemptAt, until);
     return [];
   }
@@ -195,6 +205,7 @@ function runQuery(text: string, values: unknown[]) {
   if (text.startsWith("select id from form_submissions")) {
     return [...backend.rows.values()]
       .filter((row) => row.status === "pending" && row.nextAttemptAt <= now)
+      .filter((row) => (row.kind === "newsletter") === values[0])
       .filter((row) => !onlyInDigest(row))
       .sort((a, b) => a.nextAttemptAt - b.nextAttemptAt)
       .slice(0, 20)
@@ -271,10 +282,40 @@ function runCounterQuery(text: string, values: unknown[]) {
   throw new Error(`Query not covered by the fake database: ${text}`);
 }
 
+/** Like the driver's: runs when awaited, and can be embedded in another query. */
+class Query {
+  constructor(
+    private strings: readonly string[],
+    private values: unknown[]
+  ) {}
+
+  private flat(): { text: string; values: unknown[] } {
+    let text = this.strings[0];
+    const values: unknown[] = [];
+    this.values.forEach((value, i) => {
+      const part =
+        value instanceof Query ? value.flat() : { text: "?", values: [value] };
+      text += part.text + this.strings[i + 1];
+      values.push(...part.values);
+    });
+    return { text, values };
+  }
+
+  then<T, E>(
+    resolve: (rows: unknown[]) => T | PromiseLike<T>,
+    reject?: (reason: unknown) => E | PromiseLike<E>
+  ) {
+    const { text, values } = this.flat();
+    return Promise.resolve()
+      .then(() => runQuery(text.replace(/\s+/g, " ").trim(), values))
+      .then(resolve, reject);
+  }
+}
+
 export function neon(connectionString: string | undefined) {
   if (!connectionString) throw new Error("No database connection string");
-  return async (strings: TemplateStringsArray, ...values: unknown[]) =>
-    runQuery(strings.join("?").replace(/\s+/g, " ").trim(), values);
+  return (strings: TemplateStringsArray, ...values: unknown[]) =>
+    new Query(strings, values);
 }
 
 export function after(job: () => unknown) {

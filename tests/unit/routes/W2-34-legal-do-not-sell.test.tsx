@@ -223,7 +223,8 @@ describe("W2-34: /legal/do-not-sell route", () => {
           firstName: "Alex",
           lastName: "Smith",
           requestType: "do_not_sell",
-          details: "State: CA | Phone: 555-0100 | Requestor: consumer",
+          state: "CA",
+          details: "Phone: 555-0100 | Requestor: consumer",
         })
       );
     });
@@ -276,7 +277,8 @@ describe("W2-34: /legal/do-not-sell route", () => {
         expect.objectContaining({
           email: "taylor@example.com",
           requestType: "delete",
-          details: "State: TX | Requestor: agent",
+          state: "TX",
+          details: "Requestor: agent",
         })
       );
     });
@@ -299,7 +301,8 @@ describe("W2-34: /legal/do-not-sell route", () => {
         expect.objectContaining({
           email: "casey@example.com",
           requestType: "correct",
-          details: "State: NJ | Correction: Update billing address",
+          state: "NJ",
+          details: "Correction: Update billing address",
         })
       );
     });

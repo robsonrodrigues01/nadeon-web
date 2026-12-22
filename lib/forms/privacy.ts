@@ -1,4 +1,4 @@
-import type { PrivacyRequestType } from "@/lib/contracts/forms";
+import { isOptOut, type PrivacyRequestType } from "@/lib/contracts/forms";
 
 // Proposed legal copy, waiting for the lawyer's review: docs/legal-do-not-sell-proposta.md
 
@@ -8,11 +8,6 @@ export const PRIVACY_CONFIRMATION_DAYS = 5;
 /** Calendar days to complete a request, counted from its submission. */
 export const OPT_OUT_DAYS = 10;
 export const OTHER_REQUEST_DAYS = 30;
-
-/** Opt-outs need only an email and must never wait for an identity check. */
-export function isOptOut(type: PrivacyRequestType): boolean {
-  return type === "do_not_sell" || type === "opt_out";
-}
 
 export function privacyDays(type: PrivacyRequestType): number {
   return isOptOut(type) ? OPT_OUT_DAYS : OTHER_REQUEST_DAYS;

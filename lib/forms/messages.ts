@@ -1,8 +1,7 @@
-import type { PrivacyRequestType } from "@/lib/contracts/forms";
+import { isOptOut, type PrivacyRequestType } from "@/lib/contracts/forms";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import type { FormMail } from "./mail";
 import {
-  isOptOut,
   PRIVACY_CONFIRMATION_DAYS,
   privacyDays,
   privacyDueDate,

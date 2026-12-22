@@ -4,6 +4,7 @@ import {
   backend,
   fakeFetch,
   ROBOT_CHECK,
+  type FakeRow,
 } from "@/tests/fixtures/forms-backend";
 
 vi.mock("@/lib/launch", async (importOriginal) => ({
@@ -51,11 +52,12 @@ const accepted = (outcome: string) => () =>
     { success: true, code: 202, data: { status: "subscribed", outcome } },
     { status: 202 }
   );
-const refused = (status: number, error_code?: string) => () =>
-  Response.json(
-    { success: false, code: status, message: `No: ${EMAIL}`, error_code },
-    { status }
-  );
+const refused =
+  (status: number, error_code?: string, retryAfter?: string) => () =>
+    Response.json(
+      { success: false, code: status, message: `No: ${EMAIL}`, error_code },
+      { status, headers: retryAfter ? { "Retry-After": retryAfter } : {} }
+    );
 
 const row = () => [...backend.rows.values()][0];
 const alerts = () =>
@@ -149,8 +151,10 @@ describe("VIS-53 newsletter signup", () => {
   it.each([
     "duplicate",
     "pending_confirmation",
+    "confirmed",
     "refused_suppressed",
     "refused_check",
+    "refused_bot",
   ])("has nothing left to do after %s", async (outcome) => {
     backend.mailyte = accepted(outcome);
     await signUp();
@@ -249,6 +253,99 @@ describe("VIS-53 newsletter signup", () => {
     await run();
     expect(row().status).toBe("pending");
     expect(backend.rows.get("web-contact")!.status).toBe("delivered");
+  });
+
+  describe("while only one side of Mailyte fails", () => {
+    const later = 30 * 60_000;
+    const isSignup = () => backend.sent.at(-1)!.url.endsWith("/submissions");
+    const add = (id: string, kind: string, more: Partial<FakeRow> = {}) =>
+      backend.rows.set(id, {
+        id,
+        kind,
+        payload:
+          kind === "newsletter"
+            ? { email: EMAIL, source: "human-footer" }
+            : { name: "Bo", email: EMAIL, topic: "Pets", message: "Hi" },
+        suspicious: false,
+        status: "pending",
+        attempts: 0,
+        nextAttemptAt: Date.now(),
+        createdAt: Date.now(),
+        completedAt: null,
+        deleteAfter: null,
+        failureCode: null,
+        alertedAt: null,
+        ...more,
+      });
+    const statusOf = (id: string) => backend.rows.get(id)!.status;
+
+    it.each([
+      ["a form limit", refused(429, "rate_limited", "7200")],
+      ["a limit it does not explain", refused(429, undefined, "7200")],
+      ["an outage", refused(503)],
+    ])(
+      "delivers messages, digests and alerts during %s of signups",
+      async (_name, answer) => {
+        // Enough signups, all older, to fill a whole run on their own.
+        for (let i = 0; i < 25; i++)
+          add(`web-news-${i}`, "newsletter", { nextAttemptAt: Date.now() - 1 });
+        add("web-contact", "contact");
+        add("web-robot", "accessibility", { suspicious: true });
+        add("web-dead", "newsletter", {
+          status: "failed",
+          failureCode: "held_limit",
+        });
+        backend.mailyte = () =>
+          isSignup() ? answer() : Response.json({ success: true });
+        await run();
+
+        expect(statusOf("web-contact")).toBe("delivered");
+        expect(statusOf("web-robot")).toBe("delivered");
+        expect(backend.rows.get("web-dead")!.alertedAt).not.toBeNull();
+        expect(statusOf("web-news-0")).toBe("pending");
+        // The signups themselves stop at the first refusal.
+        expect(
+          backend.sent.filter(({ url }) => url.endsWith("/submissions"))
+        ).toHaveLength(1);
+      }
+    );
+
+    it("holds every signup for as long as the form asks", async () => {
+      add("web-news-1", "newsletter");
+      add("web-news-2", "newsletter");
+      backend.mailyte = refused(429, "rate_limited", "7200");
+      await run();
+      vi.setSystemTime(Date.now() + 2 * later);
+      await run();
+      expect(backend.sent).toHaveLength(1);
+
+      backend.mailyte = accepted("subscribed");
+      vi.setSystemTime(Date.now() + 2 * later);
+      await run();
+      expect(statusOf("web-news-1")).toBe("delivered");
+      expect(statusOf("web-news-2")).toBe("delivered");
+    });
+
+    it("signs people up while messages are over their own limit, and holds the alert", async () => {
+      add("web-contact", "contact", { nextAttemptAt: Date.now() - 1 });
+      add("web-dead", "newsletter", {
+        status: "failed",
+        failureCode: "held_limit",
+      });
+      add("web-news", "newsletter");
+      backend.mailyte = () =>
+        isSignup()
+          ? accepted("subscribed")()
+          : refused(429, undefined, "7200")();
+      await run();
+      expect(statusOf("web-news")).toBe("delivered");
+      expect(statusOf("web-contact")).toBe("pending");
+      expect(alerts()).toHaveLength(1);
+
+      vi.setSystemTime(Date.now() + later);
+      await run();
+      expect(alerts()).toHaveLength(1);
+    });
   });
 
   it("never subscribes a real address outside production", async () => {

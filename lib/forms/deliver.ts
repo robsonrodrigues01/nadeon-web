@@ -7,6 +7,7 @@ import {
   markDelivered,
   markFailed,
   postponeQueue,
+  queueOf,
   type StoredSubmission,
 } from "./store";
 
@@ -25,7 +26,7 @@ async function send(submission: StoredSubmission): Promise<void> {
 /**
  * Delivers one stored submission. Safe to call twice at once: only the caller
  * that claims it sends. Never throws; a temporary failure stays pending.
- * Returns false when the rest of the queue should wait for the next run.
+ * Returns false when the rest of its queue should wait for the next run.
  */
 export async function deliver(id: string): Promise<boolean> {
   try {
@@ -38,10 +39,9 @@ export async function deliver(id: string): Promise<boolean> {
       const { code, permanent, retryAfter } = error;
       console.error("[Forms] Delivery failed", { id, code, permanent });
       if (permanent) await markFailed(id, code);
-      else if (retryAfter) await postponeQueue(retryAfter);
-      // Signups use an address of their own in Mailyte: a problem there says
-      // nothing about the messages, so only a rate limit stops the queue.
-      return permanent || (submission.kind === "newsletter" && !retryAfter);
+      else if (retryAfter)
+        await postponeQueue(queueOf(submission.kind), retryAfter);
+      return permanent;
     }
     await markDelivered(submission);
     return true;

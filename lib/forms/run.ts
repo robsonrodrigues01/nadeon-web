@@ -10,6 +10,7 @@ import {
   newSubmissionId,
   postponeQueue,
   purgeCounters,
+  type Queue,
 } from "./store";
 
 /** One email to support listing what failed for good. References only, no form content. */
@@ -42,10 +43,16 @@ async function reportFailures(): Promise<void> {
   } catch (error) {
     if (!(error instanceof FormMailError)) throw error;
     console.error("[Forms] Failure alert not sent", { code: error.code });
-    if (error.retryAfter) await postponeQueue(error.retryAfter);
+    if (error.retryAfter) await postponeQueue("mail", error.retryAfter);
     return;
   }
   await markReported(failures.map(({ id }) => id));
+}
+
+async function deliverDue(queue: Queue): Promise<void> {
+  for (const id of await listDueSubmissions(queue)) {
+    if (!(await deliver(id))) return;
+  }
 }
 
 /** The scheduled run: expire, group the suspicious ones, retry, report. Safe to overlap with another run. */
@@ -58,8 +65,8 @@ export async function runFormsQueue(): Promise<void> {
   }
   if (!canSendMail()) return;
   await createSuspiciousDigest(newSubmissionId());
-  for (const id of await listDueSubmissions()) {
-    if (!(await deliver(id))) break;
-  }
+  // Side by side, so trouble in one cannot stop or delay the other. A limit on
+  // the whole key costs one refused request in each.
+  await Promise.all([deliverDue("mail"), deliverDue("newsletter")]);
   await reportFailures();
 }
