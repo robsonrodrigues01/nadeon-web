@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
@@ -50,3 +51,30 @@ for (const [width, height, file] of [
     }
   });
 }
+
+test("Human mobile banners and cookie choices pass axe", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/human");
+  const hero = page.getByRole("region", { name: "Hero showcase" });
+  for (let slide = 1; slide <= 4; slide++) {
+    await hero
+      .getByRole("button", { name: new RegExp(`Go to slide ${slide}:`) })
+      .click();
+    await expect(hero.getByRole("img")).toBeVisible();
+    const scan = await new AxeBuilder({ page })
+      .include('[aria-label="Hero showcase"]')
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(scan.violations, `Human slide ${slide}`).toEqual([]);
+  }
+
+  await page.mouse.wheel(0, 150);
+  await expect(
+    page.getByRole("region", { name: "Cookie consent banner" })
+  ).toBeVisible();
+  const consent = await new AxeBuilder({ page })
+    .include('[aria-label="Cookie consent banner"]')
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(consent.violations).toEqual([]);
+});
