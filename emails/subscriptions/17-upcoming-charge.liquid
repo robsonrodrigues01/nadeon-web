@@ -1,0 +1,20 @@
+---
+title: Próxima cobrança
+when: 3 dias antes da cobrança
+subject: Your next order is in 3 days
+preview: Skip, pause or cancel before the charge.
+family: order
+notices: 
+---
+{% assign cycle = subscription_contract_billing_cycle %}
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Your subscription</p>
+<h1 class="h1">Your next order is in 3 days</h1>
+<p style="margin:14px 0 24px">We will charge your payment method on <strong class="strong">{{ cycle.next_billing_date | date: "%B %-d" }}</strong> and then get your order ready. To skip, pause or cancel, do it before that day.</p>
+[[button Manage your subscription | [[site]]/account/subscriptions]]
+[[> subscription-items]]
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="line">
+<tr><td class="strong" style="padding:16px 0 0;font-size:20px">Total</td><td class="strong" align="right" style="padding:16px 0 0;font-size:24px">{{ cycle.total_price | money_with_currency }}</td></tr>
+{% if cycle.payment_instrument.credit_card_last_four_digits %}<tr><td colspan="2" class="small" style="padding:6px 0 0">{% if cycle.payment_instrument.credit_card_last_four_digits %}{{ cycle.payment_instrument.credit_card_brand }} ending in {{ cycle.payment_instrument.credit_card_last_four_digits }}{% endif %}</td></tr>{% endif %}
+</table>
+</td></tr>

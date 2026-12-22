@@ -1,0 +1,16 @@
+---
+title: Pedido cancelado
+when: cancelamento
+subject: Your order {{ name }} was canceled
+preview: Nothing will be shipped. Here is what happens with your payment.
+family: order
+notices: 
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">Your order was canceled</h1>
+<p style="margin:14px 0 24px">{% case cancel_reason %}{% when 'customer' %}We canceled it as you asked.{% when 'inventory' %}We had to cancel it because an item is out of stock. We are sorry about that.{% when 'declined' %}We canceled it because the payment did not go through.{% else %}Reply to this email if you want to know why.{% endcase %} Nothing will be shipped.</p>
+<p style="margin:0 0 24px">{% if financial_status == 'voided' %}Your payment was not collected.{% else %}If you already paid, we send your refund details in a separate email.{% endif %}</p>
+[[button View your order | {{ order_status_url }}]]
+[[> items]]
+</td></tr>

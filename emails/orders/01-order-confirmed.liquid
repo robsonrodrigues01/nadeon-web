@@ -1,0 +1,27 @@
+---
+title: Pedido confirmado
+when: compra paga
+subject: Thanks for your order{% if shipping_address.first_name %}, {{ shipping_address.first_name }}{% endif %}
+preview: We are getting it ready. Tracking comes in the next email.
+family: order
+notices:
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">Thanks for your order{% if shipping_address.first_name %}, {{ shipping_address.first_name }}{% endif %}</h1>
+<p style="margin:14px 0 24px">We are getting it ready. You will get another email with tracking as soon as it ships.</p>
+[[button View your order | {{ order_status_url }}]]
+
+[[> items]]
+[[> totals]]
+
+{% if has_subscription %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px"><tr><td class="panel" bgcolor="#f6ebdb" style="background:#f6ebdb;padding:20px 22px">
+<h2 class="strong" style="margin:0 0 4px;font-size:16px">Your subscription is active</h2>
+We email you 3 days before every charge, so you can skip, pause or cancel in time.<br>
+<a class="link" href="[[site]]/account/subscriptions" style="display:inline-block;padding:12px 0;font-weight:700">Manage your subscription</a>
+</td></tr></table>
+{% endif %}
+
+[[> shipping]]
+</td></tr>

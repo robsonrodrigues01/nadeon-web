@@ -22,7 +22,7 @@ A selecao da implementacao e controlada pela variavel de ambiente `PROVIDERS`:
 # Padrao: executa com dados realistas e estado local (mock)
 PROVIDERS=mock
 
-# Modo integracao real: utiliza as APIs externas (Shopify Storefront, Customer Account, Mailyte, etc.)
+# Modo integracao real: utiliza as APIs externas (Shopify Storefront, Customer Account, etc.)
 PROVIDERS=live
 ```
 

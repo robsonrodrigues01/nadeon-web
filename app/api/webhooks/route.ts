@@ -1,11 +1,6 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { mailyteProvider } from "@/lib/providers";
-import {
-  MailyteCheckoutStartedInputSchema,
-  MailyteOrderCompletedInputSchema,
-} from "@/lib/contracts/mailyte";
 
 function verifyShopifyHmac(
   rawBody: string,
@@ -61,99 +56,8 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const topic = request.headers.get("x-shopify-topic") ?? "";
-  const webhookId = request.headers.get("x-shopify-webhook-id") ?? undefined;
 
   switch (topic) {
-    case "checkouts/create": {
-      const rawId = payload.id ?? payload.token;
-      if (rawId == null || rawId === "") {
-        return new Response("Bad Request: missing checkout id", {
-          status: 400,
-        });
-      }
-      const checkoutId = String(rawId);
-      const email = typeof payload.email === "string" ? payload.email : null;
-      const totalPrice =
-        payload.total_price != null ? String(payload.total_price) : undefined;
-      const currency =
-        typeof payload.currency === "string" ? payload.currency : undefined;
-      const lineItemsCount = Array.isArray(payload.line_items)
-        ? payload.line_items.length
-        : undefined;
-      const abandonedCheckoutUrl =
-        typeof payload.abandoned_checkout_url === "string"
-          ? payload.abandoned_checkout_url
-          : undefined;
-
-      const checkoutEvent = MailyteCheckoutStartedInputSchema.safeParse({
-        checkoutId,
-        idempotencyKey: webhookId,
-        email,
-        totalPrice,
-        currency,
-        lineItemsCount,
-        abandonedCheckoutUrl,
-      });
-      if (!checkoutEvent.success) {
-        return new Response("Bad Request: invalid checkout payload", {
-          status: 400,
-        });
-      }
-      await mailyteProvider.sendCheckoutStarted(checkoutEvent.data);
-
-      console.info(
-        `[webhook] topic=checkouts/create status=processed id=${checkoutId}`
-      );
-      break;
-    }
-
-    case "orders/create": {
-      if (payload.id == null || payload.id === "") {
-        return new Response("Bad Request: missing order id", { status: 400 });
-      }
-      const orderId = String(payload.id);
-      const orderNumber =
-        payload.order_number != null
-          ? String(payload.order_number)
-          : typeof payload.name === "string"
-            ? payload.name
-            : undefined;
-      const email =
-        typeof payload.email === "string"
-          ? payload.email
-          : typeof payload.contact_email === "string"
-            ? payload.contact_email
-            : null;
-      const totalPrice =
-        payload.total_price != null ? String(payload.total_price) : undefined;
-      const currency =
-        typeof payload.currency === "string" ? payload.currency : undefined;
-      const lineItemsCount = Array.isArray(payload.line_items)
-        ? payload.line_items.length
-        : undefined;
-
-      const orderEvent = MailyteOrderCompletedInputSchema.safeParse({
-        orderId,
-        idempotencyKey: webhookId,
-        orderNumber,
-        email,
-        totalPrice,
-        currency,
-        lineItemsCount,
-      });
-      if (!orderEvent.success) {
-        return new Response("Bad Request: invalid order payload", {
-          status: 400,
-        });
-      }
-      await mailyteProvider.sendOrderCompleted(orderEvent.data);
-
-      console.info(
-        `[webhook] topic=orders/create status=processed id=${orderId}`
-      );
-      break;
-    }
-
     case "products/create":
     case "products/delete":
     case "products/update": {

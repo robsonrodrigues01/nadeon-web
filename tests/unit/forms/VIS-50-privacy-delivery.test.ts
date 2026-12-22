@@ -165,6 +165,11 @@ describe("VIS-50 privacy requests", () => {
       expect(confirmation.body.reply_to).toBe("support@nadeonlabs.com");
       expect(confirmation.body.text).toContain(id);
       expect(confirmation.body.text).toContain(dueInWords);
+      // The designed version says the same and leaves nothing unfilled.
+      expect(confirmation.body.html).toContain(id);
+      expect(confirmation.body.html).toContain(dueInWords);
+      expect(confirmation.body.html).not.toMatch(/{{|}}/);
+      expect(toSupport()[0].body.html).toBeUndefined();
       expect(new Set(keys(backend.sent)).size).toBe(2);
     }
   );

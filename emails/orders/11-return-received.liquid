@@ -1,0 +1,15 @@
+---
+title: Devolução recebida
+when: cliente pediu a devolução
+subject: We received your return request
+preview: Please keep the items until you hear from us.
+family: order
+notices: 
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">We received your return request</h1>
+<p style="margin:14px 0 24px">We will review it and email you the answer. Please keep the items until then, and do not send anything back yet.</p>
+[[button View your order | {{ order_status_url }}]]
+
+</td></tr>

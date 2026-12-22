@@ -6,6 +6,7 @@ import {
   privacyDays,
   privacyDueDate,
 } from "./privacy";
+import { PRIVACY_MAIL_HTML } from "./privacy-mail";
 import type { StoredForm, StoredSubmission } from "./store";
 
 type Mail = Omit<FormMail, "idempotencyKey">;
@@ -93,6 +94,16 @@ export function confirmationMail({
   created_at,
 }: Extract<StoredSubmission, { kind: "privacy_confirmation" }>): Mail {
   const due = privacyDueDate(requestType, created_at).words;
+  const nextStep = isOptOut(requestType)
+    ? "You do not need to verify your identity or do anything else."
+    : "We may email you to verify your identity before we complete it.";
+  const values: Record<string, string> = {
+    request: REQUEST_NAMES[requestType],
+    reference: request,
+    due,
+    days: String(privacyDays(requestType)),
+    next_step: nextStep,
+  };
   return {
     to: email,
     replyTo: SUPPORT_EMAIL,
@@ -104,14 +115,16 @@ export function confirmationMail({
       `Reference: ${request}`,
       `We will complete it by: ${due} (within ${privacyDays(requestType)} days)`,
       "",
-      isOptOut(requestType)
-        ? "You do not need to verify your identity or do anything else."
-        : "We may email you to verify your identity before we complete it.",
+      nextStep,
       "",
       "Questions, or did not send this request? Reply to this email.",
       "",
       "Nadeon Labs",
     ].join("\n"),
+    html: PRIVACY_MAIL_HTML.replace(
+      /{{ (\w+) }}/g,
+      (_, key: string) => values[key]
+    ),
   };
 }
 

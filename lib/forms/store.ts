@@ -49,8 +49,8 @@ const RETENTION_DAYS: Record<StoredKind, number | null> = {
 };
 
 /**
- * What waits together when Mailyte asks for time. Its form has limits of its
- * own, apart from the ones for sending; those also hold the failure alert.
+ * What waits together: signups go to Shopify, everything else leaves through
+ * Mailyte, and so does the failure alert.
  */
 export type Queue = "newsletter" | "mail";
 
@@ -164,7 +164,7 @@ export async function markFailed(id: string, code: string) {
     where id = ${id}`;
 }
 
-/** Nothing in this queue goes out before the time Mailyte asked for. */
+/** Nothing in this queue goes out before the time the service asked for. */
 export async function postponeQueue(queue: Queue, seconds: number) {
   const sql = database();
   await sql`

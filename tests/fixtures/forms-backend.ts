@@ -2,7 +2,7 @@ import { vi } from "vitest";
 
 /**
  * In-memory stand-ins for the three things the form tests may fake: the Neon
- * driver, `fetch` to Mailyte and `after` from next/server. They mirror the SQL in
+ * driver, `fetch` to Mailyte and Shopify, and `after` from next/server. They mirror the SQL in
  * lib/forms/store.ts; an unknown query throws, so extend `runQuery` with the store.
  *
  * Importing this file also fakes `next/headers`: set `backend.ip` to change the
@@ -36,9 +36,20 @@ export interface SentRequest {
   body: Record<string, unknown>;
 }
 
+export interface FakeCustomer {
+  id: string;
+  marketingState: string;
+  tags: string[];
+  consent?: Record<string, unknown>;
+  /** By `namespace.key`. */
+  metafields: Record<string, string>;
+}
+
 const MINUTE = 60_000;
 /** The token the fake Siteverify accepts. */
 export const ROBOT_CHECK = "valid-token";
+
+let tokens = 0;
 
 export const backend = {
   rows: new Map<string, FakeRow>(),
@@ -54,6 +65,16 @@ export const backend = {
   mailyte: (): Response => Response.json({ success: true }),
   /** What Siteverify answers next; throw to simulate a network failure. */
   siteverify: siteverify as (token: unknown) => Response | Promise<Response>,
+  /** Customers in Shopify, by email. */
+  customers: new Map<string, FakeCustomer>(),
+  /** Requests to the Shopify Admin API, without the ones for a token. */
+  shopifySent: [] as SentRequest[],
+  /** The only token Shopify accepts. It changes in reset(), so one kept from another test is stale. */
+  shopifyToken: "shpat_0",
+  /** Answers instead of the fake Shopify; undefined lets it answer. Throw to simulate a network failure. */
+  shopify: (() => undefined) as (
+    request: SentRequest
+  ) => Response | undefined | Promise<Response | undefined>,
   jobs: [] as (() => unknown)[],
 
   reset() {
@@ -69,6 +90,10 @@ export const backend = {
     this.siteverify = siteverify;
     this.databaseError = null;
     this.mailyte = () => Response.json({ success: true });
+    this.customers.clear();
+    this.shopifySent = [];
+    this.shopifyToken = `shpat_${++tokens}`;
+    this.shopify = () => undefined;
     this.jobs = [];
   },
 
@@ -341,16 +366,122 @@ function siteverify(token: unknown): Response {
   );
 }
 
+export const SHOP = "https://test-shop.myshopify.com/admin";
+
+/** Shapes from the Admin API 2026-10 schema and the client credentials docs. */
+async function shopifyAdmin(request: SentRequest): Promise<Response> {
+  const isToken = request.url === `${SHOP}/oauth/access_token`;
+  if (!isToken) backend.shopifySent.push(request);
+  const override = await backend.shopify(request);
+  if (override) return override;
+  if (isToken)
+    return Response.json({
+      access_token: backend.shopifyToken,
+      scope: "write_customers",
+      expires_in: 86399,
+    });
+  if (request.headers["x-shopify-access-token"] !== backend.shopifyToken)
+    return Response.json({ errors: "Invalid API key" }, { status: 401 });
+
+  const { query, variables } = request.body as {
+    query: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    variables: any;
+  };
+  if (query.includes("customerByIdentifier")) {
+    const found = backend.customers.get(variables.email);
+    return Response.json({
+      data: {
+        customerByIdentifier: found
+          ? {
+              id: found.id,
+              defaultEmailAddress: { marketingState: found.marketingState },
+            }
+          : null,
+      },
+    });
+  }
+  if (query.includes("customerCreate")) {
+    const { email, tags, emailMarketingConsent, metafields } = variables.input;
+    if (backend.customers.has(email))
+      return shopifyRefusal("Email has already been taken");
+    backend.customers.set(email, {
+      id: `gid://shopify/Customer/${backend.customers.size + 1}`,
+      marketingState: emailMarketingConsent.marketingState,
+      tags,
+      consent: emailMarketingConsent,
+      metafields: Object.fromEntries(
+        metafields.map((m: Record<string, string>) => [
+          `${m.namespace}.${m.key}`,
+          m.value,
+        ])
+      ),
+    });
+    return Response.json({ data: { customerCreate: { userErrors: [] } } });
+  }
+  const { id, tags = [], metafields = [], consent } = variables;
+  const customer = [...backend.customers.values()].find((c) => c.id === id);
+  if (query.includes("customer(id:"))
+    return Response.json({
+      data: {
+        customer: customer
+          ? {
+              tags: customer.tags,
+              defaultEmailAddress: { marketingState: customer.marketingState },
+            }
+          : null,
+      },
+    });
+  // The tags of one line of news are written into the query.
+  const lines = [
+    ...query.matchAll(
+      /(tagsAdd|tagsRemove)\(id: \$id, tags: \["([\w-]+)"\]\)/g
+    ),
+  ];
+  if (customer && lines.length > 0) {
+    for (const [, operation, tag] of lines) {
+      customer.tags = customer.tags.filter((t) => t !== tag);
+      if (operation === "tagsAdd") customer.tags.push(tag);
+    }
+    return Response.json({ data: { human: { userErrors: [] } } });
+  }
+  if (customer && query.includes("customerEmailMarketingConsentUpdate")) {
+    customer.tags.push(...tags);
+    for (const m of metafields)
+      customer.metafields[`${m.namespace}.${m.key}`] = m.value;
+    customer.marketingState = consent?.marketingState ?? "UNSUBSCRIBED";
+    customer.consent = consent;
+    return Response.json({
+      data: {
+        tagsAdd: { userErrors: [] },
+        metafieldsSet: { userErrors: [] },
+        customerEmailMarketingConsentUpdate: { userErrors: [] },
+      },
+    });
+  }
+  throw new Error(`Operation not covered by the fake Shopify: ${query}`);
+}
+
+export const shopifyRefusal = (message: string, field = ["email"]) =>
+  Response.json({
+    data: { customerCreate: { userErrors: [{ field, message }] } },
+  });
+
 export async function fakeFetch(url: string | URL, init?: RequestInit) {
   const request = {
     url: String(url),
     headers: Object.fromEntries(new Headers(init?.headers)),
-    body: JSON.parse(String(init?.body)),
+    body:
+      init?.body instanceof URLSearchParams
+        ? Object.fromEntries(init.body)
+        : JSON.parse(String(init?.body)),
   };
-  if (new URL(request.url).hostname === "challenges.cloudflare.com") {
+  const { hostname } = new URL(request.url);
+  if (hostname === "challenges.cloudflare.com") {
     backend.verified.push(request);
     return backend.siteverify(request.body.response);
   }
+  if (hostname.endsWith(".myshopify.com")) return shopifyAdmin(request);
   backend.sent.push(request);
   return backend.mailyte();
 }
