@@ -1,0 +1,184 @@
+.steps {
+  position: relative;
+  view-timeline: --pathway block;
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 620 / 408;
+}
+/* Glow behind the object, contact shadow under it. */
+.art::before,
+.art::after {
+  content: "";
+  position: absolute;
+}
+.art::before {
+  inset: -12% 0;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent) var(--glow, 20%), transparent),
+    transparent
+  );
+}
+.art::after {
+  inset: 74% 16% 2%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 45%), transparent);
+}
+.steps li:last-child {
+  --glow: 42%;
+}
+.object {
+  position: relative;
+  z-index: 2;
+  height: auto;
+}
+.path {
+  position: absolute;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+.path path {
+  vector-effect: non-scaling-stroke;
+}
+.across {
+  display: none;
+}
+/* Each segment runs from the middle of one drawing to the middle of the next (gap-8 between items). */
+.down {
+  top: calc(100cqw * 408 / 620 / 2);
+  left: 0;
+  width: 100%;
+  height: calc(100% + 2rem);
+}
+.haze {
+  stroke-width: 18;
+  opacity: 0.04;
+}
+.halo {
+  stroke-width: 8;
+  opacity: 0.1;
+}
+.line {
+  stroke-width: 2.5;
+}
+.strand {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+/* Zero-length dashes with round caps draw as dots. */
+.sparks,
+.dust {
+  stroke: var(--fg);
+}
+.sparks {
+  stroke-width: 6;
+  stroke-dasharray: 0 96;
+}
+.dust {
+  stroke-width: 3;
+  stroke-dasharray: 0 41 0 67;
+  opacity: 0.75;
+}
+.pause {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .across {
+    display: block;
+    inset: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 1860 / 408;
+  }
+  .down {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pause {
+    display: grid;
+  }
+  .sparks {
+    animation: flow 4s linear infinite;
+    --period: -96px;
+  }
+  .dust {
+    animation: flow 7s linear infinite;
+    --period: -108px;
+  }
+  .steps li:last-child .art::before {
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .motion:has(:checked) :is(.sparks, .dust),
+  .motion:has(:checked) li:last-child .art::before {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
+    .object {
+      animation: wake linear both;
+      animation-timeline: view();
+      animation-range: cover 12% cover 40%;
+    }
+    .down {
+      animation: draw-down linear both;
+      animation-timeline: view();
+      animation-range: cover 18% cover 58%;
+    }
+    @media (min-width: 48rem) {
+      .across {
+        animation: draw-across linear both;
+        animation-timeline: --pathway;
+        animation-range: cover 20% cover 48%;
+      }
+      .object {
+        animation-timeline: --pathway;
+        animation-range: cover 10% cover 22%;
+      }
+      .steps li:nth-child(2) .object {
+        animation-range: cover 26% cover 36%;
+      }
+      .steps li:nth-child(3) .object {
+        animation-range: cover 38% cover 48%;
+      }
+    }
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: var(--period);
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes wake {
+  from {
+    filter: brightness(0.45);
+  }
+}
+@keyframes draw-across {
+  from {
+    clip-path: inset(-20% 80% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+@keyframes draw-down {
+  from {
+    clip-path: inset(0 -5% 100% -5%);
+  }
+  to {
+    clip-path: inset(-2% -5%);
+  }
+}

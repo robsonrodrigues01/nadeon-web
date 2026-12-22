@@ -1,27 +1,76 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 import Link from "next/link";
 import { homeGrid } from "./home-grid";
 import { Claim } from "@/components/commerce/product-card/claim";
+import styles from "./how-it-works.module.css";
+
+// The path sits behind the drawings: out of the powder, through the molecule, into the cell.
+function EnergyPath({
+  className,
+  viewBox,
+  line,
+  strands,
+}: {
+  className: string;
+  viewBox: string;
+  line: string;
+  strands: string[];
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={viewBox}
+      preserveAspectRatio="none"
+      className={`${styles.path} ${className}`}
+    >
+      <path d={line} className={styles.haze} />
+      <path d={line} className={styles.halo} />
+      {strands.map((d) => (
+        <path key={d} d={d} className={styles.strand} />
+      ))}
+      <path d={line} className={styles.line} />
+      <path d={strands[0]} className={styles.dust} />
+      <path d={line} className={styles.sparks} />
+    </svg>
+  );
+}
 
 export function HowItWorks() {
   const steps = [
     {
       step: "01",
-      position: "0%",
+      image: { src: "/heroes/pathway-nmn.webp", width: 400, height: 275 },
+      size: "w-[66%]",
+      down: {
+        line: "M70 14C93 13 97 27 97 48S100 92 50 100",
+        strands: [
+          "M70 14C88 15 99 30 95 51S96 88 50 100",
+          "M70 14C100 11 93 32 98 55S94 96 50 100",
+        ],
+      },
       title: "NMN",
       description: "You take NMN, the direct building block of NAD⁺.",
     },
     {
       step: "02",
-      position: "-100%",
+      image: { src: "/heroes/pathway-nad.webp", width: 424, height: 355 },
+      size: "w-[62%]",
+      down: {
+        line: "M50 0C-2 6 3 25 3 48S-2 92 44 100",
+        strands: [
+          "M50 0C4 8 0 28 5 50S4 88 44 100",
+          "M50 0C-6 10 7 30 2 54S6 96 44 100",
+        ],
+      },
       title: "NAD⁺",
       description:
         "Your cells turn it into NAD⁺, which naturally declines with age.",
     },
     {
       step: "03",
-      position: "-200%",
+      image: { src: "/heroes/pathway-cell.webp", width: 481, height: 330 },
+      size: "w-[76%]",
       title: "Cell energy",
       description: "NAD⁺ supports how your cells make energy every day.*",
       isClaim: true,
@@ -33,7 +82,7 @@ export function HowItWorks() {
       id="how-it-works"
       data-theme="dark"
       aria-labelledby="how-it-works-title"
-      className="scroll-mt-20 bg-bg text-fg"
+      className={`${styles.motion} relative scroll-mt-20 overflow-x-clip bg-bg text-fg`}
     >
       <div
         className={`${homeGrid} grid items-center gap-x-4 py-12 md:grid-cols-[1fr_auto] lg:py-16`}
@@ -55,38 +104,69 @@ export function HowItWorks() {
         >
           Read the science <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
-        <ol className="mt-6 grid gap-8 text-center md:col-span-2 md:grid-cols-3 md:gap-0">
-          {steps.map((s) => (
-            <li key={s.step} className="group min-w-0">
-              {/* Each tile shows one third of the same artwork, between the original heading and captions. */}
-              <div className="relative overflow-hidden mx-auto aspect-[620/408] max-w-sm [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] md:max-w-none md:[mask-image:none] md:group-first:[mask-image:linear-gradient(to_right,transparent,black_16%)] md:group-last:[mask-image:linear-gradient(to_left,transparent,black_16%)]">
-                <Image
-                  src="/heroes/nmn-pathway.webp"
-                  alt=""
-                  width={1860}
-                  height={846}
-                  sizes="(min-width: 48rem) 90vw, (min-width: 26.67rem) 72rem, 270vw"
-                  style={{ left: s.position }}
-                  className="absolute top-[-43%] w-[300%] max-w-none h-auto [mask-image:linear-gradient(to_bottom,transparent_21%,black_25%,black_65%,transparent_69%)]"
-                />
-              </div>
-              <h3 className="mt-2 font-archivo text-2xl font-black leading-tight lg:text-3xl">
-                <span aria-hidden="true" className="mr-2 text-accent">
-                  {s.step}
-                </span>{" "}
-                {s.title}
-              </h3>
-              <div className="mx-auto mt-3 max-w-xs px-2 text-base leading-relaxed text-fg">
-                {s.isClaim ? (
-                  <Claim>{s.description}</Claim>
-                ) : (
-                  <p>{s.description}</p>
+        <div className={`${styles.steps} mt-6 md:col-span-2`}>
+          <EnergyPath
+            className={styles.across}
+            viewBox="0 0 1860 408"
+            line="M430 310C560 340 610 130 740 165S880 285 960 215S1130 110 1210 185S1310 285 1430 225"
+            strands={[
+              "M430 310C590 300 620 170 745 195S890 250 960 215S1140 150 1215 215S1330 260 1430 225",
+              "M430 310C540 370 590 95 735 140S870 315 960 215S1120 75 1205 155S1300 310 1430 225",
+            ]}
+          />
+          <ol className="grid gap-8 text-center md:grid-cols-3 md:gap-0">
+            {steps.map((s) => (
+              <li
+                key={s.step}
+                className="@container relative mx-auto w-full min-w-0 max-w-sm md:max-w-none"
+              >
+                <div className={styles.art}>
+                  <Image
+                    src={s.image.src}
+                    width={s.image.width}
+                    height={s.image.height}
+                    alt=""
+                    sizes="(min-width: 48rem) 25vw, 70vw"
+                    className={`${styles.object} ${s.size}`}
+                  />
+                </div>
+                {s.down && (
+                  <EnergyPath
+                    className={styles.down}
+                    viewBox="0 0 100 100"
+                    {...s.down}
+                  />
                 )}
-              </div>
-            </li>
-          ))}
-        </ol>
+                <h3 className="mt-2 font-archivo text-2xl font-black leading-tight lg:text-3xl">
+                  <span aria-hidden="true" className="mr-2 text-accent">
+                    {s.step}
+                  </span>{" "}
+                  {s.title}
+                </h3>
+                <div className="mx-auto mt-3 max-w-xs px-8 md:px-2 text-base leading-relaxed text-fg">
+                  {s.isClaim ? (
+                    <Claim>{s.description}</Claim>
+                  ) : (
+                    <p>{s.description}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
+      <label
+        className={`${styles.pause} absolute bottom-2 right-2 size-11 cursor-pointer place-items-center rounded-full text-fg-muted hover:text-fg has-focus-visible:outline-2 has-focus-visible:outline-accent-ui`}
+      >
+        <input type="checkbox" className="peer sr-only" />
+        <span className="sr-only">Pause animation</span>
+        <Pause size={16} aria-hidden="true" className="peer-checked:hidden" />
+        <Play
+          size={16}
+          aria-hidden="true"
+          className="hidden peer-checked:block"
+        />
+      </label>
     </section>
   );
 }
