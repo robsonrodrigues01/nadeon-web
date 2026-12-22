@@ -1,0 +1,16 @@
+---
+title: Assinatura pausada após as tentativas
+when: fim das tentativas
+subject: Your subscription is paused
+preview: We could not collect the payment. Restart any time.
+family: order
+notices: 
+---
+{% assign cycle = subscription_contract_billing_cycle %}
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Your subscription</p>
+<h1 class="h1">Your subscription is paused</h1>
+<p style="margin:14px 0 24px">We tried your payment method a few times and it did not work, so we stopped. You will not be charged while it is paused. To start again, update your payment method and resume the subscription.</p>
+[[button Update your payment method | {% if cycle.update_payment_method_url %}{{ cycle.update_payment_method_url }}{% else %}[[site]]/account/subscriptions{% endif %}]]
+
+</td></tr>

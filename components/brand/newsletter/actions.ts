@@ -32,7 +32,7 @@ export type SignupResult = { success: boolean; message?: string };
 const refuse = (message: string): SignupResult => ({ success: false, message });
 
 /**
- * Succeeds once the signup is stored, before Mailyte is asked, so the answer says
+ * Succeeds once the signup is stored, before Shopify is asked, so the answer says
  * nothing about the address. Submitting the form is the consent: every form shows
  * NEWSLETTER_CONSENT_TEXT next to its button.
  */

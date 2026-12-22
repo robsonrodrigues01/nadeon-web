@@ -1,9 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { SignupSource } from "@/lib/forms/newsletter";
+import {
+  NEWSLETTER_CONSENT_TEXT,
+  type SignupSource,
+} from "@/lib/forms/newsletter";
 import {
   backend,
   fakeFetch,
   ROBOT_CHECK,
+  SHOP,
+  shopifyRefusal,
   type FakeRow,
 } from "@/tests/fixtures/forms-backend";
 
@@ -46,22 +51,33 @@ async function run() {
   );
 }
 
-// Answers in the shape of Mailyte's OpenAPI file, "Sign someone up from your server".
-const accepted = (outcome: string) => () =>
-  Response.json(
-    { success: true, code: 202, data: { status: "subscribed", outcome } },
-    { status: 202 }
-  );
-const refused =
-  (status: number, error_code?: string, retryAfter?: string) => () =>
-    Response.json(
-      { success: false, code: status, message: `No: ${EMAIL}`, error_code },
-      { status, headers: retryAfter ? { "Retry-After": retryAfter } : {} }
-    );
+const isToken = (url: string) => url.endsWith("/oauth/access_token");
+/** Every Admin API call fails like this; the token is still granted. */
+const failing = (answer: () => Response) => (request: { url: string }) =>
+  isToken(request.url) ? undefined : answer();
+const status = (code: number) => () =>
+  Response.json({ errors: `No: ${EMAIL}` }, { status: code });
+const graphqlError = (code?: string) => () =>
+  Response.json({
+    errors: [{ message: `No: ${EMAIL}`, extensions: code ? { code } : {} }],
+  });
+/** Only the creation is answered like this, after a lookup that finds nobody. */
+const onCreate =
+  (answer: () => Response) => (request: { body: Record<string, unknown> }) =>
+    String(request.body.query).includes("customerCreate")
+      ? answer()
+      : undefined;
+const existing = (marketingState: string) =>
+  backend.customers.set(EMAIL, {
+    id: "gid://shopify/Customer/9",
+    marketingState,
+    tags: ["vip"],
+    metafields: {},
+  });
+const customer = () => backend.customers.get(EMAIL);
 
 const row = () => [...backend.rows.values()][0];
-const alerts = () =>
-  backend.sent.filter(({ url }) => url.endsWith("/v1/messages"));
+const alerts = () => backend.sent;
 
 describe("VIS-53 newsletter signup", () => {
   let errorLog: ReturnType<typeof vi.spyOn>;
@@ -73,7 +89,6 @@ describe("VIS-53 newsletter signup", () => {
       now: new Date("2027-01-10T12:00:00Z"),
     });
     backend.reset();
-    backend.mailyte = accepted("subscribed");
     backend.siteverify = (token) =>
       Response.json(
         token === ROBOT_CHECK
@@ -86,7 +101,9 @@ describe("VIS-53 newsletter signup", () => {
     vi.stubEnv("PROVIDERS_LIVE", "forms");
     vi.stubEnv("DATABASE_URL", "postgres://test");
     vi.stubEnv("MAILYTE_API_KEY", "test-key");
-    vi.stubEnv("MAILYTE_NEWSLETTER_FORM_ID", "frm_test");
+    vi.stubEnv("SHOPIFY_STORE_DOMAIN", "test-shop.myshopify.com");
+    vi.stubEnv("SHOPIFY_ADMIN_CLIENT_ID", "client-id");
+    vi.stubEnv("SHOPIFY_ADMIN_CLIENT_SECRET", "client-secret");
     vi.stubEnv("FORMS_FROM_EMAIL", "forms@nadeonlabs.com");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "");
     vi.stubEnv("VERCEL_ENV", "production");
@@ -100,276 +117,299 @@ describe("VIS-53 newsletter signup", () => {
     vi.restoreAllMocks();
   });
 
-  it("stores before confirming, then submits the Mailyte form with consent and source", async () => {
+  it("stores before confirming, then creates the customer with consent, source and proof", async () => {
     expect(await signUp()).toEqual({ success: true });
     expect(row()).toMatchObject({
       kind: "newsletter",
       status: "pending",
       payload: { email: EMAIL, source: "human-footer" },
     });
-    expect(backend.sent).toEqual([]);
+    expect(backend.shopifySent).toEqual([]);
 
+    const signedUpAt = new Date().toISOString();
+    vi.setSystemTime(Date.now() + 60_000);
     await backend.runAfterResponse();
-    expect(backend.sent).toHaveLength(1);
-    expect(backend.sent[0]).toMatchObject({
-      url: "https://app.mailyte.com/api/v1/forms/frm_test/submissions",
-      headers: {
-        authorization: "Bearer test-key",
-        "idempotency-key": row().id,
+    expect(
+      backend.shopifySent.every(
+        ({ url }) => url === `${SHOP}/api/2026-10/graphql.json`
+      )
+    ).toBe(true);
+    expect(customer()).toMatchObject({
+      marketingState: "SUBSCRIBED",
+      tags: ["newsletter-human-footer"],
+      consent: {
+        marketingState: "SUBSCRIBED",
+        marketingOptInLevel: "SINGLE_OPT_IN",
+        consentUpdatedAt: signedUpAt,
       },
     });
-    expect(backend.sent[0].body).toEqual({
-      email: EMAIL,
-      consent: true,
-      campaign: "human-footer",
+    expect(
+      JSON.parse(customer()!.metafields["nadeon.newsletter_consent"])
+    ).toEqual({
+      text: NEWSLETTER_CONSENT_TEXT,
+      source: "human-footer",
+      at: signedUpAt,
     });
     expect(row().status).toBe("delivered");
     expect(row().deleteAfter).toBe(row().createdAt + 30 * DAY);
   });
 
-  it("answers the same, without waiting for Mailyte, whatever Mailyte knows about the address", async () => {
+  it("subscribes a customer who never chose, keeping what Shopify already has", async () => {
+    existing("NOT_SUBSCRIBED");
+    await signUp();
+    await backend.runAfterResponse();
+    expect(customer()).toMatchObject({
+      marketingState: "SUBSCRIBED",
+      tags: ["vip", "newsletter-human-footer"],
+    });
+    expect(customer()!.metafields).toHaveProperty([
+      "nadeon.newsletter_consent",
+    ]);
+    expect(row().status).toBe("delivered");
+  });
+
+  it.each(["UNSUBSCRIBED", "SUBSCRIBED", "PENDING", "REDACTED", "INVALID"])(
+    "leaves a customer who is %s exactly as they are",
+    async (state) => {
+      existing(state);
+      const before = structuredClone(customer());
+      await signUp();
+      await backend.runAfterResponse();
+      expect(customer()).toEqual(before);
+      expect(JSON.stringify(backend.shopifySent)).not.toContain("mutation");
+      expect(row().status).toBe("delivered");
+    }
+  );
+
+  it("answers the same, without waiting for Shopify, whatever Shopify knows about the address", async () => {
     const answers = [];
-    for (const outcome of [
-      "subscribed",
-      "duplicate",
-      "pending_confirmation",
-      "refused_suppressed",
-      "held_limit",
+    for (const state of [
+      null,
+      "SUBSCRIBED",
+      "UNSUBSCRIBED",
+      "NOT_SUBSCRIBED",
     ]) {
       backend.rows.clear();
       backend.counters.clear();
-      backend.sent = [];
-      backend.mailyte = accepted(outcome);
+      backend.customers.clear();
+      backend.shopifySent = [];
+      if (state) existing(state);
       answers.push(await signUp());
-      expect(backend.sent).toEqual([]);
+      expect(backend.shopifySent).toEqual([]);
       await backend.runAfterResponse();
-      expect(backend.sent).toHaveLength(1);
+      expect(backend.shopifySent).not.toEqual([]);
     }
     expect(new Set(answers.map((a) => JSON.stringify(a))).size).toBe(1);
   });
 
-  it.each([
-    "duplicate",
-    "pending_confirmation",
-    "confirmed",
-    "refused_suppressed",
-    "refused_check",
-    "refused_bot",
-  ])("has nothing left to do after %s", async (outcome) => {
-    backend.mailyte = accepted(outcome);
+  it("asks for a new token only when Shopify stops accepting the last one", async () => {
+    const asked = () =>
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([url]) => isToken(String(url)))
+        .map(([, init]) => Object.fromEntries(init!.body as URLSearchParams));
     await signUp();
     await backend.runAfterResponse();
-    expect(row().status).toBe("delivered");
-  });
-
-  it("alerts support, without personal data, about a signup held by the plan limit", async () => {
-    backend.mailyte = accepted("held_limit");
-    await signUp();
+    expect(asked()).toEqual([
+      {
+        client_id: "client-id",
+        client_secret: "client-secret",
+        grant_type: "client_credentials",
+      },
+    ]);
+    await signUp("bo@example.com");
     await backend.runAfterResponse();
-    expect(row()).toMatchObject({
-      status: "failed",
-      failureCode: "held_limit",
-    });
+    expect(asked()).toHaveLength(1);
 
-    backend.mailyte = () => Response.json({ success: true });
-    await run();
-    await run();
-    expect(alerts()).toHaveLength(1);
-    const { to, text } = alerts()[0].body;
-    expect(to).toBe("support@nadeonlabs.com");
-    expect(text).toContain(`${row().id} (newsletter): held_limit`);
-    expect(text).toMatch(/release/i);
-    expect(JSON.stringify(alerts()) + logged()).not.toContain(EMAIL);
-    // Mailyte already has it: sending it again is not the way out.
-    expect(
-      backend.sent.filter(({ url }) => url.endsWith("/submissions"))
-    ).toHaveLength(1);
+    backend.shopifyToken = "shpat_rotated";
+    await signUp("cy@example.com");
+    await backend.runAfterResponse();
+    expect(asked()).toHaveLength(2);
+
+    vi.setSystemTime(Date.now() + DAY);
+    await signUp("di@example.com");
+    await backend.runAfterResponse();
+    expect(asked()).toHaveLength(3);
+    expect(backend.customers.size).toBe(4);
   });
 
   it.each([
-    ["an outage", refused(503)],
-    ["a rate limit", refused(429, "rate_limited")],
-    ["a request still in progress", refused(409)],
+    ["an outage", failing(status(503))],
+    ["a rate limit", failing(status(429))],
+    ["throttling", failing(graphqlError("THROTTLED"))],
+    ["an internal error", failing(graphqlError("INTERNAL_SERVER_ERROR"))],
     [
       "a network failure",
       () => {
         throw new TypeError("fetch failed");
       },
     ],
-    ["an answer it cannot read", () => new Response("<html>", { status: 202 })],
-  ])("tries again with the same key after %s", async (_name, answer) => {
-    backend.mailyte = answer;
+    ["an answer it cannot read", failing(() => new Response("<html>"))],
+    [
+      "two signups at once",
+      onCreate(() => shopifyRefusal("Email has already been taken")),
+    ],
+  ])("tries again after %s", async (_name, answer) => {
+    backend.shopify = answer;
     expect((await signUp()).success).toBe(true);
     await backend.runAfterResponse();
     expect(row().status).toBe("pending");
+    expect(logged()).not.toContain(EMAIL);
 
-    backend.mailyte = accepted("subscribed");
+    backend.shopify = () => undefined;
     vi.setSystemTime(Date.now() + 30 * 60_000);
     await run();
     expect(row().status).toBe("delivered");
-    const keys = backend.sent.map((s) => s.headers["idempotency-key"]);
-    expect(new Set(keys)).toEqual(new Set([row().id]));
-    expect(keys).toHaveLength(2);
+    expect(customer()!.marketingState).toBe("SUBSCRIBED");
+  });
+
+  it("does not repeat a signup that Shopify saved but could not confirm", async () => {
+    backend.shopify = onCreate(() => {
+      existing("SUBSCRIBED");
+      throw new TypeError("fetch failed");
+    });
+    await signUp();
+    await backend.runAfterResponse();
+    expect(row().status).toBe("pending");
+    vi.setSystemTime(Date.now() + 30 * 60_000);
+    await run();
+    expect(row().status).toBe("delivered");
+    expect(backend.customers.size).toBe(1);
   });
 
   it.each([
-    ["the form is a draft", refused(409, "form_not_live"), "form_not_live"],
-    ["the form was closed", refused(410, "form_closed"), "mailyte_410"],
-    ["the key lacks the scope", refused(403), "mailyte_403"],
-    ["the body is refused", refused(422, "validation_failed"), "mailyte_422"],
-    ["the outcome is new", accepted("something_new"), "unknown_outcome"],
-  ])("stops and alerts when %s", async (_name, answer, code) => {
-    backend.mailyte = answer;
+    [
+      "the plan or the key does not allow it",
+      failing(graphqlError("ACCESS_DENIED")),
+      "shopify_access_denied",
+    ],
+    ["the error has no code", failing(graphqlError()), "shopify_error"],
+    ["the token is always refused", failing(status(401)), "shopify_401"],
+    [
+      "the client secret is wrong",
+      (request: { url: string }) =>
+        isToken(request.url) ? status(400)() : undefined,
+      "shopify_token_400",
+    ],
+    [
+      "Shopify refuses another field",
+      onCreate(() => shopifyRefusal(`No: ${EMAIL}`, ["tags"])),
+      "shopify_refused",
+    ],
+  ])("stops and alerts support when %s", async (_name, answer, code) => {
+    backend.shopify = answer;
     await signUp();
     await backend.runAfterResponse();
     expect(row()).toMatchObject({ status: "failed", failureCode: code });
-    expect(logged()).not.toContain(EMAIL);
+
+    await run();
+    await run();
+    expect(alerts()).toHaveLength(1);
+    const { to, text } = alerts()[0].body;
+    expect(to).toBe("support@nadeonlabs.com");
+    expect(text).toContain(`${row().id} (newsletter): ${code}`);
+    expect(JSON.stringify(alerts()) + logged()).not.toContain(EMAIL);
   });
 
-  it.each(["invalid_email", "undeliverable_email", "disposable_email"])(
-    "closes a signup whose address Mailyte refuses (%s), without an alert",
-    async (code) => {
-      backend.mailyte = refused(422, code);
-      await signUp();
-      await backend.runAfterResponse();
-      expect(row().status).toBe("delivered");
+  it("closes a signup whose address Shopify refuses, without an alert", async () => {
+    backend.shopify = onCreate(() => shopifyRefusal("Email is invalid"));
+    await signUp();
+    await backend.runAfterResponse();
+    expect(row().status).toBe("delivered");
+    await run();
+    expect(alerts()).toEqual([]);
+  });
+
+  it.each([
+    ["only the key of the newsletter", "SHOPIFY_ADMIN_CLIENT_SECRET", ""],
+    ["only Shopify", "", "down"],
+  ])(
+    "delivers messages, digests and alerts while %s fails",
+    async (_name, missing, down) => {
+      if (missing) vi.stubEnv(missing, "");
+      if (down) backend.shopify = status(503);
+      const add = (id: string, kind: string, more: Partial<FakeRow> = {}) =>
+        backend.rows.set(id, {
+          id,
+          kind,
+          payload:
+            kind === "newsletter"
+              ? { email: EMAIL, source: "human-footer" }
+              : { name: "Bo", email: EMAIL, topic: "Pets", message: "Hi" },
+          suspicious: false,
+          status: "pending",
+          attempts: 0,
+          nextAttemptAt: Date.now(),
+          createdAt: Date.now(),
+          completedAt: null,
+          deleteAfter: null,
+          failureCode: null,
+          alertedAt: null,
+          ...more,
+        });
+      const statusOf = (id: string) => backend.rows.get(id)!.status;
+      // Enough signups, all older, to fill a whole run on their own.
+      for (let i = 0; i < 25; i++)
+        add(`web-news-${i}`, "newsletter", { nextAttemptAt: Date.now() - 1 });
+      add("web-contact", "contact");
+      add("web-robot", "accessibility", { suspicious: true });
+      add("web-dead", "newsletter", {
+        status: "failed",
+        failureCode: "shopify_401",
+      });
       await run();
-      expect(alerts()).toEqual([]);
+
+      expect(statusOf("web-contact")).toBe("delivered");
+      expect(statusOf("web-robot")).toBe("delivered");
+      expect(backend.rows.get("web-dead")!.alertedAt).not.toBeNull();
+      expect(statusOf("web-news-0")).toBe("pending");
+      // The signups themselves stop at the first refusal.
+      expect(
+        [...backend.rows.values()].filter(({ attempts }) => attempts > 0).length
+      ).toBe(3);
     }
   );
 
-  it("does not hold back the other forms while only the newsletter fails", async () => {
+  it("signs people up while messages are over their own limit", async () => {
     await signUp();
-    vi.stubEnv("MAILYTE_NEWSLETTER_FORM_ID", "");
-    await backend.runAfterResponse();
-    vi.setSystemTime(Date.now() + 30 * 60_000);
     backend.rows.set("web-contact", {
       ...row(),
       id: "web-contact",
       kind: "contact",
       payload: { name: "Bo", email: EMAIL, topic: "Pets", message: "Hi" },
-      nextAttemptAt: Date.now(),
+      nextAttemptAt: Date.now() - 1,
     });
+    backend.mailyte = () =>
+      Response.json({}, { status: 429, headers: { "Retry-After": "7200" } });
     await run();
-    expect(row().status).toBe("pending");
-    expect(backend.rows.get("web-contact")!.status).toBe("delivered");
-  });
-
-  describe("while only one side of Mailyte fails", () => {
-    const later = 30 * 60_000;
-    const isSignup = () => backend.sent.at(-1)!.url.endsWith("/submissions");
-    const add = (id: string, kind: string, more: Partial<FakeRow> = {}) =>
-      backend.rows.set(id, {
-        id,
-        kind,
-        payload:
-          kind === "newsletter"
-            ? { email: EMAIL, source: "human-footer" }
-            : { name: "Bo", email: EMAIL, topic: "Pets", message: "Hi" },
-        suspicious: false,
-        status: "pending",
-        attempts: 0,
-        nextAttemptAt: Date.now(),
-        createdAt: Date.now(),
-        completedAt: null,
-        deleteAfter: null,
-        failureCode: null,
-        alertedAt: null,
-        ...more,
-      });
-    const statusOf = (id: string) => backend.rows.get(id)!.status;
-
-    it.each([
-      ["a form limit", refused(429, "rate_limited", "7200")],
-      ["a limit it does not explain", refused(429, undefined, "7200")],
-      ["an outage", refused(503)],
-    ])(
-      "delivers messages, digests and alerts during %s of signups",
-      async (_name, answer) => {
-        // Enough signups, all older, to fill a whole run on their own.
-        for (let i = 0; i < 25; i++)
-          add(`web-news-${i}`, "newsletter", { nextAttemptAt: Date.now() - 1 });
-        add("web-contact", "contact");
-        add("web-robot", "accessibility", { suspicious: true });
-        add("web-dead", "newsletter", {
-          status: "failed",
-          failureCode: "held_limit",
-        });
-        backend.mailyte = () =>
-          isSignup() ? answer() : Response.json({ success: true });
-        await run();
-
-        expect(statusOf("web-contact")).toBe("delivered");
-        expect(statusOf("web-robot")).toBe("delivered");
-        expect(backend.rows.get("web-dead")!.alertedAt).not.toBeNull();
-        expect(statusOf("web-news-0")).toBe("pending");
-        // The signups themselves stop at the first refusal.
-        expect(
-          backend.sent.filter(({ url }) => url.endsWith("/submissions"))
-        ).toHaveLength(1);
-      }
-    );
-
-    it("holds every signup for as long as the form asks", async () => {
-      add("web-news-1", "newsletter");
-      add("web-news-2", "newsletter");
-      backend.mailyte = refused(429, "rate_limited", "7200");
-      await run();
-      vi.setSystemTime(Date.now() + 2 * later);
-      await run();
-      expect(backend.sent).toHaveLength(1);
-
-      backend.mailyte = accepted("subscribed");
-      vi.setSystemTime(Date.now() + 2 * later);
-      await run();
-      expect(statusOf("web-news-1")).toBe("delivered");
-      expect(statusOf("web-news-2")).toBe("delivered");
-    });
-
-    it("signs people up while messages are over their own limit, and holds the alert", async () => {
-      add("web-contact", "contact", { nextAttemptAt: Date.now() - 1 });
-      add("web-dead", "newsletter", {
-        status: "failed",
-        failureCode: "held_limit",
-      });
-      add("web-news", "newsletter");
-      backend.mailyte = () =>
-        isSignup()
-          ? accepted("subscribed")()
-          : refused(429, undefined, "7200")();
-      await run();
-      expect(statusOf("web-news")).toBe("delivered");
-      expect(statusOf("web-contact")).toBe("pending");
-      expect(alerts()).toHaveLength(1);
-
-      vi.setSystemTime(Date.now() + later);
-      await run();
-      expect(alerts()).toHaveLength(1);
-    });
+    expect(row().status).toBe("delivered");
+    expect(backend.rows.get("web-contact")!.status).toBe("pending");
   });
 
   it("never subscribes a real address outside production", async () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     await signUp();
     await backend.runAfterResponse();
-    expect(backend.sent).toEqual([]);
+    expect(backend.shopifySent).toEqual([]);
     expect(row().status).toBe("pending");
 
     vi.stubEnv("FORMS_TEST_RECIPIENT", "robson@example.net");
     vi.setSystemTime(Date.now() + 30 * 60_000);
     await run();
-    expect(backend.sent.map(({ body }) => body.email)).toEqual([
-      "robson@example.net",
-    ]);
+    expect([...backend.customers.keys()]).toEqual(["robson@example.net"]);
   });
 
-  it("refuses clearly, storing nothing, while the form id is missing", async () => {
-    vi.stubEnv("MAILYTE_NEWSLETTER_FORM_ID", "");
+  it.each([
+    "SHOPIFY_STORE_DOMAIN",
+    "SHOPIFY_ADMIN_CLIENT_ID",
+    "SHOPIFY_ADMIN_CLIENT_SECRET",
+  ])("refuses clearly, storing nothing, without %s", async (name) => {
+    vi.stubEnv(name, "");
     const answer = await signUp();
     expect(answer.success).toBe(false);
     expect(answer.message).toMatch(/could not sign you up/i);
     expect(backend.rows.size).toBe(0);
-    expect(logged()).toContain("missing_form_id");
+    expect(logged()).toContain("shopify_not_configured");
   });
 
   it("shows an error when the signup cannot be stored", async () => {

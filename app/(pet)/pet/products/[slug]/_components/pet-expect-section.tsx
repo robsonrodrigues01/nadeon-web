@@ -38,9 +38,6 @@ export function PetExpectSection({ className = "" }: PetExpectSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="inline-flex items-center rounded-pill bg-fg text-bg px-3 py-1 text-xs font-extrabold uppercase tracking-wider mb-3">
-              VET-REVIEWED
-            </span>
             <h2 id="what-to-expect-heading" className="section-title text-fg">
               WHAT TO EXPECT
             </h2>

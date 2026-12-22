@@ -32,26 +32,9 @@ import type {
 import type { LabLot, LabsFilter, LabsProvider } from "@/lib/contracts/labs";
 import type { Campaign, CampaignConfig } from "@/lib/contracts/campaign";
 import type { ContentProvider } from "@/lib/contracts/content";
-import type { EmailPreferencesProvider } from "@/lib/contracts/email-preferences";
 import type { OffersProvider } from "@/lib/contracts/offers";
 import type { StoreLocatorProvider } from "@/lib/contracts/store-locator";
 import type { WholesaleProvider } from "@/lib/contracts/wholesale";
-import type {
-  MailyteCheckoutStartedInput,
-  MailyteContactStatusInput,
-  MailyteEvent,
-  MailyteOrderCompletedInput,
-  MailyteProvider,
-  MailyteTrackingResult,
-} from "@/lib/contracts/mailyte";
-import {
-  MailyteCheckoutStartedInputSchema,
-  MailyteContactStatusInputSchema,
-  MailyteEventSchema,
-  MailyteOrderCompletedInputSchema,
-} from "@/lib/contracts/mailyte";
-import { z } from "zod";
-
 import {
   LiveCartProvider,
   NOT_IMPLEMENTED_MSG,
@@ -61,6 +44,7 @@ import {
 } from "./browser";
 import { LiveAccountProvider } from "./account";
 import { LiveCatalogProvider } from "./catalog";
+import { LiveEmailPreferencesProvider } from "./email-preferences";
 import { LiveFormsProvider } from "./forms";
 import { LiveSubscriptionProvider } from "./subscription";
 
@@ -103,170 +87,6 @@ export class LiveCampaignConfig implements CampaignConfig {
   }
 }
 
-export class LiveMailyteProvider implements MailyteProvider {
-  async updateContactStatus(input: MailyteContactStatusInput): Promise<void> {
-    const parsed = MailyteContactStatusInputSchema.safeParse(input);
-    if (!parsed.success) {
-      throw new Error("Invalid Mailyte contact status payload");
-    }
-
-    const apiKey = process.env.MAILYTE_API_KEY;
-    if (!apiKey) {
-      throw new Error("MAILYTE_API_KEY is required for the live provider");
-    }
-
-    const { email, status } = parsed.data;
-    const body =
-      status === "subscribed"
-        ? {
-            email,
-            status,
-            consented_at: parsed.data.consentedAt,
-            consent_source: parsed.data.consentSource,
-          }
-        : { email, status };
-
-    try {
-      const response = await fetch("https://app.mailyte.com/api/v1/contacts", {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(body),
-      });
-      if (response.status !== 200 && response.status !== 201)
-        throw new Error("Mailyte contact status update failed");
-    } catch {
-      throw new Error("Unable to update email consent status.");
-    }
-  }
-
-  private async postContactEvent(
-    event: MailyteEvent
-  ): Promise<MailyteTrackingResult> {
-    const parsedEvent = MailyteEventSchema.safeParse(event);
-    if (
-      !parsedEvent.success ||
-      !/^[a-z][a-z0-9_]{0,63}$/.test(parsedEvent.data?.eventName ?? "")
-    ) {
-      throw new Error("Invalid Mailyte event payload");
-    }
-    if (!parsedEvent.data.email) {
-      throw new Error("Mailyte contact events require an email address");
-    }
-
-    const apiKey = process.env.MAILYTE_API_KEY;
-    if (!apiKey) {
-      throw new Error("MAILYTE_API_KEY is required for the live provider");
-    }
-
-    const response = await fetch(
-      "https://app.mailyte.com/api/v1/contact-events",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          event: parsedEvent.data.eventName,
-          email: parsedEvent.data.email,
-          unique_id: parsedEvent.data.uniqueId,
-          occurred_at: parsedEvent.data.timestamp,
-          properties: parsedEvent.data.properties,
-        }),
-      }
-    );
-
-    if (response.status === 403) {
-      const errorBody = await response.text().catch(() => "");
-      const requiredScope = errorBody.match(
-        /\b(contact_events:write|contacts:write|messages:send)\b/
-      )?.[0];
-      throw new Error(
-        `Mailyte request forbidden (403); missing scope${requiredScope ? `: ${requiredScope}` : ""}`
-      );
-    }
-    if (response.status === 429) {
-      const retryAfter = response.headers.get("Retry-After");
-      const seconds =
-        retryAfter && /^\d+$/.test(retryAfter)
-          ? `${retryAfter} seconds`
-          : "unspecified";
-      throw new Error(`Mailyte rate limited (429); Retry-After: ${seconds}`);
-    }
-    if (response.status !== 202) {
-      throw new Error(`Mailyte request failed (${response.status})`);
-    }
-
-    const resultSchema = z.object({
-      data: z.object({ rejected: z.array(z.unknown()) }),
-    });
-    const result = resultSchema.safeParse(
-      await response.json().catch(() => null)
-    );
-    if (!result.success) {
-      throw new Error("Mailyte returned an invalid contact event response");
-    }
-    if (result.data.data.rejected.length > 0) {
-      throw new Error(
-        `Mailyte rejected ${result.data.data.rejected.length} contact event(s)`
-      );
-    }
-
-    // The API has no event ID; use uniqueId as the correlation ID.
-    return {
-      success: true,
-      eventId: parsedEvent.data.uniqueId,
-      uniqueId: parsedEvent.data.uniqueId,
-    };
-  }
-
-  async trackEvent(event: MailyteEvent): Promise<MailyteTrackingResult> {
-    return this.postContactEvent(event);
-  }
-  async sendCheckoutStarted(
-    input: MailyteCheckoutStartedInput
-  ): Promise<MailyteTrackingResult> {
-    const parsed = MailyteCheckoutStartedInputSchema.safeParse(input);
-    if (!parsed.success) {
-      throw new Error("Invalid checkout_started payload");
-    }
-    return this.postContactEvent({
-      eventName: "checkout_started",
-      email: parsed.data.email,
-      uniqueId: parsed.data.idempotencyKey ?? parsed.data.checkoutId,
-      properties: {
-        totalPrice: parsed.data.totalPrice,
-        currency: parsed.data.currency,
-        lineItemsCount: parsed.data.lineItemsCount,
-        ...parsed.data.properties,
-      },
-    });
-  }
-  async sendOrderCompleted(
-    input: MailyteOrderCompletedInput
-  ): Promise<MailyteTrackingResult> {
-    const parsed = MailyteOrderCompletedInputSchema.safeParse(input);
-    if (!parsed.success) {
-      throw new Error("Invalid order_completed payload");
-    }
-    return this.postContactEvent({
-      eventName: "order_completed",
-      email: parsed.data.email,
-      uniqueId: parsed.data.idempotencyKey ?? parsed.data.orderId,
-      properties: {
-        orderNumber: parsed.data.orderNumber,
-        totalPrice: parsed.data.totalPrice,
-        currency: parsed.data.currency,
-        lineItemsCount: parsed.data.lineItemsCount,
-        ...parsed.data.properties,
-      },
-    });
-  }
-}
-
 export const liveCatalogProvider = new LiveCatalogProvider();
 export const liveAccountProvider = new LiveAccountProvider();
 export const liveSubscriptionProvider = new LiveSubscriptionProvider();
@@ -274,10 +94,9 @@ export const liveReviewsProvider = new LiveReviewsProvider();
 export const liveFormsProvider = new LiveFormsProvider();
 export const liveLabsProvider = new LiveLabsProvider();
 export const liveCampaignConfig = new LiveCampaignConfig();
-export const liveMailyteProvider = new LiveMailyteProvider();
 export const liveContentProvider = liveStub<ContentProvider>("contentProvider");
-export const liveEmailPreferencesProvider = liveStub<EmailPreferencesProvider>(
-  "emailPreferencesProvider"
+export const liveEmailPreferencesProvider = new LiveEmailPreferencesProvider(
+  liveAccountProvider
 );
 export const liveOffersProvider = liveStub<OffersProvider>("offersProvider");
 export const liveStoreLocatorProvider = liveStub<StoreLocatorProvider>(

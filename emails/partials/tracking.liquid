@@ -1,0 +1,8 @@
+{% if fulfillment.tracking_numbers.first %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px"><tr><td class="panel" bgcolor="#f6ebdb" style="background:#f6ebdb;padding:18px 22px">
+<h2 class="strong" style="margin:0 0 4px;font-size:16px">Tracking</h2>
+{% if fulfillment.tracking_company %}{{ fulfillment.tracking_company }}<br>{% endif %}
+{% for number in fulfillment.tracking_numbers %}<span style="word-break:break-all">{{ number }}</span>{% unless forloop.last %}<br>{% endunless %}{% endfor %}
+{% if fulfillment.estimated_delivery_at %}<br>Estimated delivery: {{ fulfillment.estimated_delivery_at | date: "%B %-d" }}{% endif %}
+</td></tr></table>
+{% endif %}

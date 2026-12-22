@@ -13,7 +13,7 @@ import {
 
 async function send(submission: StoredSubmission): Promise<void> {
   if (submission.kind === "newsletter")
-    return sendSignup(submission.id, submission.payload);
+    return sendSignup(submission.payload, submission.created_at);
   const mail =
     submission.kind === "privacy_confirmation"
       ? confirmationMail(submission)

@@ -1,0 +1,15 @@
+---
+title: Problema no pagamento
+when: pagamento recusado ou pendente
+subject: We could not process your payment
+preview: Your order is on hold. You can try again now.
+family: order
+notices: 
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">Your payment did not go through</h1>
+<p style="margin:14px 0 24px">This can happen when a card expires or a bank blocks the charge. Your order is on hold until the payment works. You can try again or use another card.</p>
+[[button Try the payment again | {% if checkout_payment_collection_url %}{{ checkout_payment_collection_url }}{% else %}{{ order_status_url }}{% endif %}]]
+<p style="margin:28px 0 0">Still not working? Reply to this email and we will help.</p>
+</td></tr>

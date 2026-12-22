@@ -1,0 +1,22 @@
+---
+title: Vale-presente
+when: compra do vale
+subject: You received a Nadeon Labs gift card
+preview: Your code is inside. Use it at checkout.
+family: order
+notices: 
+---
+<tr><td class="pad body" style="padding:36px 32px 34px">
+<p class="eyebrow">Gift card</p>
+<h1 class="h1">This one is for you</h1>
+<p style="margin:14px 0 24px">{% if gift_card.message != blank %}{{ gift_card.message }}{% else %}Someone sent you a Nadeon Labs gift card. Enter the code at checkout, for you or for your pet.{% endif %}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="#e0a63c" style="background-color:#e0a63c;background-image:linear-gradient(120deg,#f8dc86 0%,#e0a63c 55%,#c98a2c 100%);padding:34px 14px;border-radius:14px;color:#2a1710!important">
+<span style="font-size:44px;line-height:1.1;font-weight:700;color:#2a1710">{{ gift_card.initial_value | money }}</span><br>
+<span style="display:inline-block;margin-top:14px;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:.05em;color:#2a1710">{{ gift_card.code | format_code }}</span>
+{% if gift_card.expires_on %}<br><span style="display:inline-block;margin-top:10px;font-size:14px;color:#2a1710">Expires {{ gift_card.expires_on | date: "%B %-d, %Y" }}</span>{% endif %}
+</td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:26px 0 0">
+[[button View your gift card | {{ gift_card.url }}]]
+</td></tr></table>
+<p class="small" style="margin:24px 0 0">Keep this email. Anyone with the code can use it.</p>
+</td></tr>

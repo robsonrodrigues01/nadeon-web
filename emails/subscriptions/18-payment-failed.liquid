@@ -1,0 +1,16 @@
+---
+title: Pagamento da assinatura falhou
+when: a cada tentativa recusada
+subject: Your subscription payment did not go through
+preview: Update your card to keep your next delivery.
+family: order
+notices: 
+---
+{% assign cycle = subscription_contract_billing_cycle %}
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Your subscription</p>
+<h1 class="h1">The payment did not go through</h1>
+<p style="margin:14px 0 24px">{% if cycle.payment_instrument.credit_card_last_four_digits %}We could not charge your {% if cycle.payment_instrument.credit_card_last_four_digits %}{{ cycle.payment_instrument.credit_card_brand }} ending in {{ cycle.payment_instrument.credit_card_last_four_digits }}{% endif %}.{% else %}We could not charge your payment method.{% endif %} We will try again over the next few days. If the card changed, update it here and your order goes ahead.</p>
+[[button Update your payment method | {% if cycle.update_payment_method_url %}{{ cycle.update_payment_method_url }}{% else %}[[site]]/account/subscriptions{% endif %}]]
+<p style="margin:28px 0 0">Want to skip or cancel this order? You can do that in <a class="link" href="[[site]]/account/subscriptions">your account</a>.</p>
+</td></tr>

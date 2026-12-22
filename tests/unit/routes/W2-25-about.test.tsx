@@ -37,7 +37,7 @@ describe("W2-25 /about content", () => {
     await renderAbout();
     for (const name of [
       "Made by people who read labels",
-      "Six things we never skip",
+      "Five things we never skip",
       "Make NAD + support simple, honest and easy to verify.",
       "What we stand for",
       "From raw material to jar",

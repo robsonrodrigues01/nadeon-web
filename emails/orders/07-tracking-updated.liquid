@@ -1,0 +1,16 @@
+---
+title: Rastreio atualizado
+when: rastreio mudou
+subject: New tracking for order {{ name }}
+preview: Use these details from now on.
+family: order
+notices: 
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">Your tracking has changed</h1>
+<p style="margin:14px 0 24px">Please use the details below from now on. The earlier tracking may stop updating.</p>
+[[button Track your package | {% if fulfillment.tracking_urls.first %}{{ fulfillment.tracking_urls.first }}{% else %}{{ order_status_url }}{% endif %}]]
+[[> tracking]]
+[[> shipped-items]]
+</td></tr>

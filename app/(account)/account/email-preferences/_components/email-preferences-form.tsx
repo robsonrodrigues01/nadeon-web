@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import type { EmailPreferences } from "@/lib/contracts/email-preferences";
+import { NEWSLETTER_CONSENT_TEXT } from "@/lib/forms/newsletter";
 import {
   emailPreferencesAction,
   type EmailPreferencesActionState,
@@ -12,34 +13,16 @@ const initialState: EmailPreferencesActionState = { status: "idle" };
 
 const topics = [
   {
-    name: "subscriptionReminders",
-    title: "Subscription reminders",
-    audience: "All",
-    description: "To be confirmed",
-  },
-  {
     name: "humanNews",
     title: "Human news",
     audience: "Human",
-    description: "New formulas, science updates and routines.",
+    description: "New formulas, offers, science updates and routines.",
   },
   {
     name: "petNews",
     title: "Pet news",
     audience: "Pet",
-    description: "New pet formulas, dosing guides and pet care tips.",
-  },
-  {
-    name: "journal",
-    title: "Journal",
-    audience: "All",
-    description: "New articles from the Nadeon Journal.",
-  },
-  {
-    name: "offers",
-    title: "Offers",
-    audience: "All",
-    description: "To be confirmed",
+    description: "New pet formulas, offers, dosing guides and pet care tips.",
   },
 ] as const;
 
@@ -79,8 +62,8 @@ export function EmailPreferencesForm({
           You are unsubscribed
         </h2>
         <p className="mt-3 leading-relaxed text-fg-muted">
-          {maskedEmail} will not get marketing emails from Nadeon Labs. It can
-          take up to To be confirmed to stop completely.
+          {maskedEmail} will not get marketing emails from Nadeon Labs. One that
+          is already on its way may still arrive.
         </p>
         {actionState.intent === "resubscribe" &&
           actionState.status !== "idle" &&
@@ -109,7 +92,7 @@ export function EmailPreferencesForm({
           </Link>
         </div>
         <p className="mt-4 text-sm text-fg-muted">
-          Changed your mind later? Use the link in any order email.
+          To resubscribe: {NEWSLETTER_CONSENT_TEXT}
         </p>
       </section>
     );
@@ -168,7 +151,7 @@ export function EmailPreferencesForm({
               <input
                 type="checkbox"
                 name={topic.name}
-                defaultChecked={initialPreferences.topics[topic.name]}
+                defaultChecked={preferences.topics[topic.name]}
                 className="mt-1 h-5 w-5 accent-accent"
               />
               <span className="flex-1">
@@ -179,39 +162,7 @@ export function EmailPreferencesForm({
                   </span>
                 </span>
                 <span className="mt-1 block text-sm text-fg-muted">
-                  {topic.name === "subscriptionReminders"
-                    ? "A heads-up To be confirmed days before each delivery is charged."
-                    : topic.description}
-                </span>
-              </span>
-            </label>
-          ))}
-        </fieldset>
-
-        <fieldset className="mt-8 space-y-3">
-          <legend className="font-archivo text-xl font-extrabold uppercase">
-            How often
-          </legend>
-          {[
-            ["every_email", "Every email", "Get each email as it goes out."],
-            ["weekly_digest", "Weekly digest", "One roundup per week."],
-            ["monthly_digest", "Monthly digest", "One roundup per month."],
-          ].map(([value, title, description]) => (
-            <label
-              key={value}
-              className="flex min-h-11 cursor-pointer items-start gap-3 rounded-field p-2 focus-within:ring-2 focus-within:ring-accent"
-            >
-              <input
-                type="radio"
-                name="frequency"
-                value={value}
-                defaultChecked={initialPreferences.frequency === value}
-                className="mt-1 h-4 w-4 accent-accent"
-              />
-              <span>
-                <span className="font-bold">{title}</span>
-                <span className="mt-0.5 block text-sm text-fg-muted">
-                  {description}
+                  {topic.description}
                 </span>
               </span>
             </label>
@@ -231,7 +182,7 @@ export function EmailPreferencesForm({
           </p>
         )}
         <p className="mt-5 text-sm text-fg-muted">
-          Changes apply within To be confirmed.
+          Changes apply to the next email we send.
         </p>
         <button
           type="submit"
@@ -266,29 +217,12 @@ export function EmailPreferencesForm({
               Unsubscribe from all emails?
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-              You will stop getting news, Journal, reminders and offers. Order
-              and shipping emails still arrive when you buy.
+              You will stop getting news and offers. Order, shipping and
+              subscription emails still arrive when you buy.
             </p>
             <form action={formAction} className="mt-4 space-y-4">
               <input type="hidden" name="intent" value="unsubscribe" />
               <input type="hidden" name="confirm" value="yes" />
-              <label
-                className="block text-sm font-bold"
-                htmlFor="unsubscribe-reason"
-              >
-                Tell us why (optional)
-              </label>
-              <select
-                id="unsubscribe-reason"
-                name="reason"
-                defaultValue=""
-                className="min-h-11 w-full max-w-sm rounded-field border border-border bg-bg px-3 text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <option value="">To be confirmed</option>
-                <option value="too_many_emails">Too many emails</option>
-                <option value="not_relevant">Not relevant</option>
-                <option value="other">Other</option>
-              </select>
               {actionState.intent === "unsubscribe" &&
                 actionState.status !== "idle" && (
                   <p role="alert" className="text-sm text-red-700">
@@ -313,7 +247,7 @@ export function EmailPreferencesForm({
               </div>
             </form>
             <p className="mt-4 text-sm text-fg-muted">
-              Tip: switch to the monthly digest instead.
+              Tip: you can turn off only Human or only Pet news instead.
             </p>
           </div>
         ) : (

@@ -42,15 +42,8 @@ Ao final, apresenta-se uma **lista única priorizada** com as decisões transver
 ## 4. Rota `/account/email-preferences` (Preferências de E-mail)
 
 - **Página:** `app/(account)/account/email-preferences/page.tsx`
-- **(a) Dados pendentes no código:**
-  - `app/(account)/account/email-preferences/_components/actions.ts:47, 80`: Mensagens de retorno da ação de formulário (`message: "To be confirmed"`).
-  - `app/(account)/account/email-preferences/_components/email-preferences-form.tsx:18, 42`: Descrições de categorias de comunicação (`description: "To be confirmed"`).
-  - `app/(account)/account/email-preferences/_components/email-preferences-form.tsx:83`: Prazo de descadastramento total (`take up to To be confirmed to stop completely`).
-  - `app/(account)/account/email-preferences/_components/email-preferences-form.tsx:183`: Dias de aviso prévio de cobrança de assinatura (`A heads-up To be confirmed days before each delivery`).
-  - `app/(account)/account/email-preferences/_components/email-preferences-form.tsx:234`: Prazo de efetivação de alterações (`Changes apply within To be confirmed`).
-  - `app/(account)/account/email-preferences/_components/email-preferences-form.tsx:287`: Frequência de resumo semanal/mensal (`<option value="">To be confirmed</option>`).
-- **(b) Proposta de referência:** Nenhuma proposta específica de preferências de e-mail foi localizada.
-- **(c) Decisão ou insumo do Robson:** Definir as descrições e os prazos operacionais de comunicação e descadastro. Nenhum prazo é assumido neste documento.
+- **(a) Dados pendentes no código:** Nenhum `To be confirmed`. A página fica fora do ar (404) até a newsletter abrir (`NEWSLETTER_ENABLED`).
+- **(c) Para abrir:** `email-preferences` em `PROVIDERS_LIVE` e o acesso da API da Shopify (ver `db/README.md`), junto com a newsletter.
 
 ---
 

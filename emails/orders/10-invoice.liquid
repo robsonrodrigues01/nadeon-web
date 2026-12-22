@@ -1,0 +1,16 @@
+---
+title: Fatura
+when: cobrança manual
+subject: Invoice for order {{ name }}
+preview: Review your items and pay online.
+family: order
+notices: 
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Invoice {{ name }}</p>
+<h1 class="h1">Your order is ready to pay</h1>
+<p style="margin:14px 0 24px">{% if custom_message != blank %}{{ custom_message }}{% else %}Check the items below and complete your payment online.{% endif %}</p>
+[[button Pay now | {{ invoice_url }}]]
+[[> items]]
+[[> totals]]
+</td></tr>
