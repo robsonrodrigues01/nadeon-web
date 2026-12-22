@@ -1,5 +1,6 @@
 "use server";
 
+import { APPLICATION_FORMS_ENABLED } from "@/lib/launch";
 import { formsProvider } from "@/lib/providers";
 import { AffiliateApplicationSchema } from "./application-schema";
 
@@ -22,6 +23,8 @@ export async function submitAffiliateApplication(
   _previousState: AffiliateApplicationState,
   formData: FormData
 ): Promise<AffiliateApplicationState> {
+  if (!APPLICATION_FORMS_ENABLED) return { status: "error" };
+
   if (formFields.some((field) => formData.getAll(field).length > 1)) {
     return { status: "invalid" };
   }

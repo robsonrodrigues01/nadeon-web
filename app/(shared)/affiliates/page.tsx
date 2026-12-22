@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OpeningSoon } from "@/components/brand/opening-soon";
 import { TrustStrip } from "@/components/brand/trust-strip";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { APPLICATION_FORMS_ENABLED } from "@/lib/launch";
 import { buildMetadata } from "@/lib/seo";
 import { AffiliateApplicationForm } from "./_components/affiliate-application-form";
 
@@ -181,7 +183,14 @@ export default function AffiliatesPage() {
               Takes about 3 minutes.
             </p>
             <div className="mt-8">
-              <AffiliateApplicationForm />
+              {APPLICATION_FORMS_ENABLED ? (
+                <AffiliateApplicationForm />
+              ) : (
+                <OpeningSoon title="Applications opening soon">
+                  We&apos;re not taking applications yet. Please check back
+                  later.
+                </OpeningSoon>
+              )}
             </div>
           </section>
 

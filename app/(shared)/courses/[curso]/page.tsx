@@ -2,10 +2,12 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Claim } from "@/components/commerce/product-card/claim";
+import { OpeningSoon } from "@/components/brand/opening-soon";
 import { TrustStrip } from "@/components/brand/trust-strip";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { APPLICATION_FORMS_ENABLED } from "@/lib/launch";
 import { contentProvider } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
 import { CourseRegistrationForm } from "./_components/course-registration-form";
@@ -97,10 +99,16 @@ export default async function CoursePage({ params }: CoursePageProps) {
               >
                 Send me the free course
               </h2>
-              <CourseRegistrationForm
-                courseSlug={course.slug}
-                audience={course.audience}
-              />
+              {APPLICATION_FORMS_ENABLED ? (
+                <CourseRegistrationForm
+                  courseSlug={course.slug}
+                  audience={course.audience}
+                />
+              ) : (
+                <OpeningSoon title="Course sign-ups opening soon">
+                  We&apos;re not taking sign-ups yet. Please check back later.
+                </OpeningSoon>
+              )}
             </section>
           </div>
         </section>
