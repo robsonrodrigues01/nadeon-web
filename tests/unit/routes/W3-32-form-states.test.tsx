@@ -354,7 +354,7 @@ describe("W3-32 form states", () => {
       "polite"
     );
     expect(screen.getByRole("status").textContent).toContain(
-      "Could not complete subscription."
+      "We could not sign you up. Please try again."
     );
     subscribeNewsletter.mockResolvedValueOnce({ success: true });
     fireEvent.change(screen.getByLabelText("Email address"), {

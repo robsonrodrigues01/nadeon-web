@@ -244,4 +244,28 @@ describe("VIS-53 signup forms", () => {
       screen.getByRole("button", { name: "Continue shopping" })
     );
   });
+
+  it("keeps the confirmation open when the popup opened by itself on a first visit", async () => {
+    render(
+      <ConsentProvider
+        initialRecord={{
+          version: "1.0",
+          timestamp: new Date().toISOString(),
+          country: "US",
+          explicit: true,
+          preferences: { necessary: true, analytics: true, marketing: true },
+        }}
+        forceBannerOpen={false}
+      >
+        <FirstVisitPopup cookieName="vis53-first-visit" />
+      </ConsentProvider>
+    );
+    type();
+    await send();
+    expect(screen.getByRole("status").textContent).toContain(
+      "Check your inbox"
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Continue shopping" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
 });

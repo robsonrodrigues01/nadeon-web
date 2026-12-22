@@ -133,7 +133,11 @@ export function FirstVisitPopup({
       ? isOpen
       : forceOpen
         ? !userDismissed
-        : isClient && !cookieDismissed && !userDismissed && isConsentResolved);
+        : isClient &&
+          // Signing up writes the cookie too: stay open to show the confirmation.
+          (isSubscribed || !cookieDismissed) &&
+          !userDismissed &&
+          isConsentResolved);
 
   const isPet = variant === "pet";
   const { signUp, start, widget } = useSignup(
