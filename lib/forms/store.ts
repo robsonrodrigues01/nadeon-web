@@ -8,10 +8,15 @@ export type Submission = {
   payload: ContactInput;
 };
 
+type StoredKind = Submission["kind"] | "newsletter" | "privacy";
+
 /** Days a delivered submission is kept, counted from when it was sent. */
-const RETENTION_DAYS: Record<Submission["kind"], number> = {
+const RETENTION_DAYS: Record<StoredKind, number | null> = {
   contact: 90,
   accessibility: 90,
+  newsletter: 30,
+  // Not by delivery: 24 months from completed_at, set by hand. See deleteExpired.
+  privacy: null,
 };
 
 const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -56,11 +61,84 @@ export async function claimSubmission(id: string): Promise<Submission | null> {
   return (rows[0] as Submission | undefined) ?? null;
 }
 
-export async function markDelivered({ id, kind }: Submission) {
+export async function markDelivered({
+  id,
+  kind,
+}: {
+  id: string;
+  kind: StoredKind;
+}) {
   const sql = database();
+  const days = RETENTION_DAYS[kind];
+  if (days === null) {
+    await sql`
+      update form_submissions set status = 'delivered' where id = ${id}`;
+    return;
+  }
   await sql`
     update form_submissions
     set status = 'delivered', completed_at = now(),
-      delete_after = created_at + make_interval(days => ${RETENTION_DAYS[kind]}::int)
+      delete_after = created_at + make_interval(days => ${days}::int)
     where id = ${id}`;
+}
+
+/** Stops retrying. The row waits for the next alert and never expires on its own. */
+export async function markFailed(id: string, code: string) {
+  const sql = database();
+  await sql`
+    update form_submissions
+    set status = 'failed', failure_code = ${code}, next_attempt_at = now()
+    where id = ${id}`;
+}
+
+/** Mailyte limits the whole key, so nothing goes out before the time it asked for. */
+export async function postponeQueue(seconds: number) {
+  const sql = database();
+  await sql`
+    update form_submissions
+    set next_attempt_at =
+      greatest(next_attempt_at, now() + make_interval(secs => ${seconds}::int))
+    where status <> 'delivered'`;
+}
+
+/** Longest waiting first, so one that keeps failing cannot block the others. */
+export async function listDueSubmissions(): Promise<string[]> {
+  const sql = database();
+  // shortcut: 20 per run fits the 300 s function limit; raise it if the queue ever grows.
+  const rows = await sql`
+    select id from form_submissions
+    where status = 'pending' and next_attempt_at <= now()
+    order by next_attempt_at limit 20`;
+  return rows.map((row) => row.id as string);
+}
+
+/**
+ * Reserves the failures nobody was told about, the same way as a delivery: if
+ * the alert does not go out, they are due again in 10 minutes.
+ */
+export async function claimUnreportedFailures() {
+  const sql = database();
+  const rows = await sql`
+    update form_submissions
+    set next_attempt_at = now() + interval '10 minutes'
+    where status = 'failed' and alerted_at is null and next_attempt_at <= now()
+    returning id, kind, failure_code`;
+  return rows as { id: string; kind: string; failure_code: string }[];
+}
+
+export async function markReported(ids: string[]) {
+  const sql = database();
+  await sql`
+    update form_submissions set alerted_at = now()
+    where id = any(${ids}::text[])`;
+}
+
+/** The only place that deletes submissions. Pending and failed ones never expire. */
+export async function deleteExpired() {
+  const sql = database();
+  await sql`
+    delete from form_submissions
+    where status = 'delivered' and (
+      delete_after <= now()
+      or (kind = 'privacy' and completed_at <= now() - interval '24 months'))`;
 }

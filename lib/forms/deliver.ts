@@ -1,6 +1,12 @@
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { FormMailError, sendMail } from "./mail";
-import { claimSubmission, markDelivered, type Submission } from "./store";
+import {
+  claimSubmission,
+  markDelivered,
+  markFailed,
+  postponeQueue,
+  type Submission,
+} from "./store";
 
 function subjectFor({ kind, payload }: Submission): string {
   if (kind === "accessibility") return "[Accessibility] Barrier report";
@@ -22,24 +28,33 @@ function textFor({ id, payload }: Submission): string {
 
 /**
  * Delivers one stored submission. Safe to call twice at once: only the caller
- * that claims it sends. Never throws; a failed delivery stays pending.
+ * that claims it sends. Never throws; a temporary failure stays pending.
+ * Returns false when the rest of the queue should wait for the next run.
  */
-export async function deliver(id: string): Promise<void> {
+export async function deliver(id: string): Promise<boolean> {
   try {
     const submission = await claimSubmission(id);
-    if (!submission) return;
-    await sendMail({
-      idempotencyKey: submission.id,
-      to: SUPPORT_EMAIL,
-      replyTo: submission.payload.email,
-      subject: subjectFor(submission),
-      text: textFor(submission),
-    });
+    if (!submission) return true;
+    try {
+      await sendMail({
+        idempotencyKey: submission.id,
+        to: SUPPORT_EMAIL,
+        replyTo: submission.payload.email,
+        subject: subjectFor(submission),
+        text: textFor(submission),
+      });
+    } catch (error) {
+      if (!(error instanceof FormMailError)) throw error;
+      const { code, permanent, retryAfter } = error;
+      console.error("[Forms] Delivery failed", { id, code, permanent });
+      if (permanent) await markFailed(id, code);
+      else if (retryAfter) await postponeQueue(retryAfter);
+      return permanent;
+    }
     await markDelivered(submission);
-  } catch (error) {
-    console.error("[Forms] Delivery failed", {
-      id,
-      code: error instanceof FormMailError ? error.code : "database_error",
-    });
+    return true;
+  } catch {
+    console.error("[Forms] Delivery failed", { id, code: "database_error" });
+    return false;
   }
 }

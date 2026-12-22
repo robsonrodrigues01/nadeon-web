@@ -1,8 +1,25 @@
 /** `code` is safe to log: it never carries form content or a provider message. */
 export class FormMailError extends Error {
-  constructor(readonly code: string) {
+  constructor(
+    readonly code: string,
+    /** Repeating the same request cannot work. */
+    readonly permanent = false,
+    /** Seconds Mailyte asked to wait. */
+    readonly retryAfter = 0
+  ) {
     super(code);
   }
+}
+
+/** False while a key is missing: the queue then waits instead of failing. */
+export function canSendMail(): boolean {
+  const { MAILYTE_API_KEY, FORMS_FROM_EMAIL, FORMS_TEST_RECIPIENT } =
+    process.env;
+  return Boolean(
+    MAILYTE_API_KEY &&
+    FORMS_FROM_EMAIL &&
+    (process.env.VERCEL_ENV === "production" || FORMS_TEST_RECIPIENT)
+  );
 }
 
 /** Outside production every message goes to the test inbox, or nowhere. */
@@ -49,5 +66,13 @@ export async function sendMail(mail: FormMail): Promise<void> {
   } catch {
     throw new FormMailError("mailyte_unreachable");
   }
-  if (!response.ok) throw new FormMailError(`mailyte_${response.status}`);
+  if (response.ok) return;
+  const { status } = response;
+  const retryAfter = response.headers.get("Retry-After") ?? "";
+  throw new FormMailError(
+    `mailyte_${status}`,
+    // 409: the same key is still being processed.
+    status >= 400 && status < 500 && ![408, 409, 429].includes(status),
+    /^\d{1,7}$/.test(retryAfter) ? Number(retryAfter) : 0
+  );
 }

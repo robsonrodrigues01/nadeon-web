@@ -13,6 +13,8 @@ export interface FakeRow {
   createdAt: number;
   completedAt: number | null;
   deleteAfter: number | null;
+  failureCode: string | null;
+  alertedAt: number | null;
 }
 
 export interface SentRequest {
@@ -62,6 +64,8 @@ function runQuery(text: string, values: unknown[]) {
       createdAt: now,
       completedAt: null,
       deleteAfter: null,
+      failureCode: null,
+      alertedAt: null,
     });
     return [];
   }
@@ -74,12 +78,77 @@ function runQuery(text: string, values: unknown[]) {
     return [{ id: row.id, kind: row.kind, payload: row.payload }];
   }
 
+  if (text.includes("set status = 'delivered' where")) {
+    backend.rows.get(values[0] as string)!.status = "delivered";
+    return [];
+  }
+
   if (text.includes("set status = 'delivered'")) {
     const [days, id] = values as [number, string];
     const row = backend.rows.get(id)!;
     row.status = "delivered";
     row.completedAt = now;
     row.deleteAfter = row.createdAt + days * 24 * 60 * MINUTE;
+    return [];
+  }
+
+  if (text.includes("set status = 'failed'")) {
+    const [code, id] = values as string[];
+    const row = backend.rows.get(id)!;
+    row.status = "failed";
+    row.failureCode = code;
+    row.nextAttemptAt = now;
+    return [];
+  }
+
+  if (text.includes("greatest(next_attempt_at")) {
+    const until = now + (values[0] as number) * 1000;
+    for (const row of backend.rows.values())
+      if (row.status !== "delivered")
+        row.nextAttemptAt = Math.max(row.nextAttemptAt, until);
+    return [];
+  }
+
+  if (text.startsWith("select id from form_submissions")) {
+    return [...backend.rows.values()]
+      .filter((row) => row.status === "pending" && row.nextAttemptAt <= now)
+      .sort((a, b) => a.nextAttemptAt - b.nextAttemptAt)
+      .slice(0, 20)
+      .map(({ id }) => ({ id }));
+  }
+
+  if (text.includes("where status = 'failed' and alerted_at is null")) {
+    const due = [...backend.rows.values()].filter(
+      (row) =>
+        row.status === "failed" &&
+        row.alertedAt === null &&
+        row.nextAttemptAt <= now
+    );
+    for (const row of due) row.nextAttemptAt = now + 10 * MINUTE;
+    return due.map(({ id, kind, failureCode }) => ({
+      id,
+      kind,
+      failure_code: failureCode,
+    }));
+  }
+
+  if (text.includes("set alerted_at = now()")) {
+    for (const id of values[0] as string[])
+      backend.rows.get(id)!.alertedAt = now;
+    return [];
+  }
+
+  if (text.startsWith("delete from form_submissions")) {
+    const cutoff = new Date(now);
+    cutoff.setUTCMonth(cutoff.getUTCMonth() - 24);
+    for (const row of backend.rows.values()) {
+      const expired =
+        (row.deleteAfter !== null && row.deleteAfter <= now) ||
+        (row.kind === "privacy" &&
+          row.completedAt !== null &&
+          row.completedAt <= cutoff.getTime());
+      if (row.status === "delivered" && expired) backend.rows.delete(row.id);
+    }
     return [];
   }
 
