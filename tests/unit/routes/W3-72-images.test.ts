@@ -15,17 +15,4 @@ describe("W3-72 responsive image loading", () => {
     expect(browser).not.toContain('loading="eager"');
     expect(browser).not.toContain("preload");
   });
-
-  it("preloads only the first Human hero slide photo", () => {
-    const hero = source("app/(human)/human/_components/hero.tsx");
-    const heroImages = hero.match(/<Image[\s\S]*?\/>/g) ?? [];
-
-    const preloaded = heroImages.filter((image) => image.includes("preload"));
-    expect(preloaded).toHaveLength(1);
-    expect(preloaded[0]).toContain("preload={current === 0}");
-    for (const image of heroImages) {
-      expect(image).toContain('sizes="100vw"');
-      expect(image).not.toContain('loading="eager"');
-    }
-  });
 });

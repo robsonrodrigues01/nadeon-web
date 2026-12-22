@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { MobileSource } from "./mobile-source";
 import { homeGrid } from "./home-grid";
 import Link from "next/link";
 import type { Product } from "@/lib/contracts/catalog";
@@ -33,9 +34,9 @@ export function SubscribeSection({ products }: { products: Product[] }) {
       className="relative isolate scroll-mt-24 bg-[color-mix(in_srgb,var(--bg-elevated),var(--accent)_12%)] text-fg"
     >
       <picture>
-        <source
+        <MobileSource
           media="(width < 48rem)"
-          srcSet="/heroes/human-subscribe-m.webp"
+          src="/heroes/human-subscribe-m.webp"
         />
         <Image
           src="/heroes/human-subscribe-d.webp"

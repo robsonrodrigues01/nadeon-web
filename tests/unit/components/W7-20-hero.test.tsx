@@ -13,6 +13,16 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
 });
+it("prioritizes only the initial responsive Human banner", () => {
+  render(<Hero />);
+  const photo = () => screen.getByRole("img");
+  expect(photo().getAttribute("fetchpriority")).toBe("high");
+  expect(photo().getAttribute("loading")).toBe("eager");
+  fireEvent.click(screen.getByLabelText(/^Go to slide 2:/));
+  expect(photo().getAttribute("fetchpriority")).toBe("auto");
+  expect(document.querySelector('link[rel="preload"][as="image"]')).toBeNull();
+});
+
 for (const Component of [Hero, HeroCarousel]) {
   it(`${Component.name} advances automatically, pauses and supports touch`, () => {
     vi.useFakeTimers();
@@ -36,7 +46,7 @@ for (const Component of [Hero, HeroCarousel]) {
       expect(screen.getAllByRole("heading")).toHaveLength(1);
       expect(screen.getByRole("heading").textContent).toBe("Four in one.");
       expect(
-        container.querySelector('img[src*="full-charge-m.webp"]')
+        container.querySelector('source[srcset*="full-charge-portrait.webp"]')
       ).toBeTruthy();
     }
     fireEvent.click(screen.getByLabelText("Pause slideshow"));
@@ -56,7 +66,9 @@ for (const Component of [Hero, HeroCarousel]) {
       expect(
         container.querySelector("[data-banner-subject]")?.getAttribute("src")
       ).toContain("quiz-olive.webp");
-      expect(container.querySelector('img[src*="quiz-m.webp"]')).toBeTruthy();
+      expect(
+        container.querySelector('source[srcset*="quiz-portrait.webp"]')
+      ).toBeTruthy();
     }
   });
 }
