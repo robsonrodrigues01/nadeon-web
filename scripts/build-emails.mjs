@@ -131,6 +131,24 @@ export function parseEmail(source, name) {
   };
 }
 
+/** Shopify's editor resets `align`, so every cell also says it in CSS. */
+function alignInCss(html) {
+  return html
+    .replace(
+      /<(t[dh])([^>]*) align="(\w+)"([^>]*)>/g,
+      (_, tag, before, side, after) => {
+        const attrs = `${before} align="${side}"${after}`;
+        return attrs.includes('style="')
+          ? `<${tag}${attrs.replace('style="', `style="text-align:${side};`)}>`
+          : `<${tag}${attrs} style="text-align:${side}">`;
+      }
+    )
+    .replace(
+      /(<td[^>]* align="center"[^>]*>\s*<table role="presentation" class="full")/g,
+      '$1 style="margin:0 auto"'
+    );
+}
+
 export function renderEmail(email) {
   const body = email.body
     .replace(/\[\[> ([a-z-]+)\]\]/g, (_, file) =>
@@ -145,7 +163,7 @@ export function renderEmail(email) {
     );
   if (body.includes("[[")) throw new Error(`${email.name}: unknown [[tag]]`);
 
-  return `<!DOCTYPE html>
+  return alignInCss(`<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -160,7 +178,7 @@ export function renderEmail(email) {
 <div role="article" aria-roledescription="email" aria-label="${email.preview}" lang="en" dir="ltr" class="page" style="background:#f3e9da">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${email.preview}${"&#847;&zwnj;&nbsp;".repeat(40)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fff6ea" style="max-width:600px;background:#fff6ea">
+<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fff6ea" style="max-width:600px;background:#fff6ea;text-align:left">
 <tr><td align="center" bgcolor="#2a1710" style="${BROWN};padding:26px 32px"><a href="${SITE}" style="display:inline-block"><img src="${SITE}/email/logo.png" width="210" height="36" alt="Nadeon Labs" style="color:#e0a63c;font-family:${BODY_FONT};font-size:20px;font-weight:700"></a></td></tr>
 ${body.trim()}
 ${footer(email)}
@@ -169,7 +187,15 @@ ${footer(email)}
 </div>
 </body>
 </html>
-`;
+`);
+}
+
+/** For Shopify's "Custom Liquid" section, which already brings the document and the preview text. */
+export function renderSection(email) {
+  const html = renderEmail(email);
+  const style = html.match(/<style>[\s\S]*?<\/style>/)[0];
+  const from = html.indexOf("<table", html.indexOf("<body>"));
+  return `${style}\n${html.slice(from, html.lastIndexOf("</div>"))}`;
 }
 
 /** The site sends this one itself, so it is committed as code. */
@@ -200,6 +226,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const file = path.join(out, `${email.name}.html`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, renderEmail(email));
+    if (email.family === "marketing")
+      fs.writeFileSync(
+        path.join(out, `${email.name}.section.html`),
+        renderSection(email)
+      );
   }
   fs.writeFileSync(
     path.join(ROOT, "lib/forms/privacy-mail.ts"),
