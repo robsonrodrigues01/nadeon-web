@@ -39,6 +39,16 @@ describe.each(emails)("$name", (email) => {
     expect(html).toMatch(/class="card"[^>]*text-align:left/);
   });
 
+  it("keeps the brown when Shopify drops bgcolor and merges the background rules", () => {
+    const styles = [...html.matchAll(/style="([^"]*)"/g)].map((m) => m[1]);
+    const layered = styles.filter(
+      (s) => (s.match(/gradient\(/g) ?? []).length > 1
+    );
+    expect(layered).toHaveLength(2);
+    expect(layered.join()).not.toContain("background-color");
+    expect(count(/<tr style="background-color:#2a1710"><td/g)).toBe(2);
+  });
+
   it("offers unsubscribe only in marketing emails", () => {
     expect(html.includes("{{ unsubscribe_url }}")).toBe(
       email.family === "marketing"

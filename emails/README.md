@@ -34,6 +34,8 @@ Promoção para tudo (4 de julho e Black Friday) vai para quem está inscrito, s
 - 15: as variáveis `gift_card.*` não estão na lista oficial de notificações.
 - 17 a 21: confirmar quais modelos existem. A lista pública não diz se há um para pausa e cancelamento feitos pelo cliente.
 - Jornadas: o editor aceita o nosso código (conferido em 22/12/2026). Ele não deixa apagar o cabeçalho nem o rodapé da Shopify, então o nome da loja e o link de cancelar aparecem duas vezes: decidir como esconder ou combinar com o nosso marrom.
+- A Shopify apaga todo `bgcolor` e junta cor e gradientes em uma regra `background` só. Com mais de um gradiente isso fica inválido e o fundo some. Por isso a cor do topo e do rodapé fica na linha (`tr`) e os gradientes na célula (`td`). O editor não mostra esse defeito: confira a prévia na página da automação, que só é refeita ao clicar em "Definir como ativo".
+- Testado em 22/12/2026 com um cliente de teste criado pela API: o e-mail chegou na caixa de entrada do Gmail, com SPF, DKIM e DMARC aprovados e cancelamento em um clique. A página de cancelar abriu sem senha e a Shopify marcou o cliente como cancelado.
 - O rodapé da Shopify usa o endereço da loja, que hoje aparece como "NY 07011". O certo é Clifton, NJ.
 - Editar os passos de uma automação pede o app Shopify Flow, que não está instalado.
 - A variável de abertura pode ser `open_tracking_block` ou `open_tracking`: a documentação usa os dois nomes.

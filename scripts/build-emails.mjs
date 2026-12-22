@@ -17,9 +17,11 @@ const HEAD_FONT =
   "Archivo,'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif";
 const BODY_FONT = "'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif";
 
-// O Outlook ignora o gradiente e usa o marrom sólido do bgcolor.
+// A cor sólida fica na linha: a Shopify apaga o bgcolor e junta cor e gradientes numa regra
+// `background`, que é inválida com mais de um gradiente. O Outlook usa essa mesma cor.
+const BROWN_ROW = '<tr style="background-color:#2a1710">';
 const BROWN =
-  "background-color:#2a1710;background-image:radial-gradient(ellipse 75% 170% at 0% 0%,rgba(224,166,60,.42),rgba(224,166,60,0) 72%),radial-gradient(ellipse 70% 180% at 100% 100%,rgba(224,90,138,.34),rgba(224,90,138,0) 72%),linear-gradient(115deg,#4b2a1b 0%,#2a1710 48%,#160b07 100%)";
+  "background-image:radial-gradient(ellipse 75% 170% at 0% 0%,rgba(224,166,60,.42),rgba(224,166,60,0) 72%),radial-gradient(ellipse 70% 180% at 100% 100%,rgba(224,90,138,.34),rgba(224,90,138,0) 72%),linear-gradient(115deg,#4b2a1b 0%,#2a1710 48%,#160b07 100%)";
 const BROWN_BUTTON =
   "background-color:#2a1710;background-image:linear-gradient(100deg,#6b3d25 0%,#3a2016 45%,#1c0e09 100%)";
 
@@ -87,7 +89,7 @@ function footer({ family, notices }) {
   const a = (label, href) =>
     `<a href="${href}" style="color:#fff6ea;text-decoration:underline">${label}</a>`;
 
-  return `<tr><td class="pad" bgcolor="#2a1710" style="${BROWN};padding:26px 32px 32px;text-align:center;font-family:${BODY_FONT}">
+  return `${BROWN_ROW}<td class="pad" bgcolor="#2a1710" style="${BROWN};padding:26px 32px 32px;text-align:center;font-family:${BODY_FONT}">
 ${links}
 ${p(`Questions? Reply to this email or write to ${a("support@nadeonlabs.com", "mailto:support@nadeonlabs.com")}`)}
 ${p("Nadeon Labs, 1081 Paulison Ave, Suite&nbsp;3B, Clifton,&nbsp;NJ&nbsp;07011")}
@@ -179,7 +181,7 @@ export function renderEmail(email) {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${email.preview}${"&#847;&zwnj;&nbsp;".repeat(40)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fff6ea" style="max-width:600px;background:#fff6ea;text-align:left">
-<tr><td align="center" bgcolor="#2a1710" style="${BROWN};padding:26px 32px"><a href="${SITE}" style="display:inline-block"><img src="${SITE}/email/logo.png" width="210" height="36" alt="Nadeon Labs" style="color:#e0a63c;font-family:${BODY_FONT};font-size:20px;font-weight:700"></a></td></tr>
+${BROWN_ROW}<td align="center" bgcolor="#2a1710" style="${BROWN};padding:26px 32px"><a href="${SITE}" style="display:inline-block"><img src="${SITE}/email/logo.png" width="210" height="36" alt="Nadeon Labs" style="color:#e0a63c;font-family:${BODY_FONT};font-size:20px;font-weight:700"></a></td></tr>
 ${body.trim()}
 ${footer(email)}
 </table>
