@@ -234,6 +234,23 @@ describe("VIS-53 newsletter signup", () => {
     }
   );
 
+  it("does not hold back the other forms while only the newsletter fails", async () => {
+    await signUp();
+    vi.stubEnv("MAILYTE_NEWSLETTER_FORM_ID", "");
+    await backend.runAfterResponse();
+    vi.setSystemTime(Date.now() + 30 * 60_000);
+    backend.rows.set("web-contact", {
+      ...row(),
+      id: "web-contact",
+      kind: "contact",
+      payload: { name: "Bo", email: EMAIL, topic: "Pets", message: "Hi" },
+      nextAttemptAt: Date.now(),
+    });
+    await run();
+    expect(row().status).toBe("pending");
+    expect(backend.rows.get("web-contact")!.status).toBe("delivered");
+  });
+
   it("never subscribes a real address outside production", async () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     await signUp();

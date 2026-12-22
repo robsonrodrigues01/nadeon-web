@@ -13,19 +13,36 @@ export type ContactInput = z.infer<typeof ContactInputSchema>;
 export const PrivacyRequestTypeSchema = z.enum([
   "access",
   "delete",
+  "correct",
   "opt_out",
   "do_not_sell",
 ]);
 export type PrivacyRequestType = z.infer<typeof PrivacyRequestTypeSchema>;
 
-export const PrivacyRequestInputSchema = z.object({
-  email: z.string().email(),
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
-  state: z.string().trim().min(1, "Select your state of residence.").optional(),
-  requestType: PrivacyRequestTypeSchema,
-  details: z.string().optional(),
-});
+/** An opt-out needs only the email; every other request also needs the name. */
+export const PrivacyRequestInputSchema = z
+  .object({
+    email: z.string().email(),
+    firstName: z.string().min(1).optional(),
+    lastName: z.string().min(1).optional(),
+    state: z
+      .string()
+      .trim()
+      .min(1, "Select your state of residence.")
+      .optional(),
+    requestType: PrivacyRequestTypeSchema,
+    details: z.string().optional(),
+  })
+  .superRefine(({ requestType, ...input }, context) => {
+    if (requestType === "do_not_sell" || requestType === "opt_out") return;
+    for (const field of ["firstName", "lastName"] as const)
+      if (!input[field])
+        context.addIssue({
+          code: "custom",
+          path: [field],
+          message: "Enter your first and last name.",
+        });
+  });
 export type PrivacyRequestInput = z.infer<typeof PrivacyRequestInputSchema>;
 
 export const ApplicationTypeSchema = z.enum([

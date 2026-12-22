@@ -27,6 +27,7 @@ export interface FakeRow {
   deleteAfter: number | null;
   failureCode: string | null;
   alertedAt: number | null;
+  digestId?: string | null;
 }
 
 export interface SentRequest {
@@ -77,45 +78,91 @@ export const backend = {
   },
 };
 
+const DIGEST = "suspicious_digest";
+
+const onlyInDigest = ({ suspicious, kind }: FakeRow) =>
+  suspicious && ["privacy", "accessibility"].includes(kind);
+
+const selected = ({ id, kind, payload, suspicious, createdAt }: FakeRow) => ({
+  id,
+  kind,
+  payload,
+  suspicious,
+  created_at: new Date(createdAt),
+});
+
+function insertRow(
+  entry: Pick<FakeRow, "id" | "kind" | "payload" | "suspicious">
+) {
+  const now = Date.now();
+  if (backend.rows.has(entry.id)) throw new Error("duplicate key");
+  backend.rows.set(entry.id, {
+    ...entry,
+    status: "pending",
+    attempts: 0,
+    nextAttemptAt: now,
+    createdAt: now,
+    completedAt: null,
+    deleteAfter: null,
+    failureCode: null,
+    alertedAt: null,
+  });
+}
+
 function runQuery(text: string, values: unknown[]) {
   if (backend.databaseError) throw backend.databaseError;
   const now = Date.now();
 
   if (text.startsWith("insert into form_submissions")) {
-    const [id, kind, payload, suspicious] = values as [
-      string,
-      string,
-      string,
-      boolean,
-    ];
-    if (backend.rows.has(id)) throw new Error("duplicate key");
-    backend.rows.set(id, {
-      id,
-      kind,
-      payload: JSON.parse(payload),
-      suspicious,
-      status: "pending",
-      attempts: 0,
-      nextAttemptAt: now,
-      createdAt: now,
-      completedAt: null,
-      deleteAfter: null,
-      failureCode: null,
-      alertedAt: null,
-    });
+    for (const entry of JSON.parse(values[0] as string)) insertRow(entry);
     return [];
   }
+
+  if (text.startsWith("with batch as (")) {
+    const [id] = values as string[];
+    const rows = [...backend.rows.values()];
+    if (rows.some((r) => r.kind === DIGEST && r.status === "pending"))
+      return [];
+    const batch = rows
+      .filter((r) => onlyInDigest(r) && r.status === "pending" && !r.digestId)
+      .sort((a, b) => a.createdAt - b.createdAt)
+      .slice(0, 50);
+    for (const row of batch) row.digestId = id;
+    if (batch.length > 0)
+      insertRow({ id, kind: DIGEST, payload: {}, suspicious: false });
+    return [];
+  }
+
+  if (text.includes("where digest_id = ?"))
+    return [...backend.rows.values()]
+      .filter((row) => row.digestId === values[0])
+      .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id))
+      .map(selected);
 
   if (text.includes("set attempts = attempts + 1")) {
     const row = backend.rows.get(values[0] as string);
     if (!row || row.status !== "pending" || row.nextAttemptAt > now) return [];
+    if (onlyInDigest(row)) return [];
     row.attempts += 1;
     row.nextAttemptAt = now + 10 * MINUTE;
-    return [{ id: row.id, kind: row.kind, payload: row.payload }];
+    return [selected(row)];
   }
 
   if (text.includes("set status = 'delivered' where")) {
     backend.rows.get(values[0] as string)!.status = "delivered";
+    return [];
+  }
+
+  if (text.includes("or digest_id = ?")) {
+    const [days, id] = values as [number, string];
+    for (const row of backend.rows.values()) {
+      if (row.status !== "pending" || (row.id !== id && row.digestId !== id))
+        continue;
+      row.status = "delivered";
+      if (row.kind === "privacy") continue;
+      row.completedAt = now;
+      row.deleteAfter = row.createdAt + days * 24 * 60 * MINUTE;
+    }
     return [];
   }
 
@@ -148,6 +195,7 @@ function runQuery(text: string, values: unknown[]) {
   if (text.startsWith("select id from form_submissions")) {
     return [...backend.rows.values()]
       .filter((row) => row.status === "pending" && row.nextAttemptAt <= now)
+      .filter((row) => !onlyInDigest(row))
       .sort((a, b) => a.nextAttemptAt - b.nextAttemptAt)
       .slice(0, 20)
       .map(({ id }) => ({ id }));
@@ -182,7 +230,9 @@ function runQuery(text: string, values: unknown[]) {
         (row.deleteAfter !== null && row.deleteAfter <= now) ||
         (row.kind === "privacy" &&
           row.completedAt !== null &&
-          row.completedAt <= cutoff.getTime());
+          row.completedAt <= cutoff.getTime()) ||
+        (row.kind === "privacy_confirmation" &&
+          !backend.rows.has(String(row.payload.request)));
       if (row.status === "delivered" && expired) backend.rows.delete(row.id);
     }
     return [];

@@ -8,6 +8,7 @@ vi.mock("@/lib/providers", () => ({
   formsProvider: {
     sendPrivacyRequest: (...args: unknown[]) => sendPrivacyRequest(...args),
   },
+  getLiveProviderKeys: () => new Set(["forms"]),
 }));
 
 import DoNotSellPage, { metadata } from "@/app/(shared)/legal/do-not-sell/page";
@@ -90,10 +91,10 @@ describe("W2-34: /legal/do-not-sell route", () => {
       expect(html).toContain('name="phone"');
       expect(html).toContain('name="state"');
       expect(html).toContain('name="requestorType"');
-      expect(html).toContain('name="confirmAccuracy"');
 
-      // Verification text
-      expect(html).toContain("How we verify you.");
+      // The default request is an opt-out: no verification, no attestation
+      expect(html).not.toContain('name="confirmAccuracy"');
+      expect(html).not.toContain("How we verify you.");
 
       // Submit button
       expect(html).toContain("Submit request");
@@ -134,9 +135,7 @@ describe("W2-34: /legal/do-not-sell route", () => {
 
       // Other ways to submit Card
       expect(html).toContain("Other ways to submit");
-      expect(html).toContain("Email");
-      expect(html).toContain("Call");
-      expect(html).toContain("Mail");
+      expect(html).toContain('href="mailto:support@nadeonlabs.com"');
 
       // What happens next Card
       expect(html).toContain("What happens next");
@@ -144,32 +143,25 @@ describe("W2-34: /legal/do-not-sell route", () => {
       expect(html).toContain("Read our Privacy Policy →");
     });
 
-    it("adheres to Rule 8 replacing board placeholders with 'To be confirmed'", () => {
-      const html = renderToString(<DoNotSellPage />);
+    it("keeps 'To be confirmed' only where a decision is pending, outside the request flow", () => {
+      // renderToString separates text nodes with comments
+      const html = renderToString(<DoNotSellPage />).replaceAll("<!-- -->", "");
 
       // Hero date
       expect(html).toContain("Last updated: To be confirmed");
 
       // Sidebar and form timelines
+      expect(html).toContain("We confirm receipt within 5 business days.");
       expect(html).toContain(
-        "We confirm receipt within To be confirmed business days."
+        "We complete opt-out requests within 10 days, and access, delete and correct requests within 30 days."
       );
-      expect(html).toContain(
-        "We complete your request within To be confirmed days."
-      );
-      expect(html).toContain(
-        "We respond within To be confirmed days as required by law."
-      );
+      expect(html).toContain("We complete this request within 10 days.");
 
       // GPC and verification
       expect(html).toContain("GPC detected in this browser (To be confirmed)");
       expect(html).toContain(
         "submit this form while signed in To be confirmed."
       );
-      expect(html).toContain(
-        "ask for To be confirmed details that match our records"
-      );
-      expect(html).toContain("verify your request To be confirmed.");
 
       // Does not render forbidden raw placeholders
       expect(html).not.toMatch(/\[date placeholder\]/i);
@@ -306,6 +298,7 @@ describe("W2-34: /legal/do-not-sell route", () => {
       expect(sendPrivacyRequest).toHaveBeenCalledWith(
         expect.objectContaining({
           email: "casey@example.com",
+          requestType: "correct",
           details: "State: NJ | Correction: Update billing address",
         })
       );
@@ -316,7 +309,8 @@ describe("W2-34: /legal/do-not-sell route", () => {
         email: "alex@example.com",
         firstName: "Alex",
         lastName: "Smith",
-        requestType: "do_not_sell",
+        requestType: "access",
+        state: "CA",
       });
 
       const res = await submitPrivacyRequest({ status: "idle" }, data);
@@ -345,7 +339,7 @@ describe("W2-34: /legal/do-not-sell route", () => {
           email: "alex@example.com",
           firstName: "Alex",
           lastName: "Smith",
-          requestType: "do_not_sell",
+          requestType: "access",
           confirmAccuracy: "on",
         };
         if (stateValue !== undefined) payload.state = stateValue;

@@ -97,6 +97,7 @@ describe("W5-40 form visual states and compliance", () => {
 
   it("Privacy request form asks for the state in plain words when none is selected", () => {
     render(<PrivacyRequestForm />);
+    fireEvent.click(screen.getByRole("radio", { name: /^access my/i }));
     fireEvent.change(screen.getByLabelText(/^first name/i), {
       target: { value: "Alex" },
     });

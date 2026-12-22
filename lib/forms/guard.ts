@@ -33,6 +33,12 @@ const RULES = {
     onExcess: "refuse",
     onHoneypot: "refuse",
   },
+  // A legal right: always stored, never refused.
+  privacy: {
+    perConnection: 10,
+    onExcess: "suspicious",
+    onHoneypot: "suspicious",
+  },
 } satisfies Record<string, Rule>;
 
 export type RobotChecks = { honeypot?: string; turnstileToken?: string };
