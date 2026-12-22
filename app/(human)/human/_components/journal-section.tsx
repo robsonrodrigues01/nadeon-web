@@ -40,11 +40,11 @@ export function JournalSection() {
             Coming soon
           </p>
         </div>
-        <div className="mt-6 grid gap-3 md:mt-[2vw] md:grid-cols-[2fr_1fr] md:grid-rows-2 md:gap-[1vw]">
+        <div className="mt-6 grid grid-cols-1 gap-3 md:mt-[2vw] md:grid-cols-[2fr_1fr] md:grid-rows-2 md:gap-[1vw]">
           {articles.map(({ tag, title, image, size, position }, i) => (
             <article
               key={title}
-              className={`relative isolate flex aspect-[4/3] items-end overflow-clip md:aspect-auto ${
+              className={`relative isolate flex aspect-[4/3] w-full min-w-0 items-end overflow-clip md:aspect-auto ${
                 i ? "md:min-h-[21vw]" : "md:row-span-2"
               }`}
             >
