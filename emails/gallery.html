@@ -187,6 +187,9 @@
         display: block;
         background: #f3e9da;
       }
+      iframe.wide {
+        width: 100%;
+      }
       iframe.phone {
         width: 375px;
       }
@@ -253,6 +256,7 @@
       {
         const EMAILS = /* EMAILS */ [];
         const GROUPS = {
+          plan: "Planejamento",
           orders: "Pedido e conta",
           subscriptions: "Assinatura",
           forms: "Formulários",
@@ -280,6 +284,7 @@
         const show = () => {
           const e =
             EMAILS.find((x) => "#" + id(x) === location.hash) || EMAILS[0];
+          frame.classList.toggle("wide", e.name.startsWith("plan/"));
           $("#subject").textContent = e.subject;
           $("#preview").textContent = e.preview;
           $("#when").textContent = "Quando sai: " + e.when;

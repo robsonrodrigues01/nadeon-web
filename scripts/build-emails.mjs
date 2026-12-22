@@ -4,7 +4,14 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const SITE = "https://www.nadeonlabs.com";
-const FOLDERS = ["orders", "subscriptions", "forms", "journeys", "promotions"];
+const FOLDERS = [
+  "orders",
+  "subscriptions",
+  "forms",
+  "journeys",
+  "promotions",
+  "newsletter",
+];
 
 const HEAD_FONT =
   "Archivo,'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif";

@@ -12,6 +12,9 @@ As imagens ficam em `public/email/` e só abrem no e-mail depois de publicadas n
 Partes repetidas (itens, totais, rastreio) ficam em `emails/partials/` e entram com `[[> nome]]`.
 O e-mail 22 (privacidade) é enviado pelo próprio site: o comando de build também atualiza `lib/forms/privacy-mail.ts`, que vai no commit.
 
+A newsletter fica em `emails/newsletter/`, um arquivo por edição (`2027-01-19-human.liquid`). O ano inteiro está em `docs/emails/calendario-2027.md`, que também vira uma página da galeria. Assunto e prévia têm que ser iguais nos dois lugares, e um teste confere.
+A `00-welcome-before-opening` substitui a `01-welcome-1` até a loja abrir, porque o cupom ainda não pode ser usado.
+
 ## Conferir no painel da Shopify antes de ligar
 
 - Pedido (01 a 10): copiar do modelo padrão da Shopify os casos que faltam aqui: descontos, impostos por região, retirada, envio parcial e vale-presente.
