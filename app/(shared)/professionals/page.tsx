@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contentProvider } from "@/lib/providers";
+import { OpeningSoon } from "@/components/brand/opening-soon";
 import { TrustStrip } from "@/components/brand/trust-strip";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { APPLICATION_FORMS_ENABLED } from "@/lib/launch";
 import { buildMetadata } from "@/lib/seo";
 import { ProfessionalApplicationForm } from "./_components/professional-application-form";
 
@@ -248,7 +250,14 @@ export default async function ProfessionalsPage() {
               Application and verification details: To be confirmed.
             </p>
             <div className="mt-8">
-              <ProfessionalApplicationForm />
+              {APPLICATION_FORMS_ENABLED ? (
+                <ProfessionalApplicationForm />
+              ) : (
+                <OpeningSoon title="Applications opening soon">
+                  We&apos;re not taking applications yet. Please check back
+                  later.
+                </OpeningSoon>
+              )}
             </div>
           </section>
 

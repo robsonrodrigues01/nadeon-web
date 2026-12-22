@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import type { NewsletterProps } from "./newsletter";
 
 const LazyNewsletter = dynamic(
@@ -47,6 +48,8 @@ export function DeferredNewsletter(props: NewsletterProps) {
 
     return () => observer.disconnect();
   }, []);
+
+  if (!NEWSLETTER_ENABLED) return null;
 
   return (
     <div

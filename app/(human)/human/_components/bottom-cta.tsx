@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import type { Market } from "@/lib/market";
 import { DEFAULT_MARKET, useMarket } from "@/lib/market";
 import { formatFreeShippingLabel } from "@/lib/market/shipping";
@@ -56,9 +57,11 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
             Start your routine today.
           </h2>
           <p className={`${sectionText} mt-3 md:mt-[1vw]`}>
-            <strong className="block text-accent-text">
-              10% off your first order
-            </strong>
+            {NEWSLETTER_ENABLED && (
+              <strong className="block text-accent-text">
+                10% off your first order
+              </strong>
+            )}
             <span>{subtext}</span>
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3 md:mt-[1.5vw]">

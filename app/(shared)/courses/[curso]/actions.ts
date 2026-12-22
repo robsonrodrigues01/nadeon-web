@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { APPLICATION_FORMS_ENABLED } from "@/lib/launch";
 import { formsProvider } from "@/lib/providers";
 
 const CourseRegistrationSchema = z
@@ -34,6 +35,9 @@ export async function registerForCourse(
   _previousState: CourseRegistrationState,
   formData: FormData
 ): Promise<CourseRegistrationState> {
+  if (!APPLICATION_FORMS_ENABLED)
+    return { success: false, message: "Course sign-ups are not open yet." };
+
   const parsed = CourseRegistrationSchema.safeParse(
     Object.fromEntries(formData.entries())
   );

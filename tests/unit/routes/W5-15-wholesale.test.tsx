@@ -7,6 +7,12 @@ import { DEFAULT_MARKET } from "@/lib/market";
 import * as visitorMarket from "@/lib/market/visitor";
 import { wholesaleProvider } from "@/lib/providers";
 
+// These cases cover the open form; VIS-51 covers it closed at launch.
+vi.mock("@/lib/launch", async (importActual) => ({
+  ...(await importActual<typeof import("@/lib/launch")>()),
+  APPLICATION_FORMS_ENABLED: true,
+}));
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();

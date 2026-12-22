@@ -1,6 +1,7 @@
 "use server";
 
 import { WholesaleApplicationInputSchema } from "@/lib/contracts/wholesale";
+import { APPLICATION_FORMS_ENABLED } from "@/lib/launch";
 import { wholesaleProvider } from "@/lib/providers";
 
 export type WholesaleApplicationState = {
@@ -11,6 +12,8 @@ export async function submitWholesaleApplication(
   _previousState: WholesaleApplicationState,
   formData: FormData
 ): Promise<WholesaleApplicationState> {
+  if (!APPLICATION_FORMS_ENABLED) return { status: "error" };
+
   const getText = (name: string) => {
     const value = formData.get(name);
     return typeof value === "string" ? value.trim() : undefined;

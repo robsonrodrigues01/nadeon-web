@@ -1,7 +1,13 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import AboutPage, { generateMetadata } from "@/app/(shared)/about/page";
+
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
 
 async function renderAbout() {
   render(await AboutPage());

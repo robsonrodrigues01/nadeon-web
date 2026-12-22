@@ -2,6 +2,7 @@
 
 import React from "react";
 import type { QuizDefinition } from "@/lib/quiz";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Clock, HelpCircle, ShieldCheck } from "lucide-react";
@@ -35,9 +36,11 @@ export function QuizStart({ quiz, onStart, className = "" }: QuizStartProps) {
             Takes about {minutes} {minutes === 1 ? "minute" : "minutes"} ·{" "}
             {questionCount} questions
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-border px-3 py-1 text-xs font-medium text-accent">
-            10% off at the end
-          </span>
+          {NEWSLETTER_ENABLED && (
+            <span className="inline-flex items-center gap-1.5 rounded-pill border border-border px-3 py-1 text-xs font-medium text-accent">
+              10% off at the end
+            </span>
+          )}
         </div>
 
         {/* Headings */}
@@ -176,7 +179,9 @@ export function QuizStart({ quiz, onStart, className = "" }: QuizStartProps) {
           <h2 className="text-xs font-bold uppercase tracking-wider text-fg-muted mb-4">
             What you will get
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 text-xs text-fg-muted">
+          <div
+            className={`grid grid-cols-1 ${NEWSLETTER_ENABLED ? "sm:grid-cols-3" : "sm:grid-cols-2"} lg:grid-cols-1 gap-4 text-xs text-fg-muted`}
+          >
             <div className="rounded-card border border-border/40 p-3 bg-bg/50">
               <p className="font-bold text-fg mb-1">
                 {isHuman ? "Personalized Routine" : "Custom Pet Plan"}
@@ -193,10 +198,15 @@ export function QuizStart({ quiz, onStart, className = "" }: QuizStartProps) {
                   : "Precise daily doses and morning/dinner routine."}
               </p>
             </div>
-            <div className="rounded-card border border-border/40 p-3 bg-bg/50">
-              <p className="font-bold text-fg mb-1">Exclusive 10% Off</p>
-              <p>Quiz results code saved to your email for your first order.</p>
-            </div>
+            {NEWSLETTER_ENABLED && (
+              <div className="rounded-card border border-border/40 p-3 bg-bg/50">
+                <p className="font-bold text-fg mb-1">10% Off</p>
+                <p>
+                  Join our newsletter and get a code for your first one-time
+                  order.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

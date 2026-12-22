@@ -11,6 +11,12 @@ import { getQuiz, evaluateQuizRecommendation } from "@/lib/quiz";
 import { catalogProvider } from "@/lib/providers";
 import { QuizWizard } from "@/components/commerce/quiz/quiz-wizard";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 // Mock next/navigation
 const pushMock = vi.fn();
 vi.mock("next/navigation", () => ({
@@ -297,7 +303,7 @@ describe("Route /human/quiz Suite (W2-23)", () => {
       expect(emailInput.getAttribute("type")).toBe("email");
 
       const emailSubmitBtn = screen.getByRole("button", {
-        name: /email my results/i,
+        name: /get 10% off/i,
       });
       expect(emailSubmitBtn).toBeDefined();
     });

@@ -5,6 +5,12 @@ import ProfessionalsPage from "@/app/(shared)/professionals/page";
 import { submitProfessionalApplication } from "@/app/(shared)/professionals/actions";
 import { contentProvider, formsProvider } from "@/lib/providers";
 
+// These cases cover the open form; VIS-51 covers it closed at launch.
+vi.mock("@/lib/launch", async (importActual) => ({
+  ...(await importActual<typeof import("@/lib/launch")>()),
+  APPLICATION_FORMS_ENABLED: true,
+}));
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();

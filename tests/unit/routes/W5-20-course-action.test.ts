@@ -4,6 +4,12 @@ const { formsProviderMock } = vi.hoisted(() => ({
   formsProviderMock: { subscribe: vi.fn() },
 }));
 
+// These cases cover the open form; VIS-51 covers it closed at launch.
+vi.mock("@/lib/launch", async (importActual) => ({
+  ...(await importActual<typeof import("@/lib/launch")>()),
+  APPLICATION_FORMS_ENABLED: true,
+}));
+
 vi.mock("@/lib/providers", () => ({ formsProvider: formsProviderMock }));
 
 afterEach(() => vi.restoreAllMocks());

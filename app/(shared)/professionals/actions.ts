@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { APPLICATION_FORMS_ENABLED } from "@/lib/launch";
 import { formsProvider } from "@/lib/providers";
 
 const ProfessionalApplicationSchema = z.object({
@@ -51,6 +52,8 @@ export async function submitProfessionalApplication(
   _previousState: ProfessionalApplicationState,
   formData: FormData
 ): Promise<ProfessionalApplicationState> {
+  if (!APPLICATION_FORMS_ENABLED) return { status: "error" };
+
   if (formFields.some((field) => formData.getAll(field).length > 1)) {
     return { status: "invalid" };
   }

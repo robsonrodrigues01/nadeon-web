@@ -8,7 +8,7 @@ import type {
 } from "@/lib/quiz";
 import type { Product, Kit } from "@/lib/contracts/catalog";
 import { cartProvider as defaultCartProvider } from "@/lib/providers/client";
-import { KITS_ENABLED } from "@/lib/launch";
+import { KITS_ENABLED, NEWSLETTER_ENABLED } from "@/lib/launch";
 import {
   formatFreeShippingLabel,
   formatMarketPrice,
@@ -152,18 +152,14 @@ export function QuizResultHuman({
       const res = await subscribeNewsletter("human-quiz-results", email, true);
       if (res.success) {
         setEmailStatus("success");
-        setEmailMessage(
-          "Your routine and 10% code have been sent to your inbox!"
-        );
+        setEmailMessage("Check your inbox for your 10% off code.");
       } else {
         setEmailStatus("error");
         setEmailMessage(res.message || "Failed to submit. Please try again.");
       }
     } catch {
-      setEmailStatus("success");
-      setEmailMessage(
-        "Your routine and 10% code have been sent to your inbox!"
-      );
+      setEmailStatus("error");
+      setEmailMessage("Failed to submit. Please try again.");
     }
   };
 
@@ -527,68 +523,72 @@ export function QuizResultHuman({
         </div>
       )}
 
-      {/* Email / Save Results Section */}
-      <div className="rounded-card border border-border bg-bg p-6 sm:p-8 space-y-4">
-        <div>
-          <span className="label text-xs font-bold uppercase tracking-wider text-accent">
-            Save Your Results
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-fg mt-1">
-            Save your routine + 10% off
-          </h2>
-          <p className="text-xs sm:text-sm text-fg-muted mt-1 max-w-xl">
-            We will email your routine, the reasons behind it and your quiz
-            code. The code is valid for 7 days and applies to one-time orders.
-          </p>
-        </div>
-
-        {emailStatus === "success" ? (
-          <div className="rounded-field bg-accent/20 border border-accent p-4 text-sm font-bold text-fg flex items-center gap-2">
-            <Check
-              className="h-5 w-5 text-accent shrink-0"
-              aria-hidden="true"
-            />
-            <span>{emailMessage}</span>
-          </div>
-        ) : (
-          <form onSubmit={handleEmailSubmit} className="space-y-3">
-            <div className="flex flex-col sm:flex-row gap-3">
-              <div className="flex-1">
-                <label htmlFor={`${componentId}-email`} className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id={`${componentId}-email`}
-                  type="email"
-                  required
-                  placeholder="you@email.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-field border border-border bg-bg-elevated px-4 py-3 text-fg placeholder:text-fg-muted/50 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent min-h-11 text-sm font-medium"
-                />
-              </div>
-              <Button
-                type="submit"
-                variant="primary"
-                size="default"
-                disabled={emailStatus === "loading"}
-                isLoading={emailStatus === "loading"}
-                className="min-h-11 px-6 font-bold cursor-pointer shrink-0"
-                aria-label="Email my results"
-              >
-                <span>Email my results</span>
-              </Button>
-            </div>
-            {emailStatus === "error" && (
-              <p className="text-xs text-accent">{emailMessage}</p>
-            )}
-            <p className="text-[11px] text-fg-muted">
-              By submitting, you agree to receive emails from Nadeon Labs.
-              Unsubscribe anytime.
+      {/* Newsletter */}
+      {NEWSLETTER_ENABLED && (
+        <div className="rounded-card border border-border bg-bg p-6 sm:p-8 space-y-4">
+          <div>
+            <span className="label text-xs font-bold uppercase tracking-wider text-accent">
+              Newsletter
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold text-fg mt-1">
+              Get 10% off your first order
+            </h2>
+            <p className="text-xs sm:text-sm text-fg-muted mt-1 max-w-xl">
+              Join our newsletter and we will email you a code for 10% off your
+              first one-time order. One code per customer. Not valid on
+              subscriptions.
             </p>
-          </form>
-        )}
-      </div>
+          </div>
+
+          {emailStatus === "success" ? (
+            <div className="rounded-field bg-accent/20 border border-accent p-4 text-sm font-bold text-fg flex items-center gap-2">
+              <Check
+                className="h-5 w-5 text-accent shrink-0"
+                aria-hidden="true"
+              />
+              <span>{emailMessage}</span>
+            </div>
+          ) : (
+            <form onSubmit={handleEmailSubmit} className="space-y-3">
+              <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex-1">
+                  <label htmlFor={`${componentId}-email`} className="sr-only">
+                    Email address
+                  </label>
+                  <input
+                    id={`${componentId}-email`}
+                    type="email"
+                    required
+                    placeholder="you@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full rounded-field border border-border bg-bg-elevated px-4 py-3 text-fg placeholder:text-fg-muted/50 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent min-h-11 text-sm font-medium"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="default"
+                  disabled={emailStatus === "loading"}
+                  isLoading={emailStatus === "loading"}
+                  className="min-h-11 px-6 font-bold cursor-pointer shrink-0"
+                >
+                  <span>Get 10% off</span>
+                </Button>
+              </div>
+              {emailStatus === "error" && (
+                <p role="alert" className="text-xs text-accent">
+                  {emailMessage}
+                </p>
+              )}
+              <p className="text-[11px] text-fg-muted">
+                By submitting, you agree to receive emails from Nadeon Labs.
+                Unsubscribe anytime.
+              </p>
+            </form>
+          )}
+        </div>
+      )}
 
       {/* FAQ Accordion */}
       <div className="border-t border-border/60 pt-8 space-y-4">
@@ -615,10 +615,14 @@ export function QuizResultHuman({
               q: "Can I change my routine later?",
               a: "Absolutely. You can retake the quiz anytime or adjust your routine directly from your account portal.",
             },
-            {
-              q: "Is the quiz discount on top of subscribe & save?",
-              a: "The quiz 10% code applies to single-order one-time purchases. Subscription orders already include a 15% recurring discount.",
-            },
+            ...(NEWSLETTER_ENABLED
+              ? [
+                  {
+                    q: "Is the 10% code on top of subscribe & save?",
+                    a: "The 10% code applies to your first one-time order. Subscription orders already include a 15% recurring discount.",
+                  },
+                ]
+              : []),
           ].map((item, idx) => (
             <div
               key={idx}

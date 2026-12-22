@@ -14,6 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { X, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { useConsent, readCookie, writeCookie } from "@/lib/consent";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import { subscribeNewsletter } from "@/components/brand/newsletter/actions";
 import { newsletterSchema } from "@/components/brand/newsletter/schema";
 import { cn } from "@/lib/utils";
@@ -124,11 +125,12 @@ export function FirstVisitPopup({
   const isConsentResolved = Boolean(record?.explicit) && !isBannerOpen;
 
   const isVisible =
-    isOpen !== undefined
+    NEWSLETTER_ENABLED &&
+    (isOpen !== undefined
       ? isOpen
       : forceOpen
         ? !userDismissed
-        : isClient && !cookieDismissed && !userDismissed && isConsentResolved;
+        : isClient && !cookieDismissed && !userDismissed && isConsentResolved);
 
   const isPet = variant === "pet";
   const list = isPet ? "newsletter-pet" : "newsletter-human";

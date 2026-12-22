@@ -19,6 +19,12 @@ import {
 } from "@/components/commerce/quiz";
 import { getQuiz, evaluateQuizRecommendation } from "@/lib/quiz";
 
+// A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
+vi.mock("@/lib/launch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/launch")>()),
+  NEWSLETTER_ENABLED: true,
+}));
+
 // Mock server action
 vi.mock("@/components/brand/newsletter/actions", () => ({
   subscribeNewsletter: vi.fn().mockResolvedValue({ success: true }),
@@ -260,7 +266,7 @@ describe("Quiz Component Suite (W1-15)", () => {
       const emailInput = screen.getByLabelText(/email address/i);
       expect(emailInput).toBeDefined();
       const emailBtn = screen.getByRole("button", {
-        name: /email my results/i,
+        name: /get 10% off/i,
       });
       expect(emailBtn).toBeDefined();
 
@@ -331,7 +337,7 @@ describe("Quiz Component Suite (W1-15)", () => {
       const emailInput = screen.getByLabelText(/email address/i);
       expect(emailInput).toBeDefined();
       const emailPlanBtn = screen.getByRole("button", {
-        name: /email my plan/i,
+        name: /get 10% off/i,
       });
       expect(emailPlanBtn).toBeDefined();
 
