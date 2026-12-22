@@ -95,10 +95,6 @@ const WHY_ITEMS: Array<{ mark?: string; title: string; text: string }> = [
     text: "Purity confirmed on each lot report.",
   },
   {
-    title: "Vet-reviewed pet formulas",
-    text: "Every pet product is reviewed by a veterinarian.",
-  },
-  {
     mark: "60",
     title: "60-day guarantee",
     text: "Not for you? We refund the first order.",
@@ -119,7 +115,7 @@ export function WhySection() {
           id="about-why"
           className="mt-3 font-archivo font-extrabold uppercase text-3xl sm:text-4xl text-fg"
         >
-          Six things we never skip
+          Five things we never skip
         </h2>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {WHY_ITEMS.map((item) => (

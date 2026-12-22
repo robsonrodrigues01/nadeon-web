@@ -22,7 +22,6 @@ import { PetPurchaseCard } from "./_components/pet-purchase-card";
 import { PetInsideSection } from "./_components/pet-inside-section";
 import { PetScienceSection } from "./_components/pet-science-section";
 import { PetExpectSection } from "./_components/pet-expect-section";
-import { PetVetSection } from "./_components/pet-vet-section";
 import { PetKitsSection } from "./_components/pet-kits-section";
 import { KITS_ENABLED } from "@/lib/launch";
 import { PetReviewsSection } from "./_components/pet-reviews-section";
@@ -167,7 +166,6 @@ export default async function PetProductDetailPage(props: PageProps) {
         <PetInsideSection product={product} />
         <PetScienceSection product={product} />
         <PetExpectSection />
-        <PetVetSection />
         <PetKitsSection kits={relatedKits} market={market} />
         <PetReviewsSection
           summary={reviewSummary}

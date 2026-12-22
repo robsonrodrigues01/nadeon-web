@@ -20,7 +20,7 @@
       "audience": "pet",
       "eyebrow": "THE PET JOURNAL",
       "title": "For pet parents",
-      "description": "Vet-reviewed guides on health, food, breeds and behavior for dogs, cats and horses, at every age.",
+      "description": "Guides on health, food, breeds and behavior for dogs, cats and horses, at every age.",
       "categories": [
         "All",
         "Health",
@@ -81,7 +81,7 @@
       "slug": "dog-health",
       "audience": "pet",
       "title": "Dog health",
-      "description": "Everyday guides to joints, senior care, skin and coat, and digestion. Written in plain English and reviewed by a veterinarian before we publish.",
+      "description": "Everyday guides to joints, senior care, skin and coat, and digestion. Written in plain English.",
       "reviewer": "To be confirmed",
       "subcategories": [
         "All",
@@ -137,13 +137,13 @@
   "expertsPage": {
     "eyebrow": "SCIENTIFIC ADVISORY BOARD",
     "title": "The people behind the formulas",
-    "description": "Physicians, scientists and veterinarians review what goes into every Nadeon formula, for people and for pets. Their names and photos appear here once each advisor approves.",
+    "description": "Physicians and scientists review what goes into our human formulas. Their names and photos appear here once each advisor approves.",
     "humanSection": "Human advisory board",
     "humanDescription": "Medical doctors and scientists who review our human formulas, doses and label wording.",
     "petSection": "Pet advisory board",
-    "petDescription": "Licensed veterinarians who review every chew, oil and drop for dogs, cats and horses.",
+    "petDescription": "Advisors for our dog, cat and horse formulas will be listed here once confirmed.",
     "clinicSection": "Partner veterinarians",
-    "clinicDescription": "Practicing vets who share feedback from real exam rooms, so our pet formulas fit everyday care."
+    "clinicDescription": "Partner veterinarians will be listed here once confirmed."
   },
   "expertReviewProcess": [
     {

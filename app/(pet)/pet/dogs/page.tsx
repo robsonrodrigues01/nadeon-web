@@ -15,7 +15,7 @@ import { CatsAndHorsesSection } from "./_components/cats-and-horses-section";
 export const metadata: Metadata = buildMetadata({
   title: "Shop Dog Formulas - Nadeon Pet",
   description:
-    "NMN soft chews, treats, oils and powder. Dosed by weight, vet-reviewed, made in our Clifton, NJ lab.",
+    "NMN soft chews, treats, oils and powder. Dosed by weight, made in our Clifton, NJ lab.",
   pathname: "/pet/dogs",
 });
 
@@ -33,7 +33,7 @@ export default async function DogsPage() {
     "@type": "CollectionPage",
     name: "Shop for Dogs - Nadeon Pet",
     description:
-      "NMN soft chews, treats, oils and powder. Dosed by weight, vet-reviewed, made in our Clifton, NJ lab.",
+      "NMN soft chews, treats, oils and powder. Dosed by weight, made in our Clifton, NJ lab.",
     url: "https://nadeonlabs.com/pet/dogs",
     mainEntity: {
       "@type": "ItemList",

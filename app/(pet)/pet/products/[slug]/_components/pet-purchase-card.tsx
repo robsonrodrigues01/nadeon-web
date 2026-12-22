@@ -687,9 +687,8 @@ export function PetPurchaseCard({
         </div>
 
         {/* Trust Badges Strip */}
-        <div className="mt-5 pt-4 border-t border-border/60 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-bold text-fg/80">
+        <div className="mt-5 pt-4 border-t border-border/60 grid grid-cols-2 gap-2 text-center text-[11px] font-bold text-fg/80">
           <div className="py-1">60-day guarantee</div>
-          <div className="py-1">Vet-reviewed</div>
           <div className="py-1">Tested every lot</div>
         </div>
       </div>
