@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { MobileSource } from "./mobile-source";
 import Link from "next/link";
 import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import type { Market } from "@/lib/market";
@@ -58,9 +59,9 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
           </div>
         </div>
         <picture>
-          <source
+          <MobileSource
             media="(width < 48rem)"
-            srcSet="/heroes/routine-sunrise-m.webp"
+            src="/heroes/routine-sunrise-m.webp"
           />
           <Image
             src="/heroes/routine-sunrise-d.webp"
