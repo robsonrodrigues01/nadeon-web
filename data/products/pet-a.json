@@ -47,8 +47,8 @@
       }
     ],
     "serving": "1 to 4 soft chews depending on canine weight",
-    "servingsPerJar": 60,
-    "netWeight": "60 soft chews",
+    "servingsPerJar": 30,
+    "netWeight": "30 soft chews",
     "variants": [
       {
         "id": "var_more_good_years_1",
@@ -223,8 +223,8 @@
       }
     ],
     "serving": "1 to 4 soft chews depending on canine weight",
-    "servingsPerJar": 60,
-    "netWeight": "60 soft chews",
+    "servingsPerJar": 30,
+    "netWeight": "30 soft chews",
     "variants": [
       {
         "id": "var_golden_years_1",
@@ -399,8 +399,8 @@
       }
     ],
     "serving": "1 to 4 soft chews depending on canine weight",
-    "servingsPerJar": 60,
-    "netWeight": "60 soft chews",
+    "servingsPerJar": 30,
+    "netWeight": "30 soft chews",
     "variants": [
       {
         "id": "var_still_sharp_1",
@@ -575,8 +575,8 @@
       }
     ],
     "serving": "1 to 4 soft chews depending on canine weight",
-    "servingsPerJar": 60,
-    "netWeight": "60 soft chews",
+    "servingsPerJar": 30,
+    "netWeight": "30 soft chews",
     "variants": [
       {
         "id": "var_shine_on_1",
