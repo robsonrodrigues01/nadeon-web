@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { AgeBands } from "@/app/(human)/human/_components/age-bands";
 import { HowItWorks } from "@/app/(human)/human/_components/how-it-works";
 
-it("sizes portraits for one desktop column and the shared pathway for all three", () => {
+it("sizes portraits and pathway drawings for one desktop column", () => {
   const page = render(
     <>
       <AgeBands />
@@ -13,7 +13,7 @@ it("sizes portraits for one desktop column and the shared pathway for all three"
   );
   for (const [name, width] of [
     ["Shop by age", "30vw"],
-    ["From NMN to cell energy", "90vw"],
+    ["From NMN to cell energy", "25vw"],
   ]) {
     const region = page.getByRole("region", { name });
     const images = region.querySelectorAll('img[alt=""]');
