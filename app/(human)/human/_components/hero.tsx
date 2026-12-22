@@ -177,7 +177,9 @@ export function Hero({
             {/* All mobile products start below the upper third of the portrait. */}
             <div className="absolute inset-x-0 bottom-0 h-[143%]">
               <Image
-                {...slide.mobile}
+                src={slide.mobile.src}
+                width={slide.mobile.width}
+                height={slide.mobile.height}
                 alt={slide.alt}
                 sizes="100vw"
                 preload={current === 0}
