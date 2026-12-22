@@ -21,8 +21,7 @@ export function BottomCta({ discountPercentage = null }: BottomCtaProps = {}) {
         </span>
 
         <h2 className="mt-6 font-archivo text-4xl sm:text-6xl font-black uppercase tracking-tight text-fg leading-none">
-          Set it once.
-          <br />
+          Set it once. <br />
           Save every time.
         </h2>
 

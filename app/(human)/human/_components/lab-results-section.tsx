@@ -44,9 +44,9 @@ export function LabResultsSection({ hasReports }: { hasReports: boolean }) {
               href={href}
               className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline underline-offset-4 hover:text-accent-text lg:text-lg"
             >
-              {link}
+              {link}{" "}
               {link === "Learn more" && (
-                <span className="sr-only"> about the 60-day guarantee</span>
+                <span className="sr-only">about the 60-day guarantee</span>
               )}
               <ArrowUpRight aria-hidden="true" className="size-[1.15em]" />
             </Link>

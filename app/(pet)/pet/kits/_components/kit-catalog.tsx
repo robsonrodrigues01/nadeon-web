@@ -56,8 +56,7 @@ export function KitCatalog({ kits }: { kits: KitView[] }) {
                     : "border-border bg-bg-elevated text-fg hover:border-fg/40"
                 }`}
               >
-                {item.label}
-                <span className="opacity-70">{count}</span>
+                {item.label} <span className="opacity-70">{count}</span>
               </button>
             );
           })}

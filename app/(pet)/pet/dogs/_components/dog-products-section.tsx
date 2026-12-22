@@ -180,7 +180,7 @@ export function DogProductsSection({
                         : "bg-bg-elevated text-fg border border-border hover:border-fg/40"
                     }`}
                   >
-                    <span>{key}</span>
+                    <span>{key}</span>{" "}
                     <span
                       className={`text-xs ${
                         isActive ? "text-bg/80 font-medium" : "text-fg-muted"

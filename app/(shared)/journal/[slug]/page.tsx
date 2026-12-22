@@ -127,9 +127,9 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
                     id={`section-title-${index + 1}`}
                     className="font-archivo text-2xl font-bold sm:text-3xl"
                   >
-                    <span className="mr-3 text-accent">
+                    <span className="mr-1.5 text-accent">
                       {String(index + 1).padStart(2, "0")}
-                    </span>
+                    </span>{" "}
                     {isPet ? <Claim>{section.title}</Claim> : section.title}
                   </h2>
                   <p className="mt-5 max-w-3xl text-base leading-relaxed">
