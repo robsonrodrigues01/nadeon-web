@@ -8,9 +8,7 @@ import type {
   QuizRecommendationRule,
 } from "./types";
 import { calculateDose, type PetSpecies, type PetAgeGroup } from "@/lib/dosing";
-// This runs in the browser, where the registry always chose this mock. Importing
-// the registry would also ship the server code for forms to the visitor.
-import { mockCatalogProvider as catalogProvider } from "@/lib/providers/mock/catalog";
+import { catalogProvider } from "@/lib/providers/client";
 import { KITS_ENABLED } from "@/lib/launch";
 
 // Parse and freeze database
