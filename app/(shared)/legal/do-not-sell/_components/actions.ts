@@ -3,22 +3,36 @@
 import { formsProvider } from "@/lib/providers";
 import { z } from "zod";
 import {
+  isOptOut,
   PrivacyRequestInputSchema,
   type PrivacyRequestInput,
   type PrivacyRequestType,
 } from "@/lib/contracts/forms";
+import type { Guarded } from "@/lib/forms/guard";
+import { readHoneypot } from "@/lib/forms/honeypot";
 
-const PrivacyFormSchema = z.object({
+const OptOutFormSchema = z.object({
   email: z.string().trim().email(),
-  firstName: z.string().trim().min(1).max(100),
-  lastName: z.string().trim().min(1).max(100),
-  requestType: z.enum(["access", "delete", "correct", "do_not_sell"]),
-  state: z.string().trim().min(1, "Select your state of residence.").max(100),
+  firstName: z.string().trim().max(100).optional(),
+  lastName: z.string().trim().max(100).optional(),
+  requestType: z.literal("do_not_sell"),
+  state: z.string().trim().max(100).optional(),
   phone: z.string().trim().max(40).optional(),
   requestorType: z.enum(["consumer", "agent"]).optional(),
   correctionDetails: z.string().trim().max(2000).optional(),
-  confirmAccuracy: z.literal("on"),
 });
+
+/** An opt-out needs only the email. The other requests need everything else too. */
+const PrivacyFormSchema = z.discriminatedUnion("requestType", [
+  OptOutFormSchema,
+  OptOutFormSchema.extend({
+    requestType: z.enum(["access", "delete", "correct"]),
+    firstName: z.string().trim().min(1).max(100),
+    lastName: z.string().trim().min(1).max(100),
+    state: z.string().trim().min(1).max(100),
+    confirmAccuracy: z.literal("on"),
+  }),
+]);
 
 const PRIVACY_FORM_FIELDS = [
   "email",
@@ -59,7 +73,7 @@ export async function submitPrivacyRequest(
   );
   const form = PrivacyFormSchema.safeParse(rawValues);
   if (!form.success) {
-    return rawValues.confirmAccuracy === "on"
+    return rawValues.confirmAccuracy === "on" || isOptOut(rawValues.requestType)
       ? { status: "invalid" }
       : {
           status: "invalid",
@@ -67,58 +81,34 @@ export async function submitPrivacyRequest(
         };
   }
 
-  const {
-    email,
-    firstName,
-    lastName,
-    requestType: rawRequestType,
-    state: stateOfResidence,
-    phone,
-    requestorType,
-    correctionDetails,
-  } = form.data;
-
-  // Map request type to contract
-  let requestType: PrivacyRequestType = "do_not_sell";
-  if (rawRequestType === "access") {
-    requestType = "access";
-  } else if (rawRequestType === "delete") {
-    requestType = "delete";
-  } else if (rawRequestType === "correct") {
-    // contract only has access | delete | opt_out | do_not_sell
-    requestType = "opt_out";
-  } else {
-    requestType = "do_not_sell";
-  }
-
-  const detailsParts: string[] = [];
-  if (stateOfResidence) detailsParts.push(`State: ${stateOfResidence}`);
-  if (phone) detailsParts.push(`Phone: ${phone}`);
-  if (requestorType) detailsParts.push(`Requestor: ${requestorType}`);
-  if (correctionDetails) detailsParts.push(`Correction: ${correctionDetails}`);
-  const details =
-    detailsParts.length > 0 ? detailsParts.join(" | ") : undefined;
+  const { email, firstName, lastName, requestType, state } = form.data;
+  const { phone, requestorType, correctionDetails } = form.data;
+  const details = [
+    phone && `Phone: ${phone}`,
+    requestorType && `Requestor: ${requestorType}`,
+    correctionDetails && `Correction: ${correctionDetails}`,
+  ]
+    .filter(Boolean)
+    .join(" | ");
 
   const parsed = PrivacyRequestInputSchema.safeParse({
     email,
-    firstName,
-    lastName,
-    state: stateOfResidence || (requestType === "delete" ? "N/A" : undefined),
+    firstName: firstName || undefined,
+    lastName: lastName || undefined,
+    state: state || undefined,
     requestType,
-    details,
+    details: details || undefined,
   });
-
   if (!parsed.success) {
     return { status: "invalid" };
   }
 
-  const payload: PrivacyRequestInput = { ...parsed.data };
-  if (requestType === "delete" && !stateOfResidence) {
-    delete (payload as { state?: string }).state;
-  }
-
   try {
-    const result = await formsProvider.sendPrivacyRequest(payload);
+    const request: Guarded<PrivacyRequestInput> = {
+      ...parsed.data,
+      honeypot: readHoneypot(formData),
+    };
+    const result = await formsProvider.sendPrivacyRequest(request);
     if (!result.success) {
       console.error("[PrivacyRequest] Provider rejected submission", {
         code: "provider_rejected",

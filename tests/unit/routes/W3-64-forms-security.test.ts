@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { MockFormsProvider } from "@/lib/providers/mock/forms";
 import { subscribeNewsletter } from "@/components/brand/newsletter/actions";
+import type { SignupSource } from "@/lib/forms/newsletter";
 import { formsProvider } from "@/lib/providers";
 
 // A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
@@ -67,17 +68,15 @@ describe("W3-64 mock provider error and data leakage prevention", () => {
     expect(result.message).not.toContain("user.pii+list@example.com");
   });
 
-  it("does not echo PII in Server Action response when list contains personal data", async () => {
-    const sensitiveList = "secret-pii-phone-5551234567";
+  it("refuses a source it does not know, without echoing it", async () => {
+    const sensitiveSource = "secret-pii-phone-5551234567";
 
     const result = await subscribeNewsletter(
-      sensitiveList,
+      sensitiveSource as SignupSource,
       "subscriber@example.com",
-      true
+      {}
     );
-    expect(result.success).toBe(true);
-    expect(result.message).toBe("Subscribed successfully");
-    expect(result.message).not.toContain(sensitiveList);
+    expect(result.success).toBe(false);
     expect(result.message).not.toContain("5551234567");
   });
 
@@ -130,15 +129,13 @@ describe("W3-64 mock provider error and data leakage prevention", () => {
     );
 
     const result = await subscribeNewsletter(
-      "newsletter-human",
+      "human-footer",
       "user@test.com",
-      true
+      {}
     );
 
     expect(result.success).toBe(false);
-    expect(result.message).toBe(
-      "Unable to complete subscription. Please try again."
-    );
+    expect(result.message).toBe("We could not sign you up. Please try again.");
     expect(result.message).not.toContain(sensitiveErrorMessage);
     expect(result.message).not.toContain("secret@test.com");
   });
@@ -151,15 +148,13 @@ describe("W3-64 mock provider error and data leakage prevention", () => {
     });
 
     const result = await subscribeNewsletter(
-      "newsletter-human",
+      "human-footer",
       "user@test.com",
-      true
+      {}
     );
 
     expect(result.success).toBe(false);
-    expect(result.message).toBe(
-      "Unable to complete subscription. Please try again."
-    );
+    expect(result.message).toBe("We could not sign you up. Please try again.");
     expect(result.message).not.toContain("Internal diagnostic");
     expect(result.message).not.toContain("user@test.com");
   });

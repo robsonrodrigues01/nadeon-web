@@ -8,7 +8,7 @@ import type {
   QuizRecommendationRule,
 } from "./types";
 import { calculateDose, type PetSpecies, type PetAgeGroup } from "@/lib/dosing";
-import { catalogProvider } from "@/lib/providers";
+import { catalogProvider } from "@/lib/providers/client";
 import { KITS_ENABLED } from "@/lib/launch";
 
 // Parse and freeze database

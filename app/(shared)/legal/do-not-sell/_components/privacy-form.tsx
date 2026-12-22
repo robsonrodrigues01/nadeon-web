@@ -1,9 +1,24 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useActionState } from "react";
+import React, {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import Link from "next/link";
-import { PrivacyRequestInputSchema } from "@/lib/contracts/forms";
+import { HoneypotField } from "@/components/brand/honeypot-field";
+import { SupportEmailLink } from "@/components/brand/support-email-link";
+import {
+  isOptOut,
+  PrivacyRequestInputSchema,
+  type PrivacyRequestType,
+} from "@/lib/contracts/forms";
+import { PRIVACY_CONFIRMATION_DAYS, privacyDays } from "@/lib/forms/privacy";
 import { submitPrivacyRequest, type PrivacyFormState } from "./actions";
+
+// Legal copy on this page is a proposal, waiting for the lawyer's review: docs/legal-do-not-sell-proposta.md
 
 const US_STATES = [
   { code: "AL", name: "Alabama" },
@@ -90,12 +105,16 @@ const initialState: PrivacyFormState = { status: "idle" };
 
 export function PrivacyRequestForm({
   initialFormState,
+  live = false,
 }: {
   initialFormState?: PrivacyFormState;
+  /** Requests are really received, so the page may promise deadlines. */
+  live?: boolean;
 } = {}) {
-  const [selectedType, setSelectedType] = useState<string>("do_not_sell");
+  const [selectedType, setSelectedType] =
+    useState<PrivacyRequestType>("do_not_sell");
   const [requestorType, setRequestorType] = useState<string>("consumer");
-  const [resetKey, setResetKey] = useState<number>(0);
+  const [dismissed, setDismissed] = useState<PrivacyFormState>();
   const [clientError, setClientError] = useState("");
   const [invalidField, setInvalidField] = useState("");
 
@@ -104,6 +123,9 @@ export function PrivacyRequestForm({
     initialFormState ?? initialState
   );
   const statusRef = useRef<HTMLParagraphElement>(null);
+  const confirmationRef = useRef<HTMLHeadingElement>(null);
+  const optOut = isOptOut(selectedType);
+  const optional = optOut ? " (optional)" : "";
 
   useEffect(() => {
     if (
@@ -111,7 +133,9 @@ export function PrivacyRequestForm({
       (state.status === "invalid" || state.status === "error")
     )
       statusRef.current?.focus();
-  }, [state.status, clientError]);
+    // The form is gone by now, and the focus with it.
+    if (state.status === "success") confirmationRef.current?.focus();
+  }, [state, clientError]);
 
   function validate(event: React.FormEvent<HTMLFormElement>) {
     const form = event.currentTarget;
@@ -121,8 +145,9 @@ export function PrivacyRequestForm({
       const target = control instanceof RadioNodeList ? control[0] : control;
       if (target instanceof HTMLElement) target.focus();
     }
-    if (!data.get("confirmAccuracy")) {
-      event.preventDefault();
+    // React clears a form after its `action` runs, even on error, so dispatch by hand.
+    event.preventDefault();
+    if (!optOut && !data.get("confirmAccuracy")) {
       setClientError(
         "Please confirm that the information provided is accurate."
       );
@@ -131,28 +156,23 @@ export function PrivacyRequestForm({
       return;
     }
 
-    const rawRequestType = String(data.get("requestType") ?? "do_not_sell");
-    const requestType =
-      rawRequestType === "correct"
-        ? "opt_out"
-        : rawRequestType === "access" || rawRequestType === "delete"
-          ? rawRequestType
-          : "do_not_sell";
+    // An opt-out may leave these blank; for the others a blank one is an error.
+    const text = (name: string) =>
+      String(data.get(name) ?? "") || (optOut ? undefined : "");
     const parsed = PrivacyRequestInputSchema.safeParse({
       email: data.get("email"),
-      firstName: data.get("firstName"),
-      lastName: data.get("lastName"),
-      state: data.get("state") ?? "",
-      requestType,
-      details: undefined,
+      firstName: text("firstName"),
+      lastName: text("lastName"),
+      state: text("state"),
+      requestType: data.get("requestType"),
     });
     if (parsed.success) {
       setClientError("");
       setInvalidField("");
+      startTransition(() => formAction(data));
       return;
     }
 
-    event.preventDefault();
     const field = String(parsed.error.issues[0]?.path[0] ?? "email");
     setClientError(
       parsed.error.issues[0]?.message ||
@@ -165,11 +185,12 @@ export function PrivacyRequestForm({
   function handleReset() {
     setSelectedType("do_not_sell");
     setRequestorType("consumer");
-    setResetKey((prev) => prev + 1);
+    setDismissed(state);
   }
 
   // Confirmation state (State B)
-  if (state.status === "success" && resetKey === 0) {
+  if (state.status === "success" && state !== dismissed) {
+    const verify = !isOptOut(state.requestType);
     return (
       <div
         data-testid="privacy-confirmation"
@@ -192,7 +213,11 @@ export function PrivacyRequestForm({
           </svg>
         </div>
 
-        <h2 className="title text-2xl sm:text-4xl font-extrabold text-fg uppercase mt-4 sm:mt-5">
+        <h2
+          ref={confirmationRef}
+          tabIndex={-1}
+          className="title text-2xl sm:text-4xl font-extrabold text-fg uppercase mt-4 sm:mt-5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
           Request received
         </h2>
 
@@ -203,11 +228,13 @@ export function PrivacyRequestForm({
           Request received.
         </p>
 
-        <div className="inline-block mt-4 rounded-field border border-dashed border-border px-4 py-2 text-sm text-fg">
-          Reference <b>#{state.id || "To be confirmed"}</b>
+        <div className="inline-block mt-4 rounded-field border border-dashed border-border px-4 py-2 text-sm text-fg break-all">
+          Reference <b>#{state.id}</b>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left mt-8 pt-8 border-t border-border">
+        <div
+          className={`grid grid-cols-1 gap-6 text-left mt-8 pt-8 border-t border-border ${verify ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+        >
           <div className="flex items-start gap-3.5">
             <span
               className="flex size-9 shrink-0 items-center justify-center rounded-full bg-fg text-bg font-extrabold text-base"
@@ -218,43 +245,53 @@ export function PrivacyRequestForm({
             <div>
               <div className="font-extrabold text-fg text-base">Received</div>
               <p className="text-sm text-fg-muted mt-1 leading-relaxed">
-                Your request is logged today, To be confirmed.
+                We received your request today.
+                {live &&
+                  ` We confirm it by email within ${PRIVACY_CONFIRMATION_DAYS} business days.`}
               </p>
             </div>
           </div>
+
+          {verify && (
+            <div className="flex items-start gap-3.5">
+              <span
+                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-fg text-bg font-extrabold text-base"
+                aria-hidden="true"
+              >
+                2
+              </span>
+              <div>
+                <div className="font-extrabold text-fg text-base">Verify</div>
+                <p className="text-sm text-fg-muted mt-1 leading-relaxed">
+                  We may email you to verify your identity.
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="flex items-start gap-3.5">
             <span
               className="flex size-9 shrink-0 items-center justify-center rounded-full bg-fg text-bg font-extrabold text-base"
               aria-hidden="true"
             >
-              2
-            </span>
-            <div>
-              <div className="font-extrabold text-fg text-base">Verify</div>
-              <p className="text-sm text-fg-muted mt-1 leading-relaxed">
-                Check your inbox for a link from To be confirmed.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5">
-            <span
-              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-fg text-bg font-extrabold text-base"
-              aria-hidden="true"
-            >
-              3
+              {verify ? 3 : 2}
             </span>
             <div>
               <div className="font-extrabold text-fg text-base">Done</div>
               <p className="text-sm text-fg-muted mt-1 leading-relaxed">
-                We finish within To be confirmed days and email you the result.
+                We complete your request
+                {live && ` within ${privacyDays(state.requestType)} days`} and
+                email you the result.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3.5 mt-8">
+        <p className="text-sm text-fg-muted mt-8">
+          Questions? Send your reference to <SupportEmailLink />.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-3.5 mt-6">
           <Link
             href="/"
             className="inline-flex min-h-11 items-center justify-center rounded-pill bg-fg text-bg px-6 py-2.5 font-bold text-sm hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -290,7 +327,6 @@ export function PrivacyRequestForm({
       </h2>
 
       <form
-        key={resetKey}
         action={formAction}
         onSubmit={validate}
         onChange={() => {
@@ -302,6 +338,8 @@ export function PrivacyRequestForm({
         noValidate
         className="mt-6 flex flex-col gap-6"
       >
+        <HoneypotField />
+
         {/* Section 1: What would you like to do? */}
         <fieldset>
           <legend className="font-extrabold text-base sm:text-lg text-fg mb-3">
@@ -350,9 +388,6 @@ export function PrivacyRequestForm({
               data-testid="correct-details-container"
               className="mt-4 border border-dashed border-border rounded-card p-4 bg-bg"
             >
-              <div className="text-[11px] font-bold tracking-wider text-fg-muted uppercase mb-2">
-                SHOWN ONLY WHEN &quot;CORRECT&quot; IS SELECTED
-              </div>
               <label
                 htmlFor="correct-details"
                 className="text-sm font-bold text-fg block mb-2"
@@ -380,12 +415,12 @@ export function PrivacyRequestForm({
               htmlFor="state-residence"
               className="text-sm font-bold text-fg"
             >
-              State of residence
+              State of residence{optional}
             </label>
             <select
               id="state-residence"
               name="state"
-              required
+              required={!optOut}
               defaultValue=""
               aria-invalid={invalidField === "state" || undefined}
               aria-describedby={
@@ -419,13 +454,13 @@ export function PrivacyRequestForm({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="first-name" className="text-sm font-bold text-fg">
-                First name
+                First name{optional}
               </label>
               <input
                 id="first-name"
                 name="firstName"
                 type="text"
-                required
+                required={!optOut}
                 autoComplete="given-name"
                 placeholder="First name"
                 aria-invalid={invalidField === "firstName" || undefined}
@@ -440,13 +475,13 @@ export function PrivacyRequestForm({
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor="last-name" className="text-sm font-bold text-fg">
-                Last name
+                Last name{optional}
               </label>
               <input
                 id="last-name"
                 name="lastName"
                 type="text"
-                required
+                required={!optOut}
                 autoComplete="family-name"
                 placeholder="Last name"
                 aria-invalid={invalidField === "lastName" || undefined}
@@ -539,42 +574,44 @@ export function PrivacyRequestForm({
           </div>
         </fieldset>
 
-        {/* Verification callout box */}
-        <div className="rounded-card bg-accent/15 border border-accent/30 p-4 sm:p-5 flex gap-3 text-sm leading-relaxed text-fg">
-          <span
-            className="flex size-6 shrink-0 items-center justify-center rounded-full bg-fg text-bg font-extrabold text-xs"
-            aria-hidden="true"
-          >
-            i
-          </span>
-          <div>
-            <b>How we verify you.</b> Opt-out requests do not need verification.
-            For access, delete and correct requests we email a link to confirm
-            it is you and may ask for To be confirmed details that match our
-            records, such as a recent order number. We only use this information
-            to verify your request To be confirmed.
-          </div>
-        </div>
+        {/* An opt-out must not ask for proof or for an attestation. */}
+        {!optOut && (
+          <>
+            <div className="rounded-card bg-accent/15 border border-accent/30 p-4 sm:p-5 flex gap-3 text-sm leading-relaxed text-fg">
+              <span
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-fg text-bg font-extrabold text-xs"
+                aria-hidden="true"
+              >
+                i
+              </span>
+              <div>
+                <b>How we verify you.</b> We may email you to confirm it is you
+                and ask for details that match our records, such as a recent
+                order number. We only use this information to verify your
+                request.
+              </div>
+            </div>
 
-        {/* Confirmation Checkbox */}
-        <label className="flex items-start gap-3 text-sm cursor-pointer min-h-11 py-1">
-          <input
-            type="checkbox"
-            name="confirmAccuracy"
-            required
-            aria-invalid={invalidField === "confirmAccuracy" || undefined}
-            aria-describedby={
-              invalidField === "confirmAccuracy"
-                ? "privacy-validation-error"
-                : undefined
-            }
-            className="size-5 mt-0.5 accent-accent shrink-0"
-          />
-          <span className="text-fg leading-relaxed">
-            I confirm that I am the person named above, or I am authorized to
-            act for them. The information I gave is accurate.
-          </span>
-        </label>
+            <label className="flex items-start gap-3 text-sm cursor-pointer min-h-11 py-1">
+              <input
+                type="checkbox"
+                name="confirmAccuracy"
+                required
+                aria-invalid={invalidField === "confirmAccuracy" || undefined}
+                aria-describedby={
+                  invalidField === "confirmAccuracy"
+                    ? "privacy-validation-error"
+                    : undefined
+                }
+                className="size-5 mt-0.5 accent-accent shrink-0"
+              />
+              <span className="text-fg leading-relaxed">
+                I confirm that I am the person named above, or I am authorized
+                to act for them. The information I gave is accurate.
+              </span>
+            </label>
+          </>
+        )}
 
         {/* Submit button and status */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-2">
@@ -586,7 +623,8 @@ export function PrivacyRequestForm({
             {isPending ? "Submitting..." : "Submit request"}
           </button>
           <span className="text-xs sm:text-sm text-fg-muted">
-            We respond within To be confirmed days as required by law.
+            {live &&
+              `We complete this request within ${privacyDays(selectedType)} days.`}
           </span>
         </div>
 
@@ -608,10 +646,13 @@ export function PrivacyRequestForm({
             </span>
           )}
           {!clientError && state.status === "error" && (
-            <span className="text-red-700 font-medium">
-              {state.error ||
-                "An error occurred while submitting your request. Please try again."}
-            </span>
+            <>
+              <span className="text-red-700 font-medium">
+                {state.error ||
+                  "An error occurred while submitting your request. Please try again."}
+              </span>{" "}
+              You can also email <SupportEmailLink />.
+            </>
           )}
         </p>
       </form>

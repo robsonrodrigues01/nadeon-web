@@ -29,14 +29,6 @@ import type {
   ReviewsProvider,
   SubmitReviewInput,
 } from "@/lib/contracts/reviews";
-import type {
-  ApplicationInput,
-  ApplicationType,
-  ContactInput,
-  FormSubmissionResult,
-  FormsProvider,
-  PrivacyRequestInput,
-} from "@/lib/contracts/forms";
 import type { LabLot, LabsFilter, LabsProvider } from "@/lib/contracts/labs";
 import type { Campaign, CampaignConfig } from "@/lib/contracts/campaign";
 import type { ContentProvider } from "@/lib/contracts/content";
@@ -69,6 +61,7 @@ import {
 } from "./browser";
 import { LiveAccountProvider } from "./account";
 import { LiveCatalogProvider } from "./catalog";
+import { LiveFormsProvider } from "./forms";
 import { LiveSubscriptionProvider } from "./subscription";
 
 export {
@@ -77,6 +70,7 @@ export {
   liveCartProvider,
   liveGiftCardProvider,
   LiveCatalogProvider,
+  LiveFormsProvider,
   LiveSubscriptionProvider,
 };
 
@@ -90,37 +84,6 @@ export class LiveReviewsProvider implements ReviewsProvider {
     throw new Error(NOT_IMPLEMENTED_MSG);
   }
   async submit(_payload: SubmitReviewInput): Promise<Review> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-}
-
-export class LiveFormsProvider implements FormsProvider {
-  async subscribe(
-    _list: string,
-    _email: string,
-    _consent: boolean
-  ): Promise<FormSubmissionResult> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async sendContact(_payload: ContactInput): Promise<FormSubmissionResult> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async sendPrivacyRequest(
-    _payload: PrivacyRequestInput
-  ): Promise<FormSubmissionResult> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async sendApplication(
-    _type: ApplicationType,
-    _payload: ApplicationInput
-  ): Promise<FormSubmissionResult> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
-  }
-  async trackEvent(
-    _name: string,
-    _email: string | null,
-    _properties?: Record<string, unknown>
-  ): Promise<{ success: boolean }> {
     throw new Error(NOT_IMPLEMENTED_MSG);
   }
 }

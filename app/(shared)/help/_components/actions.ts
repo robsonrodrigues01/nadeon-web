@@ -1,13 +1,19 @@
 "use server";
 
 import { formsProvider, accountProvider } from "@/lib/providers";
-import { ContactInputSchema } from "@/lib/contracts/forms";
+import { ContactInputSchema, type ContactInput } from "@/lib/contracts/forms";
+import { SubmissionRefusedError, type Guarded } from "@/lib/forms/guard";
+import { readHoneypot } from "@/lib/forms/honeypot";
+import { NotVerifiedError } from "@/lib/forms/turnstile";
+import { readTurnstileToken } from "@/lib/forms/turnstile-field";
 import { TrackOrderSchema } from "@/app/(shared)/track/_components/schema";
 
 export type ContactState =
   | { status: "idle" }
   | { status: "sent" }
   | { status: "invalid" }
+  | { status: "limited" }
+  | { status: "unverified" }
   | { status: "error" };
 
 export type TrackState =
@@ -28,25 +34,31 @@ export async function sendContactMessage(
   _previous: ContactState,
   formData: FormData
 ): Promise<ContactState> {
-  const rawCopy = formData.get("copy");
-  const copy = rawCopy === "on" || rawCopy === "true" ? true : undefined;
-
   const parsed = ContactInputSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
     topic: formData.get("topic"),
     message: formData.get("message"),
     orderNumber: formData.get("orderNumber") || undefined,
-    copy,
   });
-  if (!parsed.success) {
+  // The provider reads this topic as an accessibility report, which is never
+  // refused. The form does not offer it, so only a forged request sends it here.
+  if (!parsed.success || parsed.data.topic === "accessibility") {
     return { status: "invalid" };
   }
 
   try {
-    const result = await formsProvider.sendContact(parsed.data);
+    const message: Guarded<ContactInput> = {
+      ...parsed.data,
+      honeypot: readHoneypot(formData),
+      turnstileToken: readTurnstileToken(formData),
+    };
+    const result = await formsProvider.sendContact(message);
     return result.success ? { status: "sent" } : { status: "error" };
-  } catch {
+  } catch (error) {
+    if (error instanceof SubmissionRefusedError) return { status: "limited" };
+    if (error instanceof NotVerifiedError) return { status: "unverified" };
+    console.error("[Contact] Submission failed", { code: "provider_error" });
     return { status: "error" };
   }
 }

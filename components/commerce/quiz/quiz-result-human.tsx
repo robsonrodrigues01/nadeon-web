@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useId } from "react";
+import React, { useState } from "react";
 import type {
   QuizDefinition,
   QuizAnswers,
@@ -14,7 +14,6 @@ import {
   formatMarketPrice,
   useMarket,
 } from "@/lib/market";
-import { subscribeNewsletter } from "@/components/brand/newsletter/actions";
 import { Button } from "@/components/ui/button";
 import { Claim } from "@/components/commerce/product-card/claim";
 import {
@@ -25,6 +24,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
+import { QuizSignup } from "./quiz-signup";
 
 export interface QuizResultHumanProps {
   quiz: QuizDefinition;
@@ -57,7 +57,6 @@ export function QuizResultHuman({
   locale = "en-US",
   className = "",
 }: QuizResultHumanProps) {
-  const componentId = useId();
   const { market } = useMarket();
   const freeShippingText =
     formatFreeShippingLabel(market, "human") ??
@@ -97,13 +96,6 @@ export function QuizResultHuman({
   const [isAdding, setIsAdding] = useState(false);
   const [cartSuccess, setCartSuccess] = useState(false);
 
-  // Email form state
-  const [email, setEmail] = useState("");
-  const [emailStatus, setEmailStatus] = useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
-  const [emailMessage, setEmailMessage] = useState("");
-
   // FAQ open/close state
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -140,26 +132,6 @@ export function QuizResultHuman({
       setCartSuccess(true);
     } finally {
       setIsAdding(false);
-    }
-  };
-
-  const handleEmailSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !email.includes("@")) return;
-
-    setEmailStatus("loading");
-    try {
-      const res = await subscribeNewsletter("human-quiz-results", email, true);
-      if (res.success) {
-        setEmailStatus("success");
-        setEmailMessage("Check your inbox for your 10% off code.");
-      } else {
-        setEmailStatus("error");
-        setEmailMessage(res.message || "Failed to submit. Please try again.");
-      }
-    } catch {
-      setEmailStatus("error");
-      setEmailMessage("Failed to submit. Please try again.");
     }
   };
 
@@ -525,69 +497,7 @@ export function QuizResultHuman({
 
       {/* Newsletter */}
       {NEWSLETTER_ENABLED && (
-        <div className="rounded-card border border-border bg-bg p-6 sm:p-8 space-y-4">
-          <div>
-            <span className="label text-xs font-bold uppercase tracking-wider text-accent">
-              Newsletter
-            </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-fg mt-1">
-              Get 10% off your first order
-            </h2>
-            <p className="text-xs sm:text-sm text-fg-muted mt-1 max-w-xl">
-              Join our newsletter and we will email you a code for 10% off your
-              first one-time order. One code per customer. Not valid on
-              subscriptions.
-            </p>
-          </div>
-
-          {emailStatus === "success" ? (
-            <div className="rounded-field bg-accent/20 border border-accent p-4 text-sm font-bold text-fg flex items-center gap-2">
-              <Check
-                className="h-5 w-5 text-accent shrink-0"
-                aria-hidden="true"
-              />
-              <span>{emailMessage}</span>
-            </div>
-          ) : (
-            <form onSubmit={handleEmailSubmit} className="space-y-3">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <div className="flex-1">
-                  <label htmlFor={`${componentId}-email`} className="sr-only">
-                    Email address
-                  </label>
-                  <input
-                    id={`${componentId}-email`}
-                    type="email"
-                    required
-                    placeholder="you@email.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-field border border-border bg-bg-elevated px-4 py-3 text-fg placeholder:text-fg-muted/50 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent min-h-11 text-sm font-medium"
-                  />
-                </div>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="default"
-                  disabled={emailStatus === "loading"}
-                  isLoading={emailStatus === "loading"}
-                  className="min-h-11 px-6 font-bold cursor-pointer shrink-0"
-                >
-                  <span>Get 10% off</span>
-                </Button>
-              </div>
-              {emailStatus === "error" && (
-                <p role="alert" className="text-xs text-accent">
-                  {emailMessage}
-                </p>
-              )}
-              <p className="text-[11px] text-fg-muted">
-                By submitting, you agree to receive emails from Nadeon Labs.
-                Unsubscribe anytime.
-              </p>
-            </form>
-          )}
-        </div>
+        <QuizSignup source="human-quiz" eyebrow="Newsletter" />
       )}
 
       {/* FAQ Accordion */}

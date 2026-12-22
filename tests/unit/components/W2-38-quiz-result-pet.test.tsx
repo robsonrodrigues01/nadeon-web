@@ -420,7 +420,7 @@ describe("QuizResultPet Component (W2-38)", () => {
       expect(calls[0].sellingPlanId).toBe("plan_more_good_years_30d");
     });
 
-    it("submits email newsletter with species-specific channel", async () => {
+    it("submits email newsletter without revealing the species", async () => {
       render(
         <QuizResultPet
           quiz={dogQuiz}
@@ -441,9 +441,9 @@ describe("QuizResultPet Component (W2-38)", () => {
         expect(subscribeNewsletterMock).toHaveBeenCalledTimes(1)
       );
       expect(subscribeNewsletterMock).toHaveBeenCalledWith(
-        "dog-quiz-plan",
+        "pet-quiz",
         "max.owner@example.com",
-        true
+        { honeypot: undefined, turnstileToken: "" }
       );
     });
   });

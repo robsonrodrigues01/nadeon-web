@@ -1,12 +1,25 @@
 "use client";
 
-import React, { useActionState, useEffect, useRef, useState } from "react";
+import React, {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
+import { HoneypotField } from "@/components/brand/honeypot-field";
+import { SupportEmailLink } from "@/components/brand/support-email-link";
+import { useTurnstile } from "@/components/brand/use-turnstile";
 import { Button } from "@/components/ui/button";
 import { ContactInputSchema } from "@/lib/contracts/forms";
+import { TURNSTILE_FIELD } from "@/lib/forms/turnstile-field";
 import { sendContactMessage, type ContactState } from "./actions";
 
 interface ContactFormProps {
   topics: readonly string[];
+  /** Ask Cloudflare whether the visitor is a robot. */
+  robotCheck?: boolean;
 }
 
 const initialState: ContactState = { status: "idle" };
@@ -14,42 +27,56 @@ const initialState: ContactState = { status: "idle" };
 const fieldClass =
   "min-h-11 w-full rounded-field border border-border bg-bg px-4 py-3 text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
-export function ContactForm({ topics }: ContactFormProps) {
+export function ContactForm({ topics, robotCheck = false }: ContactFormProps) {
   const [state, formAction, isPending] = useActionState(
     sendContactMessage,
     initialState
   );
+  const turnstile = useTurnstile("contact", robotCheck);
+  const [isChecking, startCheck] = useTransition();
   const [clientError, setClientError] = useState("");
   const [invalidField, setInvalidField] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
 
+  // Runs once per answer: `state` is a new object even when the status repeats.
   useEffect(() => {
-    if (
-      !clientError &&
-      (state.status === "invalid" || state.status === "error")
-    )
-      statusRef.current?.focus();
-  }, [clientError, state.status]);
+    if (state.status === "sent") formRef.current?.reset();
+    else if (state.status !== "idle") statusRef.current?.focus();
+  }, [state]);
+
+  async function checkAndSend(data: FormData) {
+    const token = await turnstile.getToken();
+    if (token === null) {
+      setClientError(
+        "Complete the security check above the button, then send your message again."
+      );
+      return;
+    }
+    data.set(TURNSTILE_FIELD, token);
+    startTransition(() => formAction(data));
+  }
 
   function validate(event: React.FormEvent<HTMLFormElement>) {
     const form = event.currentTarget;
     const data = new FormData(form);
-    const rawCopy = data.get("copy");
     const parsed = ContactInputSchema.safeParse({
       name: data.get("name"),
       email: data.get("email"),
       topic: data.get("topic"),
       message: data.get("message"),
       orderNumber: data.get("orderNumber") || undefined,
-      copy: rawCopy === "on" || rawCopy === "true" ? true : undefined,
     });
+    // React clears a form after its `action` runs, even on error, so dispatch by hand.
+    event.preventDefault();
     if (parsed.success) {
       setClientError("");
       setInvalidField("");
+      if (robotCheck) startCheck(() => checkAndSend(data));
+      else startTransition(() => formAction(data));
       return;
     }
 
-    event.preventDefault();
     const field = String(parsed.error.issues[0]?.path[0] ?? "name");
     setInvalidField(field);
     setClientError(
@@ -67,9 +94,11 @@ export function ContactForm({ topics }: ContactFormProps) {
 
   return (
     <form
+      ref={formRef}
       action={formAction}
       onSubmit={validate}
       onChange={() => {
+        void turnstile.start();
         if (clientError) {
           setClientError("");
           setInvalidField("");
@@ -162,14 +191,19 @@ export function ContactForm({ topics }: ContactFormProps) {
         />
       </div>
 
-      <label className="flex min-h-11 items-center gap-3 text-sm text-fg-muted">
-        <input type="checkbox" name="copy" className="size-5 accent-accent" />
-        Send me a copy of this message
-      </label>
+      <HoneypotField />
 
-      <Button type="submit" size="lg" className="w-full" disabled={isPending}>
-        {isPending ? "Sending..." : "Send message"}
-      </Button>
+      <div>
+        {turnstile.widget}
+        <Button
+          type="submit"
+          size="lg"
+          className="w-full"
+          disabled={isPending || isChecking}
+        >
+          {isPending || isChecking ? "Sending..." : "Send message"}
+        </Button>
+      </div>
 
       <p
         ref={statusRef}
@@ -183,9 +217,24 @@ export function ContactForm({ topics }: ContactFormProps) {
         {!clientError &&
           state.status === "invalid" &&
           "Check the highlighted fields and try again."}
-        {!clientError &&
-          state.status === "error" &&
-          "Message not sent. Try again."}
+        {!clientError && state.status === "limited" && (
+          <>
+            Message not sent: we have received too many messages from you in a
+            short time. Try again later. You can also email <SupportEmailLink />
+          </>
+        )}
+        {!clientError && state.status === "unverified" && (
+          <>
+            Message not sent: the security check did not go through. An ad
+            blocker, a VPN or your network may be blocking it. Try again. You
+            can also email <SupportEmailLink />
+          </>
+        )}
+        {!clientError && state.status === "error" && (
+          <>
+            Message not sent. Try again. You can also email <SupportEmailLink />
+          </>
+        )}
       </p>
     </form>
   );

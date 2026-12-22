@@ -33,7 +33,8 @@ vi.mock("@/components/brand/newsletter/actions", () => ({
 
 // Mock client cart provider
 const addLinesMock = vi.fn().mockResolvedValue({});
-vi.mock("@/lib/providers/client", () => ({
+vi.mock("@/lib/providers/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/providers/client")>()),
   cartProvider: {
     addLines: (...args: unknown[]) => addLinesMock(...args),
   },

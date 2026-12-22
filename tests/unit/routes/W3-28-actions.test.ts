@@ -165,7 +165,7 @@ describe("W3-28 public form errors", () => {
       email: "person@example.test",
       firstName: "Pat",
       lastName: "Doe",
-      requestType: "do_not_sell",
+      requestType: "access",
       state: "CA",
     };
     const invalidConfirmation = form({ ...base, confirmAccuracy: "false" });
@@ -173,7 +173,7 @@ describe("W3-28 public form errors", () => {
     fileField.set("email", "person@example.test");
     fileField.set("firstName", "Pat");
     fileField.set("lastName", "Doe");
-    fileField.set("requestType", "do_not_sell");
+    fileField.set("requestType", "access");
     fileField.set("state", "CA");
     fileField.set("confirmAccuracy", "on");
     fileField.set("phone", new File(["unexpected"], "phone.txt"));
@@ -192,7 +192,7 @@ describe("W3-28 public form errors", () => {
       email: "person@example.test",
       firstName: "Pat",
       lastName: "Doe",
-      requestType: "do_not_sell",
+      requestType: "access",
       confirmAccuracy: "on",
     };
 

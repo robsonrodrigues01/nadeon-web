@@ -31,6 +31,10 @@ const nextConfig: NextConfig = {
           ? storefrontDomain
           : `https://${storefrontDomain}`
         : "https://*.myshopify.com";
+      // https://developers.cloudflare.com/turnstile/reference/content-security-policy/
+      const turnstile = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+        ? " https://challenges.cloudflare.com"
+        : "";
 
       headers.push({
         key: "Content-Security-Policy",
@@ -40,7 +44,9 @@ const nextConfig: NextConfig = {
           "object-src 'none'",
           "frame-ancestors 'none'",
           "form-action 'self' https://shopify.com",
-          "script-src 'self' 'unsafe-inline'",
+          `script-src 'self' 'unsafe-inline'${turnstile}`,
+          // Without this line, frames follow default-src.
+          ...(turnstile ? [`frame-src 'self'${turnstile}`] : []),
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data: blob: https://cdn.shopify.com",
           "font-src 'self' data:",

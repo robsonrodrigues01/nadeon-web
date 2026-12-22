@@ -41,3 +41,19 @@
 - Nenhuma cláusula, empresa, endereço ou data foi inventada.
 - O endereço corporativo exibido em ambas as rotas é o laboratório oficial aprovado: `1081 Paulison Ave, Suite 3B, Clifton, NJ 07011`.
 - Não há aviso de rascunho ("Draft pending legal review") nas páginas, mantendo a interface limpa e fiel ao design.
+
+## Atualização da política para os formulários (VIS-54, para revisão do advogado)
+
+Publicada com autorização do Robson em 22/12/2026, antes da revisão jurídica. Texto em
+`app/(shared)/legal/privacy/_components/privacy-content.tsx`.
+
+| Seção | O que diz agora                                                                                                                         |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 2     | Dados digitados nos formulários; contagem de uso por conexão e por e-mail, guardada em código                                           |
+| 5     | Prestadores de hospedagem, banco e e-mail; Cloudflare Turnstile só no contato                                                           |
+| 7     | Pedidos por formulário ou `support@`; 10 dias para não venda, sem verificar identidade; 30 dias para os demais. Antes dizia 45 dias     |
+| 8     | Cópia guardada: 90 dias (contato e acessibilidade), 24 meses após concluir (privacidade), 48 horas (contagem); backup e caixa de e-mail |
+| 11    | Contato: `support@`                                                                                                                     |
+
+Perguntas para o advogado: o texto pode ficar sem prazo fixo para a caixa `support@`? As seções 1, 2, 3, 5, 8, 9, 10
+e 11 ainda têm trechos provisórios ("Placeholder text"), e faltam datas, versão e telefone.

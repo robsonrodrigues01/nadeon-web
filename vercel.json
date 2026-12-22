@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "forms-queue": {
+      "schedule": "*/30 * * * *",
+      "path": "/api/cron/forms",
+      "requestMethod": "GET"
+    }
+  }
+}

@@ -35,6 +35,9 @@ if (!process.env.VITEST) {
         page.getByRole("heading", { name: /submit a request/i })
       ).toBeVisible();
 
+      // Only an opt-out can go without a state
+      await page.getByRole("radio", { name: /^access my/i }).check();
+
       // Fill in user details but leave state unselected
       await page.getByLabel(/^first name/i).fill("Alex");
       await page.getByLabel(/^last name/i).fill("Morgan");
@@ -76,20 +79,9 @@ if (!process.env.VITEST) {
       });
       await requestTypeRadio.check();
 
-      // Select state of residence
-      await page.getByLabel(/state of residence/i).selectOption("CA");
-
-      // Fill personal information
-      await page.getByLabel(/^first name/i).fill("Alex");
-      await page.getByLabel(/^last name/i).fill("Morgan");
+      // An opt-out needs nothing but the email
+      await expect(page.getByRole("main").getByRole("checkbox")).toHaveCount(0);
       await page.locator("#user-email").fill("alex.morgan@example.com");
-
-      // Confirm accuracy
-      await page
-        .getByRole("checkbox", {
-          name: /i confirm that i am the person named above/i,
-        })
-        .check();
 
       // Submit request
       const submitButton = page.getByRole("button", {
@@ -100,11 +92,30 @@ if (!process.env.VITEST) {
       // Assert confirmation view is displayed
       await expect(
         page.getByRole("heading", { name: /request received/i })
-      ).toBeVisible();
+      ).toBeFocused();
+      const confirmation = page.getByTestId("privacy-confirmation");
+      await expect(confirmation).not.toContainText(/verify|to be confirmed/i);
       await expect(
         page.getByText(/your request has been received/i)
       ).toBeVisible();
       await expect(page.getByText(/reference #/i)).toBeVisible();
+
+      // A second request gets its own confirmation
+      await page
+        .getByRole("button", { name: /submit another request/i })
+        .click();
+      await page.getByRole("radio", { name: /^delete my/i }).check();
+      await page.getByLabel(/state of residence/i).selectOption("CA");
+      await page.getByLabel(/^first name/i).fill("Alex");
+      await page.getByLabel(/^last name/i).fill("Morgan");
+      await page.locator("#user-email").fill("alex.morgan@example.com");
+      await page
+        .getByRole("checkbox", {
+          name: /i confirm that i am the person named above/i,
+        })
+        .check();
+      await submitButton.click();
+      await expect(confirmation).toContainText(/verify/i);
     });
   });
 }
