@@ -28,6 +28,12 @@ async function reportFailures(): Promise<void> {
         ...failures.map(
           ({ id, kind, failure_code }) => `${id} (${kind}): ${failure_code}`
         ),
+        ...(failures.some(({ failure_code }) => failure_code === "held_limit")
+          ? [
+              "",
+              "held_limit: the Mailyte plan reached its contact limit. Mailyte keeps these signups: move to a larger plan and release them there. Do not resend them.",
+            ]
+          : []),
         "",
         "db/README.md explains how to read, resend or close each one.",
       ].join("\n"),

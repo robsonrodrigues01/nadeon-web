@@ -56,8 +56,6 @@ describe("W1-09 First Visit 10% Popup Component", () => {
       .spyOn(newsletterActions, "subscribeNewsletter")
       .mockResolvedValue({
         success: true,
-        id: "sub_popup_123",
-        message: "Subscribed successfully",
       });
   });
 
@@ -209,7 +207,7 @@ describe("W1-09 First Visit 10% Popup Component", () => {
   });
 
   describe("Server Action & Submission", () => {
-    it("submits Human email to subscribeNewsletter action with 'newsletter-human' and consent=true", async () => {
+    it("submits Human email to subscribeNewsletter action from 'human-popup'", async () => {
       render(
         <ConsentProvider forceBannerOpen={false}>
           <FirstVisitPopup forceOpen variant="human" />
@@ -224,9 +222,9 @@ describe("W1-09 First Visit 10% Popup Component", () => {
 
       await waitFor(() => {
         expect(subscribeSpy).toHaveBeenCalledWith(
-          "newsletter-human",
+          "human-popup",
           "human.guest@example.com",
-          true
+          { honeypot: undefined, turnstileToken: "" }
         );
       });
 
@@ -236,7 +234,7 @@ describe("W1-09 First Visit 10% Popup Component", () => {
       });
     });
 
-    it("submits Pet email to subscribeNewsletter action with 'newsletter-pet'", async () => {
+    it("submits Pet email to subscribeNewsletter action from 'pet-popup'", async () => {
       render(
         <ConsentProvider forceBannerOpen={false}>
           <FirstVisitPopup forceOpen variant="pet" />
@@ -251,9 +249,9 @@ describe("W1-09 First Visit 10% Popup Component", () => {
 
       await waitFor(() => {
         expect(subscribeSpy).toHaveBeenCalledWith(
-          "newsletter-pet",
+          "pet-popup",
           "pet.guest@example.com",
-          true
+          { honeypot: undefined, turnstileToken: "" }
         );
       });
     });

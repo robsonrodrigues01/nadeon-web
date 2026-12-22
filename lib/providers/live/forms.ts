@@ -13,19 +13,45 @@ import {
   checkAbuse,
   SubmissionRefusedError,
   type Guarded,
+  type RobotChecks,
 } from "@/lib/forms/guard";
+import { SignupSchema } from "@/lib/forms/newsletter";
 import { deliver } from "@/lib/forms/deliver";
 import { newSubmissionId, saveSubmission } from "@/lib/forms/store";
 import { checkTurnstile } from "@/lib/forms/turnstile";
 import { NOT_IMPLEMENTED_MSG } from "./browser";
 
 export class LiveFormsProvider implements FormsProvider {
+  /**
+   * Succeeds once the signup is stored; Mailyte is asked after the response.
+   * Takes only a SignupSource, so no other list can enter through here. Throws
+   * like sendContact.
+   */
   async subscribe(
-    _list: string,
-    _email: string,
-    _consent: boolean
+    source: string,
+    email: string,
+    consent: boolean,
+    checks: RobotChecks = {}
   ): Promise<FormSubmissionResult> {
-    throw new Error(NOT_IMPLEMENTED_MSG);
+    const payload = SignupSchema.parse({ source, email });
+    if (!consent) throw new Error("Consent is required to subscribe");
+    if (!process.env.MAILYTE_NEWSLETTER_FORM_ID) {
+      console.error("[Newsletter] Not configured, signup refused", {
+        code: "missing_form_id",
+      });
+      throw new Error("The Mailyte form is not configured");
+    }
+    await checkTurnstile("newsletter", checks.turnstileToken);
+    const verdict = await checkAbuse("newsletter", {
+      email: payload.email,
+      honeypot: checks.honeypot,
+    });
+    if (verdict !== "ok") throw new SubmissionRefusedError();
+
+    const id = newSubmissionId();
+    await saveSubmission({ id, kind: "newsletter", payload });
+    after(() => deliver(id));
+    return { success: true, id };
   }
 
   /**

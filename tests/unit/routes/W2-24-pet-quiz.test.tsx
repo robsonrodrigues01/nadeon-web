@@ -250,7 +250,7 @@ describe("Route /pet/quiz (W2-24)", () => {
       );
     });
 
-    it("signs up through the newsletter action for the dog line", async () => {
+    it("signs up through the newsletter action without revealing the species", async () => {
       await answerAllAndReachResult();
       await screen.findByTestId("quiz-result-pet", {}, { timeout: 5000 });
 
@@ -263,7 +263,7 @@ describe("Route /pet/quiz (W2-24)", () => {
       fireEvent.click(screen.getByRole("button", { name: "Get 10% off" }));
 
       await vi.waitFor(() => expect(subscribeMock).toHaveBeenCalled());
-      expect(subscribeMock.mock.calls[0][0]).toBe("dog-quiz-plan");
+      expect(subscribeMock.mock.calls[0][0]).toBe("pet-quiz");
       expect(subscribeMock.mock.calls[0][1]).toBe("dog.owner@example.com");
     });
   });

@@ -1,5 +1,6 @@
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { FormMailError, sendMail } from "./mail";
+import { sendSignup } from "./signup";
 import {
   claimSubmission,
   markDelivered,
@@ -8,13 +9,15 @@ import {
   type Submission,
 } from "./store";
 
-function subjectFor({ kind, payload }: Submission): string {
+type Message = Exclude<Submission, { kind: "newsletter" }>;
+
+function subjectFor({ kind, payload }: Message): string {
   if (kind === "accessibility") return "[Accessibility] Barrier report";
   // The topic comes from the browser, so keep it to one short line.
   return `[Contact] ${payload.topic.replace(/\s+/g, " ").slice(0, 150)}`;
 }
 
-function textFor({ id, payload }: Submission): string {
+function textFor({ id, payload }: Message): string {
   return [
     `Name: ${payload.name}`,
     `Email: ${payload.email}`,
@@ -36,13 +39,16 @@ export async function deliver(id: string): Promise<boolean> {
     const submission = await claimSubmission(id);
     if (!submission) return true;
     try {
-      await sendMail({
-        idempotencyKey: submission.id,
-        to: SUPPORT_EMAIL,
-        replyTo: submission.payload.email,
-        subject: subjectFor(submission),
-        text: textFor(submission),
-      });
+      if (submission.kind === "newsletter")
+        await sendSignup(id, submission.payload);
+      else
+        await sendMail({
+          idempotencyKey: submission.id,
+          to: SUPPORT_EMAIL,
+          replyTo: submission.payload.email,
+          subject: subjectFor(submission),
+          text: textFor(submission),
+        });
     } catch (error) {
       if (!(error instanceof FormMailError)) throw error;
       const { code, permanent, retryAfter } = error;

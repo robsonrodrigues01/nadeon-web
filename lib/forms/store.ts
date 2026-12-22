@@ -1,15 +1,14 @@
 import { randomBytes } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import type { ContactInput } from "@/lib/contracts/forms";
+import type { Signup } from "./newsletter";
 
-export type Submission = {
-  id: string;
-  kind: "contact" | "accessibility";
-  payload: ContactInput;
-  suspicious?: boolean;
-};
+export type Submission = { id: string; suspicious?: boolean } & (
+  | { kind: "contact" | "accessibility"; payload: ContactInput }
+  | { kind: "newsletter"; payload: Signup }
+);
 
-type StoredKind = Submission["kind"] | "newsletter" | "privacy";
+type StoredKind = Submission["kind"] | "privacy";
 
 /** Days a delivered submission is kept, counted from when it was sent. */
 const RETENTION_DAYS: Record<StoredKind, number | null> = {

@@ -9,7 +9,10 @@ import type {
 import type { Product, Kit } from "@/lib/contracts/catalog";
 import { cartProvider as defaultCartProvider } from "@/lib/providers/client";
 import { KITS_ENABLED, NEWSLETTER_ENABLED } from "@/lib/launch";
-import { subscribeNewsletter } from "@/components/brand/newsletter/actions";
+import { HoneypotField } from "@/components/brand/honeypot-field";
+import { ConsentText } from "@/components/brand/newsletter/consent-text";
+import { useSignup } from "@/components/brand/newsletter/use-signup";
+import { COUPON_TERMS, SIGNUP_RECEIVED } from "@/lib/forms/newsletter";
 import { Button } from "@/components/ui/button";
 import { Claim } from "@/components/commerce/product-card/claim";
 import { useMarket } from "@/lib/market";
@@ -97,7 +100,8 @@ export function QuizResultPet({
   const [emailStatus, setEmailStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
-  const [emailMessage, setEmailMessage] = useState("");
+  const [emailMessage, setEmailMessage] = useState<React.ReactNode>(null);
+  const { signUp, start, widget } = useSignup("pet-quiz");
 
   // Desconto SÓ de sellingPlans (nada de compareAtPrice como desconto)
   let discountAmount = 0;
@@ -210,26 +214,15 @@ export function QuizResultPet({
     }
   };
 
-  const handleEmailSubmit = async (e: React.FormEvent) => {
+  const handleEmailSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email || !email.includes("@")) return;
 
+    const form = e.currentTarget;
     setEmailStatus("loading");
-    try {
-      const channel =
-        species === "dog" ? "dog-quiz-plan" : `${species}-quiz-plan`;
-      const res = await subscribeNewsletter(channel, email, true);
-      if (res.success) {
-        setEmailStatus("success");
-        setEmailMessage("Check your inbox for your 10% off code.");
-      } else {
-        setEmailStatus("error");
-        setEmailMessage(res.message || "Failed to submit. Please try again.");
-      }
-    } catch {
-      setEmailStatus("error");
-      setEmailMessage("Failed to submit. Please try again.");
-    }
+    const outcome = await signUp(form, email);
+    setEmailStatus(outcome.success ? "success" : "error");
+    if (!outcome.success) setEmailMessage(outcome.error);
   };
 
   // Concerns label
@@ -642,59 +635,70 @@ export function QuizResultPet({
             </h2>
             <p className="text-xs sm:text-sm text-fg-muted mt-1 max-w-xl">
               Join our newsletter and we will email you a code for 10% off your
-              first one-time order. One code per customer. Not valid on
-              subscriptions.
+              first one-time order.
             </p>
+            {emailStatus !== "success" && (
+              <p className="text-xs text-fg-muted mt-2 max-w-xl">
+                {COUPON_TERMS}
+              </p>
+            )}
           </div>
 
           {emailStatus === "success" ? (
-            <div className="rounded-field bg-accent/20 border border-accent p-4 text-sm font-bold text-fg flex items-center gap-2">
+            <div
+              role="status"
+              className="rounded-field bg-accent/20 border border-accent p-4 text-sm font-bold text-fg flex items-center gap-2"
+            >
               <Check
                 className="h-5 w-5 text-accent shrink-0"
                 aria-hidden="true"
               />
-              <span>{emailMessage}</span>
+              <span>{SIGNUP_RECEIVED}</span>
             </div>
           ) : (
             <form onSubmit={handleEmailSubmit} className="space-y-3">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <div className="flex-1">
-                  <label
-                    htmlFor={`${componentId}-pet-email`}
-                    className="sr-only"
+              <HoneypotField />
+              <div>
+                {widget}
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="flex-1">
+                    <label
+                      htmlFor={`${componentId}-pet-email`}
+                      className="sr-only"
+                    >
+                      Email address
+                    </label>
+                    <input
+                      id={`${componentId}-pet-email`}
+                      type="email"
+                      required
+                      placeholder="you@email.com"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        void start();
+                      }}
+                      className="w-full rounded-field border border-border bg-bg-elevated px-4 py-3 text-fg placeholder:text-fg-muted/50 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent min-h-11 text-sm font-medium"
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="default"
+                    disabled={emailStatus === "loading"}
+                    isLoading={emailStatus === "loading"}
+                    className="min-h-11 px-6 font-bold cursor-pointer shrink-0"
                   >
-                    Email address
-                  </label>
-                  <input
-                    id={`${componentId}-pet-email`}
-                    type="email"
-                    required
-                    placeholder="you@email.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-field border border-border bg-bg-elevated px-4 py-3 text-fg placeholder:text-fg-muted/50 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent min-h-11 text-sm font-medium"
-                  />
+                    <span>Get 10% off</span>
+                  </Button>
                 </div>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="default"
-                  disabled={emailStatus === "loading"}
-                  isLoading={emailStatus === "loading"}
-                  className="min-h-11 px-6 font-bold cursor-pointer shrink-0"
-                >
-                  <span>Get 10% off</span>
-                </Button>
               </div>
               {emailStatus === "error" && (
                 <p role="alert" className="text-xs text-accent">
                   {emailMessage}
                 </p>
               )}
-              <p className="text-[11px] text-fg-muted">
-                By submitting, you agree to receive emails from Nadeon Labs.
-                Unsubscribe anytime.
-              </p>
+              <ConsentText className="text-[11px] text-fg-muted" />
             </form>
           )}
         </div>

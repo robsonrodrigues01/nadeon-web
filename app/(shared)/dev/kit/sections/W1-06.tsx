@@ -32,7 +32,7 @@ export default function W106Section() {
               Human Variant
             </span>
             <span className="text-xs text-fg-muted font-mono">
-              list: newsletter-human
+              source: human-page
             </span>
           </div>
 
@@ -49,7 +49,7 @@ export default function W106Section() {
               Pet Variant
             </span>
             <span className="text-xs text-fg-muted font-mono">
-              list: newsletter-pet
+              source: pet-page
             </span>
           </div>
 

@@ -117,9 +117,10 @@ describe("Providers Selection & Stubs", () => {
     await expect(live.reviewsProvider.list()).rejects.toThrow(
       "not implemented: onda 4"
     );
+    // Implemented in VIS-53: it takes only the places a signup form can be.
     await expect(
       live.formsProvider.subscribe("list", "test@example.com", true)
-    ).rejects.toThrow("not implemented: onda 4");
+    ).rejects.toThrow();
     await expect(live.labsProvider.findLot("123")).rejects.toThrow(
       "not implemented: onda 4"
     );

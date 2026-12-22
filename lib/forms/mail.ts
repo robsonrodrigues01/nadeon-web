@@ -23,7 +23,7 @@ export function canSendMail(): boolean {
 }
 
 /** Outside production every message goes to the test inbox, or nowhere. */
-function recipientFor(address: string): string {
+export function recipientFor(address: string): string {
   if (process.env.VERCEL_ENV === "production") return address;
   const testInbox = process.env.FORMS_TEST_RECIPIENT;
   if (!testInbox) throw new FormMailError("no_test_recipient");
@@ -39,40 +39,49 @@ export interface FormMail {
   text: string;
 }
 
-export async function sendMail(mail: FormMail): Promise<void> {
+/** One POST to Mailyte. Throws only when no answer came back. */
+export async function postToMailyte(
+  path: string,
+  idempotencyKey: string,
+  body: Record<string, unknown>
+): Promise<Response> {
   const apiKey = process.env.MAILYTE_API_KEY;
-  const from = process.env.FORMS_FROM_EMAIL;
-  if (!apiKey || !from) throw new FormMailError("not_configured");
-  const to = recipientFor(mail.to);
-
-  let response: Response;
+  if (!apiKey) throw new FormMailError("not_configured");
   try {
-    response = await fetch("https://app.mailyte.com/api/v1/messages", {
+    return await fetch(`https://app.mailyte.com/api/v1/${path}`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
-        "Idempotency-Key": mail.idempotencyKey,
+        "Idempotency-Key": idempotencyKey,
       },
-      body: JSON.stringify({
-        to,
-        from,
-        reply_to: mail.replyTo,
-        subject: mail.subject,
-        text: mail.text,
-      }),
+      body: JSON.stringify(body),
       signal: AbortSignal.timeout(10_000),
     });
   } catch {
     throw new FormMailError("mailyte_unreachable");
   }
-  if (response.ok) return;
-  const { status } = response;
-  const retryAfter = response.headers.get("Retry-After") ?? "";
-  throw new FormMailError(
+}
+
+export function mailyteError({ status, headers }: Response): FormMailError {
+  const retryAfter = headers.get("Retry-After") ?? "";
+  return new FormMailError(
     `mailyte_${status}`,
     // 409: the same key is still being processed.
     status >= 400 && status < 500 && ![408, 409, 429].includes(status),
     /^\d{1,7}$/.test(retryAfter) ? Number(retryAfter) : 0
   );
+}
+
+export async function sendMail(mail: FormMail): Promise<void> {
+  const from = process.env.FORMS_FROM_EMAIL;
+  if (!from) throw new FormMailError("not_configured");
+  const response = await postToMailyte("messages", mail.idempotencyKey, {
+    to: recipientFor(mail.to),
+    from,
+    reply_to: mail.replyTo,
+    subject: mail.subject,
+    text: mail.text,
+  });
+  if (!response.ok) throw mailyteError(response);
 }

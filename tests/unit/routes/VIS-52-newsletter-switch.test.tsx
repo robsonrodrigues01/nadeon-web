@@ -27,6 +27,7 @@ import { DailyRoutine } from "@/app/(human)/human/_components/daily-routine";
 import { QuizBanner } from "@/app/(human)/human/shop/_components/quiz-banner";
 import { BottomCtaBanner } from "@/app/(pet)/pet/_components/bottom-cta-banner";
 import { JournalBrowser } from "@/app/(shared)/journal/_components/journal-browser";
+import { SIGNUP_RECEIVED } from "@/lib/forms/newsletter";
 import { contentProvider, formsProvider } from "@/lib/providers";
 import { getQuiz, type QuizRecommendationResult } from "@/lib/quiz";
 
@@ -145,8 +146,9 @@ describe("newsletter switched off", () => {
   it("refuses a direct submission without reaching the provider", async () => {
     const subscribe = vi.spyOn(formsProvider, "subscribe");
     const result = await subscribeNewsletter(
-      "newsletter-human",
-      "alex@example.com"
+      "human-footer",
+      "alex@example.com",
+      {}
     );
     expect(result.success).toBe(false);
     expect(subscribe).not.toHaveBeenCalled();
@@ -171,11 +173,11 @@ describe("newsletter switched on", () => {
   });
 
   it.each([
-    ["Human", human],
-    ["Pet", pet],
+    ["Human", human, "human-quiz"],
+    ["Pet", pet, "pet-quiz"],
   ])(
     "%s quiz offers the newsletter and coupon, not an emailed routine",
-    async (_, ui) => {
+    async (_, ui, source) => {
       const subscribe = vi.spyOn(formsProvider, "subscribe");
       render(ui);
       expect(
@@ -190,14 +192,11 @@ describe("newsletter switched on", () => {
       });
       fireEvent.click(screen.getByRole("button", { name: "Get 10% off" }));
 
-      expect(
-        await screen.findByText("Check your inbox for your 10% off code.")
-      ).toBeTruthy();
-      expect(subscribe).toHaveBeenCalledWith(
-        expect.any(String),
-        "alex@example.com",
-        true
-      );
+      expect(await screen.findByText(SIGNUP_RECEIVED)).toBeTruthy();
+      expect(subscribe).toHaveBeenCalledWith(source, "alex@example.com", true, {
+        honeypot: undefined,
+        turnstileToken: "",
+      });
     }
   );
 

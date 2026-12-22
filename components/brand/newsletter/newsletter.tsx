@@ -1,49 +1,42 @@
 "use client";
 
-import React, { type FormEvent, useId, useState } from "react";
-import Link from "next/link";
+import React, { type FormEvent, type ReactNode, useId, useState } from "react";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
-import { subscribeNewsletter } from "./actions";
-import type {
-  FormsProvider,
-  FormSubmissionResult,
-} from "@/lib/contracts/forms";
+import { HoneypotField } from "@/components/brand/honeypot-field";
+import { COUPON_TERMS, SIGNUP_RECEIVED } from "@/lib/forms/newsletter";
 import { cn } from "@/lib/utils";
 import { NEWSLETTER_ENABLED } from "@/lib/launch";
+import { ConsentText } from "./consent-text";
 import { newsletterSchema } from "./schema";
+import { useSignup } from "./use-signup";
 
 export type NewsletterVariant = "human" | "pet";
 
 export interface NewsletterProps {
   variant?: NewsletterVariant;
-  list?: string;
   title?: string;
   subtitle?: string;
   buttonText?: string;
-  provider?: FormsProvider;
   className?: string;
   id?: string;
-  onSuccess?: (result: FormSubmissionResult) => void;
 }
 
 export function Newsletter({
   variant = "human",
-  list,
   title,
   subtitle,
   buttonText = "Get 10% off",
-  provider,
   className,
   id,
-  onSuccess,
 }: NewsletterProps) {
   const componentId = useId();
   const inputId = id ?? `newsletter-email-${componentId}`;
   const errorId = `newsletter-error-${componentId}`;
   const statusId = `newsletter-status-${componentId}`;
 
-  const resolvedList =
-    list ?? (variant === "pet" ? "newsletter-pet" : "newsletter-human");
+  const { signUp, start, widget } = useSignup(
+    variant === "pet" ? "pet-page" : "human-page"
+  );
   const resolvedTitle =
     title ?? (variant === "pet" ? "Join the pack" : "Join the Nadeon list");
   const resolvedSubtitle =
@@ -54,9 +47,8 @@ export function Newsletter({
   const [emailError, setEmailError] = useState<string | null>(null);
   const [emailTouched, setEmailTouched] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
-  const [successResult, setSuccessResult] =
-    useState<FormSubmissionResult | null>(null);
+  const [serverError, setServerError] = useState<ReactNode>(null);
+  const [isDone, setIsDone] = useState(false);
 
   const validateEmail = (value: string) => {
     const parsed = newsletterSchema.safeParse({ email: value });
@@ -72,30 +64,13 @@ export function Newsletter({
     const parsed = validateEmail(email);
     if (!parsed.success) return;
 
+    const form = event.currentTarget;
     setServerError(null);
     setIsSubmitting(true);
-    try {
-      // Newsletter requires affirmative acceptance of terms and privacy policy
-      const result = provider
-        ? await provider.subscribe(resolvedList, parsed.data.email, true)
-        : await subscribeNewsletter(resolvedList, parsed.data.email, true);
-      if (result.success) {
-        setSuccessResult(result);
-        onSuccess?.(result);
-      } else {
-        setServerError(
-          result.message ?? "Unable to subscribe. Please try again."
-        );
-      }
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : "An unexpected error occurred. Please try again.";
-      setServerError(message);
-    } finally {
-      setIsSubmitting(false);
-    }
+    const outcome = await signUp(form, parsed.data.email);
+    if (outcome.success) setIsDone(true);
+    else setServerError(outcome.error);
+    setIsSubmitting(false);
   };
 
   const isPet = variant === "pet";
@@ -114,8 +89,13 @@ export function Newsletter({
       <p className="body text-fg-muted text-sm sm:text-base mt-2.5 leading-relaxed">
         {resolvedSubtitle}
       </p>
+      {!isDone && (
+        <p className="text-xs text-fg-muted mt-2 leading-normal">
+          {COUPON_TERMS}
+        </p>
+      )}
 
-      {successResult ? (
+      {isDone ? (
         <div
           id={statusId}
           role="status"
@@ -130,10 +110,7 @@ export function Newsletter({
             <p className="text-sm font-bold text-fg">
               Thank you for subscribing!
             </p>
-            <p className="text-xs text-fg-muted">
-              {successResult.message ??
-                "Check your inbox for your 10% off coupon code."}
-            </p>
+            <p className="text-xs text-fg-muted">{SIGNUP_RECEIVED}</p>
           </div>
         </div>
       ) : (
@@ -143,6 +120,8 @@ export function Newsletter({
           className="mt-5"
           aria-label={resolvedTitle}
         >
+          <HoneypotField />
+          {widget}
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="flex-1 relative">
               <label htmlFor={inputId} className="sr-only">
@@ -159,6 +138,7 @@ export function Newsletter({
                 onChange={(event) => {
                   const value = event.currentTarget.value;
                   setEmail(value);
+                  void start();
                   if (emailTouched) validateEmail(value);
                 }}
                 onBlur={() => {
@@ -234,23 +214,7 @@ export function Newsletter({
             </p>
           )}
 
-          <p className="text-[11px] text-fg-muted mt-2.5 leading-normal">
-            By signing up you agree to our{" "}
-            <Link
-              href="/legal/terms"
-              className="underline underline-offset-2 hover:text-fg transition-colors"
-            >
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/legal/privacy"
-              className="underline underline-offset-2 hover:text-fg transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            .
-          </p>
+          <ConsentText className="text-[11px] text-fg-muted mt-2.5 leading-normal" />
         </form>
       )}
     </div>

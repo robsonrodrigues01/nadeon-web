@@ -27,10 +27,18 @@ const RULES = {
     onExcess: "suspicious",
     onHoneypot: "suspicious",
   },
+  newsletter: {
+    perConnection: 5,
+    perAddress: 3,
+    onExcess: "refuse",
+    onHoneypot: "refuse",
+  },
 } satisfies Record<string, Rule>;
 
+export type RobotChecks = { honeypot?: string; turnstileToken?: string };
+
 /** A form payload plus the robot checks; only the live provider reads them. */
-export type Guarded<T> = T & { honeypot?: string; turnstileToken?: string };
+export type Guarded<T> = T & RobotChecks;
 
 /** Thrown when a form refuses a submission. Nothing was stored. */
 export class SubmissionRefusedError extends Error {}

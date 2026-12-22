@@ -8,15 +8,18 @@ import React, {
   useCallback,
   useSyncExternalStore,
   type FormEvent,
+  type ReactNode,
   type RefObject,
 } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { X, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { useConsent, readCookie, writeCookie } from "@/lib/consent";
 import { NEWSLETTER_ENABLED } from "@/lib/launch";
-import { subscribeNewsletter } from "@/components/brand/newsletter/actions";
+import { HoneypotField } from "@/components/brand/honeypot-field";
+import { ConsentText } from "@/components/brand/newsletter/consent-text";
 import { newsletterSchema } from "@/components/brand/newsletter/schema";
+import { useSignup } from "@/components/brand/newsletter/use-signup";
+import { COUPON_TERMS, SIGNUP_RECEIVED } from "@/lib/forms/newsletter";
 import { cn } from "@/lib/utils";
 import { FIRST_VISIT_POPUP_COOKIE_NAME } from "./constants";
 
@@ -107,7 +110,7 @@ export function FirstVisitPopup({
 
   const [email, setEmail] = useState("");
   const [inputError, setInputError] = useState<string | null>(null);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [serverError, setServerError] = useState<ReactNode>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
 
@@ -133,7 +136,9 @@ export function FirstVisitPopup({
         : isClient && !cookieDismissed && !userDismissed && isConsentResolved);
 
   const isPet = variant === "pet";
-  const list = isPet ? "newsletter-pet" : "newsletter-human";
+  const { signUp, start, widget } = useSignup(
+    isPet ? "pet-popup" : "human-popup"
+  );
   const kicker = isPet ? "WELCOME TO NADEON PET" : "WELCOME TO NADEON";
   const subtitle = isPet
     ? "Join the pack for new science, pet longevity launches and members-only offers. No spam."
@@ -146,7 +151,7 @@ export function FirstVisitPopup({
     onClose?.();
   }, [cookieName, onDismiss, onClose]);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setInputError(null);
     setServerError(null);
@@ -158,27 +163,20 @@ export function FirstVisitPopup({
       return;
     }
 
+    const form = e.currentTarget;
     setIsSubmitting(true);
-    try {
-      const result = await subscribeNewsletter(
-        list,
-        validation.data.email,
-        true
-      );
-      if (result.success) {
-        setIsSubscribed(true);
-        writeCookie(cookieName, "subscribed", 365);
-        onSuccess?.(validation.data.email);
-      } else {
-        setServerError(
-          result.message ?? "Unable to subscribe. Please try again."
-        );
-      }
-    } catch {
-      setServerError("Unable to subscribe. Please try again.");
-    } finally {
-      setIsSubmitting(false);
+    const outcome = await signUp(form, validation.data.email);
+    setIsSubmitting(false);
+    if (outcome.success) {
+      setIsSubscribed(true);
+      writeCookie(cookieName, "subscribed", 365);
+      onSuccess?.(validation.data.email);
+      return;
     }
+    setServerError(outcome.error);
+    // The field was disabled while sending, which dropped the focus out of the dialog.
+    if (!outcome.needsCheck)
+      requestAnimationFrame(() => emailInputRef.current?.focus());
   };
 
   // Keyboard navigation & Focus trapping
@@ -318,6 +316,11 @@ export function FirstVisitPopup({
           >
             {subtitle}
           </p>
+          {!isSubscribed && (
+            <p className="text-xs text-fg-muted mt-2 leading-normal">
+              {COUPON_TERMS}
+            </p>
+          )}
         </div>
 
         {/* State A: Submission Form / State B: Confirmation */}
@@ -336,10 +339,12 @@ export function FirstVisitPopup({
                 Thank you for subscribing!
               </p>
               <p className="text-xs text-fg-muted leading-relaxed">
-                Check your inbox for your 10% off coupon code.
+                {SIGNUP_RECEIVED}
               </p>
               <button
                 type="button"
+                // The form, and the focus with it, is gone: keep the focus in the dialog.
+                autoFocus
                 onClick={handleDismiss}
                 className="mt-2 text-xs font-bold text-accent underline underline-offset-4 hover:opacity-80 min-h-[44px] inline-flex items-center"
               >
@@ -361,6 +366,7 @@ export function FirstVisitPopup({
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
+                    void start();
                     if (inputError) setInputError(null);
                   }}
                   autoComplete="email"
@@ -381,29 +387,34 @@ export function FirstVisitPopup({
                 />
               </div>
 
+              <HoneypotField />
+
               {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                aria-busy={isSubmitting ? "true" : undefined}
-                className={cn(
-                  "inline-flex items-center justify-center gap-2 min-h-[44px] h-12 w-full px-6 rounded-full",
-                  "font-bold text-sm uppercase tracking-wider text-center select-none cursor-pointer",
-                  "transition-all duration-150 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
-                  isPet
-                    ? "bg-fg text-bg hover:opacity-90 shadow-card"
-                    : "bg-gradient-gold text-accent-fg shadow-card hover:brightness-105"
-                )}
-              >
-                {isSubmitting && (
-                  <Loader2
-                    className="w-4 h-4 animate-spin shrink-0"
-                    aria-hidden="true"
-                  />
-                )}
-                <span>Get 10% off</span>
-              </button>
+              <div>
+                {widget}
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  aria-busy={isSubmitting ? "true" : undefined}
+                  className={cn(
+                    "inline-flex items-center justify-center gap-2 min-h-[44px] h-12 w-full px-6 rounded-full",
+                    "font-bold text-sm uppercase tracking-wider text-center select-none cursor-pointer",
+                    "transition-all duration-150 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                    isPet
+                      ? "bg-fg text-bg hover:opacity-90 shadow-card"
+                      : "bg-gradient-gold text-accent-fg shadow-card hover:brightness-105"
+                  )}
+                >
+                  {isSubmitting && (
+                    <Loader2
+                      className="w-4 h-4 animate-spin shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>Get 10% off</span>
+                </button>
+              </div>
             </div>
 
             {/* Error Message */}
@@ -421,6 +432,8 @@ export function FirstVisitPopup({
               </p>
             )}
 
+            <ConsentText className="text-[11px] text-fg-muted mt-3 text-center leading-normal" />
+
             {/* "No thanks" action */}
             <div className="mt-3 text-center">
               <button
@@ -431,25 +444,6 @@ export function FirstVisitPopup({
                 No thanks
               </button>
             </div>
-
-            {/* Legal Links */}
-            <p className="text-[11px] text-fg-muted mt-2 text-center leading-normal">
-              By signing up you agree to our{" "}
-              <Link
-                href="/legal/terms"
-                className="underline underline-offset-2 hover:text-fg transition-colors"
-              >
-                Terms
-              </Link>{" "}
-              and{" "}
-              <Link
-                href="/legal/privacy"
-                className="underline underline-offset-2 hover:text-fg transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              . One code per customer.
-            </p>
           </form>
         )}
       </div>

@@ -1,6 +1,14 @@
 // @vitest-environment jsdom
 import React from "react";
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeEach,
+  afterEach,
+  type MockInstance,
+} from "vitest";
 import {
   render,
   screen,
@@ -9,10 +17,7 @@ import {
   cleanup,
 } from "@testing-library/react";
 import { Newsletter } from "@/components/brand/newsletter";
-import type {
-  FormsProvider,
-  FormSubmissionResult,
-} from "@/lib/contracts/forms";
+import * as newsletterActions from "@/components/brand/newsletter/actions";
 
 // A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
 vi.mock("@/lib/launch", async (importOriginal) => ({
@@ -21,29 +26,22 @@ vi.mock("@/lib/launch", async (importOriginal) => ({
 }));
 
 describe("W1-06 Newsletter Component", () => {
-  let mockProvider: FormsProvider;
+  let subscribeSpy: MockInstance<typeof newsletterActions.subscribeNewsletter>;
 
   beforeEach(() => {
-    mockProvider = {
-      subscribe: vi.fn().mockResolvedValue({
-        success: true,
-        id: "sub_12345",
-        message: "Subscribed successfully",
-      } satisfies FormSubmissionResult),
-      sendContact: vi.fn(),
-      sendPrivacyRequest: vi.fn(),
-      sendApplication: vi.fn(),
-      trackEvent: vi.fn(),
-    };
+    subscribeSpy = vi
+      .spyOn(newsletterActions, "subscribeNewsletter")
+      .mockResolvedValue({ success: true });
   });
 
   afterEach(() => {
     cleanup();
+    vi.restoreAllMocks();
   });
 
   describe("Semantic HTML and Human Variant", () => {
     it("renders Human variant with semantic heading, label, input, button and legal links", () => {
-      render(<Newsletter variant="human" provider={mockProvider} />);
+      render(<Newsletter variant="human" />);
 
       // Heading
       const heading = screen.getByRole("heading", {
@@ -79,7 +77,7 @@ describe("W1-06 Newsletter Component", () => {
 
   describe("Pet Variant", () => {
     it("renders Pet variant with 'Join the pack' heading", () => {
-      render(<Newsletter variant="pet" provider={mockProvider} />);
+      render(<Newsletter variant="pet" />);
 
       const heading = screen.getByRole("heading", { name: /join the pack/i });
       expect(heading).toBeDefined();
@@ -91,7 +89,7 @@ describe("W1-06 Newsletter Component", () => {
 
   describe("Newsletter email validation", () => {
     it("validates on blur and clears the error after a valid edit", async () => {
-      render(<Newsletter variant="human" provider={mockProvider} />);
+      render(<Newsletter variant="human" />);
 
       const input = screen.getByLabelText(/email address/i);
       fireEvent.change(input, { target: { value: "invalid" } });
@@ -110,7 +108,7 @@ describe("W1-06 Newsletter Component", () => {
     });
 
     it("displays error when submitting with empty email", async () => {
-      render(<Newsletter variant="human" provider={mockProvider} />);
+      render(<Newsletter variant="human" />);
 
       const button = screen.getByRole("button", { name: /get 10% off/i });
       fireEvent.click(button);
@@ -119,11 +117,11 @@ describe("W1-06 Newsletter Component", () => {
         expect(screen.getByText(/email address is required/i)).toBeDefined();
       });
 
-      expect(mockProvider.subscribe).not.toHaveBeenCalled();
+      expect(subscribeSpy).not.toHaveBeenCalled();
     });
 
     it("displays error when submitting invalid email format", async () => {
-      render(<Newsletter variant="human" provider={mockProvider} />);
+      render(<Newsletter variant="human" />);
 
       const input = screen.getByLabelText(/email address/i);
       fireEvent.change(input, { target: { value: "not-an-email" } });
@@ -137,13 +135,13 @@ describe("W1-06 Newsletter Component", () => {
         ).toBeDefined();
       });
 
-      expect(mockProvider.subscribe).not.toHaveBeenCalled();
+      expect(subscribeSpy).not.toHaveBeenCalled();
     });
   });
 
-  describe("Submission with FormsProvider.subscribe", () => {
-    it("submits Human list to FormsProvider.subscribe with valid email and consent", async () => {
-      render(<Newsletter variant="human" provider={mockProvider} />);
+  describe("Submission through the server action", () => {
+    it("submits the Human page form with its source", async () => {
+      render(<Newsletter variant="human" />);
 
       const input = screen.getByLabelText(/email address/i);
       fireEvent.change(input, { target: { value: "human.user@example.com" } });
@@ -152,10 +150,10 @@ describe("W1-06 Newsletter Component", () => {
       fireEvent.click(button);
 
       await waitFor(() => {
-        expect(mockProvider.subscribe).toHaveBeenCalledWith(
-          "newsletter-human",
+        expect(subscribeSpy).toHaveBeenCalledWith(
+          "human-page",
           "human.user@example.com",
-          true
+          { honeypot: undefined, turnstileToken: "" }
         );
       });
 
@@ -165,8 +163,8 @@ describe("W1-06 Newsletter Component", () => {
       });
     });
 
-    it("submits Pet list to FormsProvider.subscribe for pet variant", async () => {
-      render(<Newsletter variant="pet" provider={mockProvider} />);
+    it("submits the Pet page form with its source", async () => {
+      render(<Newsletter variant="pet" />);
 
       const input = screen.getByLabelText(/email address/i);
       fireEvent.change(input, { target: { value: "pet.lover@example.com" } });
@@ -175,20 +173,18 @@ describe("W1-06 Newsletter Component", () => {
       fireEvent.click(button);
 
       await waitFor(() => {
-        expect(mockProvider.subscribe).toHaveBeenCalledWith(
-          "newsletter-pet",
+        expect(subscribeSpy).toHaveBeenCalledWith(
+          "pet-page",
           "pet.lover@example.com",
-          true
+          { honeypot: undefined, turnstileToken: "" }
         );
       });
     });
 
-    it("displays server error message when submission fails", async () => {
-      vi.mocked(mockProvider.subscribe).mockRejectedValueOnce(
-        new Error("Network error. Please try again.")
-      );
+    it("shows a safe error and the support email when the submission fails", async () => {
+      subscribeSpy.mockRejectedValueOnce(new Error("internal detail"));
 
-      render(<Newsletter variant="human" provider={mockProvider} />);
+      render(<Newsletter variant="human" />);
 
       const input = screen.getByLabelText(/email address/i);
       fireEvent.change(input, { target: { value: "error.user@example.com" } });
@@ -197,13 +193,14 @@ describe("W1-06 Newsletter Component", () => {
       fireEvent.click(button);
 
       await waitFor(() => {
-        expect(
-          screen.getByText(/network error\. please try again\./i)
-        ).toBeDefined();
+        expect(screen.getByRole("alert").textContent).toMatch(
+          /could not sign you up.*support@nadeonlabs\.com/i
+        );
       });
     });
 
-    it("submits using server action when provider prop is omitted", async () => {
+    it("confirms through the real action", async () => {
+      subscribeSpy.mockRestore();
       render(<Newsletter variant="human" />);
 
       const input = screen.getByLabelText(/email address/i);
