@@ -9,7 +9,6 @@ import { DEFAULT_MARKET, useMarket } from "@/lib/market";
 import { formatFreeShippingLabel } from "@/lib/market/shipping";
 import {
   homeGrid,
-  itemTitle,
   outlineButton,
   primaryButton,
   sectionText,
@@ -27,21 +26,6 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
   const subtext = shippingLabel
     ? `${shippingLabel} · 60-day guarantee · Cancel anytime`
     : "60-day guarantee · Cancel anytime";
-
-  const formulas = [
-    { name: "BioHack", sub: "NMN 500 mg", slug: "biohack" },
-    {
-      name: "Full Charge",
-      sub: "NMN 4-in-1",
-      slug: "full-charge",
-    },
-    {
-      name: "Renew",
-      sub: "NAD+ + Resveratrol",
-      slug: "renew",
-    },
-    { name: "Glow", sub: "Collagen + NMN", slug: "glow" },
-  ];
 
   return (
     <section
@@ -88,28 +72,6 @@ export function BottomCta({ market: marketProp }: BottomCtaProps = {}) {
           />
         </picture>
       </div>
-
-      <ul
-        className={`${homeGrid} grid grid-cols-2 gap-x-4 gap-y-2 py-6 md:grid-cols-4 md:py-[max(1.5rem,2vw)]`}
-      >
-        {formulas.map(({ name, sub, slug }) => (
-          <li key={slug}>
-            <Link
-              href={`/human/products/${slug}`}
-              className="group block py-2 text-center focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              <span
-                className={`${itemTitle} block group-hover:text-accent-text`}
-              >
-                {name}
-              </span>
-              <span className={`${sectionText} block text-fg-muted`}>
-                {sub}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

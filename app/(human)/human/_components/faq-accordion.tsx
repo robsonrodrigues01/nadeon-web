@@ -30,14 +30,20 @@ export function FaqAccordion({ faqs = HUMAN_FAQS }: FaqAccordionProps) {
   return (
     <section aria-labelledby="faq-title" className="bg-bg-elevated text-fg">
       <div className={`${homeGrid} grid md:grid-cols-[38%_1fr] md:gap-[5vw]`}>
-        <Image
-          src="/products/prime-6.webp"
-          alt="Woman drinking a glass of water at a kitchen counter next to a jar of Prime"
-          width={1200}
-          height={1200}
-          sizes="(min-width: 48rem) 35vw, 90vw"
-          className="mt-10 aspect-square w-full object-cover md:my-[3vw] md:self-center"
-        />
+        <picture className="mt-10 block md:my-[3vw] md:self-center">
+          <source
+            media="(width < 48rem)"
+            srcSet="/heroes/faq-prime-window-m.webp"
+          />
+          <Image
+            src="/heroes/faq-prime-window-d.webp"
+            alt="Man smiling toward a kitchen window with a glass of water in his hand and a jar of Prime on the counter"
+            width={1254}
+            height={1254}
+            sizes="(min-width: 48rem) 35vw, 90vw"
+            className="aspect-[4/5] w-full object-cover md:aspect-square"
+          />
+        </picture>
         <div className="py-10 md:self-center md:py-[3vw]">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4 md:mb-[2vw]">
             <h2 id="faq-title" className={sectionTitle}>

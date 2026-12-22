@@ -26,8 +26,11 @@ export default async function HumanLayout({
       >
         <AnnouncementBar line="human" campaign={campaign} />
         <Header variant="human" />
-        <div className="flex-1">{children}</div>
-        <TrustStrip line="human" />
+        <div className="peer flex-1">{children}</div>
+        <TrustStrip
+          line="human"
+          className="peer-has-[#bottom-cta-title]:hidden"
+        />
         <Footer line="human" />
         <DeferredCartDrawer theme="human" />
         <CookieBanner />
