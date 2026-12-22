@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { PRIVACY_MAIL_HTML } from "@/lib/forms/privacy-mail";
 import {
   loadEmails,
   parseEmail,
@@ -24,7 +25,8 @@ describe.each(emails)("$name", (email) => {
 
   it("has one title, one main button, the address and a small size", () => {
     expect(count(/<h1/g)).toBe(1);
-    expect(count(/data-cta/g)).toBe(1);
+    // The privacy confirmation asks for nothing, so it has no button.
+    expect(count(/data-cta/g)).toBe(email.name.startsWith("forms/") ? 0 : 1);
     expect(html).toContain("1081 Paulison Ave");
     expect(Buffer.byteLength(html)).toBeLessThan(100_000);
   });
@@ -50,6 +52,11 @@ describe.each(emails)("$name", (email) => {
     for (const [, file] of html.matchAll(/nadeonlabs\.com\/(email\/[^"]+)/g))
       expect(fs.existsSync(path.join("public", file)), file).toBe(true);
   });
+});
+
+it("keeps the privacy email the site sends equal to its template", () => {
+  const email = emails.find(({ name }) => name.startsWith("forms/"))!;
+  expect(PRIVACY_MAIL_HTML).toBe(renderEmail(email));
 });
 
 it("refuses a missing header, an unknown notice and an unknown tag", () => {

@@ -1,0 +1,17 @@
+---
+title: Pedido enviado
+when: rastreio criado
+subject: Your order is on its way
+preview: Your tracking details are inside.
+family: order
+notices: 
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">Your order is on its way</h1>
+<p style="margin:14px 0 24px">The carrier may take a little while to show the first update.</p>
+[[button Track your package | {% if fulfillment.tracking_urls.first %}{{ fulfillment.tracking_urls.first }}{% else %}{{ order_status_url }}{% endif %}]]
+[[> tracking]]
+[[> shipped-items]]
+[[> shipping]]
+</td></tr>

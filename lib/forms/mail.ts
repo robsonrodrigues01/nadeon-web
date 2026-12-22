@@ -37,6 +37,7 @@ export interface FormMail {
   replyTo?: string;
   subject: string;
   text: string;
+  html?: string;
 }
 
 /** One POST to Mailyte. Throws only when no answer came back. */
@@ -82,6 +83,7 @@ export async function sendMail(mail: FormMail): Promise<void> {
     reply_to: mail.replyTo,
     subject: mail.subject,
     text: mail.text,
+    html: mail.html,
   });
   if (!response.ok) throw mailyteError(response);
 }

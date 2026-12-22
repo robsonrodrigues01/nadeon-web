@@ -1,0 +1,16 @@
+---
+title: Confirmar pagamento no banco
+when: quando o banco exige
+subject: Your bank needs you to confirm a payment
+preview: It takes one step. Your order waits until then.
+family: order
+notices: 
+---
+{% assign cycle = subscription_contract_billing_cycle %}
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Your subscription</p>
+<h1 class="h1">Confirm the payment with your bank</h1>
+<p style="margin:14px 0 24px">Your bank asked for an extra check before it approves your subscription order. Use the button to confirm. Your order waits until this is done.</p>
+[[button Confirm the payment | {% if cycle.update_payment_method_url %}{{ cycle.update_payment_method_url }}{% else %}[[site]]/account/subscriptions{% endif %}]]
+<p style="margin:28px 0 0">Did not expect this charge? Do not confirm it. Reply to this email and we will check.</p>
+</td></tr>

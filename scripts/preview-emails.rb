@@ -8,6 +8,7 @@ module ShopifyFilters
   def money(cents) = format("$%.2f", cents.to_i / 100.0)
   def money_with_currency(cents) = "#{money(cents)} USD"
   def img_url(line, _size = nil) = "../products/#{line['image']}.webp"
+  def format_code(code) = code.upcase.scan(/.{1,4}/).join(" ")
   def format_address(address) = address["lines"].join("<br>")
 end
 
@@ -23,7 +24,7 @@ helper = '<base target="_blank"><script>addEventListener("load",()=>new ResizeOb
 emails = JSON.parse(File.read(File.join(out, "manifest.json")))
 emails.each do |email|
   html = fill.(File.read(File.join(out, "#{email['name']}.html")))
-  html = html.gsub("https://www.nadeonlabs.com/email/", "../email/").sub("</head>", helper)
+  html = html.gsub(%r{https://www.nadeonlabs.com/(email|products)/}, '../\1/').sub("</head>", helper)
   file = File.join(preview, "#{email['name']}.html")
   FileUtils.mkdir_p(File.dirname(file))
   File.write(file, html)

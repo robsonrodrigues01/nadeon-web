@@ -8,3 +8,17 @@ Cada arquivo `.liquid` tem no topo o assunto, a prévia, a família e os avisos.
 Famílias: `order` (pedido, assinatura e conta, sem propaganda nem cancelamento) e `marketing` (com cancelamento e preferências).
 Avisos: `fda`, `pet`, `pet-line` (e-mail com as duas linhas) e `equine`.
 As imagens ficam em `public/email/` e só abrem no e-mail depois de publicadas no site.
+
+Partes repetidas (itens, totais, rastreio) ficam em `emails/partials/` e entram com `[[> nome]]`.
+O e-mail 22 (privacidade) é enviado pelo próprio site: o comando de build também atualiza `lib/forms/privacy-mail.ts`, que vai no commit.
+
+## Conferir no painel da Shopify antes de ligar
+
+- Pedido (01 a 10): copiar do modelo padrão da Shopify os casos que faltam aqui: descontos, impostos por região, retirada, envio parcial e vale-presente.
+- 05: `checkout_payment_collection_url` não está documentado para notificações. Sem ele, o botão abre o pedido.
+- 13: `return.decline.note` não está documentado. Sem ele, aparece a frase padrão.
+- 14 (código de acesso) não tem modelo aqui: o painel só deve permitir logo e cores.
+- 15: as variáveis `gift_card.*` não estão na lista oficial de notificações.
+- 17 a 21: confirmar quais modelos existem. A lista pública não diz se há um para pausa e cancelamento feitos pelo cliente.
+- Jornadas: confirmar se a automação aceita e-mail com código próprio e se a variável de abertura é `open_tracking_block` ou `open_tracking` (a documentação usa os dois nomes).
+- `10-review` só liga quando o formulário de avaliação abrir. `13-inactive-1` depende da página de preferências gravar na Shopify.

@@ -4,6 +4,7 @@
   "requires_shipping": true,
   "shipping_address": {
     "first_name": "Alex",
+    "address1": "123 Example Street",
     "lines": [
       "Alex Example",
       "123 Example Street",
@@ -11,24 +12,32 @@
       "United States"
     ]
   },
-  "shipping_method": { "title": "Standard shipping" },
+  "shipping_method": {
+    "title": "Standard shipping"
+  },
   "subtotal_line_items": [
     {
       "title": "BioHack",
       "quantity": 1,
       "image": "biohack-1",
-      "variant": { "title": "1 Jar" },
+      "variant": {
+        "title": "1 Jar"
+      },
       "original_line_price": 5900,
       "final_line_price": 5015,
       "selling_plan_allocation": {
-        "selling_plan": { "name": "Delivery every 30 days (15% off)" }
+        "selling_plan": {
+          "name": "Delivery every 30 days (15% off)"
+        }
       }
     },
     {
       "title": "Golden Years",
       "quantity": 1,
       "image": "golden-years-1",
-      "variant": { "title": "1 Jar" },
+      "variant": {
+        "title": "1 Jar"
+      },
       "original_line_price": 4400,
       "final_line_price": 4400
     }
@@ -37,5 +46,91 @@
   "shipping_price": 0,
   "tax_price": 753,
   "total_price": 10168,
+  "cancel_reason": "customer",
+  "financial_status": "refunded",
+  "amount": 4400,
+  "refund_line_items": [
+    {
+      "quantity": 1,
+      "line_item": {
+        "title": "Golden Years"
+      }
+    }
+  ],
+  "invoice_url": "https://www.nadeonlabs.com/account/orders",
+  "fulfillment": {
+    "tracking_company": "USPS",
+    "tracking_numbers": ["EXAMPLE 0000 0000 0000"],
+    "tracking_urls": ["https://www.nadeonlabs.com/account/orders"],
+    "estimated_delivery_at": "2027-03-12",
+    "fulfillment_line_items": [
+      {
+        "quantity": 1,
+        "line_item": {
+          "title": "BioHack",
+          "image": "biohack-1",
+          "variant": {
+            "title": "1 Jar"
+          }
+        }
+      },
+      {
+        "quantity": 1,
+        "line_item": {
+          "title": "Golden Years",
+          "image": "golden-years-1",
+          "variant": {
+            "title": "1 Jar"
+          }
+        }
+      }
+    ]
+  },
+  "gift_card": {
+    "initial_value": 10000,
+    "code": "exampleexample00",
+    "url": "https://www.nadeonlabs.com",
+    "message": ""
+  },
+  "subscription_contract_billing_cycle": {
+    "next_billing_date": "2027-04-08",
+    "total_price": 5015,
+    "payment_instrument": {
+      "credit_card_brand": "Visa",
+      "credit_card_last_four_digits": "0000"
+    },
+    "line_items": [
+      {
+        "title": "BioHack",
+        "quantity": 1,
+        "image": "biohack-1",
+        "variant": {
+          "title": "1 Jar"
+        }
+      }
+    ]
+  },
+  "abandoned_checkout": {
+    "url": "https://www.nadeonlabs.com/cart",
+    "line_items": [
+      {
+        "product_title": "BioHack",
+        "variant_title": "1 Jar",
+        "quantity": 1,
+        "image_url": "https://www.nadeonlabs.com/products/biohack-1.webp"
+      },
+      {
+        "product_title": "Golden Years",
+        "variant_title": "1 Jar",
+        "quantity": 1,
+        "image_url": "https://www.nadeonlabs.com/products/golden-years-1.webp"
+      }
+    ]
+  },
+  "request": "Access",
+  "reference": "01EXAMPLE0000000000000000",
+  "due": "April 22, 2027",
+  "days": 45,
+  "next_step": "We may email you to verify your identity before we complete it.",
   "unsubscribe_url": "https://www.nadeonlabs.com"
 }

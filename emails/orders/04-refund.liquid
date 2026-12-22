@@ -1,0 +1,24 @@
+---
+title: Reembolso
+when: reembolso emitido
+subject: Your refund for order {{ name }}
+preview: We sent it back to your payment method.
+family: order
+notices: 
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">We sent your refund</h1>
+<p style="margin:14px 0 24px">It goes back to the payment method you used. Your bank decides when it shows up in your account.</p>
+[[button View your order | {{ order_status_url }}]]
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px"><tr><td class="panel" bgcolor="#f6ebdb" style="background:#f6ebdb;padding:20px 22px">
+Refund amount<br><span class="strong" style="font-size:28px;line-height:1.3">{{ amount | money_with_currency }}</span>
+</td></tr></table>
+{% if refund_line_items.size > 0 %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px">
+{% for line in refund_line_items %}
+<tr><td class="line" style="padding:14px 0"><span class="strong">{{ line.line_item.title }}</span></td><td class="line small" align="right" style="padding:14px 0">Qty {{ line.quantity }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+</td></tr>

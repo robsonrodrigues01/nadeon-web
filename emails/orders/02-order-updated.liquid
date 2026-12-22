@@ -1,0 +1,17 @@
+---
+title: Pedido alterado
+when: item ou endereço mudou
+subject: Your order {{ name }} was updated
+preview: This is what the order looks like now.
+family: order
+notices: 
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">Your order was updated</h1>
+<p style="margin:14px 0 24px">This is what it looks like now. If you did not ask for this change, reply to this email.</p>
+[[button View your order | {{ order_status_url }}]]
+[[> items]]
+[[> totals]]
+[[> shipping]]
+</td></tr>

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const SITE = "https://www.nadeonlabs.com";
-const FOLDERS = ["orders", "journeys", "promotions"];
+const FOLDERS = ["orders", "subscriptions", "forms", "journeys", "promotions"];
 
 const HEAD_FONT =
   "Archivo,'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif";
@@ -88,7 +88,7 @@ ${notices.length ? p(notices.map((key) => NOTICES[key]).join(" ")) : ""}
 ${
   family === "marketing"
     ? p(
-        `You are receiving this because you signed up for Nadeon Labs emails.<br>${a("Email preferences", `${SITE}/account/email-preferences`)} &nbsp; ${a("Unsubscribe", "{{ unsubscribe_url }}")}`
+        `You are receiving this because you signed up for Nadeon Labs emails.<br>${a("Email preferences", `${SITE}/account/email-preferences`)} &nbsp; ${a("Unsubscribe", "{{ unsubscribe_url }}")}{{ open_tracking_block }}`
       )
     : ""
 }
@@ -126,6 +126,11 @@ export function parseEmail(source, name) {
 
 export function renderEmail(email) {
   const body = email.body
+    .replace(/\[\[> ([a-z-]+)\]\]/g, (_, file) =>
+      fs
+        .readFileSync(path.join(ROOT, `emails/partials/${file}.liquid`), "utf8")
+        .trim()
+    )
     .replaceAll("[[site]]", SITE)
     .replace(
       /\[\[(button(?:-fixed)?) ([^|\]]+?) \| ([^\]]+?)\]\]/g,
@@ -160,6 +165,11 @@ ${footer(email)}
 `;
 }
 
+/** The site sends this one itself, so it is committed as code. */
+function privacyModule(email) {
+  return `// Gerado por scripts/build-emails.mjs a partir de emails/forms/22-privacy-request.liquid.\nexport const PRIVACY_MAIL_HTML = ${JSON.stringify(renderEmail(email))};\n`;
+}
+
 export function loadEmails() {
   return FOLDERS.flatMap((folder) => {
     const dir = path.join(ROOT, "emails", folder);
@@ -184,6 +194,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, renderEmail(email));
   }
+  fs.writeFileSync(
+    path.join(ROOT, "lib/forms/privacy-mail.ts"),
+    privacyModule(emails.find(({ name }) => name.startsWith("forms/")))
+  );
   fs.writeFileSync(
     path.join(out, "manifest.json"),
     JSON.stringify(

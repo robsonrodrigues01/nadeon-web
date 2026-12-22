@@ -1,0 +1,19 @@
+---
+title: Entregue
+when: transportadora
+subject: Your order was delivered
+preview: How to start, for you or for your pet.
+family: order
+notices: pet-line
+---
+<tr><td class="pad body" style="padding:36px 32px 32px">
+<p class="eyebrow">Order {{ name }}</p>
+<h1 class="h1">Your order was delivered</h1>
+<p style="margin:14px 0 24px">Cannot find it, or something arrived damaged? Reply to this email with your order number and a photo if you have one.</p>
+[[button View your order | {{ order_status_url }}]]
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px">
+<tr><td class="line" style="padding:18px 0"><h2 class="strong" style="margin:0;font-size:16px">Before you open it</h2>Read the label. It has the serving, the directions, the lot number and how to store it.</td></tr>
+<tr><td class="line" style="padding:18px 0"><h2 class="strong" style="margin:0;font-size:16px">For you</h2>Pick a time you can keep, like breakfast, and take it at that time every day.</td></tr>
+<tr><td class="line" style="padding:18px 0"><h2 class="strong" style="margin:0;font-size:16px">For your pet</h2>The amount for dogs depends on weight. Give soft chews with or after a meal.<br><a class="link" href="[[site]]/pet/dose-calculator" style="display:inline-block;padding:12px 0;font-weight:700">Find the right amount</a></td></tr>
+</table>
+</td></tr>
