@@ -27,10 +27,17 @@ for (const [width, height, file] of [
       const consent = page.getByRole("region", {
         name: "Cookie consent banner",
       });
-      await expect(consent).toBeVisible();
+      await expect(consent).toBeHidden();
       const box = (await image.boundingBox())!;
-      expect(box.y + box.height).toBeLessThan((await consent.boundingBox())!.y);
+      const action = (await hero
+        .getByRole("link", { name: "Shop BioHack" })
+        .boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(action.y + action.height);
+      await page.mouse.wheel(0, 150);
+      await expect(consent).toBeVisible();
+      expect((await consent.boundingBox())!.height).toBeLessThan(180);
       await page.getByRole("button", { name: "Reject non-essential" }).click();
+      await expect(consent).toBeHidden();
       await expect(
         hero.getByRole("button", { name: /Go to slide 4/ })
       ).toBeInViewport({ ratio: 1 });

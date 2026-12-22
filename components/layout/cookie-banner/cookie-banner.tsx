@@ -50,6 +50,20 @@ export function CookieBanner({
     closeSettings,
   } = useConsent();
   const isVisible = forceVisible || (isOpen ?? isBannerOpen);
+  const [scrolled, setScrolled] = React.useState(false);
+  const deferMobile =
+    !inline && !forceVisible && isOpen === undefined && !scrolled;
+
+  useEffect(() => {
+    if (!isVisible || !deferMobile) return;
+    const reveal = () => {
+      if (window.scrollY > 0) setScrolled(true);
+    };
+    reveal();
+    window.addEventListener("scroll", reveal, { passive: true });
+    return () => window.removeEventListener("scroll", reveal);
+  }, [deferMobile, isVisible]);
+
   const wasVisibleRef = useRef(isVisible);
 
   useEffect(() => {
@@ -86,7 +100,7 @@ export function CookieBanner({
 
   const containerClasses = inline
     ? `w-full rounded-[20px] bg-bg-elevated text-fg border border-border p-4 sm:p-6 md:px-7 md:py-5 shadow-elevated ${className}`
-    : `fixed z-50 left-3 right-3 bottom-3 sm:left-6 sm:right-6 sm:bottom-6 max-w-6xl mx-auto rounded-[20px] bg-bg-elevated text-fg border border-border p-4 sm:p-6 md:px-7 md:py-5 shadow-elevated transition-transform duration-200 animate-in fade-in slide-in-from-bottom-4 ${className}`;
+    : `${deferMobile ? "max-lg:hidden" : ""} fixed z-50 left-3 right-3 bottom-3 sm:left-6 sm:right-6 sm:bottom-6 max-w-6xl mx-auto rounded-[20px] bg-bg-elevated text-fg border border-border p-3 lg:px-7 lg:py-5 max-lg:max-h-[85svh] max-lg:overflow-y-auto shadow-elevated transition-transform duration-200 animate-in fade-in slide-in-from-bottom-4 ${className}`;
 
   return (
     <>
@@ -97,13 +111,13 @@ export function CookieBanner({
           aria-label="Cookie consent banner"
           className={containerClasses}
         >
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 lg:gap-8">
             {/* Informational Copy */}
             <div className="flex-1">
-              <h2 className="font-extrabold text-base sm:text-[17px] text-fg tracking-tight">
+              <h2 className="max-lg:sr-only font-extrabold text-base sm:text-[17px] text-fg tracking-tight">
                 We use cookies
               </h2>
-              <p className="text-xs sm:text-sm text-fg-muted mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-fg-muted lg:mt-1 leading-snug lg:leading-relaxed">
                 We use essential cookies to run the store, and optional cookies
                 for analytics and ads. You choose. See our{" "}
                 <Link
@@ -124,7 +138,7 @@ export function CookieBanner({
             </div>
 
             {/* Actions */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-wrap sm:flex-nowrap">
+            <div className="flex items-center gap-1 lg:gap-3 shrink-0 flex-wrap sm:flex-nowrap max-lg:[&>button]:px-2 max-lg:[&>button]:py-1 max-lg:[&>button]:whitespace-normal min-[23rem]:max-lg:[&>button]:flex-auto">
               <button
                 type="button"
                 onClick={(event) => {

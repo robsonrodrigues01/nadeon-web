@@ -18,7 +18,7 @@ Adaptar as quatro campanhas aprovadas para telas menores, com produtos visíveis
 4. Como visitante, quero ver a mulher usando Day Shift e o frasco para entender o uso.
 5. Como visitante, quero ver os quatro produtos do quiz na bancada clara para comparar as opções.
 6. Como comprador, quero reconhecer embalagens e nomes sem cortes para escolher com segurança.
-7. Como visitante novo, quero identificar o produto com o consentimento aberto para entender a proposta antes de rolar.
+7. Como visitante novo, quero identificar o produto antes do aviso de cookies para entender a proposta antes de rolar.
 8. Como visitante, quero manter acesso às opções de cookies para exercer minha escolha.
 9. Como usuário de tela pequena, quero ler as chamadas sem sobreposições para escolher uma ação.
 10. Como usuário em paisagem, quero ver produto e chamada juntos para aproveitar a largura.
@@ -41,7 +41,7 @@ Adaptar as quatro campanhas aprovadas para telas menores, com produtos visíveis
 - Preservar a aparência do desktop a partir de 1024 px, inclusive as imagens, o alinhamento e o comportamento. Manter a ordem, os destinos, os dados do catálogo e a lógica de ofertas.
 - Usar as fotos horizontais como referências de cena e de embalagem. Produzir versões verticais com textura natural e iluminação coerente. Buscar largura útil de 1320 px nos originais, sem ampliar arquivos pequenos para simular nitidez. Revisar rótulos e anatomia.
 - Fazer a seleção responsiva antes do download. Priorizar apenas o slide inicial aplicável. Ajustar a largura solicitada à área real de exibição e à densidade do dispositivo.
-- Reduzir os vazios e antecipar a imagem. Em 390 × 844, mostrar o nome do produto no pote ao abrir a página com o aviso presente. Buscar controles na primeira tela sem aviso. Em telas curtas, permitir rolagem vertical para preservar leitura e alvos de toque. Usar composição lateral em paisagem quando houver espaço.
+- Reduzir os vazios e antecipar a imagem. No celular em retrato, colocar o texto e os botões acima da foto. Abaixo de 1024 px, exibir o aviso compacto de cookies somente após rolar, sem alterar as preferências de consentimento. Buscar controles na primeira tela sem aviso. Em telas curtas, permitir rolagem vertical para preservar leitura e alvos de toque. Usar composição lateral em paisagem quando houver espaço.
 - Otimizar as fotos móveis de assinatura e encerramento e criar recorte quadrado do cão. Preservar as cenas de What to expect e da FAQ.
 
 ## Testing Decisions
@@ -54,7 +54,7 @@ Adaptar as quatro campanhas aprovadas para telas menores, com produtos visíveis
 
 ## Out of Scope
 
-Redesenhar o desktop, alterar avisos de consentimento, políticas, preços, catálogo, copy, outras páginas ou publicar em produção.
+Redesenhar o desktop, alterar regras de consentimento, políticas, preços, catálogo, copy, outras páginas ou publicar em produção.
 
 ## Further Notes
 

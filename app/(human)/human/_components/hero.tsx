@@ -123,7 +123,7 @@ export function Hero({
         aria-label={`${current + 1} of ${total}`}
         className="relative flex flex-col bg-bg text-fg sm:max-lg:flex-row-reverse sm:max-lg:items-center lg:min-h-[40.9vw] lg:justify-center"
       >
-        <picture className="relative block aspect-4/3 w-full sm:max-lg:w-1/2 sm:max-lg:shrink-0 lg:absolute lg:inset-0 lg:aspect-auto">
+        <picture className="relative max-sm:order-1 block aspect-4/3 w-full sm:max-lg:w-1/2 sm:max-lg:shrink-0 lg:absolute lg:inset-0 lg:aspect-auto">
           <MobileSource
             src={slide.mobile}
             media="(width < 64rem)"
@@ -142,9 +142,9 @@ export function Hero({
         </picture>
         <div className="absolute inset-0 hidden bg-linear-to-r from-bg/75 via-bg/60 via-35% to-transparent to-46% lg:block" />
 
-        <div className="relative flex flex-col px-5 pt-3 sm:max-lg:w-1/2 lg:py-5 lg:pr-0 lg:pl-[8%]">
+        <div className="relative flex flex-col max-sm:contents px-5 pt-3 sm:max-lg:w-1/2 lg:py-5 lg:pr-0 lg:pl-[8%]">
           {/* The longest slide sets the shared row height at each zoom level. */}
-          <div className="mx-auto grid w-full max-w-lg text-center lg:mx-0 lg:w-[39%] lg:max-w-none lg:text-left">
+          <div className="mx-auto grid w-full max-sm:px-5 max-sm:pt-5 max-sm:pb-4 max-w-lg text-center lg:mx-0 lg:w-[39%] lg:max-w-none lg:text-left">
             {slides.map((item, i) => {
               const Heading = i === 0 ? "h1" : "h2";
               return (
@@ -154,7 +154,7 @@ export function Hero({
                   inert={i !== current}
                   className={`col-start-1 row-start-1 self-center ${i === current ? "" : "invisible"}`}
                 >
-                  <span className="inline-block text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-[calc(0.5rem+0.32vw)] lg:tracking-widest lg:text-accent-text">
+                  <span className="inline-block max-sm:mx-9 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-fg/85 lg:rounded-full lg:border lg:border-border lg:bg-bg-elevated lg:px-4 lg:py-1.5 lg:text-[calc(0.5rem+0.32vw)] lg:tracking-widest lg:text-accent-text">
                     {item.eyebrow}
                   </span>
                   <Heading className="mt-2 font-archivo text-[clamp(1.75rem,calc(1.25rem+3vw),2.5rem)] font-black uppercase leading-[0.98] tracking-tight text-fg lg:mt-[1.2vw] lg:text-[calc(1.3rem+2.65vw)]">
@@ -184,7 +184,7 @@ export function Hero({
             })}
           </div>
 
-          <div className="relative z-10 flex items-center justify-center gap-1 pt-1 pb-1 lg:pt-0 lg:mt-[1.2vw] lg:w-[39%] lg:justify-start lg:gap-3 lg:pb-0">
+          <div className="relative z-10 max-sm:order-2 flex items-center justify-center gap-1 pt-1 pb-1 lg:pt-0 lg:mt-[1.2vw] lg:w-[39%] lg:justify-start lg:gap-3 lg:pb-0">
             <ol
               className="flex items-center lg:ml-2 lg:gap-1"
               aria-label="Slides"
