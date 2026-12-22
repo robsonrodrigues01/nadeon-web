@@ -123,12 +123,8 @@ jobs:
   lighthouse:
     name: lighthouse
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
     permissions:
       contents: read
-      deployments: read
-      statuses: read
-      pull-requests: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -142,35 +138,36 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
-      - name: Wait for deploy preview
-        id: wait_preview
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          COMMIT_SHA="${{ github.event.pull_request.head.sha }}"
-          echo "Aguardando URL de previa do deploy para o commit $COMMIT_SHA..."
-          PREVIEW_URL=""
-          for i in $(seq 1 30); do
-            PREVIEW_URL=$(gh api "repos/${{ github.repository }}/deployments?sha=${COMMIT_SHA}" --jq '.[0].environment_url // empty' 2>/dev/null || true)
-            if [ -z "$PREVIEW_URL" ]; then
-              DEP_ID=$(gh api "repos/${{ github.repository }}/deployments?sha=${COMMIT_SHA}" --jq '.[0].id // empty' 2>/dev/null || true)
-              if [ -n "$DEP_ID" ]; then
-                PREVIEW_URL=$(gh api "repos/${{ github.repository }}/deployments/${DEP_ID}/statuses" --jq '.[] | select(.state=="success") | .environment_url // .target_url' 2>/dev/null | head -n1 || true)
-              fi
-            fi
-            if [ -n "$PREVIEW_URL" ]; then
-              echo "URL da previa localizada: $PREVIEW_URL"
-              echo "preview_url=$PREVIEW_URL" >> "$GITHUB_OUTPUT"
-              break
-            fi
-            echo "Previa ainda nao disponivel (tentativa $i/30). Aguardando 10 segundos..."
-            sleep 10
-          done
-          if [ -z "$PREVIEW_URL" ]; then
-            echo "::warning::URL de previa nao foi disponibilizada a tempo. Pulando auditoria do Lighthouse CI."
-          fi
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Next.js application
+        run: pnpm build
 
       - name: Run Lighthouse CI
-        if: steps.wait_preview.outputs.preview_url != ''
         run: |
-          pnpm dlx @lhci/cli@0.14.0 autorun --collect.url="${{ steps.wait_preview.outputs.preview_url }}"
+          url=http://localhost:3000/human
+          for device in mobile desktop; do
+            config=lighthouserc.json
+            if [ "$device" = mobile ]; then
+              config="$RUNNER_TEMP/mobile.json"
+              jq 'del(.ci.collect.settings.preset)' lighthouserc.json > "$config"
+            fi
+            pnpm dlx @lhci/cli@0.14.0 collect --config="$config" --url="$url" --startServerCommand="pnpm start"
+            jq -es --arg device "$device" --arg url "$url" '
+              length == 3 and all(.configSettings.formFactor == $device and
+                .finalUrl == $url and .runtimeError == null and
+                .categories.performance.score != null)
+            ' .lighthouseci/lhr-*.json
+            jq -c '[.configSettings.formFactor, (.categories[] | {id, score})]' .lighthouseci/lhr-*.json
+            pnpm dlx @lhci/cli@0.14.0 assert
+            mv .lighthouseci "lighthouse-$device"
+          done
+
+      - name: Upload Lighthouse reports
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: lighthouse-reports
+          path: lighthouse-*/lhr-*
+          if-no-files-found: error
+          retention-days: 7
