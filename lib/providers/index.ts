@@ -9,7 +9,6 @@ import type { ReviewsProvider } from "@/lib/contracts/reviews";
 import type { FormsProvider } from "@/lib/contracts/forms";
 import type { LabsProvider } from "@/lib/contracts/labs";
 import type { CampaignConfig } from "@/lib/contracts/campaign";
-import type { MailyteProvider } from "@/lib/contracts/mailyte";
 import type { ContentProvider } from "@/lib/contracts/content";
 import type { EmailPreferencesProvider } from "@/lib/contracts/email-preferences";
 import type { GiftCardProvider } from "@/lib/contracts/gift-card";
@@ -25,7 +24,6 @@ import { mockReviewsProvider } from "./mock/reviews";
 import { mockFormsProvider } from "./mock/forms";
 import { mockLabsProvider } from "./mock/labs";
 import { mockCampaignConfig } from "./mock/campaign";
-import { mockMailyteProvider } from "./mock/mailyte";
 import { mockContentProvider } from "./mock/content";
 import { mockEmailPreferencesProvider } from "./mock/email-preferences";
 import { mockGiftCardProvider } from "./mock/gift-card";
@@ -42,7 +40,6 @@ import {
   liveFormsProvider,
   liveLabsProvider,
   liveCampaignConfig,
-  liveMailyteProvider,
   liveContentProvider,
   liveEmailPreferencesProvider,
   liveGiftCardProvider,
@@ -70,7 +67,6 @@ export const LIVE_PROVIDER_KEYS = [
   "offers",
   "store-locator",
   "wholesale",
-  "mailyte",
 ] as const;
 
 export type LiveProviderKey = (typeof LIVE_PROVIDER_KEYS)[number];
@@ -85,7 +81,6 @@ export interface Providers {
   formsProvider: FormsProvider;
   labsProvider: LabsProvider;
   campaignConfig: CampaignConfig;
-  mailyteProvider: MailyteProvider;
   contentProvider: ContentProvider;
   emailPreferencesProvider: EmailPreferencesProvider;
   giftCardProvider: GiftCardProvider;
@@ -110,7 +105,7 @@ export function getLiveProviderKeys(): Set<LiveProviderKey> {
 
 /**
  * Without a mode, each provider follows the environment. An explicit mode
- * forces every provider, except Mailyte, which MAILYTE_MODE=live always turns live.
+ * forces every provider.
  */
 export function getProviders(mode?: ProvidersMode): Providers {
   const live: Set<LiveProviderKey> =
@@ -164,10 +159,6 @@ export function getProviders(mode?: ProvidersMode): Providers {
       liveCampaignConfig,
       mockCampaignConfig
     ),
-    mailyteProvider:
-      live.has("mailyte") || process.env.MAILYTE_MODE === "live"
-        ? liveMailyteProvider
-        : mockMailyteProvider,
     contentProvider: pick<ContentProvider>(
       "content",
       liveContentProvider,
@@ -214,7 +205,6 @@ export const reviewsProvider: ReviewsProvider = selected.reviewsProvider;
 export const formsProvider: FormsProvider = selected.formsProvider;
 export const labsProvider: LabsProvider = selected.labsProvider;
 export const campaignConfig: CampaignConfig = selected.campaignConfig;
-export const mailyteProvider: MailyteProvider = selected.mailyteProvider;
 export const contentProvider: ContentProvider = selected.contentProvider;
 export const emailPreferencesProvider: EmailPreferencesProvider =
   selected.emailPreferencesProvider;
@@ -233,7 +223,6 @@ export {
   mockFormsProvider,
   mockLabsProvider,
   mockCampaignConfig,
-  mockMailyteProvider,
   mockContentProvider,
   mockEmailPreferencesProvider,
   mockGiftCardProvider,
@@ -248,7 +237,6 @@ export {
   liveFormsProvider,
   liveLabsProvider,
   liveCampaignConfig,
-  liveMailyteProvider,
   liveContentProvider,
   liveEmailPreferencesProvider,
   liveGiftCardProvider,

@@ -2,15 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import {
-  accountProvider,
-  emailPreferencesProvider,
-  mailyteProvider,
-} from "@/lib/providers";
-import {
-  EmailUnsubscribeReasonSchema,
-  SaveEmailPreferencesInputSchema,
-} from "@/lib/contracts/email-preferences";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
+import { accountProvider, emailPreferencesProvider } from "@/lib/providers";
 import type { EmailPreferences } from "@/lib/contracts/email-preferences";
 
 export type EmailPreferencesActionState = {
@@ -21,13 +14,6 @@ export type EmailPreferencesActionState = {
 };
 
 const IntentSchema = z.enum(["save", "unsubscribe", "resubscribe"]);
-const UnsubscribeFormSchema = z
-  .object({
-    confirm: z.literal("yes"),
-    reason: EmailUnsubscribeReasonSchema.optional(),
-  })
-  .strict();
-
 const ConfirmFormSchema = z.object({ confirm: z.literal("yes") }).strict();
 
 async function getOwner() {
@@ -44,7 +30,8 @@ function failed(
   return {
     status,
     intent,
-    message: "To be confirmed",
+    message:
+      "We could not save your change, so nothing is different yet. Please try again.",
   };
 }
 
@@ -52,32 +39,28 @@ async function savePreferencesAction(
   _previous: EmailPreferencesActionState,
   formData: FormData
 ): Promise<EmailPreferencesActionState> {
-  const parsed = SaveEmailPreferencesInputSchema.safeParse({
-    topics: {
-      subscriptionReminders: formData.has("subscriptionReminders"),
-      humanNews: formData.has("humanNews"),
-      petNews: formData.has("petNews"),
-      journal: formData.has("journal"),
-      offers: formData.has("offers"),
-    },
-    frequency: formData.get("frequency") || null,
-  });
-  if (!parsed.success) return failed("invalid", "save");
-
   try {
     const owner = await getOwner();
     if (!owner) return failed("error", "save");
     const current = await emailPreferencesProvider.getPreferences();
     if (current.unsubscribedAll) return failed("error", "save");
 
-    const preferences = await emailPreferencesProvider.savePreferences(
-      parsed.data
-    );
+    const preferences = await emailPreferencesProvider.savePreferences({
+      topics: {
+        humanNews: formData.has("humanNews"),
+        petNews: formData.has("petNews"),
+        // Shopify has no other topics and no digest.
+        subscriptionReminders: false,
+        journal: false,
+        offers: false,
+      },
+      frequency: null,
+    });
     revalidatePath("/account/email-preferences");
     return {
       status: "success",
       intent: "save",
-      message: "To be confirmed",
+      message: "Your preferences are saved.",
       preferences,
     };
   } catch {
@@ -89,9 +72,8 @@ async function unsubscribeAction(
   _previous: EmailPreferencesActionState,
   formData: FormData
 ): Promise<EmailPreferencesActionState> {
-  const parsed = UnsubscribeFormSchema.safeParse({
+  const parsed = ConfirmFormSchema.safeParse({
     confirm: formData.get("confirm"),
-    reason: formData.get("reason") || undefined,
   });
   if (!parsed.success) return failed("invalid", "unsubscribe");
 
@@ -99,13 +81,7 @@ async function unsubscribeAction(
     const owner = await getOwner();
     if (!owner) return failed("error", "unsubscribe");
 
-    await mailyteProvider.updateContactStatus({
-      email: owner.email,
-      status: "unsubscribed",
-    });
-    const preferences = await emailPreferencesProvider.unsubscribe(
-      parsed.data.reason
-    );
+    const preferences = await emailPreferencesProvider.unsubscribe();
     revalidatePath("/account/email-preferences");
     return { status: "success", intent: "unsubscribe", preferences };
   } catch {
@@ -126,12 +102,6 @@ async function resubscribeAction(
     const owner = await getOwner();
     if (!owner) return failed("error", "resubscribe");
 
-    await mailyteProvider.updateContactStatus({
-      email: owner.email,
-      status: "subscribed",
-      consentedAt: new Date().toISOString(),
-      consentSource: "account email preferences: resubscribe",
-    });
     const preferences = await emailPreferencesProvider.resubscribe();
     revalidatePath("/account/email-preferences");
     return { status: "success", intent: "resubscribe", preferences };
@@ -146,6 +116,7 @@ export async function emailPreferencesAction(
 ): Promise<EmailPreferencesActionState> {
   const parsed = IntentSchema.safeParse(formData.get("intent"));
   if (!parsed.success) return failed("invalid");
+  if (!NEWSLETTER_ENABLED) return failed("error", parsed.data);
 
   if (parsed.data === "save") return savePreferencesAction(previous, formData);
   if (parsed.data === "unsubscribe")

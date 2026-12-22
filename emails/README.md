@@ -15,6 +15,15 @@ O e-mail 22 (privacidade) é enviado pelo próprio site: o comando de build tamb
 A newsletter fica em `emails/newsletter/`, um arquivo por edição (`2027-01-19-human.liquid`). O ano inteiro está em `docs/emails/calendario-2027.md`, que também vira uma página da galeria. Assunto e prévia têm que ser iguais nos dois lugares, e um teste confere.
 A `00-welcome-before-opening` substitui a `01-welcome-1` até a loja abrir, porque o cupom ainda não pode ser usado.
 
+## Quem recebe
+
+O site grava a inscrição na Shopify com a etiqueta `newsletter-<origem>`. Em "Preferências de e-mail", a pessoa pode desligar uma das linhas. Crie estes dois grupos (Customers > Segments) e use sempre um deles na newsletter:
+
+- Human: `email_subscription_status = 'SUBSCRIBED' AND customer_tags NOT CONTAINS 'no-human-news'`
+- Pet: `email_subscription_status = 'SUBSCRIBED' AND customer_tags NOT CONTAINS 'no-pet-news'`
+
+Promoção para tudo (4 de julho e Black Friday) vai para quem está inscrito, sem olhar as etiquetas.
+
 ## Conferir no painel da Shopify antes de ligar
 
 - Pedido (01 a 10): copiar do modelo padrão da Shopify os casos que faltam aqui: descontos, impostos por região, retirada, envio parcial e vale-presente.
@@ -24,4 +33,4 @@ A `00-welcome-before-opening` substitui a `01-welcome-1` até a loja abrir, porq
 - 15: as variáveis `gift_card.*` não estão na lista oficial de notificações.
 - 17 a 21: confirmar quais modelos existem. A lista pública não diz se há um para pausa e cancelamento feitos pelo cliente.
 - Jornadas: confirmar se a automação aceita e-mail com código próprio e se a variável de abertura é `open_tracking_block` ou `open_tracking` (a documentação usa os dois nomes).
-- `10-review` só liga quando o formulário de avaliação abrir. `13-inactive-1` depende da página de preferências gravar na Shopify.
+- `10-review` só liga quando o formulário de avaliação abrir. `13-inactive-1` leva à página de preferências, que abre junto com a newsletter (`NEWSLETTER_ENABLED`).

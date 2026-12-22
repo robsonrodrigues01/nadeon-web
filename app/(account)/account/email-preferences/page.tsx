@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import { accountProvider, emailPreferencesProvider } from "@/lib/providers";
 import { buildMetadata } from "@/lib/seo";
 import { EmailPreferencesForm } from "./_components/email-preferences-form";
@@ -16,6 +17,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function EmailPreferencesPage() {
+  if (!NEWSLETTER_ENABLED) notFound();
   const session = await accountProvider.getSession();
   const customer = session ? await accountProvider.getCustomer() : null;
   if (!session || !customer || session.customerId !== customer.id) {
@@ -54,7 +56,7 @@ export default async function EmailPreferencesPage() {
               Email preferences
             </h1>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-fg-muted sm:text-lg">
-              Choose what we send and how often. Update anytime.
+              Choose which news you get. Update anytime.
             </p>
           </div>
         </header>

@@ -419,13 +419,37 @@ async function shopifyAdmin(request: SentRequest): Promise<Response> {
     });
     return Response.json({ data: { customerCreate: { userErrors: [] } } });
   }
-  if (query.includes("customerEmailMarketingConsentUpdate")) {
-    const { id, tags, metafields, consent } = variables;
-    const customer = [...backend.customers.values()].find((c) => c.id === id)!;
+  const { id, tags = [], metafields = [], consent } = variables;
+  const customer = [...backend.customers.values()].find((c) => c.id === id);
+  if (query.includes("customer(id:"))
+    return Response.json({
+      data: {
+        customer: customer
+          ? {
+              tags: customer.tags,
+              defaultEmailAddress: { marketingState: customer.marketingState },
+            }
+          : null,
+      },
+    });
+  // The tags of one line of news are written into the query.
+  const lines = [
+    ...query.matchAll(
+      /(tagsAdd|tagsRemove)\(id: \$id, tags: \["([\w-]+)"\]\)/g
+    ),
+  ];
+  if (customer && lines.length > 0) {
+    for (const [, operation, tag] of lines) {
+      customer.tags = customer.tags.filter((t) => t !== tag);
+      if (operation === "tagsAdd") customer.tags.push(tag);
+    }
+    return Response.json({ data: { human: { userErrors: [] } } });
+  }
+  if (customer && query.includes("customerEmailMarketingConsentUpdate")) {
     customer.tags.push(...tags);
     for (const m of metafields)
       customer.metafields[`${m.namespace}.${m.key}`] = m.value;
-    customer.marketingState = consent.marketingState;
+    customer.marketingState = consent?.marketingState ?? "UNSUBSCRIBED";
     customer.consent = consent;
     return Response.json({
       data: {

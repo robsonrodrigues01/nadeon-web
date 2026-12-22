@@ -3,7 +3,6 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const routes = [
-  "/account/email-preferences",
   "/account/pets",
   "/account/subscriptions/sub_biohack_001/cancel",
   "/human/compare",
@@ -54,6 +53,7 @@ async function mockExternalNetwork(page: Page) {
 
 // Páginas escondidas no lançamento (lib/launch.ts): as rotas respondem 404.
 const hiddenRoutes = [
+  "/account/email-preferences",
   "/human/kits",
   "/human/kits/energy-duo",
   "/pet/kits",

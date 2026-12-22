@@ -61,9 +61,21 @@ async function newToken(): Promise<string> {
   return body.access_token;
 }
 
+/** `userErrors` of every mutation in one answer. */
+export type Refusal = { field: string[] | null; message: string };
+type Payloads = Record<string, { userErrors: Refusal[] } | null>;
+
+/** Runs mutations and returns what Shopify refused in them. */
+export async function shopifyMutation(
+  query: string,
+  variables: Record<string, unknown>
+): Promise<Refusal[]> {
+  const result = await shopifyAdmin<Payloads>(query, variables);
+  return Object.values(result).flatMap((payload) => payload?.userErrors ?? []);
+}
+
 /**
- * One Admin API operation. Throws a FormMailError with a code that is safe to
- * log. The caller still has to read `userErrors`.
+ * One Admin API operation. Throws a FormMailError with a code that is safe to log.
  */
 export async function shopifyAdmin<T>(
   query: string,

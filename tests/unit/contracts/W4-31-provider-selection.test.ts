@@ -31,7 +31,6 @@ describe("W4-31 server provider selection", () => {
   beforeEach(() => {
     vi.stubEnv("PROVIDERS", "");
     vi.stubEnv("PROVIDERS_LIVE", "");
-    vi.stubEnv("MAILYTE_MODE", "mock");
   });
 
   afterEach(() => {
@@ -81,12 +80,6 @@ describe("W4-31 server provider selection", () => {
     const mod = await loadServer({ PROVIDERS: "live" });
     const live = mod.getProviders("live");
     for (const key of ALL_KEYS) expect(mod[key]).toBe(live[key]);
-  });
-
-  it("lets PROVIDERS_LIVE=mailyte turn Mailyte live", async () => {
-    const mod = await loadServer({ PROVIDERS_LIVE: "mailyte" });
-    expect(mod.mailyteProvider).toBe(mod.liveMailyteProvider);
-    expect(mod.getProviders().mailyteProvider).toBe(mod.liveMailyteProvider);
   });
 
   it("fails loudly on an unknown key instead of silently using mock data", async () => {

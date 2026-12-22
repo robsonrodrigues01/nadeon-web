@@ -4,7 +4,6 @@ import { getProviders, getProvidersMode } from "@/lib/providers";
 describe("Providers Selection & Stubs", () => {
   beforeEach(() => {
     vi.stubEnv("PROVIDERS", "mock");
-    vi.stubEnv("MAILYTE_MODE", "mock");
   });
 
   afterEach(() => {
@@ -25,35 +24,12 @@ describe("Providers Selection & Stubs", () => {
   });
 
   it.each([
-    {
-      providers: "mock",
-      mailyteMode: "mock",
-      othersLive: false,
-      mailyteLive: false,
-    },
-    {
-      providers: "mock",
-      mailyteMode: "live",
-      othersLive: false,
-      mailyteLive: true,
-    },
-    {
-      providers: "live",
-      mailyteMode: "mock",
-      othersLive: true,
-      mailyteLive: true,
-    },
-    {
-      providers: "live",
-      mailyteMode: "live",
-      othersLive: true,
-      mailyteLive: true,
-    },
+    { providers: "mock", isLive: false },
+    { providers: "live", isLive: true },
   ])(
-    "selects providers for PROVIDERS=$providers and MAILYTE_MODE=$mailyteMode",
-    async ({ providers, mailyteMode, othersLive, mailyteLive }) => {
+    "selects providers for PROVIDERS=$providers",
+    async ({ providers, isLive }) => {
       vi.stubEnv("PROVIDERS", providers);
-      vi.stubEnv("MAILYTE_MODE", mailyteMode);
       vi.resetModules();
 
       const providersModule = await import("@/lib/providers");
@@ -62,7 +38,7 @@ describe("Providers Selection & Stubs", () => {
       const globalMock = providersModule.getProviders("mock");
 
       expect(providersModule.getProvidersMode()).toBe(providers);
-      const otherProviderKeys = [
+      const providerKeys = [
         "catalogProvider",
         "cartProvider",
         "accountProvider",
@@ -78,21 +54,11 @@ describe("Providers Selection & Stubs", () => {
         "storeLocatorProvider",
         "wholesaleProvider",
       ] as const;
-      for (const key of otherProviderKeys) {
-        const expectedProvider = othersLive ? globalLive[key] : globalMock[key];
+      for (const key of providerKeys) {
+        const expectedProvider = isLive ? globalLive[key] : globalMock[key];
         expect(selected[key]).toBe(expectedProvider);
         expect(providersModule[key]).toBe(expectedProvider);
       }
-      expect(selected.mailyteProvider).toBe(
-        mailyteLive
-          ? providersModule.liveMailyteProvider
-          : providersModule.mockMailyteProvider
-      );
-      expect(providersModule.mailyteProvider).toBe(
-        mailyteLive
-          ? providersModule.liveMailyteProvider
-          : providersModule.mockMailyteProvider
-      );
     }
   );
 
@@ -159,9 +125,10 @@ describe("Providers Selection & Stubs", () => {
     await expect(live.contentProvider.listIngredients()).rejects.toThrow(
       "not implemented: onda 5 (contentProvider)"
     );
+    // Implemented in Shopify: without the account keys it says so.
     await expect(
       live.emailPreferencesProvider.getPreferences()
-    ).rejects.toThrow("not implemented: onda 5 (emailPreferencesProvider)");
+    ).rejects.toThrow(/Shopify Customer Account configuration error/i);
     await expect(live.giftCardProvider.getDesigns()).rejects.toThrow(
       "not implemented: onda 5 (giftCardProvider)"
     );

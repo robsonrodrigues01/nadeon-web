@@ -40,8 +40,7 @@ Desligar os formulários só impede envios novos. Para nada mais sair, nem o que
 
 A fila fica guardada e a exclusão por prazo continua. Ao devolver `FORMS_FROM_EMAIL` e publicar de novo, tudo o que
 esperava é enviado, mesmo com os formulários desligados. Os prazos de privacidade continuam correndo: atenda os pedidos
-pela consulta abaixo. Não apague `MAILYTE_API_KEY` para isso, porque outras partes do site usam a mesma chave, nem
-desligue o agendamento, porque aí os dados também param de vencer.
+pela consulta abaixo. Não desligue o agendamento para isso, porque aí os dados também param de vencer.
 
 `CRON_SECRET`: texto aleatório com 16 caracteres ou mais, sem espaço nem quebra de linha (o build
 falha se houver). Uma troca só vale depois de um novo deploy.
@@ -124,6 +123,9 @@ Códigos no alerta. Corrija a causa e reenvie com o comando acima; aqui não pre
 - `shopify_402`: a loja está congelada por falta de pagamento.
 - `shopify_refused`: a Shopify recusou algum campo. Veja a inscrição antes de reenviar.
 - outro `shopify_...`: erro novo. Procure o código na documentação da Admin API.
+
+A página `/account/email-preferences` usa o mesmo acesso (`email-preferences` em `PROVIDERS_LIVE`). Quem desliga uma das
+linhas ganha a etiqueta `no-human-news` ou `no-pet-news`, que os grupos de envio deixam de fora (ver `emails/README.md`).
 
 Endereço que a Shopify recusa não gera alerta: o registro fecha e vence em 30 dias.
 
