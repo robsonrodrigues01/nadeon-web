@@ -33,9 +33,11 @@ const RULES = {
     onExcess: "refuse",
     onHoneypot: "refuse",
   },
-  // A legal right: always stored, never refused.
+  // A legal right: always stored, never refused. The address limit keeps the
+  // automatic confirmation from flooding someone else's inbox.
   privacy: {
     perConnection: 10,
+    perAddress: 3,
     onExcess: "suspicious",
     onHoneypot: "suspicious",
   },

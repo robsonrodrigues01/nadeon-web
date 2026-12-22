@@ -259,15 +259,33 @@ describe("VIS-50 privacy requests", () => {
   describe("suspicious requests", () => {
     it("accepts every request over the limit and emails nobody right away", async () => {
       const ids = [];
-      for (let i = 0; i < 12; i++) ids.push(await ask("do_not_sell"));
+      for (let i = 0; i < 12; i++)
+        ids.push(await ask("do_not_sell", { email: `p${i}@example.com` }));
       expect(ids.map((id) => row(id).suspicious)).toEqual([
         ...Array(10).fill(false),
         true,
         true,
       ]);
       await backend.runAfterResponse();
-      expect(sentTo(PERSON.email)).toHaveLength(10);
+      expect(backend.sent).toHaveLength(20);
       expect(toSupport()).toHaveLength(10);
+    });
+
+    it("confirms at most 3 requests a day to one address, and still stores the rest", async () => {
+      const ids = [];
+      for (let i = 0; i < 5; i++) ids.push(await ask("do_not_sell"));
+      expect(ids.map((id) => row(id).suspicious)).toEqual([
+        false,
+        false,
+        false,
+        true,
+        true,
+      ]);
+      await backend.runAfterResponse();
+      expect(sentTo(PERSON.email)).toHaveLength(3);
+
+      vi.advanceTimersByTime(DAY);
+      expect(row(await ask("do_not_sell")).suspicious).toBe(false);
     });
 
     it("reach support in one digest with protocol and due date, and never the person", async () => {
