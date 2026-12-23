@@ -26,7 +26,7 @@ export function FormatFaq({ title, faqs }: FormatFaqProps) {
             {title}
           </h2>
           <div className="mt-6">
-            <Button href="/human/faq" variant="secondary">
+            <Button href="/faq" variant="secondary">
               All FAQs
             </Button>
           </div>

@@ -289,7 +289,7 @@ describe("W2-05 Route: Shop by format (/human/shop/[format])", () => {
     });
     expect(
       screen.getByRole("link", { name: "All FAQs" }).getAttribute("href")
-    ).toBe("/human/faq");
+    ).toBe("/faq");
   });
 
   it("emits JSON-LD breadcrumb and FAQ data", async () => {

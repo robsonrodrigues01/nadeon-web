@@ -31,6 +31,7 @@ import HumanQuizPage from "@/app/(human-quiz)/human/quiz/page";
 import PetQuizPage from "@/app/(pet-quiz)/pet/quiz/page";
 import OfferPage from "@/app/(shared)/offers/[oferta]/page";
 import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
 import { QuizResultHuman } from "@/components/commerce/quiz/quiz-result-human";
 import { QuizResultPet } from "@/components/commerce/quiz/quiz-result-pet";
 import {
@@ -109,6 +110,12 @@ describe("W4-40 kit and gift-card routes are unreachable", () => {
 });
 
 describe("W4-40 pages render without kit or gift-card entry points", () => {
+  it.each(["human", "pet"] as const)("%s header menu", (variant) => {
+    render(<Header variant={variant} />);
+    fireEvent.click(screen.getByRole("button", { name: /open.*menu/i }));
+    expectNoKitOrGiftEntryPoints();
+  });
+
   const cases: Array<[string, () => Promise<React.ReactElement>]> = [
     ["/human", () => HumanPage()],
     ["/human/shop", () => HumanShopPage()],

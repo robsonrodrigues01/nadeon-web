@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import Link from "next/link";
 import { Search, Menu, X } from "lucide-react";
+import { KITS_ENABLED } from "@/lib/launch";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { cartProvider, useCartStore } from "@/lib/providers/client";
@@ -37,7 +38,7 @@ const HUMAN_NAV_ITEMS: NavItem[] = [
       { label: "Powders", href: "/human/shop/powders" },
       { label: "Tinctures", href: "/human/shop/tinctures" },
       { label: "Topicals", href: "/human/shop/topicals" },
-      { label: "Kits", href: "/human/kits" },
+      ...(KITS_ENABLED ? [{ label: "Kits", href: "/human/kits" }] : []),
       { label: "Build your box", href: "/human/build-your-box" },
     ],
   },
@@ -55,7 +56,7 @@ const PET_NAV_ITEMS: NavItem[] = [
       { label: "Dogs", href: "/pet/dogs" },
       { label: "Cats", href: "/pet/cats" },
       { label: "Horses", href: "/pet/horses" },
-      { label: "Kits", href: "/pet/kits" },
+      ...(KITS_ENABLED ? [{ label: "Kits", href: "/pet/kits" }] : []),
       { label: "Build your box", href: "/pet/build-your-box" },
     ],
   },

@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Our Experts | Nadeon Labs",
-    description: "How experts shape every formula",
+    description: "How we check every formula",
     pathname: "/experts",
   });
 }
@@ -106,7 +106,7 @@ export default async function ExpertsPage() {
                 id="process-title"
                 className="font-archivo text-3xl font-extrabold uppercase"
               >
-                How experts shape every formula
+                How we check every formula
               </h2>
             </div>
             <ol className="grid gap-4 sm:grid-cols-2">

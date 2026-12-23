@@ -135,12 +135,12 @@
   "ingredients": [],
   "experts": [],
   "expertsPage": {
-    "eyebrow": "SCIENTIFIC ADVISORY BOARD",
+    "eyebrow": "OUR EXPERTS",
     "title": "The people behind the formulas",
-    "description": "Physicians and scientists review what goes into our human formulas. Their names and photos appear here once each advisor approves.",
-    "humanSection": "Human advisory board",
-    "humanDescription": "Medical doctors and scientists who review our human formulas, doses and label wording.",
-    "petSection": "Pet advisory board",
+    "description": "Our advisors will be listed here, with names and photos, once each one is confirmed.",
+    "humanSection": "Human advisors",
+    "humanDescription": "Advisors for our human formulas will be listed here once confirmed.",
+    "petSection": "Pet advisors",
     "petDescription": "Advisors for our dog, cat and horse formulas will be listed here once confirmed.",
     "clinicSection": "Partner veterinarians",
     "clinicDescription": "Partner veterinarians will be listed here once confirmed."
