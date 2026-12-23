@@ -12,7 +12,6 @@ import {
   HeroCarousel,
   WhoForSection,
   BestSellersSection,
-  ShopByNeedSection,
   DoseByWeightSection,
   WhyNmnSection,
   ChewOrOilSection,
@@ -63,10 +62,9 @@ export default async function PetPage() {
       >
         <HeroCarousel />
         <WhoForSection products={petProducts} />
-        <BestSellersSection products={petProducts.map(toProductCardData)} />
-        <ShopByNeedSection />
-        <DoseByWeightSection />
         <WhyNmnSection />
+        <BestSellersSection products={petProducts.map(toProductCardData)} />
+        <DoseByWeightSection />
         <ChewOrOilSection />
         <WhatToExpectSection />
         <QualityInNumbersSection

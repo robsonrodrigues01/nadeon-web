@@ -30,10 +30,7 @@ export function DoseByWeightSection() {
   const chews = tiers.findIndex((tier) => weight <= tier.max) + 1;
   const dose = `${chews} ${chews > 1 ? "chews" : "chew"}`;
   return (
-    <section
-      aria-labelledby="dose-by-weight-heading"
-      className="border-t border-border bg-bg text-fg"
-    >
+    <section aria-labelledby="dose-by-weight-heading" className="bg-bg text-fg">
       <div
         className={`${homeGrid} grid items-center gap-6 py-12 md:grid-cols-[37%_1fr] md:gap-[4vw] md:py-[max(3.5rem,4.6vw)]`}
       >

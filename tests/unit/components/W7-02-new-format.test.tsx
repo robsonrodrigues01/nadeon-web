@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import { getShopFormats } from "@/app/(human)/human/shop/[format]/_components/format-config";
 import { BestSellersSection } from "@/app/(pet)/pet/_components/best-sellers-section";
@@ -20,13 +20,12 @@ it("gives a new human format its own shop page and leaves known ones alone", () 
   ]);
 });
 
-it("gives a new pet format its own tab", async () => {
+it("shows a new pet format in the carousel", async () => {
   const [dog] = await mockCatalogProvider.getProducts({ species: "dog" });
   render(
     <BestSellersSection
       products={[{ ...dog, name: "New Paste", format: "Paste" }]}
     />
   );
-  fireEvent.click(screen.getByRole("tab", { name: /paste/i }));
   expect(screen.getAllByText("New Paste").length).toBeGreaterThan(0);
 });

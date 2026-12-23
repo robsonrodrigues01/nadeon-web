@@ -1,6 +1,5 @@
 export * from "./hero-carousel";
 export * from "./who-for-section";
-export * from "./shop-by-need-section";
 export * from "./dose-by-weight-section";
 export * from "./best-sellers-section";
 export * from "./why-nmn-section";

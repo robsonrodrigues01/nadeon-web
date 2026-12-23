@@ -14,7 +14,6 @@ import {
 import PetPage, { metadata } from "@/app/(pet)/pet/page";
 import { HeroCarousel } from "@/app/(pet)/pet/_components/hero-carousel";
 import { WhoForSection } from "@/app/(pet)/pet/_components/who-for-section";
-import { ShopByNeedSection } from "@/app/(pet)/pet/_components/shop-by-need-section";
 import { DoseByWeightSection } from "@/app/(pet)/pet/_components/dose-by-weight-section";
 import { BestSellersSection } from "@/app/(pet)/pet/_components/best-sellers-section";
 import { WhyNmnSection } from "@/app/(pet)/pet/_components/why-nmn-section";
@@ -57,10 +56,9 @@ describe("W2-03 Pet Home Route (/pet)", () => {
     for (const name of [
       "More good years together.",
       "Who are we shopping for?",
-      "Daily NMN for every pet",
-      "What does your dog need?",
-      "How many chews a day?",
       "Why NMN for pets?",
+      "Daily NMN for every pet",
+      "How many chews a day?",
       "Pick the format that fits",
       "Good things take a few weeks",
       "Release specs for every lot",
@@ -173,23 +171,6 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       expect(shopHorses.getAttribute("href")).toBe("/pet/horses");
     });
 
-    it("What does your dog need?: Longevity, Joints, Calm, Skin & coat", () => {
-      render(<ShopByNeedSection />);
-
-      expect(screen.getByText("Longevity")).toBeDefined();
-      expect(screen.getByText("Joints")).toBeDefined();
-      expect(screen.getByText("Calm")).toBeDefined();
-      expect(screen.getByText("Skin & coat")).toBeDefined();
-
-      const links = screen.getAllByRole("link");
-      expect(links.map((link) => link.getAttribute("href"))).toEqual([
-        "/pet/products/more-good-years",
-        "/pet/products/golden-years",
-        "/pet/products/still-sharp",
-        "/pet/products/shine-on",
-      ]);
-    });
-
     it("How many chews a day?: weight tiers and action buttons", () => {
       render(<DoseByWeightSection />);
 
@@ -235,35 +216,35 @@ describe("W2-03 Pet Home Route (/pet)", () => {
       }
     });
 
-    it("Best sellers: format tabs (Chews, Treats, Oils, Powder) and Add to cart buttons", async () => {
+    it("Best sellers: need tabs show the matching formulas", async () => {
       const products = await mockCatalogProvider.getProducts({ line: "pet" });
       render(<BestSellersSection products={products} />);
-
-      const chewsTab = screen.getByRole("tab", { name: "Chews" });
-      const treatsTab = screen.getByRole("tab", { name: "Treats" });
-      const oilsTab = screen.getByRole("tab", { name: "Oils & drops" });
-      const powderTab = screen.getByRole("tab", { name: "Powder" });
-
-      expect(chewsTab).toBeDefined();
-      expect(treatsTab).toBeDefined();
-      expect(oilsTab).toBeDefined();
-      expect(powderTab).toBeDefined();
-
-      // Default tab All has Add to cart buttons
-      const addToCartButtons = screen.getAllByRole("button", {
-        name: /^add to cart: /i,
-      });
-      expect(addToCartButtons.length).toBeGreaterThan(0);
-
-      // Switching tabs
-      fireEvent.click(treatsTab);
-      expect(treatsTab.getAttribute("aria-selected")).toBe("true");
-
-      fireEvent.click(oilsTab);
-      expect(oilsTab.getAttribute("aria-selected")).toBe("true");
-
-      fireEvent.click(powderTab);
-      expect(powderTab.getAttribute("aria-selected")).toBe("true");
+      const shown = (tab: string) => {
+        fireEvent.click(screen.getByRole("tab", { name: tab }));
+        return screen
+          .getAllByRole("button", { name: /^add to cart: /i })
+          .map((b) => b.getAttribute("aria-label")!.split(/: |, /)[1]);
+      };
+      expect(screen.getAllByRole("tab")).toHaveLength(5);
+      expect(shown("Longevity")).toEqual([
+        "More Good Time",
+        "Good Days",
+        "Second Wind",
+        "More Good Years Oil",
+      ]);
+      expect(shown("Joints")).toEqual([
+        "Golden Years",
+        "Golden Years Oil",
+        "High Jump",
+        "Long Stride",
+      ]);
+      expect(shown("Calm")).toEqual([
+        "Still Sharp",
+        "Still Sharp Oil",
+        "Purr Mode",
+      ]);
+      expect(shown("Skin & coat")).toEqual(["Shine On", "Shine On Oil"]);
+      expect(shown("All")).toHaveLength(products.length);
     });
 
     it("Why NMN for pets: 3 pillars with Claim", () => {

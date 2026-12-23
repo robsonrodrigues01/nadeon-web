@@ -289,24 +289,13 @@ describe("5.1 Semantic Elements: Entrada e Homes", () => {
       expect(shopChews.getAttribute("href")).toBe("/pet/dogs");
     });
 
-    it("renders format tabs (Chews, Treats, Oils, Powder) and product Add to cart", async () => {
-      const page = await PetPage();
-      render(page);
-
-      const chewsTab = screen.getByRole("tab", { name: "Chews" });
-      const treatsTab = screen.getByRole("tab", { name: "Treats" });
-      const oilsTab = screen.getByRole("tab", { name: "Oils & drops" });
-      const powderTab = screen.getByRole("tab", { name: "Powder" });
-
-      expect(chewsTab).toBeDefined();
-      expect(treatsTab).toBeDefined();
-      expect(oilsTab).toBeDefined();
-      expect(powderTab).toBeDefined();
-
-      const addToCartButtons = screen.getAllByRole("button", {
-        name: /^add to cart: /i,
-      });
-      expect(addToCartButtons.length).toBeGreaterThan(0);
+    it("renders need tabs and product Add to cart", async () => {
+      render(await PetPage());
+      for (const name of ["Longevity", "Joints", "Calm", "Skin & coat"])
+        expect(screen.getByRole("tab", { name })).toBeDefined();
+      expect(
+        screen.getAllByRole("button", { name: /^add to cart: /i }).length
+      ).toBeGreaterThan(0);
     });
 
     it("renders expectation, lot and bundle links", async () => {
