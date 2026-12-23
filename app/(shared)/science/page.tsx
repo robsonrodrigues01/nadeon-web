@@ -8,6 +8,8 @@ import { Footer } from "@/components/layout/footer";
 import { BottomCta } from "@/app/(human)/human/_components/bottom-cta";
 import { ScienceHero } from "./_components/science-hero";
 import { NadAndAge } from "./_components/nad-and-age";
+import { Research } from "./_components/research";
+import { STUDIES } from "./_components/research-data";
 import { NmnPathway } from "./_components/nmn-pathway";
 import { WhatNadDoes } from "./_components/what-nad-does";
 import { IngredientsSection } from "./_components/ingredients-section";
@@ -33,6 +35,15 @@ function buildFaqItems(bioHackDose: string | undefined): ScienceFaqItem[] {
       answer:
         "No. NMN is a precursor, the building block your cells convert into NAD+ in a single enzyme step. NAD+ is the coenzyme itself. We make formulas with each, and some people use both.",
     },
+    ...(STUDIES.length > 0
+      ? [
+          {
+            question: "Is there clinical research on NMN?",
+            answer:
+              "Yes, but it is still early. Several small studies in people found higher NAD+ levels in blood after taking NMN. Whether that leads to a health benefit is not yet established. These studies did not test Nadeon products.",
+          },
+        ]
+      : []),
     ...(bioHackDose
       ? [
           {
@@ -82,6 +93,7 @@ export default async function SciencePage() {
         <WhatNadDoes />
         <NmnPathway />
         <NadAndAge />
+        <Research studies={STUDIES} />
         <IngredientsSection ingredients={ingredients} />
         <HowWeTest hasReports={hasReports} />
         <ScienceQuestions items={faqItems} />
