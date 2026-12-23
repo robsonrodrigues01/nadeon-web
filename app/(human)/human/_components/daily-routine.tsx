@@ -18,9 +18,9 @@ export interface DailyRoutineProps {
   products: ProductCardData[];
   id: string;
   title: string;
-  /** Known tabs, "All" first. New catalog formats get their own tab. */
+  /** "All" first. Without matchesTab they are formats, and new ones get a tab. */
   tabs: string[];
-  matchesTab?: (format: string, tab: string) => boolean;
+  matchesTab?: (product: ProductCardData, tab: string) => boolean;
   quiz: {
     href: string;
     label: string;
@@ -35,7 +35,7 @@ export function DailyRoutine({
   id,
   title,
   tabs: baseTabs,
-  matchesTab = (format, tab) => format === tab,
+  matchesTab,
   quiz,
 }: DailyRoutineProps) {
   const panelId = `${id}-panel`;
@@ -44,16 +44,20 @@ export function DailyRoutine({
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const rail = useRef<HTMLDivElement>(null);
 
-  const tabs = [
-    ...baseTabs,
-    ...extraFormats(products, (format) =>
-      baseTabs.some((tab) => matchesTab(format, tab))
-    ),
-  ];
+  const tabs = matchesTab
+    ? baseTabs
+    : [
+        ...baseTabs,
+        ...extraFormats(products, (format) => baseTabs.includes(format)),
+      ];
   const shown =
     activeTab === "All"
       ? products
-      : products.filter(({ format }) => matchesTab(format, activeTab));
+      : products.filter((product) =>
+          matchesTab
+            ? matchesTab(product, activeTab)
+            : product.format === activeTab
+        );
 
   function measure() {
     const el = rail.current!;
@@ -145,7 +149,7 @@ export function DailyRoutine({
       <div className="mr-[5vw] flex min-h-[53px] items-end justify-between gap-4 border-b border-border">
         <div
           role="tablist"
-          aria-label="Filter products by format"
+          aria-label={`Filter products by ${matchesTab ? "need" : "format"}`}
           onKeyDown={handleTabKeyDown}
           className="-mb-px flex flex-1 flex-wrap justify-between gap-x-1 sm:justify-start sm:gap-x-7"
         >

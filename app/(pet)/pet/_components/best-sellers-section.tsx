@@ -7,22 +7,16 @@ export interface BestSellersSectionProps {
   products: ProductCardData[];
 }
 
-const TABS = ["All", "Chews", "Treats", "Oils & drops", "Powder"];
+const NEEDS = ["Joints", "Calm", "Skin & coat"];
 
-function matchesTab(rawFormat: string, tab: string): boolean {
-  const format = rawFormat.toLowerCase();
-  switch (tab) {
-    case "Chews":
-      return format.includes("chew");
-    case "Treats":
-      return format.includes("treat");
-    case "Oils & drops":
-      return format.includes("oil") || format.includes("drop");
-    case "Powder":
-      return format.includes("powder") || format.includes("top-dress");
-    default:
-      return format === tab.toLowerCase();
-  }
+/** The catalog opens the technical name with the need: "Joints · NMN 50 mg". */
+function matchesNeed(
+  { technicalName, species }: ProductCardData,
+  tab: string
+): boolean {
+  const need = NEEDS.find((name) => technicalName.startsWith(name));
+  // Same rule as the Dogs page: every other dog formula is for longevity.
+  return tab === "Longevity" ? !need && species === "dog" : need === tab;
 }
 
 export function BestSellersSection({ products }: BestSellersSectionProps) {
@@ -31,8 +25,8 @@ export function BestSellersSection({ products }: BestSellersSectionProps) {
       id="best-sellers"
       title="Daily NMN for every pet"
       products={products}
-      tabs={TABS}
-      matchesTab={matchesTab}
+      tabs={["All", "Longevity", ...NEEDS]}
+      matchesTab={matchesNeed}
       quiz={{
         href: "/pet/quiz",
         label: "Find the right formula",

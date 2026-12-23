@@ -16,7 +16,6 @@ const cards = [
     formats: "Chews, treats, oils and powder",
     href: "/pet/dogs",
     photo: "/heroes/pet-who-dog.webp",
-    pack: { src: "/products/golden-years.webp", width: 700, height: 1031 },
   },
   {
     name: "Cats",
@@ -24,7 +23,6 @@ const cards = [
     formats: "Drops",
     href: "/pet/cats",
     photo: "/heroes/pet-who-cat.webp",
-    pack: { src: "/products/purr-mode.webp", width: 700, height: 1850 },
   },
   {
     name: "Horses",
@@ -32,7 +30,6 @@ const cards = [
     formats: "Top-dress powders",
     href: "/pet/horses",
     photo: "/heroes/pet-who-horse.webp",
-    pack: { src: "/products/long-stride.webp", width: 700, height: 751 },
   },
 ];
 
@@ -43,7 +40,7 @@ export function WhoForSection({
 }) {
   return (
     <section aria-labelledby="who-for-heading" className="bg-bg text-fg">
-      <div className={`${homeGrid} pt-12 md:pt-[max(3.5rem,4.6vw)]`}>
+      <div className={`${homeGrid} py-12 md:py-[max(3.5rem,4.6vw)]`}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 id="who-for-heading" className={sectionTitle}>
             Who are we shopping for?
@@ -73,14 +70,6 @@ export function WhoForSection({
                   </span>
                 </span>
                 <span className="flex items-center gap-4 pt-3.5">
-                  <Image
-                    src={card.pack.src}
-                    width={card.pack.width}
-                    height={card.pack.height}
-                    alt=""
-                    sizes="4rem"
-                    className="h-20 w-14 shrink-0 object-contain"
-                  />
                   <span>
                     <span className={`${itemTitle} block`}>
                       {
