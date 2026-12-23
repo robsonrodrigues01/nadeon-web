@@ -18,19 +18,19 @@ afterEach(cleanup);
 beforeEach(() => {
   vi.clearAllMocks();
   contentProviderMock.getExpertsPage.mockResolvedValue({
-    eyebrow: "SCIENTIFIC ADVISORY BOARD",
+    eyebrow: "OUR EXPERTS",
     title: "The people behind the formulas",
     description:
-      "Physicians, scientists and veterinarians review what goes into every Nadeon formula, for people and for pets. Their names and photos appear here once each advisor approves.",
-    humanSection: "Human advisory board",
+      "Our advisors will be listed here, with names and photos, once each one is confirmed.",
+    humanSection: "Human advisors",
     humanDescription:
-      "Medical doctors and scientists who review our human formulas, doses and label wording.",
-    petSection: "Pet advisory board",
+      "Advisors for our human formulas will be listed here once confirmed.",
+    petSection: "Pet advisors",
     petDescription:
-      "Licensed veterinarians who review every chew, oil and drop for dogs, cats and horses.",
+      "Advisors for our dog, cat and horse formulas will be listed here once confirmed.",
     clinicSection: "Partner veterinarians",
     clinicDescription:
-      "Practicing vets who share feedback from real exam rooms, so our pet formulas fit everyday care.",
+      "Partner veterinarians will be listed here once confirmed.",
   });
   contentProviderMock.listExperts.mockResolvedValue([]);
   contentProviderMock.getExpertReviewProcess.mockResolvedValue([]);
@@ -49,11 +49,9 @@ describe("W5-11 /experts", () => {
       })
     ).toBeTruthy();
     expect(
-      screen.getByRole("heading", { name: "Human advisory board" })
+      screen.getByRole("heading", { name: "Human advisors" })
     ).toBeTruthy();
-    expect(
-      screen.getByRole("heading", { name: "Pet advisory board" })
-    ).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Pet advisors" })).toBeTruthy();
     expect(
       screen.getByRole("heading", { name: "Partner veterinarians" })
     ).toBeTruthy();

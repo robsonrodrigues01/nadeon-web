@@ -89,6 +89,9 @@ describe("W5-00a content contracts and mock", () => {
     expect(experts).toEqual([]);
     expect(glossary.description).toBe("To be confirmed");
     expect(expertsPage.title).toBe("The people behind the formulas");
+    expect(JSON.stringify(expertsPage)).not.toMatch(
+      /physicians?|doctors?|scientists?|advisory board/i
+    );
     expect(process).toHaveLength(4);
     expect(
       process.every((step) => step.description !== "To be confirmed")
