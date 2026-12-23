@@ -14,6 +14,39 @@ const DETAILS = [
   ["funding", "Funding"],
 ] as const;
 
+const DOTS_PER_ROW = 15;
+const tookNmnDot = "fill-accent stroke-accent";
+const otherDot = "fill-none stroke-fg/60";
+
+function PeopleDots({ people, tookNmn }: Pick<Study, "people" | "tookNmn">) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={`0 0 ${DOTS_PER_ROW * 10} ${Math.ceil(people / DOTS_PER_ROW) * 10}`}
+      className="mt-4 block w-full max-w-80 lg:max-w-[22vw]"
+    >
+      {Array.from({ length: people }, (_, index) => (
+        <circle
+          key={index}
+          cx={(index % DOTS_PER_ROW) * 10 + 5}
+          cy={Math.floor(index / DOTS_PER_ROW) * 10 + 5}
+          r={3.25}
+          data-nmn={index < tookNmn || undefined}
+          className={index < tookNmn ? tookNmnDot : otherDot}
+        />
+      ))}
+    </svg>
+  );
+}
+
+function LegendDot({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 10 10" className="size-[1em] shrink-0">
+      <circle cx={5} cy={5} r={3.75} className={className} />
+    </svg>
+  );
+}
+
 export function Research({ studies }: { studies: Study[] }) {
   if (studies.length === 0) return null;
 
@@ -41,7 +74,21 @@ export function Research({ studies }: { studies: Study[] }) {
           </div>
         </div>
 
-        <div className="mt-10 divide-y divide-fg/25 border-y border-fg/25 lg:mt-[4vw]">
+        <p
+          aria-hidden="true"
+          className={`${sectionText} mt-10 flex flex-wrap items-center gap-x-6 gap-y-1 lg:mt-[4vw]`}
+        >
+          <span>Each dot is one person.</span>
+          <span className="flex items-center gap-2">
+            <LegendDot className={tookNmnDot} />
+            Took NMN
+          </span>
+          <span className="flex items-center gap-2">
+            <LegendDot className={otherDot} />
+            Did not take NMN
+          </span>
+        </p>
+        <div className="mt-5 divide-y divide-fg/25 border-y border-fg/25 lg:mt-[1.5vw]">
           {studies.map((study) => (
             <article
               key={study.id}
@@ -58,6 +105,7 @@ export function Research({ studies }: { studies: Study[] }) {
                 <p className={`${sectionText} mt-2 text-pretty`}>
                   {study.participants}
                 </p>
+                <PeopleDots people={study.people} tookNmn={study.tookNmn} />
                 <a
                   href={study.href}
                   target="_blank"

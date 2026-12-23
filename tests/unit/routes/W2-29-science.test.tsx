@@ -436,7 +436,63 @@ describe("W2-29 /science How we test", () => {
   });
 });
 
+describe("W2-29 /science latest lab reports", () => {
+  const region = () =>
+    screen.queryByRole("region", { name: "Latest lab reports" });
+
+  it.each([
+    ["there are no lots", []],
+    ["the only lot is pending", [{ ...lot, status: "pending" as const }]],
+    ["the only lot failed", [{ ...lot, status: "failed" as const }]],
+    ["the only lot has no report", [{ ...lot, coaUrl: "" }]],
+    ["the lot is not a human product", [{ ...lot, productSlug: "unknown" }]],
+  ])("stays hidden when %s", async (_, lots) => {
+    vi.spyOn(labsProvider, "listLots").mockResolvedValue(lots);
+    await renderScience();
+    expect(region()).toBeNull();
+  });
+
+  it("shows only the newest passed lot of each product", async () => {
+    vi.spyOn(labsProvider, "listLots").mockResolvedValue([
+      lot,
+      { ...lot, lotNumber: "NEW LOT", manufacturedDate: "2026-06-01" },
+      {
+        ...lot,
+        lotNumber: "FAILED",
+        manufacturedDate: "2026-09-01",
+        status: "failed",
+      },
+    ]);
+    await renderScience();
+    const cards = within(region()!).getAllByRole("listitem");
+    expect(cards).toHaveLength(1);
+    const card = within(cards[0]);
+    expect(card.getByText("Lot NEW LOT")).toBeTruthy();
+    expect(
+      card
+        .getByRole("link", { name: "See report for BioHack" })
+        .getAttribute("href")
+    ).toBe("/lab-results?lot=NEW%20LOT");
+  });
+});
+
 describe("W2-29 /science research", () => {
+  it("draws one dot per person and marks who took NMN", async () => {
+    await renderScience();
+    for (const [name, people, tookNmn] of [
+      ["Christen et al., 2026", 65, 15],
+      ["Morifuji et al., 2024", 60, 30],
+      ["Okabe et al., 2022", 30, 15],
+    ] as const) {
+      const study = screen.getByRole("article", { name });
+      expect(study.querySelectorAll("circle")).toHaveLength(people);
+      expect(study.querySelectorAll("circle[data-nmn]")).toHaveLength(tookNmn);
+      // The drawing is hidden from screen readers, so the text must say the same.
+      expect(study.textContent).toMatch(new RegExp(`^.*?${people} .*adults`));
+      expect(study.textContent).toContain(`${tookNmn} of them took NMN.`);
+    }
+  });
+
   it("shows each approved study with its size, limit, funding and source", async () => {
     await renderScience();
     const research = within(
