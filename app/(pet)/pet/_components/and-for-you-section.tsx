@@ -20,7 +20,7 @@ export function AndForYouSection() {
         width={1839}
         height={855}
         sizes="(min-width: 48rem) 100vw, 170vw"
-        className="h-[78vw] w-full object-cover object-[72%_50%] mask-b-from-70% md:absolute md:inset-0 md:-z-10 md:h-full md:object-right md:mask-none"
+        className="h-[78vw] w-full object-cover object-[72%_50%] mask-b-from-70% md:absolute md:inset-0 md:-z-10 md:h-full md:object-right-top md:mask-none"
       />
       <div
         className={`${homeGrid} flex flex-col items-start justify-center gap-4 pb-12 md:min-h-[36vw] md:gap-[1.4vw] md:py-[3vw]`}
