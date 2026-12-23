@@ -40,7 +40,9 @@ export function NadAndAge() {
           <h2 id="nad-age" className={sectionTitle}>
             NAD+ and age
           </h2>
-          <p className={`${sectionText} mt-4 max-w-[60ch] text-pretty lg:mt-[1.25vw]`}>
+          <p
+            className={`${sectionText} mt-4 max-w-[60ch] text-pretty lg:mt-[1.25vw]`}
+          >
             Animal studies and some small human studies report lower NAD+ in
             certain older tissues. Results in people are mixed, and a 2026 study
             found that NAD+ in whole blood stayed stable with age. Where levels
