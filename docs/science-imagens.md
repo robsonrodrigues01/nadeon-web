@@ -1,0 +1,20 @@
+# Imagens da página Science
+
+Origem e licença de cada imagem da rota `/science`. Uma linha por arquivo; quem incluir foto nova registra aqui autor, página de origem e licença.
+
+| Lugar                         | Arquivo                           | Origem                                                                                                                | Licença ou situação                                 |
+| ----------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Abertura e passo 3 do caminho | `public/science/nad-molecule.svg` | Desenho próprio, com as coordenadas 2D do NAD+ no [PubChem, CID 5892](https://pubchem.ncbi.nlm.nih.gov/compound/5892) | Desenho da Nadeon; o PubChem é a fonte da estrutura |
+| What NAD+ does                | `public/science/cell.webp`        | `public/heroes/pathway-cell.webp`, da home, ampliada e com a borda alisada                                            | Mesma imagem que a home já usa                      |
+| Passo 1 do caminho            | `public/heroes/pathway-nmn.webp`  | Já usada na home                                                                                                      | Sem mudança                                         |
+| Passo 4 do caminho            | `public/heroes/pathway-cell.webp` | Já usada na home                                                                                                      | Sem mudança                                         |
+
+## Pendente
+
+- **Foto da abertura:** ainda não há foto escolhida. O desenho do NAD+ ocupa o lugar dela em `science-hero.tsx`. A foto precisa ser real, com licença comercial, e aprovada pelo Robson.
+
+## Como a molécula foi conferida
+
+- Fórmula do arquivo do PubChem: C21H27N7O14P2. Os 44 átomos do desenho são os que não são hidrogênio.
+- As cores mostram as duas metades que a enzima NMNAT junta: 22 átomos do NMN (creme) e 22 do AMP, que vem do ATP (dourado). O oxigênio entre os dois fósforos fica do lado do NMN.
+- O desenho mostra átomos e ligações, inclusive as duplas. Não mostra hidrogênios, cargas nem a orientação das ligações no espaço.
