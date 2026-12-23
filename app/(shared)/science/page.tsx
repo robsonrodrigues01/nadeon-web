@@ -12,6 +12,7 @@ import { NadDeclineSection } from "./_components/science-sections";
 import { NmnPathway } from "./_components/nmn-pathway";
 import { WhatNadDoes } from "./_components/what-nad-does";
 import { IngredientsSection } from "./_components/ingredients-section";
+import { HowWeTest } from "./_components/how-we-test";
 import { ScienceFaq, type ScienceFaqItem } from "./_components/science-faq";
 import {
   buildIngredientCards,
@@ -95,6 +96,7 @@ export default async function SciencePage() {
         <NmnPathway />
         <NadDeclineSection />
         <IngredientsSection ingredients={ingredients} />
+        <HowWeTest hasReports={hasReports} />
 
         <section
           aria-labelledby="science-faq-title"
