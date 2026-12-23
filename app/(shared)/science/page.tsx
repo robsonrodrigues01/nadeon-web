@@ -43,6 +43,16 @@ function buildFaqItems(bioHackDose: string | undefined): ScienceFaqItem[] {
             answer:
               "Yes, but it is still early. Several small studies in people found higher NAD+ levels in blood after taking NMN. Whether that leads to a health benefit is not yet established. These studies did not test Nadeon products.",
           },
+          {
+            question: "Is NMN better than NR?",
+            answer:
+              "There is no good evidence that it is. NR (nicotinamide riboside) is another form of vitamin B3 your body can use to make NAD+. In one 14-day study, NMN and NR raised NAD+ in blood by similar amounts.",
+          },
+          {
+            question: "Is it safe to take NMN long term?",
+            answer:
+              "Researchers do not know yet. A 2026 review found no clear increase in side effects in trials that lasted from 14 days to 24 weeks. Longer studies are still needed, so talk to your doctor first.",
+          },
         ]
       : []),
     ...(bioHackDose
@@ -56,7 +66,7 @@ function buildFaqItems(bioHackDose: string | undefined): ScienceFaqItem[] {
     {
       question: "Why do some formulas add resveratrol or TMG?",
       answer:
-        "Resveratrol is a plant polyphenol often paired with NMN and NAD+. TMG supports normal methylation, which NMN metabolism relies on.*",
+        "Resveratrol is a plant polyphenol often paired with NMN and NAD+. Research on taking either one together with NMN is still limited. TMG supports normal methylation.*",
     },
     {
       question: "Should I talk to my doctor first?",

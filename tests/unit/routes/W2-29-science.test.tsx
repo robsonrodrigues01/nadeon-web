@@ -119,11 +119,7 @@ describe("W2-29 /science content", () => {
     fireEvent.click(tmg.querySelector("summary") as HTMLElement);
     expect(tmg.open).toBe(true);
     expect(within(tmg).getByText("What it is")).toBeTruthy();
-    expect(
-      within(tmg).getByText(
-        "Supports normal methylation, which NMN metabolism relies on.*"
-      )
-    ).toBeTruthy();
+    expect(within(tmg).getByText("Supports normal methylation.*")).toBeTruthy();
     const link = within(tmg).getByRole("link");
     expect(link.textContent).toBe("Full Charge250 mg");
     expect(link.getAttribute("href")).toBe("/human/products/full-charge");
@@ -524,13 +520,36 @@ describe("W2-29 /science research", () => {
     }
   });
 
-  it("hides the section and its question without approved studies", async () => {
+  it("ends with what is known, what is not, and the review behind it", async () => {
+    await renderScience();
+    const research = within(
+      screen.getByRole("region", { name: "What the research says" })
+    );
+    for (const [title, point] of [
+      ["What we know so far", /no clear benefit for weight/],
+      ["What we do not know yet", /when people take NMN for years/],
+    ] as const) {
+      const block = research.getByRole("heading", { level: 3, name: title })
+        .parentElement as HTMLElement;
+      expect(within(block).getByText(point)).toBeTruthy();
+    }
+    expect(
+      research
+        .getByRole("link", { name: /^Read the 2026 review/ })
+        .getAttribute("href")
+    ).toBe("https://doi.org/10.3390/nu18142251");
+  });
+
+  it("hides the section and its questions without approved studies", async () => {
     const approved = STUDIES.splice(0);
     try {
       await renderScience();
       expect(screen.queryByText("What the research says")).toBeNull();
       expect(
         screen.queryByText("Is there clinical research on NMN?")
+      ).toBeNull();
+      expect(
+        screen.queryByText("Is it safe to take NMN long term?")
       ).toBeNull();
     } finally {
       STUDIES.push(...approved);
@@ -563,10 +582,12 @@ describe("W2-29 /science FAQ accordion", () => {
       "Is NMN the same as NAD+?": /^No\. NMN is a precursor/,
       "Is there clinical research on NMN?":
         /^Yes, but it is still early\. .* These studies did not test Nadeon products\.$/,
+      "Is NMN better than NR?": /^There is no good evidence that it is\./,
+      "Is it safe to take NMN long term?": /^Researchers do not know yet\./,
       "How much NMN is in BioHack?":
         /^BioHack has 500 mg of NMN per serving\. Check the label for the serving size\.$/,
       "Why do some formulas add resveratrol or TMG?":
-        /^Resveratrol is a plant polyphenol often paired with NMN and NAD\+\. TMG supports normal methylation, which NMN metabolism relies on\.\*$/,
+        /^Resveratrol is a plant polyphenol often paired with NMN and NAD\+\. Research on taking either one together with NMN is still limited\. TMG supports normal methylation\.\*$/,
       "Should I talk to my doctor first?":
         /^Yes, especially if you are pregnant or nursing, take medication or have a medical condition\.$/,
     };
