@@ -15,27 +15,21 @@ const cards = [
     species: "dog",
     formats: "Chews, treats, oils and powder",
     href: "/pet/dogs",
-    photo: { src: "/heroes/golden-years-d.webp", width: 1672, height: 941 },
-    position: "object-[78%_50%]",
-    pack: { src: "/products/golden-years.webp", width: 700, height: 1031 },
+    photo: "/heroes/pet-who-dog.webp",
   },
   {
     name: "Cats",
     species: "cat",
     formats: "Drops",
     href: "/pet/cats",
-    photo: { src: "/heroes/purr-mode-d.webp", width: 1672, height: 941 },
-    position: "object-[88%_50%]",
-    pack: { src: "/products/purr-mode.webp", width: 700, height: 1850 },
+    photo: "/heroes/pet-who-cat.webp",
   },
   {
     name: "Horses",
     species: "horse",
     formats: "Top-dress powders",
     href: "/pet/horses",
-    photo: { src: "/heroes/horses-d.webp", width: 2172, height: 724 },
-    position: "object-[72%_50%]",
-    pack: { src: "/products/long-stride.webp", width: 700, height: 751 },
+    photo: "/heroes/pet-who-horse.webp",
   },
 ];
 
@@ -46,7 +40,7 @@ export function WhoForSection({
 }) {
   return (
     <section aria-labelledby="who-for-heading" className="bg-bg text-fg">
-      <div className={`${homeGrid} pt-12 md:pt-[max(3.5rem,4.6vw)]`}>
+      <div className={`${homeGrid} py-12 md:py-[max(3.5rem,4.6vw)]`}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 id="who-for-heading" className={sectionTitle}>
             Who are we shopping for?
@@ -64,26 +58,18 @@ export function WhoForSection({
               >
                 <span className="relative block aspect-square overflow-hidden">
                   <Image
-                    src={card.photo.src}
-                    width={card.photo.width}
-                    height={card.photo.height}
+                    src={card.photo}
+                    width={1200}
+                    height={1200}
                     alt=""
-                    sizes="(min-width: 48rem) 55vw, 150vw"
-                    className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none ${card.position}`}
+                    sizes="(min-width: 48rem) 30vw, 82vw"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                   <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-fg/90 to-transparent px-5 pb-4 pt-20 font-archivo text-[clamp(2rem,3.6vw,5rem)] font-black leading-none tracking-tight text-bg md:px-[1.4vw]">
                     <span className="sr-only">Shop</span> {card.name}
                   </span>
                 </span>
                 <span className="flex items-center gap-4 pt-3.5">
-                  <Image
-                    src={card.pack.src}
-                    width={card.pack.width}
-                    height={card.pack.height}
-                    alt=""
-                    sizes="4rem"
-                    className="h-20 w-14 shrink-0 object-contain"
-                  />
                   <span>
                     <span className={`${itemTitle} block`}>
                       {
