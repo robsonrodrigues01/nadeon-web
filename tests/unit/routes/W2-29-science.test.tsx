@@ -273,17 +273,18 @@ describe("W2-29 /science buttons and links (catalog 5.7)", () => {
   });
 });
 
+const lot: LabLot = {
+  lotNumber: "TEST-LOT",
+  productSlug: "biohack",
+  productName: "BioHack",
+  manufacturedDate: "2026-01-01",
+  expiryDate: "2028-01-01",
+  coaUrl: "https://example.com/coa.pdf",
+  status: "passed",
+  testResults: [],
+};
+
 describe("W2-29 /science lab reports", () => {
-  const lot: LabLot = {
-    lotNumber: "TEST-LOT",
-    productSlug: "biohack",
-    productName: "BioHack",
-    manufacturedDate: "2026-01-01",
-    expiryDate: "2028-01-01",
-    coaUrl: "https://example.com/coa.pdf",
-    status: "passed",
-    testResults: [],
-  };
   it.each([
     ["there are no lots", []],
     ["the only lot is pending", [{ ...lot, status: "pending" as const }]],
@@ -291,8 +292,58 @@ describe("W2-29 /science lab reports", () => {
   ])("does not promise public reports when %s", async (_, lots) => {
     vi.spyOn(labsProvider, "listLots").mockResolvedValue(lots);
     const body = await renderScience();
+    expect(screen.getByText("First lots publishing soon")).toBeTruthy();
     expect(body.textContent).not.toContain("Public lab reports");
     expect(body.textContent).not.toContain("Clifton");
+  });
+});
+
+describe("W2-29 /science How we test", () => {
+  const section = () => screen.getByRole("region", { name: "How we test" });
+
+  it("shows only the three confirmed steps and how to find the lot without reports", async () => {
+    vi.spyOn(labsProvider, "listLots").mockResolvedValue([]);
+    await renderScience();
+    const test = within(section());
+    expect(
+      test
+        .getAllByRole("listitem")
+        .map((li) => li.textContent?.replace(/^\d+/, ""))
+    ).toEqual([
+      "We trace the raw material.",
+      "An independent lab tests every lot.",
+      "The lot number goes on the jar.",
+    ]);
+    expect(test.getByText("First lots publishing soon")).toBeTruthy();
+    expect(
+      test
+        .getByRole("link", { name: "How to find your lot number" })
+        .getAttribute("href")
+    ).toBe("/lab-results#lot-number-hint");
+    expect(test.queryByRole("link", { name: "Find my lot" })).toBeNull();
+    expect(
+      document
+        .getElementById("ingredients")!
+        .compareDocumentPosition(section()) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      section().compareDocumentPosition(
+        screen.getByRole("region", { name: "Science questions" })
+      ) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
+  it("links to the lookup once a report is published", async () => {
+    vi.spyOn(labsProvider, "listLots").mockResolvedValue([lot]);
+    await renderScience();
+    const test = within(section());
+    expect(
+      test.getByRole("link", { name: "Find my lot" }).getAttribute("href")
+    ).toBe("/lab-results");
+    expect(test.queryByText("First lots publishing soon")).toBeNull();
+    expect(
+      test.queryByRole("link", { name: "How to find your lot number" })
+    ).toBeNull();
   });
 });
 

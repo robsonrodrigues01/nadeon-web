@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { catalogProvider } from "@/lib/providers";
+import { catalogProvider, labsProvider } from "@/lib/providers";
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from "@/lib/seo";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
@@ -11,6 +11,7 @@ import { NadAndAge } from "./_components/nad-and-age";
 import { NmnPathway } from "./_components/nmn-pathway";
 import { WhatNadDoes } from "./_components/what-nad-does";
 import { IngredientsSection } from "./_components/ingredients-section";
+import { HowWeTest } from "./_components/how-we-test";
 import type { ScienceFaqItem } from "./_components/science-faq";
 import { ScienceQuestions } from "./_components/science-questions";
 import {
@@ -57,9 +58,13 @@ function buildFaqItems(bioHackDose: string | undefined): ScienceFaqItem[] {
 }
 
 export default async function SciencePage() {
-  const humanProducts = await catalogProvider.getProducts({ line: "human" });
+  const [humanProducts, lots] = await Promise.all([
+    catalogProvider.getProducts({ line: "human" }),
+    labsProvider.listLots(),
+  ]);
   const ingredients = buildIngredientCards(humanProducts);
   const faqItems = buildFaqItems(getNmnDose(humanProducts, "biohack"));
+  const hasReports = lots.some((lot) => lot.coaUrl && lot.status !== "pending");
 
   return (
     <>
@@ -81,6 +86,7 @@ export default async function SciencePage() {
         <NmnPathway />
         <NadAndAge />
         <IngredientsSection ingredients={ingredients} />
+        <HowWeTest hasReports={hasReports} />
         <ScienceQuestions items={faqItems} />
         <BottomCta />
       </main>
