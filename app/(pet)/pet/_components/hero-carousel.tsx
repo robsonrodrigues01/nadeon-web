@@ -8,14 +8,16 @@ import {
   outlineButton,
   primaryButton,
 } from "@/app/(human)/human/_components/home-grid";
+import { MobileSource } from "@/app/(human)/human/_components/mobile-source";
 import { Claim } from "@/components/commerce/product-card/claim";
 import motion from "@/components/hero-motion.module.css";
 import { useHeroSwipe } from "@/components/hero-swipe";
 import { Motes } from "@/components/motes";
 import { KITS_ENABLED } from "@/lib/launch";
 
-// Light slides use the "human" tone: the "pet" one would override the black
-// mobile banner (see data-mobile-theme in tokens.css).
+const compactButton =
+  "min-[20rem]:max-lg:flex-1 min-[20rem]:max-lg:px-2 max-lg:text-xs";
+
 const slides = [
   {
     title: "More good years together.",
@@ -28,7 +30,7 @@ const slides = [
       width: 1933,
       height: 814,
     },
-    mobile: "/heroes/pet-border-collie.webp",
+    mobile: "/heroes/pet-collie-portrait.webp",
     alt: "Border collie running through a meadow at dusk",
   },
   {
@@ -43,7 +45,7 @@ const slides = [
       : null,
     tone: "human",
     desktop: { src: "/heroes/golden-years-d.webp", width: 1672, height: 941 },
-    mobile: "/heroes/pet-golden-years.webp",
+    mobile: "/heroes/pet-golden-portrait.webp",
     alt: "Golden retriever beside Golden Years soft chews",
   },
   {
@@ -53,7 +55,7 @@ const slides = [
     secondary: { label: "How it works", href: "#how-it-works" },
     tone: "human",
     desktop: { src: "/heroes/purr-mode-d.webp", width: 1672, height: 941 },
-    mobile: "/heroes/pet-purr-mode.webp",
+    mobile: "/heroes/pet-purr-portrait.webp",
     alt: "Ginger Maine Coon beside a small bottle of Purr Mode drops",
   },
 ];
@@ -77,14 +79,13 @@ export function HeroCarousel() {
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${slides.length}: ${slide.title}`}
         data-theme={slide.tone}
-        data-mobile-theme="dark"
-        className="relative isolate flex flex-col bg-bg text-fg lg:min-h-[42vw] lg:justify-center"
+        className="relative isolate flex flex-col bg-bg text-fg sm:min-h-[42vw] sm:justify-center"
       >
         <div
-          className={`${homeGrid} pt-6 text-center lg:py-[3vw] lg:text-left`}
+          className={`${homeGrid} pt-6 text-center max-sm:pb-[100vw] sm:max-lg:pt-3 sm:max-lg:pb-12 lg:py-[3vw] lg:text-left`}
         >
           {/* All slides share one cell, so the longest text sets the height. */}
-          <div className="grid lg:w-[44%]">
+          <div className="grid sm:w-[44%]">
             {slides.map((item, i) => {
               const Heading = i === 0 ? "h1" : "h2";
               return (
@@ -94,20 +95,23 @@ export function HeroCarousel() {
                   inert={i !== current}
                   className={`col-start-1 row-start-1 self-center ${i === current ? "" : "invisible"}`}
                 >
-                  <Heading className="max-lg:px-7 text-balance font-archivo text-[clamp(1.75rem,calc(1.25rem+3vw),2.5rem)] font-black uppercase leading-[0.98] tracking-tight lg:text-[calc(1.3rem+2.9vw)]">
+                  <Heading className="max-sm:px-7 text-balance font-archivo text-[clamp(1.75rem,calc(1.25rem+3vw),2.5rem)] sm:max-lg:text-[4vw] font-black uppercase leading-[0.98] tracking-tight lg:text-[calc(1.3rem+2.9vw)]">
                     {item.title}
                   </Heading>
                   <p className="mx-auto mt-3 max-w-[36ch] text-sm leading-relaxed lg:mx-0 lg:mt-[1.2vw] lg:text-[calc(0.8rem+0.5vw)]">
                     <Claim>{item.body}</Claim>
                   </p>
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:mt-[1.6vw] lg:justify-start lg:gap-[1vw]">
-                    <Link href={item.primary.href} className={primaryButton}>
+                    <Link
+                      href={item.primary.href}
+                      className={`${primaryButton} ${compactButton}`}
+                    >
                       {item.primary.label}
                     </Link>
                     {item.secondary && (
                       <Link
                         href={item.secondary.href}
-                        className={`${outlineButton} bg-bg/50`}
+                        className={`${outlineButton} ${compactButton} bg-bg/50`}
                       >
                         {item.secondary.label}
                       </Link>
@@ -120,7 +124,7 @@ export function HeroCarousel() {
         </div>
 
         <picture>
-          <source media="(width < 64rem)" srcSet={slide.mobile} />
+          <MobileSource src={slide.mobile} media="(width < 40rem)" />
           <Image
             src={slide.desktop.src}
             alt={slide.alt}
@@ -128,22 +132,23 @@ export function HeroCarousel() {
             height={slide.desktop.height}
             sizes="100vw"
             loading="eager"
-            className="mt-3 aspect-[9/10] max-h-[70svh] w-full object-cover object-bottom md:object-[50%_72%] mask-t-from-85% lg:absolute lg:inset-0 lg:-z-10 lg:mt-0 lg:aspect-auto lg:h-full lg:max-h-none lg:object-right lg:mask-none"
+            fetchPriority={current === 0 ? "high" : "auto"}
+            className="absolute inset-x-0 bottom-0 -z-10 h-full w-full object-cover object-bottom max-sm:max-h-[177vw] max-sm:mask-t-from-90% sm:object-right"
           />
         </picture>
         {current === 0 && (
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 -z-10 aspect-[9/10] max-h-[70svh] lg:inset-0 lg:aspect-auto lg:max-h-none"
+            className="absolute inset-x-0 bottom-0 -z-10 h-full max-sm:max-h-[177vw]"
           >
             <picture className={`${motion.grass} absolute inset-0`}>
-              <source media="(width < 64rem)" srcSet={slide.mobile} />
+              <MobileSource src={slide.mobile} media="(width < 40rem)" />
               <Image
                 src={slide.desktop.src}
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover object-bottom md:object-[50%_72%] lg:object-right"
+                className="object-cover object-bottom sm:object-right"
               />
             </picture>
             <Motes kind="dust" className="inset-0" />
@@ -151,7 +156,7 @@ export function HeroCarousel() {
         )}
 
         <div
-          className={`${homeGrid} absolute inset-x-0 bottom-1 flex justify-center lg:bottom-[1vw] lg:justify-start`}
+          className={`${homeGrid} absolute inset-x-0 bottom-1 flex justify-center sm:justify-start lg:bottom-[1vw]`}
         >
           {slides.map((item, i) => (
             <button
