@@ -68,7 +68,7 @@ A prévia de PR não recebe chave nenhuma: os formulários e a conta são simula
 
 Enquanto o GitHub não estiver ligado a essa conta (Settings > Build), juntar na `main` não publica. Para publicar à mão,
 na `main` e com essas variáveis de build no ambiente:
-`pnpm exec opennextjs-cloudflare build && pnpm exec wrangler deploy`.
+`pnpm exec opennextjs-cloudflare build && pnpm exec opennextjs-cloudflare deploy`.
 
 ## Prazos
 
