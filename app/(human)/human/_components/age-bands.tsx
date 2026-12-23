@@ -65,30 +65,30 @@ export function AgeBands() {
               aria-label={`${range}, ${product}, ${formula}`}
               className="group min-w-0 snap-start focus-visible:-outline-offset-2"
             >
-              <div className="relative">
+              <div className="relative overflow-hidden">
                 <Image
                   src={`/age/${portrait}.webp`}
                   alt=""
                   width={1254}
                   height={1254}
                   sizes="(min-width: 48rem) 30vw, 79vw"
-                  className="aspect-square w-full object-cover"
+                  className="aspect-square w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-fg/85 to-transparent px-5 pb-4 pt-16 font-archivo text-4xl font-black leading-none text-bg-elevated lg:text-5xl">
-                  {range}
+                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-fg/85 to-transparent px-5 pb-4 pt-16 font-archivo text-4xl font-black leading-none text-bg-elevated lg:text-5xl [&>span]:inline-block [&>span]:transition-transform [&>span]:duration-500 group-hover:[&>span]:translate-x-14 group-focus-visible:[&>span]:translate-x-14 motion-reduce:[&>span]:transition-none">
+                  <span>{range}</span>
                 </span>
               </div>
               <div className="flex items-center gap-2 py-3 lg:gap-4">
-                <span className="relative h-20 w-10 shrink-0 lg:h-24 lg:w-12">
+                <span className="relative h-20 w-10 shrink-0 z-10 origin-bottom-left transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-150 group-focus-visible:-translate-y-1 group-focus-visible:scale-150 motion-reduce:transition-none lg:h-24 lg:w-12">
                   <Image
                     src={`/products/${slug}.webp`}
                     alt={`${product} - ${formula}`}
                     fill
-                    sizes="48px"
+                    sizes="82px"
                     className="object-contain"
                   />
                 </span>
-                <div className="min-w-0 wrap-anywhere">
+                <div className="min-w-0 wrap-anywhere transition-transform duration-500 ease-out group-hover:translate-x-7 group-focus-visible:translate-x-7 motion-reduce:transition-none">
                   <h3 className="font-archivo text-lg font-extrabold tracking-tight lg:text-2xl">
                     {product}
                   </h3>

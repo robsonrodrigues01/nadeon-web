@@ -1,0 +1,36 @@
+.ribs {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ribs {
+    display: block;
+    /* The phone crop shows the right 72% of the photo. */
+    --x: 54%;
+    --rx: 14%;
+    mask-image: radial-gradient(
+      var(--rx) 19% at var(--x) 37%,
+      black 82%,
+      transparent
+    );
+    transform-origin: var(--x) 52%;
+    animation: breathe 4.4s ease-in-out infinite;
+  }
+  @media (min-width: 48rem) {
+    .ribs {
+      --x: 66%;
+      --rx: 10%;
+    }
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: none;
+  }
+  42% {
+    transform: scale(1.006, 1.026);
+  }
+  55% {
+    transform: scale(1.006, 1.026);
+  }
+}

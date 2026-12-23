@@ -1,0 +1,29 @@
+/* Same fit as the photo, so the mask follows the rim of the box and the paws. */
+.window {
+  mask: url("/heroes/pet-subscribe-m-window.webp") 50% 70% / cover no-repeat;
+}
+@media (min-width: 48rem) {
+  .window {
+    mask: url("/heroes/pet-subscribe-d-window.webp") right / cover no-repeat;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .window {
+      view-timeline: --box block;
+    }
+    .dog {
+      animation: peek linear both;
+      animation-timeline: --box;
+      animation-range: cover 24% cover 46%;
+    }
+  }
+}
+@keyframes peek {
+  from {
+    transform: translateY(34%);
+  }
+  80% {
+    transform: translateY(-0.6%);
+  }
+}

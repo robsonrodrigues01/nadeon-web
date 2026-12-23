@@ -9,6 +9,7 @@ import {
   getSubscriptionDiscountPercentage,
   getUniqueSellingPlans,
 } from "@/lib/subscriptions/plan-utils";
+import styles from "./subscribe-save-section.module.css";
 
 export function SubscribeSaveSection({ products }: { products: Product[] }) {
   const discount = getSubscriptionDiscountPercentage(products);
@@ -35,14 +36,34 @@ export function SubscribeSaveSection({ products }: { products: Product[] }) {
       className="relative isolate scroll-mt-24 bg-[color-mix(in_srgb,var(--bg-elevated),var(--accent)_12%)] text-fg"
     >
       <picture>
-        <source media="(width < 48rem)" srcSet="/heroes/pet-subscribe-m.webp" />
+        <source
+          media="(width < 48rem)"
+          srcSet="/heroes/pet-subscribe-m-box.webp"
+        />
         <Image
-          src="/heroes/pet-subscribe-d.webp"
+          src="/heroes/pet-subscribe-d-box.webp"
           alt="French bulldog peeking out of a delivery box with three Nadeon packs"
           width={2172}
           height={724}
           sizes="100vw"
           className="aspect-square w-full object-cover object-[50%_70%] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-right"
+        />
+      </picture>
+      {/* The dog is its own layer, seen only above the rim of the box. */}
+      <picture
+        className={`${styles.window} absolute inset-x-0 top-0 block aspect-square overflow-clip md:inset-0 md:-z-10 md:aspect-auto`}
+      >
+        <source
+          media="(width < 48rem)"
+          srcSet="/heroes/pet-subscribe-m-dog.webp"
+        />
+        <Image
+          src="/heroes/pet-subscribe-d-dog.webp"
+          alt=""
+          width={2172}
+          height={724}
+          sizes="100vw"
+          className={`${styles.dog} size-full object-cover object-[50%_70%] md:object-right`}
         />
       </picture>
       <div

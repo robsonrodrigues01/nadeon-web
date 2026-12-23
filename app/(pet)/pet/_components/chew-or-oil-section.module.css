@@ -1,0 +1,136 @@
+/* Positions are in % of the 1000 px square photo. Hidden unless it plays. */
+.scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.scene > *,
+.dropper > * {
+  position: absolute;
+}
+.open,
+.cap {
+  left: 69%;
+  top: 37%;
+  width: 14.2%;
+  height: auto;
+}
+.dropper {
+  inset: 0;
+}
+.tube {
+  left: 75.3%;
+  top: 56.7%;
+  width: 1.4%;
+  height: 15%;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.drop {
+  left: 26.1%;
+  top: 45.6%;
+  width: 1.8%;
+  height: 2.6%;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background: radial-gradient(circle at 35% 65%, white, var(--accent) 45%);
+  transform: scale(0);
+  transform-origin: top;
+}
+.splash {
+  left: 23%;
+  top: 56.5%;
+  width: 8%;
+  height: 4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent), white 50%),
+    transparent
+  );
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-seen] > .scene {
+    animation: show 4.4s 0.5s step-end;
+  }
+  [data-seen] .dropper {
+    animation: carry 4.4s 0.5s ease-in-out;
+  }
+  [data-seen] .tube {
+    animation: pull 4.4s 0.5s ease-in-out;
+  }
+  [data-seen] .drop {
+    animation: fall 4.4s 0.5s;
+  }
+  [data-seen] .splash {
+    animation: glint 4.4s 0.5s;
+  }
+}
+@keyframes show {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+  }
+}
+/* The tube grows as fast as the cap rises, so it seems to slide out. */
+@keyframes carry {
+  from,
+  to {
+    transform: none;
+  }
+  18%,
+  82% {
+    transform: translateY(-18%);
+  }
+  42%,
+  62% {
+    transform: translate(-49%, -26%);
+  }
+}
+@keyframes pull {
+  from,
+  to {
+    transform: scaleY(0);
+  }
+  18%,
+  82% {
+    transform: scaleY(1);
+  }
+}
+@keyframes fall {
+  from,
+  43% {
+    transform: scale(0);
+  }
+  51% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  57% {
+    opacity: 1;
+    transform: translateY(440%) scaleY(1.3);
+  }
+  58%,
+  to {
+    opacity: 0;
+    transform: translateY(440%);
+  }
+}
+@keyframes glint {
+  from,
+  56% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    opacity: 0.9;
+  }
+  74%,
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}

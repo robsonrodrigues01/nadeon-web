@@ -2,6 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { MobileSource } from "./mobile-source";
 import { homeGrid } from "./home-grid";
+import { Seen } from "@/components/seen";
+import styles from "./subscribe-section.module.css";
 import Link from "next/link";
 import type { Product } from "@/lib/contracts/catalog";
 import { KITS_ENABLED } from "@/lib/launch";
@@ -47,6 +49,10 @@ export function SubscribeSection({ products }: { products: Product[] }) {
           className="aspect-[1.15] w-full object-cover object-[center_65%] md:aspect-[1.65] md:object-right lg:absolute lg:inset-0 lg:-z-10 lg:h-full lg:object-center"
         />
       </picture>
+      <Seen
+        aria-hidden="true"
+        className={`${styles.shine} pointer-events-none absolute inset-x-0 top-0 aspect-[1.15] overflow-hidden mix-blend-overlay md:aspect-[1.65] lg:-z-10 lg:aspect-auto lg:h-full`}
+      />
       <div
         className={`${homeGrid} py-8 lg:flex lg:min-h-[33.333vw] lg:flex-col lg:items-start lg:justify-center lg:py-[2vw]`}
       >

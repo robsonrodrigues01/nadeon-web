@@ -14,7 +14,6 @@ export function useHeroSwipe(total: number) {
   const root = useRef<HTMLElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const outgoing = useRef<HTMLElement | null>(null);
-  const direction = useRef(1);
   const reduced = () =>
     window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   function move(delta: number) {
@@ -38,7 +37,6 @@ export function useHeroSwipe(total: number) {
         pointerEvents: "none",
       });
       outgoing.current = copy;
-      direction.current = Math.sign(delta);
     }
     setCurrent(next);
   }
@@ -49,17 +47,53 @@ export function useHeroSwipe(total: number) {
     );
     if (!copy || !slide) return;
     outgoing.current = null;
-    const distance = direction.current * root.current!.clientWidth;
     root.current!.append(copy);
-    const timing = { duration: 500, easing: "ease-in-out" };
-    const shift = (x: number) => ({ transform: `translateX(${x}px)` });
-    const leaving = copy.animate([shift(0), shift(-distance)], timing);
-    const arriving = slide.animate([shift(distance), shift(0)], timing);
-    leaving.onfinish = () => copy.remove();
+    const running: Animation[] = [];
+    const text = (el: HTMLElement) =>
+      el.querySelector<HTMLElement>('[aria-hidden="false"]');
+    let cancelled = false;
+    function fade() {
+      if (cancelled) return;
+      const leaving = copy!.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 700,
+        easing: "ease-in-out",
+        fill: "forwards",
+      });
+      leaving.onfinish = () => copy!.remove();
+      running.push(leaving);
+      // The old words leave first, so the two texts never overlap.
+      const oldText = text(copy!)?.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 200,
+        fill: "forwards",
+      });
+      if (oldText) running.push(oldText);
+      [...(text(slide!)?.children ?? [])].forEach((line, i) =>
+        running.push(
+          line.animate(
+            [
+              { opacity: 0, transform: "translateY(1rem)" },
+              { opacity: 1, transform: "none" },
+            ],
+            {
+              duration: 500,
+              delay: 250 + i * 70,
+              easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+              fill: "backwards",
+            }
+          )
+        )
+      );
+    }
+    // Keep the old photo until the new one can paint, for one second at most.
+    const photo = slide.querySelector("img");
+    Promise.race([
+      photo?.decode().catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, 1000)),
+    ]).then(fade);
     return () => {
+      cancelled = true;
       copy.remove();
-      leaving.cancel();
-      arriving.cancel();
+      running.forEach((animation) => animation.cancel());
     };
   }, [current]);
   useEffect(() => {
@@ -108,5 +142,5 @@ export function useHeroSwipe(total: number) {
       )}
     </button>
   );
-  return { root, touch, playback, current, move };
+  return { root, touch, playback, paused, current, move };
 }

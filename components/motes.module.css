@@ -1,0 +1,59 @@
+.mote {
+  position: absolute;
+  width: calc(var(--size) * var(--unit));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+}
+.drops {
+  --unit: clamp(0.4rem, 0.85vw, 1rem);
+}
+.drops .mote {
+  background:
+    radial-gradient(circle at 32% 28%, white 0 9%, transparent 22%),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--accent) 30%, transparent) 40%,
+      var(--accent) 72%
+    );
+}
+.dust {
+  --unit: clamp(0.45rem, 0.8vw, 1rem);
+}
+.dust .mote {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent), white 55%) 20%,
+    color-mix(in srgb, var(--accent) 60%, transparent) 50%,
+    transparent 72%
+  );
+  box-shadow: 0 0 0.6rem 0.1rem
+    color-mix(in srgb, var(--accent) 45%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mote {
+    animation: drift linear infinite;
+  }
+  :global([data-paused="true"]) .mote {
+    animation-play-state: paused;
+  }
+}
+@keyframes drift {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(2vw, -7vw);
+  }
+  75% {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    transform: translate(0.5vw, -15vw);
+  }
+}

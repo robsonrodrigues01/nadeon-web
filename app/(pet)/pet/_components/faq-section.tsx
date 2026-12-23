@@ -9,6 +9,7 @@ import {
   sectionTitle,
 } from "@/app/(human)/human/_components/home-grid";
 import { PET_FAQS } from "./faq-data";
+import styles from "./faq-section.module.css";
 
 export function FaqSection() {
   return (
@@ -35,7 +36,7 @@ export function FaqSection() {
           </div>
           <div className="divide-y divide-fg/25 border-y border-fg/25">
             {PET_FAQS.map((faq) => (
-              <details key={faq.question} className="group">
+              <details key={faq.question} className={`group ${styles.item}`}>
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-accent-ui md:py-[max(.75rem,1vw)] [&::-webkit-details-marker]:hidden">
                   <span className={itemTitle}>{faq.question}</span>
                   <Plus
@@ -43,9 +44,13 @@ export function FaqSection() {
                     className="size-[clamp(1.5rem,1.6vw,2.5rem)] shrink-0 text-accent-text transition-transform group-open:rotate-45 motion-reduce:transition-none"
                   />
                 </summary>
-                <p className={`${sectionText} max-w-prose pb-5 text-fg-muted`}>
-                  {faq.answer}
-                </p>
+                <div className={`${styles.answer} text-fg-muted`}>
+                  <p
+                    className={`${sectionText} min-h-0 max-w-prose overflow-hidden after:block after:h-5`}
+                  >
+                    {faq.answer}
+                  </p>
+                </div>
               </details>
             ))}
           </div>

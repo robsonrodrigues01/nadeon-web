@@ -90,16 +90,17 @@ export function FaqAccordion({ faqs = HUMAN_FAQS }: FaqAccordionProps) {
                       </span>
                     </span>
                   </button>
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      className={`${sectionText} mt-4 max-w-prose text-fg-muted`}
-                    >
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    aria-hidden={!isOpen}
+                    className={`${sectionText} grid max-w-prose text-fg-muted transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}
+                  >
+                    <p className="min-h-0 overflow-hidden before:block before:h-4">
+                      {faq.answer}
+                    </p>
+                  </div>
                 </div>
               );
             })}
