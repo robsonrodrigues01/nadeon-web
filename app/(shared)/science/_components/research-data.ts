@@ -3,6 +3,9 @@ export interface Study {
   /** First author and year, never the paper's own title: some of them promise results. */
   title: string;
   participants: string;
+  /** Drawn as dots. Must match the numbers in `participants`. */
+  people: number;
+  tookNmn: number;
   measured: string;
   found: string;
   limit: string;
@@ -17,6 +20,8 @@ export const STUDIES: Study[] = [
     id: "christen-2026",
     title: "Christen et al., 2026",
     participants: "65 healthy adults. 15 of them took NMN.",
+    people: 65,
+    tookNmn: 15,
     measured:
       "NAD+ in whole blood after 14 days of NMN (1,000 mg a day), one of two related compounds or a placebo.",
     found: "Blood NAD+ was higher with NMN than with the placebo.",
@@ -29,7 +34,9 @@ export const STUDIES: Study[] = [
   {
     id: "morifuji-2024",
     title: "Morifuji et al., 2024",
-    participants: "60 adults aged 65 to 75.",
+    participants: "60 adults aged 65 to 75. 30 of them took NMN.",
+    people: 60,
+    tookNmn: 30,
     measured:
       "A stepping test and NAD+ in blood, over 12 weeks of NMN (250 mg a day) or a placebo.",
     found:
@@ -43,6 +50,8 @@ export const STUDIES: Study[] = [
     id: "okabe-2022",
     title: "Okabe et al., 2022",
     participants: "30 healthy adults. 15 of them took NMN.",
+    people: 30,
+    tookNmn: 15,
     measured:
       "Lab tests and NAD+ in whole blood, over 12 weeks of NMN (250 mg a day) or a placebo.",
     found:
