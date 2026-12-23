@@ -54,10 +54,10 @@ describe("Route /human/products/[slug] (W2-06)", () => {
       expect(metadata.title).toBe("BioHack | Nadeon Labs");
       expect(metadata.description).toBeDefined();
       expect(metadata.alternates?.canonical).toBe(
-        "https://nadeonlabs.com/human/products/biohack"
+        "https://www.nadeonlabs.com/human/products/biohack"
       );
       expect(metadata.alternates?.languages?.["en-US"]).toBe(
-        "https://nadeonlabs.com/human/products/biohack"
+        "https://www.nadeonlabs.com/human/products/biohack"
       );
     });
 
@@ -120,7 +120,7 @@ describe("Route /human/products/[slug] (W2-06)", () => {
       expect(
         new URL(
           image.getAttribute("src")!,
-          "https://nadeonlabs.com"
+          "https://www.nadeonlabs.com"
         ).searchParams.get("url")
       ).toBe(product!.images[0]);
       expect(image.getAttribute("sizes")).toBe(

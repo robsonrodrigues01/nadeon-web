@@ -24,7 +24,7 @@ describe("W2-33: /legal/privacy route", () => {
       expect(metadata.title).toContain("Privacy Policy");
       expect(metadata.title).toContain("Nadeon");
       expect(metadata.alternates?.canonical).toBe(
-        "https://nadeonlabs.com/legal/privacy"
+        "https://www.nadeonlabs.com/legal/privacy"
       );
     });
   });

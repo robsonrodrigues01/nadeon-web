@@ -21,7 +21,7 @@ describe("W2-32: /shipping-returns route", () => {
       expect(metadata.title).toContain("Nadeon");
       expect(metadata.title).toMatch(/shipping/i);
       expect(metadata.alternates?.canonical).toBe(
-        "https://nadeonlabs.com/shipping-returns"
+        "https://www.nadeonlabs.com/shipping-returns"
       );
     });
   });

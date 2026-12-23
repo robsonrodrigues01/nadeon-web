@@ -50,7 +50,7 @@ describe("W2-35: /legal/accessibility route", () => {
       expect(metadata.title).toContain("Accessibility Statement");
       expect(metadata.title).toContain("Nadeon Labs");
       expect(metadata.alternates?.canonical).toBe(
-        "https://nadeonlabs.com/legal/accessibility"
+        "https://www.nadeonlabs.com/legal/accessibility"
       );
       expect(metadata.description).toBeDefined();
     });

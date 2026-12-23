@@ -53,7 +53,7 @@ describe("W2-07 Route: Kits (`/human/kits`)", () => {
   it("exports SEO metadata with canonical `/human/kits`", () => {
     expect(metadata.title).toMatch(/Kits & bundles/);
     expect(metadata.alternates?.canonical).toBe(
-      "https://nadeonlabs.com/human/kits"
+      "https://www.nadeonlabs.com/human/kits"
     );
     expect(metadata.description).toMatch(/Clifton, NJ/);
   });
@@ -225,7 +225,7 @@ describe("W2-07 Route: Kit detail (`/human/kits/[slug]`)", () => {
     });
     expect(meta.title).toBe("Energy Duo | Nadeon Labs");
     expect(meta.alternates?.canonical).toBe(
-      "https://nadeonlabs.com/human/kits/energy-duo"
+      "https://www.nadeonlabs.com/human/kits/energy-duo"
     );
   });
 

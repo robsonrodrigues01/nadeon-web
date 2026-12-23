@@ -4,7 +4,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { KITS_ENABLED } from "@/lib/launch";
 import { catalogProvider } from "@/lib/providers";
-import { buildMetadata, JsonLd } from "@/lib/seo";
+import { DEFAULT_SITE_URL, buildMetadata, JsonLd } from "@/lib/seo";
 
 import { Hero } from "./_components/hero";
 import { DogProductsSection } from "./_components/dog-products-section";
@@ -34,14 +34,14 @@ export default async function DogsPage() {
     name: "Shop for Dogs - Nadeon Pet",
     description:
       "NMN soft chews, treats, oils and powder. Dosed by weight, made in our Clifton, NJ lab.",
-    url: "https://nadeonlabs.com/pet/dogs",
+    url: `${DEFAULT_SITE_URL}/pet/dogs`,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: dogProducts.map((p, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: p.name,
-        url: `https://nadeonlabs.com/pet/products/${p.slug}`,
+        url: `${DEFAULT_SITE_URL}/pet/products/${p.slug}`,
       })),
     },
   };
