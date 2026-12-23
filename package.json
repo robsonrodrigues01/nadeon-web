@@ -23,8 +23,8 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.6",
-    "@neondatabase/serverless": "^1.2.2",
     "@next/mdx": "^16.4.6",
+    "@opennextjs/cloudflare": "1.21.0",
     "@shopify/hydrogen-react": "^2026.4.4",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -55,7 +55,8 @@
     "prettier": "^3.10.1",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "wrangler": "4.177.0"
   },
   "packageManager": "pnpm@12.18.0"
 }

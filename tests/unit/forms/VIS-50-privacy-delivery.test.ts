@@ -7,9 +7,6 @@ import {
 import { HONEYPOT_NAME } from "@/lib/forms/honeypot";
 import { TURNSTILE_FIELD } from "@/lib/forms/turnstile-field";
 
-vi.mock("@neondatabase/serverless", async () => ({
-  neon: (await import("@/tests/fixtures/forms-backend")).neon,
-}));
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/server")>()),
   after: (await import("@/tests/fixtures/forms-backend")).after,
@@ -99,11 +96,10 @@ describe("VIS-50 privacy requests", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubEnv("PROVIDERS", "");
     vi.stubEnv("PROVIDERS_LIVE", "forms");
-    vi.stubEnv("DATABASE_URL", "postgres://test");
     vi.stubEnv("MAILYTE_API_KEY", "test-key");
     vi.stubEnv("FORMS_FROM_EMAIL", "forms@nadeonlabs.com");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "");
-    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_ENV", "production");
     vi.stubEnv("CRON_SECRET", SECRET);
   });
 
@@ -242,7 +238,7 @@ describe("VIS-50 privacy requests", () => {
   });
 
   it("sends the person's email to the test inbox outside production", async () => {
-    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("SITE_ENV", "preview");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "inbox@example.org");
     await ask("access");
     await backend.runAfterResponse();

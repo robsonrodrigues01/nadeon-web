@@ -6,9 +6,6 @@ import {
   ROBOT_CHECK,
 } from "@/tests/fixtures/forms-backend";
 
-vi.mock("@neondatabase/serverless", async () => ({
-  neon: (await import("@/tests/fixtures/forms-backend")).neon,
-}));
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/server")>()),
   after: (await import("@/tests/fixtures/forms-backend")).after,
@@ -63,11 +60,10 @@ describe("VIS-46 contact and accessibility delivery", () => {
     errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubEnv("PROVIDERS", "");
     vi.stubEnv("PROVIDERS_LIVE", "forms");
-    vi.stubEnv("DATABASE_URL", "postgres://test");
     vi.stubEnv("MAILYTE_API_KEY", "test-key");
     vi.stubEnv("FORMS_FROM_EMAIL", "forms@nadeonlabs.com");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "");
-    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_ENV", "production");
   });
 
   afterEach(() => {
@@ -120,7 +116,7 @@ describe("VIS-46 contact and accessibility delivery", () => {
 
   it.each([
     ["the database is down", () => (backend.databaseError = new Error("boom"))],
-    ["there is no database", () => vi.stubEnv("DATABASE_URL", undefined)],
+    ["there is no database", () => (backend.hasDatabase = false)],
   ])("reports an error and sends nothing when %s", async (_name, arrange) => {
     arrange();
     expect(await sendContact()).toEqual({ status: "error" });
@@ -172,9 +168,9 @@ describe("VIS-46 contact and accessibility delivery", () => {
   });
 
   it.each(["preview", "development", undefined])(
-    "sends only to the test inbox when VERCEL_ENV is %s",
+    "sends only to the test inbox when SITE_ENV is %s",
     async (env) => {
-      vi.stubEnv("VERCEL_ENV", env);
+      vi.stubEnv("SITE_ENV", env);
       vi.stubEnv("FORMS_TEST_RECIPIENT", "inbox@example.org");
       await sendContact();
       await backend.runAfterResponse();
@@ -184,7 +180,7 @@ describe("VIS-46 contact and accessibility delivery", () => {
   );
 
   it("sends nothing outside production without a test inbox", async () => {
-    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("SITE_ENV", "preview");
     expect(await sendContact()).toEqual({ status: "sent" });
     await backend.runAfterResponse();
     expect(backend.sent).toEqual([]);

@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nadeon-web",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "images": { "binding": "IMAGES" },
+  "d1_databases": [
+    {
+      "binding": "FORMS_DB",
+      "database_name": "nadeon-forms",
+      "database_id": "63008e74-45aa-4b7d-b94b-b769c9a56fbd",
+      "migrations_dir": "db",
+    },
+  ],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "nadeon-web" }],
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/30 * * * *"] },
+  // Keys are secrets of the Worker, never here: this repository is public.
+  "vars": { "SITE_ENV": "production" },
+  // Pull request previews inherit nothing from above: no keys and no database, so forms stay simulated.
+  "previews": {
+    "vars": { "SITE_ENV": "preview" },
+    "images": { "binding": "IMAGES" },
+  },
+}

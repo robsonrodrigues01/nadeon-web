@@ -28,7 +28,6 @@ test.beforeAll(async () => {
         NODE_OPTIONS: `--require "${preload}"`,
         PROVIDERS: "",
         PROVIDERS_LIVE: "forms",
-        DATABASE_URL: "postgres://user:password@db.example.test/forms",
         CRON_SECRET: "e2e-counter-key-only",
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: "e2e-site-key",
         TURNSTILE_SECRET_KEY: "e2e-secret-key",
@@ -53,7 +52,7 @@ async function visit(page: Page, width: number, route: string) {
   visitors += 1;
   await page.setViewportSize({ width, height: 800 });
   await page.setExtraHTTPHeaders({
-    "x-forwarded-for": `203.0.113.${visitors}`,
+    "cf-connecting-ip": `203.0.113.${visitors}`,
   });
   await page.goto(ORIGIN + route, { waitUntil: "networkidle" });
   return `visitor-${visitors}@example.com`;

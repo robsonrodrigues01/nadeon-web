@@ -1,16 +1,24 @@
 # Operação dos envios de formulário
 
-Os comandos rodam no SQL Editor do Neon, no banco certo: `nadeon_forms_preview` (prévia) ou
-`nadeon_forms` (produção), no projeto `nadeon-labs`. O `neondb` é de outro app: não mexa nele.
-Os arquivos numerados desta pasta criam a tabela e são aplicados em ordem, uma vez por banco.
+Os dados ficam no banco D1 `nadeon-forms`, na mesma conta da Cloudflare do site, guardados nos Estados Unidos. Só o
+Worker `nadeon-web` entra nele, pela ligação `FORMS_DB` do `wrangler.jsonc`: não há senha de banco. A prévia não tem banco.
 
-O site entra com um usuário limitado por banco: `nadeon_forms_app` (produção) e `nadeon_forms_preview_app`
-(prévia). Eles só leem, gravam e apagam linhas dessas tabelas. Se um arquivo novo criar outra tabela, dê o acesso:
-`grant select, insert, update, delete on <tabela> to <usuário>;`.
+Os comandos SQL deste arquivo rodam no painel da Cloudflare, em Storage & Databases > D1 > `nadeon-forms` > Console.
+As horas são texto em UTC, sempre no formato `2026-12-23T18:00:00.000Z`. Escreva-as como nos comandos abaixo, porque o
+site as compara como texto.
+
+Os arquivos numerados desta pasta criam as tabelas. Depois de juntar um novo, aplique antes de publicar o código que usa:
+`pnpm exec wrangler d1 migrations apply nadeon-forms --remote`.
+
+O D1 permite voltar o banco a qualquer minuto dos últimos 7 dias (Time Travel): `pnpm exec wrangler d1 time-travel --help`.
+O plano grátis aceita 100 mil linhas gravadas por dia. Acima disso, os formulários mostram erro até a meia-noite UTC.
+
+Os envios de antes da mudança também estão no Neon (`nadeon_forms`, projeto `nadeon-labs`), que o site não usa mais.
 
 ## A rodada agendada
 
-O `vercel.json` chama `GET /api/cron/forms` a cada 30 minutos (Vercel Schedules, em Beta).
+O site roda na Cloudflare (Worker `nadeon-web`). O horário fica em `triggers.crons` no `wrangler.jsonc` e o `worker.mjs`
+chama `GET /api/cron/forms` a cada 30 minutos.
 Cada rodada, nesta ordem:
 
 1. apaga o que venceu, inclusive o contador de envios;
@@ -22,44 +30,41 @@ Mensagens e inscrições são duas filas separadas: as mensagens saem pelo Maily
 encontra limite ou falha temporária, só ela espera; a outra e o resumo de falhas seguem. O resumo de falhas sai
 como mensagem, então espera junto com elas.
 
-A rodada acontece sempre que existem `DATABASE_URL` e `CRON_SECRET`, mesmo com os formulários desligados
+A rodada acontece sempre que existem o banco e `CRON_SECRET`, mesmo com os formulários desligados
 (`PROVIDERS_LIVE` sem `forms`): o que já foi aceito ainda é entregue e os dados vencem no prazo.
 
-- 204: normal. Também sem `DATABASE_URL`, ou com os formulários desligados e a tabela ainda não criada.
+- 204: normal. Também onde não há banco, como na prévia.
 - 401: `CRON_SECRET` ausente ou errado.
-- 500: banco fora do ar, ou formulários ligados sem a tabela criada.
+- 500: banco fora do ar ou sem as tabelas.
 
-Sem as chaves do Mailyte, ou sem `FORMS_TEST_RECIPIENT` fora de produção, a rodada só apaga o que venceu.
+Sem as chaves do Mailyte, ou sem `FORMS_TEST_RECIPIENT` fora de produção (`SITE_ENV` no `wrangler.jsonc`), a rodada só apaga o que venceu.
 
 ### Parar todos os envios
 
 Desligar os formulários só impede envios novos. Para nada mais sair, nem o que está na fila:
 
-1. tire `forms` de `PROVIDERS_LIVE` e apague `FORMS_FROM_EMAIL` na Vercel;
-2. faça um novo deploy: sem ele, nada muda.
+1. apague o segredo `FORMS_FROM_EMAIL` do Worker: vale na hora, sem novo deploy;
+2. tire `forms` de `PROVIDERS_LIVE` nos segredos do Worker e nas variáveis de build, e refaça o build.
 
-A fila fica guardada e a exclusão por prazo continua. Ao devolver `FORMS_FROM_EMAIL` e publicar de novo, tudo o que
+A fila fica guardada e a exclusão por prazo continua. Ao devolver `FORMS_FROM_EMAIL`, tudo o que
 esperava é enviado, mesmo com os formulários desligados. Os prazos de privacidade continuam correndo: atenda os pedidos
 pela consulta abaixo. Não desligue o agendamento para isso, porque aí os dados também param de vencer.
 
-`CRON_SECRET`: texto aleatório com 16 caracteres ou mais, sem espaço nem quebra de linha (o build
-falha se houver). Uma troca só vale depois de um novo deploy.
+`CRON_SECRET`: texto aleatório com 16 caracteres ou mais, sem espaço nem quebra de linha. Trocar também zera o
+contador de envios.
 
-Em prévia o agendamento nasce desligado. Para testar, use "Run Schedule" no painel, em Schedules.
+Na prévia não há agendamento. Rodadas e falhas aparecem no painel da Cloudflare, no Worker, em Settings > Trigger Events.
 
-## Plano B: Vercel Cron
+## Chaves na Cloudflare
 
-Se o Schedules sair do ar ou mudar, troque o conteúdo do `vercel.json`. A rota e o segredo são os mesmos.
-Nunca deixe `schedules` e `crons` juntos: a rota rodaria em dobro.
+Tudo fica em segredos do Worker, porque o deploy apaga variáveis comuns que não estão no `wrangler.jsonc`:
+`CRON_SECRET`, `MAILYTE_API_KEY`, `FORMS_FROM_EMAIL`, `TURNSTILE_SECRET_KEY`, `PROVIDERS_LIVE`,
+`SHOPIFY_STORE_DOMAIN`, `SHOPIFY_SHOP_ID`, `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID` e `SHOPIFY_GOOGLE_SIGN_IN`.
 
-```json
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/api/cron/forms", "schedule": "0 9 * * *" }]
-}
-```
-
-No plano grátis o Cron roda só uma vez por dia; `*/30 * * * *` faz o deploy falhar. No Pro, pode usar `*/30 * * * *`.
+O build não vê esses segredos. Por isso `PROVIDERS_LIVE` e as quatro `SHOPIFY_...` ficam também em Settings > Build >
+Build variables, com o mesmo valor, junto com `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, que só existe ali. Mudar uma delas pede
+um novo build. Com `account` ligado e sem as `SHOPIFY_...`, o build falha.
+A prévia de PR não recebe chave nenhuma: os formulários e a conta são simulados.
 
 ## Prazos
 
@@ -88,7 +93,7 @@ Sending > Senders do Mailyte, verificado.
 
 ```sql
 update form_submissions
-set status = 'pending', next_attempt_at = now(), failure_code = null, alerted_at = null
+set status = 'pending', next_attempt_at = strftime('%Y-%m-%dT%H:%M:%fZ'), failure_code = null, alerted_at = null
 where id = 'web-...';
 ```
 
@@ -97,7 +102,8 @@ nem em `suspicious_digest`, que carrega pedidos ainda abertos:
 
 ```sql
 update form_submissions
-set status = 'delivered', completed_at = now(), delete_after = created_at + interval '90 days'
+set status = 'delivered', completed_at = strftime('%Y-%m-%dT%H:%M:%fZ'),
+  delete_after = strftime('%Y-%m-%dT%H:%M:%fZ', created_at, '+90 days')
 where id = 'web-...';
 ```
 
@@ -138,8 +144,9 @@ Ver os pedidos abertos, do prazo mais curto ao mais longo:
 
 ```sql
 select id, payload->>'requestType' as tipo, payload->>'email' as email, suspicious,
-  (created_at at time zone 'Pacific/Honolulu')::date
-    + case when payload->>'requestType' in ('do_not_sell', 'opt_out') then 10 else 30 end as prazo
+  -- Dez horas a menos: a data do Havaí, a mais atrasada dos Estados Unidos.
+  date(created_at, '-10 hours', case when payload->>'requestType' in ('do_not_sell', 'opt_out')
+    then '+10 days' else '+30 days' end) as prazo
 from form_submissions
 where kind = 'privacy' and completed_at is null
 order by prazo;
@@ -151,7 +158,7 @@ Faça só depois de atender o pedido e responder à pessoa. Troque `web-...` pel
 
 ```sql
 update form_submissions
-set status = 'delivered', completed_at = now()
+set status = 'delivered', completed_at = strftime('%Y-%m-%dT%H:%M:%fZ')
 where id = 'web-...' and kind = 'privacy' and completed_at is null
 returning id, completed_at;
 ```

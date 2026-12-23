@@ -16,9 +16,6 @@ vi.mock("@/lib/launch", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/launch")>()),
   NEWSLETTER_ENABLED: true,
 }));
-vi.mock("@neondatabase/serverless", async () => ({
-  neon: (await import("@/tests/fixtures/forms-backend")).neon,
-}));
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/server")>()),
   after: (await import("@/tests/fixtures/forms-backend")).after,
@@ -99,14 +96,13 @@ describe("VIS-53 newsletter signup", () => {
     errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubEnv("PROVIDERS", "");
     vi.stubEnv("PROVIDERS_LIVE", "forms");
-    vi.stubEnv("DATABASE_URL", "postgres://test");
     vi.stubEnv("MAILYTE_API_KEY", "test-key");
     vi.stubEnv("SHOPIFY_STORE_DOMAIN", "test-shop.myshopify.com");
     vi.stubEnv("SHOPIFY_ADMIN_CLIENT_ID", "client-id");
     vi.stubEnv("SHOPIFY_ADMIN_CLIENT_SECRET", "client-secret");
     vi.stubEnv("FORMS_FROM_EMAIL", "forms@nadeonlabs.com");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "");
-    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_ENV", "production");
     vi.stubEnv("CRON_SECRET", SECRET);
   });
 
@@ -387,7 +383,7 @@ describe("VIS-53 newsletter signup", () => {
   });
 
   it("never subscribes a real address outside production", async () => {
-    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("SITE_ENV", "preview");
     await signUp();
     await backend.runAfterResponse();
     expect(backend.shopifySent).toEqual([]);

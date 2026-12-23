@@ -6,9 +6,6 @@ import {
   ROBOT_CHECK,
 } from "@/tests/fixtures/forms-backend";
 
-vi.mock("@neondatabase/serverless", async () => ({
-  neon: (await import("@/tests/fixtures/forms-backend")).neon,
-}));
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/server")>()),
   after: (await import("@/tests/fixtures/forms-backend")).after,
@@ -79,7 +76,6 @@ describe("VIS-48 honeypot and submission limits", () => {
     errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubEnv("PROVIDERS", "");
     vi.stubEnv("PROVIDERS_LIVE", "forms");
-    vi.stubEnv("DATABASE_URL", "postgres://test");
   });
 
   afterEach(() => {

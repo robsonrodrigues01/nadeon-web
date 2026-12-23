@@ -18,13 +18,13 @@ export function canSendMail(): boolean {
   return Boolean(
     MAILYTE_API_KEY &&
     FORMS_FROM_EMAIL &&
-    (process.env.VERCEL_ENV === "production" || FORMS_TEST_RECIPIENT)
+    (process.env.SITE_ENV === "production" || FORMS_TEST_RECIPIENT)
   );
 }
 
 /** Outside production every message goes to the test inbox, or nowhere. */
 export function recipientFor(address: string): string {
-  if (process.env.VERCEL_ENV === "production") return address;
+  if (process.env.SITE_ENV === "production") return address;
   const testInbox = process.env.FORMS_TEST_RECIPIENT;
   if (!testInbox) throw new FormMailError("no_test_recipient");
   return testInbox;

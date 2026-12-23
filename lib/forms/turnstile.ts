@@ -58,7 +58,7 @@ export async function checkTurnstile(
   if (result.success === true) {
     // Cloudflare's public test keys return no action. Refusing them in
     // production also stops a test key from being left there.
-    if (process.env.VERCEL_ENV === "production" && result.action !== action)
+    if (process.env.SITE_ENV === "production" && result.action !== action)
       throw new NotVerifiedError();
     return;
   }

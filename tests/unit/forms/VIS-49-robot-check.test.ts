@@ -6,9 +6,6 @@ import {
   ROBOT_CHECK,
 } from "@/tests/fixtures/forms-backend";
 
-vi.mock("@neondatabase/serverless", async () => ({
-  neon: (await import("@/tests/fixtures/forms-backend")).neon,
-}));
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/server")>()),
   after: (await import("@/tests/fixtures/forms-backend")).after,
@@ -52,8 +49,7 @@ describe("VIS-49 robot check on the server", () => {
     errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubEnv("PROVIDERS", "");
     vi.stubEnv("PROVIDERS_LIVE", "forms");
-    vi.stubEnv("DATABASE_URL", "postgres://test");
-    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_ENV", "production");
   });
 
   afterEach(() => {
@@ -175,7 +171,7 @@ describe("VIS-49 robot check on the server", () => {
     // Cloudflare's public test keys answer without an action.
     backend.siteverify = answer();
     expect(await sendContact()).toBe("unverified");
-    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("SITE_ENV", "preview");
     expect(await sendContact()).toBe("sent");
   });
 
