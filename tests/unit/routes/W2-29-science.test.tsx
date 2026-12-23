@@ -31,18 +31,6 @@ describe("W2-29 /science metadata", () => {
 });
 
 describe("W2-29 /science content", () => {
-  it("renders ingredient detail labels at level three", async () => {
-    await renderScience();
-    const ingredients = document.getElementById("ingredients") as HTMLElement;
-
-    expect(
-      within(ingredients).getAllByRole("heading", {
-        level: 3,
-        name: "What it is",
-      })
-    ).toHaveLength(4);
-  });
-
   it("renders the hero heading as the only h1", async () => {
     await renderScience();
     const headings = screen.getAllByRole("heading", { level: 1 });
@@ -63,15 +51,100 @@ describe("W2-29 /science content", () => {
     }
   });
 
-  it("lists the ingredient formulas from the catalog provider", async () => {
+  it("compares the dose of each formula in a table with headers", async () => {
     await renderScience();
-    const nmn = document.getElementById("ingredients") as HTMLElement;
-    expect(nmn).toBeTruthy();
-    const scope = within(nmn);
-    expect(scope.getByText("BioHack 500 mg")).toBeTruthy();
-    expect(scope.getByText("Full Charge 500 mg")).toBeTruthy();
-    expect(scope.getByText("Renew 500 mg")).toBeTruthy();
-    expect(scope.getByText("Prime 250 mg")).toBeTruthy();
+    const table = within(
+      screen.getByRole("table", { name: "Four ingredients, explained" })
+    );
+    expect(
+      table.getAllByRole("columnheader").map((header) => header.textContent)
+    ).toEqual([
+      "Ingredient",
+      "What it is",
+      "Why we use it",
+      "Formula",
+      "Amount",
+    ]);
+    const doses = table.getAllByRole("rowgroup").flatMap((group) => {
+      const name = within(group).queryByRole("rowheader");
+      if (!name) return [];
+      return within(group)
+        .getAllByRole("link")
+        .map((link) => [
+          within(name).getByRole("heading", { level: 3 }).textContent,
+          link.textContent,
+          link.getAttribute("href"),
+          link.closest("tr")?.lastElementChild?.textContent,
+        ]);
+    });
+    expect(doses).toEqual([
+      ["NMN", "BioHack", "/human/products/biohack", "500 mg"],
+      ["NMN", "Full Charge", "/human/products/full-charge", "500 mg"],
+      ["NMN", "Glow", "/human/products/glow", "250 mg"],
+      ["NAD+", "Renew", "/human/products/renew", "500 mg"],
+      ["NAD+", "Prime", "/human/products/prime", "250 mg"],
+      ["Resveratrol", "Full Charge", "/human/products/full-charge", "100 mg"],
+      ["Resveratrol", "Renew", "/human/products/renew", "250 mg"],
+      ["TMG", "Full Charge", "/human/products/full-charge", "250 mg"],
+    ]);
+  });
+
+  it("opens and closes each ingredient on phones with the same doses", async () => {
+    await renderScience();
+    const items = Array.from(
+      document.querySelectorAll<HTMLDetailsElement>("#ingredients details")
+    );
+    expect(
+      items.map((item) => item.querySelector("summary")?.textContent)
+    ).toEqual(["NMN", "NAD+", "Resveratrol", "TMG"]);
+    expect(items.map((item) => item.open)).toEqual([true, false, false, false]);
+
+    const tmg = items[3];
+    fireEvent.click(tmg.querySelector("summary") as HTMLElement);
+    expect(tmg.open).toBe(true);
+    expect(within(tmg).getByText("What it is")).toBeTruthy();
+    expect(
+      within(tmg).getByText(
+        "Supports normal methylation, which NMN metabolism relies on.*"
+      )
+    ).toBeTruthy();
+    const link = within(tmg).getByRole("link");
+    expect(link.textContent).toBe("Full Charge250 mg");
+    expect(link.getAttribute("href")).toBe("/human/products/full-charge");
+  });
+
+  it("describes the plant photos next to the ingredients they explain", async () => {
+    await renderScience();
+    for (const [photo, caption] of [
+      ["Red grapes held in two hands", "Resveratrol is found in grape skins."],
+      [
+        "Beets with purple stems in a colander",
+        "TMG was first found in beets.",
+      ],
+    ]) {
+      const figure = screen.getByText(caption).closest("figure");
+      expect(
+        within(figure as HTMLElement).getByRole("img", { name: photo })
+      ).toBeTruthy();
+    }
+  });
+
+  it("takes ingredient doses from the catalog and hides empty ingredients", async () => {
+    const products = await catalogProvider.getProducts({ line: "human" });
+    vi.spyOn(catalogProvider, "getProducts").mockResolvedValue(
+      products
+        .filter((product) => product.slug === "biohack")
+        .map((product) => ({
+          ...product,
+          actives: [{ name: "NMN", amount: "750 mg" }],
+        }))
+    );
+    await renderScience();
+    const table = within(
+      screen.getByRole("table", { name: "Four ingredients, explained" })
+    );
+    expect(table.getAllByRole("rowheader")).toHaveLength(1);
+    expect(table.getByRole("cell", { name: "750 mg" })).toBeTruthy();
   });
 
   it("lists only formulas with a numeric dose", async () => {
@@ -257,7 +330,7 @@ describe("W2-29 /science buttons and links (catalog 5.7)", () => {
       screen
         .getByRole("link", { name: "Shop by ingredient" })
         .getAttribute("href")
-    ).toBe("/search");
+    ).toBe("/human/shop");
     expect(
       screen
         .getByRole("link", { name: "Compare formulas" })
