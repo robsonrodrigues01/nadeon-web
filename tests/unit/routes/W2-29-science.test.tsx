@@ -31,18 +31,6 @@ describe("W2-29 /science metadata", () => {
 });
 
 describe("W2-29 /science content", () => {
-  it("renders ingredient detail labels at level three", async () => {
-    await renderScience();
-    const ingredients = document.getElementById("ingredients") as HTMLElement;
-
-    expect(
-      within(ingredients).getAllByRole("heading", {
-        level: 3,
-        name: "What it is",
-      })
-    ).toHaveLength(4);
-  });
-
   it("renders the hero heading as the only h1", async () => {
     await renderScience();
     const headings = screen.getAllByRole("heading", { level: 1 });
@@ -50,28 +38,127 @@ describe("W2-29 /science content", () => {
     expect(headings[0].textContent).toBe("The science of NAD+");
   });
 
-  it("renders the design section headings", async () => {
+  it("renders the sections in the approved order", async () => {
     await renderScience();
-    for (const name of [
+    const main = within(screen.getByRole("main"));
+    expect(
+      main
+        .getAllByRole("heading", { level: 2 })
+        .map((heading) => heading.textContent)
+    ).toEqual([
       "A coenzyme with a big job",
       "From capsule to coenzyme",
       "NAD+ and age",
-      "Four ingredients, explained",
+      "Ingredients, explained",
+      "How we test",
       "Science questions",
+      "Start your routine today.",
+    ]);
+  });
+
+  it("hides the ingredients section when no formula has a dose", async () => {
+    vi.spyOn(catalogProvider, "getProducts").mockResolvedValue([]);
+    await renderScience();
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(
+      screen.queryByRole("heading", { name: "Ingredients, explained" })
+    ).toBeNull();
+  });
+
+  it("compares the dose of each formula in a table with headers", async () => {
+    await renderScience();
+    const table = within(
+      screen.getByRole("table", { name: "Ingredients, explained" })
+    );
+    expect(
+      table.getAllByRole("columnheader").map((header) => header.textContent)
+    ).toEqual([
+      "Ingredient",
+      "What it is",
+      "Why we use it",
+      "Formula",
+      "Amount",
+    ]);
+    const doses = table.getAllByRole("rowgroup").flatMap((group) => {
+      const name = within(group).queryByRole("rowheader");
+      if (!name) return [];
+      return within(group)
+        .getAllByRole("link")
+        .map((link) => [
+          within(name).getByRole("heading", { level: 3 }).textContent,
+          link.textContent,
+          link.getAttribute("href"),
+          link.closest("tr")?.lastElementChild?.textContent,
+        ]);
+    });
+    expect(doses).toEqual([
+      ["NMN", "BioHack", "/human/products/biohack", "500 mg"],
+      ["NMN", "Full Charge", "/human/products/full-charge", "500 mg"],
+      ["NMN", "Glow", "/human/products/glow", "250 mg"],
+      ["NAD+", "Renew", "/human/products/renew", "500 mg"],
+      ["NAD+", "Prime", "/human/products/prime", "250 mg"],
+      ["Resveratrol", "Full Charge", "/human/products/full-charge", "100 mg"],
+      ["Resveratrol", "Renew", "/human/products/renew", "250 mg"],
+      ["TMG", "Full Charge", "/human/products/full-charge", "250 mg"],
+    ]);
+  });
+
+  it("opens and closes each ingredient on phones with the same doses", async () => {
+    await renderScience();
+    const items = Array.from(
+      document.querySelectorAll<HTMLDetailsElement>("#ingredients details")
+    );
+    expect(
+      items.map((item) => item.querySelector("summary")?.textContent)
+    ).toEqual(["NMN", "NAD+", "Resveratrol", "TMG"]);
+    expect(items.map((item) => item.open)).toEqual([true, false, false, false]);
+
+    const tmg = items[3];
+    fireEvent.click(tmg.querySelector("summary") as HTMLElement);
+    expect(tmg.open).toBe(true);
+    expect(within(tmg).getByText("What it is")).toBeTruthy();
+    expect(
+      within(tmg).getByText(
+        "Supports normal methylation, which NMN metabolism relies on.*"
+      )
+    ).toBeTruthy();
+    const link = within(tmg).getByRole("link");
+    expect(link.textContent).toBe("Full Charge250 mg");
+    expect(link.getAttribute("href")).toBe("/human/products/full-charge");
+  });
+
+  it("describes the plant photos next to the ingredients they explain", async () => {
+    await renderScience();
+    for (const [photo, caption] of [
+      ["Red grapes held in two hands", "Resveratrol is found in grape skins."],
+      [
+        "Beets with purple stems in a colander",
+        "TMG was first found in beets.",
+      ],
     ]) {
-      expect(screen.getByRole("heading", { name })).toBeTruthy();
+      const figure = screen.getByText(caption).closest("figure");
+      expect(
+        within(figure as HTMLElement).getByRole("img", { name: photo })
+      ).toBeTruthy();
     }
   });
 
-  it("lists the ingredient formulas from the catalog provider", async () => {
+  it("takes ingredient doses from the catalog and hides empty ingredients", async () => {
+    const products = await catalogProvider.getProducts({ line: "human" });
+    vi.spyOn(catalogProvider, "getProducts").mockResolvedValue(
+      products
+        .filter((product) => product.slug === "biohack")
+        .map((product) => ({
+          ...product,
+          actives: [{ name: "NMN", amount: "750 mg" }],
+        }))
+    );
     await renderScience();
-    const nmn = document.getElementById("ingredients") as HTMLElement;
-    expect(nmn).toBeTruthy();
-    const scope = within(nmn);
-    expect(scope.getByText("BioHack 500 mg")).toBeTruthy();
-    expect(scope.getByText("Full Charge 500 mg")).toBeTruthy();
-    expect(scope.getByText("Renew 500 mg")).toBeTruthy();
-    expect(scope.getByText("Prime 250 mg")).toBeTruthy();
+    const table = within(
+      screen.getByRole("table", { name: "Ingredients, explained" })
+    );
+    expect(table.getAllByRole("rowheader")).toHaveLength(1);
+    expect(table.getByRole("cell", { name: "750 mg" })).toBeTruthy();
   });
 
   it("lists only formulas with a numeric dose", async () => {
@@ -97,6 +184,83 @@ describe("W2-29 /science content", () => {
     ).toBeTruthy();
   });
 
+  it("links the three NAD+ roles to the cell without repeating the name", async () => {
+    await renderScience();
+    const cell = within(
+      screen.getByRole("region", { name: "A coenzyme with a big job" })
+    );
+    expect(cell.getByRole("img", { name: /mitochondrion/i })).toBeTruthy();
+    expect(
+      cell.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)
+    ).toEqual([
+      "Energy metabolism",
+      "Cellular maintenance",
+      "Sirtuin activity",
+    ]);
+    expect(cell.queryByText("Nicotinamide adenine dinucleotide")).toBeNull();
+  });
+
+  it("shows the NMN pathway in four steps with the checked wording", async () => {
+    await renderScience();
+    const pathway = within(
+      screen.getByRole("region", { name: "From capsule to coenzyme" })
+    );
+    const steps = pathway
+      .getAllByRole("heading", { level: 3 })
+      .flatMap((heading) => heading.closest("li") ?? []);
+    expect(steps).toHaveLength(4);
+    for (const [index, [name, text]] of [
+      [
+        "You take it",
+        "NMN (nicotinamide mononucleotide) is a compound related to vitamin B3, taken as a capsule or powder.",
+      ],
+      [
+        "Your body takes it in",
+        "Your body can convert NMN into related forms of vitamin B3 before cells take it up, and researchers are still studying the exact route.",
+      ],
+      [
+        "One enzyme step",
+        "Inside cells, enzymes called NMNAT join NMN to a building block from ATP. That single step makes NAD+.",
+      ],
+      [
+        "Cells put it to work",
+        "NAD+ supports energy metabolism and normal cellular upkeep.*",
+      ],
+    ].entries()) {
+      const step = within(steps[index]);
+      expect(step.getByRole("heading", { level: 3, name })).toBeTruthy();
+      expect(step.getByText(text)).toBeTruthy();
+    }
+    expect(
+      pathway.getByText(
+        /Studies have not shown that taking NMN works better than every other form of B3\.$/
+      )
+    ).toBeTruthy();
+  });
+
+  it("lets keyboard users pause the pathway animation", async () => {
+    await renderScience();
+    const pause = screen.getByRole("checkbox", { name: "Pause animation" });
+    expect((pause as HTMLInputElement).checked).toBe(false);
+    fireEvent.click(pause);
+    expect((pause as HTMLInputElement).checked).toBe(true);
+  });
+
+  it("loads only the opening image with priority", async () => {
+    await renderScience();
+    const eager = Array.from(document.querySelectorAll("main img")).filter(
+      (image) =>
+        image.getAttribute("loading") !== "lazy" ||
+        image.getAttribute("fetchpriority") === "high"
+    );
+    expect(eager).toHaveLength(1);
+    expect(
+      screen
+        .getByRole("region", { name: "The science of NAD+" })
+        .contains(eager[0])
+    ).toBe(true);
+  });
+
   it("shows the FDA disclaimer without a simulated decline curve", async () => {
     await renderScience();
     expect(
@@ -105,6 +269,51 @@ describe("W2-29 /science content", () => {
     const section = screen.getByRole("region", { name: "NAD+ and age" });
     expect(within(section).queryByRole("figure")).toBeNull();
     expect(within(section).getByRole("list")).toBeTruthy();
+  });
+
+  it("shows two adults of different ages beside three qualified reasons", async () => {
+    const body = await renderScience();
+    const age = within(screen.getByRole("region", { name: "NAD+ and age" }));
+    expect(
+      age.getByRole("img", { name: /man and an older woman/i })
+    ).toBeTruthy();
+    expect(
+      age.getByText(
+        /^Animal studies and some small human studies report lower NAD\+ in certain older tissues\. Results in people are mixed, and a 2026 study found that NAD\+ in whole blood stayed stable with age\./
+      )
+    ).toBeTruthy();
+    const reasons = within(age.getByRole("list")).getAllByRole("listitem");
+    expect(reasons.map((reason) => reason.textContent)).toEqual([
+      "More demandIn animal studies, an enzyme called CD38 becomes more active with age and uses up more NAD+. Evidence in people is still limited.",
+      "Less recyclingThe salvage pathway that recycles NAD+ may work less efficiently over time.",
+      "Daily habitsIn one study, older adults who exercised regularly had muscle NAD+ closer to that of younger adults.",
+    ]);
+    expect(body.textContent).not.toMatch(/PARP/);
+  });
+
+  it("shows a photo beside the questions and keeps the FDA notice", async () => {
+    await renderScience();
+    const questions = within(
+      screen.getByRole("region", { name: "Science questions" })
+    );
+    expect(questions.getByRole("img", { name: /woman/i })).toBeTruthy();
+    expect(
+      questions.getByText(/These statements have not been evaluated/)
+    ).toBeTruthy();
+  });
+
+  it("ends the page with a photo of products, the shop and the quiz", async () => {
+    await renderScience();
+    const sections = within(screen.getByRole("main")).getAllByRole("region");
+    const last = sections[sections.length - 1];
+    const cta = within(last);
+    expect(cta.getByRole("img", { name: /BioHack/ })).toBeTruthy();
+    expect(
+      cta.getAllByRole("link").map((link) => link.getAttribute("href"))
+    ).toEqual(["/human/shop", "/human/quiz"]);
+    expect(
+      screen.queryByRole("region", { name: "Trust highlights" })
+    ).toBeNull();
   });
 
   it("does not render design placeholders or fixed example text", async () => {
@@ -135,7 +344,7 @@ describe("W2-29 /science buttons and links (catalog 5.7)", () => {
       screen
         .getByRole("link", { name: "Shop by ingredient" })
         .getAttribute("href")
-    ).toBe("/search");
+    ).toBe("/human/shop");
     expect(
       screen
         .getByRole("link", { name: "Compare formulas" })
@@ -151,20 +360,18 @@ describe("W2-29 /science buttons and links (catalog 5.7)", () => {
   });
 });
 
-describe("W2-29 /science lab reports", () => {
-  const lot: LabLot = {
-    lotNumber: "TEST-LOT",
-    productSlug: "biohack",
-    productName: "BioHack",
-    manufacturedDate: "2026-01-01",
-    expiryDate: "2028-01-01",
-    coaUrl: "https://example.com/coa.pdf",
-    status: "passed",
-    testResults: [],
-  };
-  const highlights = () =>
-    within(screen.getByRole("region", { name: "Trust highlights" }));
+const lot: LabLot = {
+  lotNumber: "TEST-LOT",
+  productSlug: "biohack",
+  productName: "BioHack",
+  manufacturedDate: "2026-01-01",
+  expiryDate: "2028-01-01",
+  coaUrl: "https://example.com/coa.pdf",
+  status: "passed",
+  testResults: [],
+};
 
+describe("W2-29 /science lab reports", () => {
   it.each([
     ["there are no lots", []],
     ["the only lot is pending", [{ ...lot, status: "pending" as const }]],
@@ -172,16 +379,58 @@ describe("W2-29 /science lab reports", () => {
   ])("does not promise public reports when %s", async (_, lots) => {
     vi.spyOn(labsProvider, "listLots").mockResolvedValue(lots);
     const body = await renderScience();
-    expect(highlights().getByText("First lots publishing soon")).toBeTruthy();
+    expect(screen.getByText("First lots publishing soon")).toBeTruthy();
     expect(body.textContent).not.toContain("Public lab reports");
     expect(body.textContent).not.toContain("Clifton");
   });
+});
 
-  it("promises public reports once one is published", async () => {
+describe("W2-29 /science How we test", () => {
+  const section = () => screen.getByRole("region", { name: "How we test" });
+
+  it("shows only the three confirmed steps and how to find the lot without reports", async () => {
+    vi.spyOn(labsProvider, "listLots").mockResolvedValue([]);
+    await renderScience();
+    const test = within(section());
+    expect(
+      test
+        .getAllByRole("listitem")
+        .map((li) => li.textContent?.replace(/^\d+/, ""))
+    ).toEqual([
+      "We trace the raw material.",
+      "An independent lab tests every lot.",
+      "The lot number goes on the jar.",
+    ]);
+    expect(test.getByText("First lots publishing soon")).toBeTruthy();
+    expect(
+      test
+        .getByRole("link", { name: "How to find your lot number" })
+        .getAttribute("href")
+    ).toBe("/lab-results#lot-number-hint");
+    expect(test.queryByRole("link", { name: "Find my lot" })).toBeNull();
+    expect(
+      document
+        .getElementById("ingredients")!
+        .compareDocumentPosition(section()) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      section().compareDocumentPosition(
+        screen.getByRole("region", { name: "Science questions" })
+      ) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
+  it("links to the lookup once a report is published", async () => {
     vi.spyOn(labsProvider, "listLots").mockResolvedValue([lot]);
     await renderScience();
-    expect(highlights().getByText("Public lab reports")).toBeTruthy();
-    expect(screen.queryByText("First lots publishing soon")).toBeNull();
+    const test = within(section());
+    expect(
+      test.getByRole("link", { name: "Find my lot" }).getAttribute("href")
+    ).toBe("/lab-results");
+    expect(test.queryByText("First lots publishing soon")).toBeNull();
+    expect(
+      test.queryByRole("link", { name: "How to find your lot number" })
+    ).toBeNull();
   });
 });
 

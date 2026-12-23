@@ -3,22 +3,18 @@ import { catalogProvider, labsProvider } from "@/lib/providers";
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from "@/lib/seo";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
-import { TrustStrip, type TrustItem } from "@/components/brand/trust-strip";
 import { Newsletter } from "@/components/brand/newsletter";
 import { Footer } from "@/components/layout/footer";
-import { Button } from "@/components/ui/button";
-import {
-  ScienceHero,
-  WhatNadDoesSection,
-  NmnPathwaySection,
-  NadDeclineSection,
-} from "./_components/science-sections";
+import { BottomCta } from "@/app/(human)/human/_components/bottom-cta";
+import { ScienceHero } from "./_components/science-hero";
+import { NadAndAge } from "./_components/nad-and-age";
+import { NmnPathway } from "./_components/nmn-pathway";
+import { WhatNadDoes } from "./_components/what-nad-does";
 import { IngredientsSection } from "./_components/ingredients-section";
-import { ScienceFaq, type ScienceFaqItem } from "./_components/science-faq";
-import {
-  buildIngredientCards,
-  getNmnDose,
-} from "./_components/ingredient-data";
+import { HowWeTest } from "./_components/how-we-test";
+import type { ScienceFaqItem } from "./_components/science-faq";
+import { ScienceQuestions } from "./_components/science-questions";
+import { buildIngredients, getNmnDose } from "./_components/ingredient-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -63,19 +59,9 @@ export default async function SciencePage() {
     catalogProvider.getProducts({ line: "human" }),
     labsProvider.listLots(),
   ]);
-  const ingredients = buildIngredientCards(humanProducts);
+  const ingredients = buildIngredients(humanProducts);
   const faqItems = buildFaqItems(getNmnDose(humanProducts, "biohack"));
   const hasReports = lots.some((lot) => lot.coaUrl && lot.status !== "pending");
-  const trustItems: TrustItem[] = [
-    { title: "Made in our own lab", description: "In small lots" },
-    {
-      title: "Tested every lot",
-      description: hasReports
-        ? "Public lab reports"
-        : "First lots publishing soon",
-    },
-    { title: "60-day guarantee", description: "Love it or refund" },
-  ];
 
   return (
     <>
@@ -93,43 +79,15 @@ export default async function SciencePage() {
 
       <main id="main-content" className="flex-1" tabIndex={-1}>
         <ScienceHero />
-        <WhatNadDoesSection />
-        <NmnPathwaySection />
-        <NadDeclineSection />
+        <WhatNadDoes />
+        <NmnPathway />
+        <NadAndAge />
         <IngredientsSection ingredients={ingredients} />
-
-        <section
-          aria-labelledby="science-faq-title"
-          className="w-full bg-bg text-fg py-14 sm:py-20 border-b border-border"
-        >
-          <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-8">
-            <div className="flex items-end justify-between gap-4">
-              <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-widest text-fg-muted">
-                  FAQ
-                </p>
-                <h2
-                  id="science-faq-title"
-                  className="font-archivo font-extrabold uppercase text-3xl sm:text-4xl text-fg"
-                >
-                  Science questions
-                </h2>
-              </div>
-              <Button href="/faq" variant="link">
-                All FAQs
-              </Button>
-            </div>
-            <ScienceFaq items={faqItems} />
-            <p role="note" className="text-xs text-fg-muted leading-relaxed">
-              *These statements have not been evaluated by the Food and Drug
-              Administration. These products are not intended to diagnose,
-              treat, cure or prevent any disease.
-            </p>
-          </div>
-        </section>
+        <HowWeTest hasReports={hasReports} />
+        <ScienceQuestions items={faqItems} />
+        <BottomCta />
       </main>
 
-      <TrustStrip line="human" items={trustItems} />
       <Newsletter
         variant="human"
         title="Join the Nadeon list"

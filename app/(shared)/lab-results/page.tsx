@@ -127,7 +127,7 @@ export default async function LabResultsPage({
 
               <div
                 id="lot-number-hint"
-                className="space-y-2 text-sm text-fg-muted"
+                className="scroll-mt-24 space-y-2 text-sm text-fg-muted"
               >
                 <p className="font-bold text-fg">Where is my lot number?</p>
                 <p>

@@ -1,6 +1,11 @@
 "use client";
 
 import React, { useId, useState } from "react";
+import { Minus, Plus } from "lucide-react";
+import {
+  itemTitle,
+  sectionText,
+} from "@/app/(human)/human/_components/home-grid";
 import { Claim } from "@/components/commerce/product-card/claim";
 
 export interface ScienceFaqItem {
@@ -16,9 +21,10 @@ export function ScienceFaq({ items }: { items: ScienceFaqItem[] }) {
   const baseId = useId();
 
   return (
-    <ul className="divide-y divide-border border-y border-border">
+    <ul className="divide-y divide-fg/25 border-y border-fg/25">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
+        const Icon = isOpen ? Minus : Plus;
         const buttonId = `${baseId}-q-${index}`;
         const panelId = `${baseId}-a-${index}`;
         return (
@@ -30,12 +36,13 @@ export function ScienceFaq({ items }: { items: ScienceFaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex w-full min-h-11 items-center justify-between gap-4 py-4 text-left font-archivo font-bold text-base text-fg hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+                className="flex min-h-11 w-full items-center justify-between gap-4 py-4 text-left hover:text-accent-text focus-visible:outline-2 focus-visible:outline-accent-ui lg:py-[max(1rem,1.25vw)]"
               >
-                <span>{item.question}</span>
-                <span aria-hidden="true" className="text-xl text-accent">
-                  {isOpen ? "−" : "+"}
-                </span>
+                <span className={itemTitle}>{item.question}</span>
+                <Icon
+                  aria-hidden="true"
+                  className="size-[clamp(1.5rem,1.6vw,2.5rem)] shrink-0 text-accent-text"
+                />
               </button>
             </h3>
             {isOpen && (
@@ -43,7 +50,7 @@ export function ScienceFaq({ items }: { items: ScienceFaqItem[] }) {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className="pb-5 text-base text-fg-muted leading-relaxed"
+                className={`${sectionText} max-w-prose pb-5 text-fg-muted`}
               >
                 <p>
                   {item.answer.endsWith("*") ? (

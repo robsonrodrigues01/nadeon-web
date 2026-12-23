@@ -1,25 +1,18 @@
 import type { ActiveIngredient, Product } from "@/lib/contracts/catalog";
 
-export interface IngredientCard {
-  id: string;
-  title: string;
-  subtitle: string;
-  featured: { name: string; technicalName: string } | null;
-  whatItIs: string;
-  whyWeUse: string;
-  findIn: string[];
-}
-
 interface IngredientDef {
   id: string;
   title: string;
   subtitle: string;
-  // Produto que aparece como destaque do cartão (slug do catálogo).
-  featuredSlug: string;
-  // Casa o nome do ativo no catálogo, para listar "Find it in" sem texto fixo.
+  // Casa o nome do ativo no catálogo, para listar as fórmulas sem texto fixo.
   match: RegExp;
   whatItIs: string;
   whyWeUse: string;
+  photo?: { src: string; alt: string; caption: string };
+}
+
+export interface Ingredient extends Omit<IngredientDef, "match"> {
+  formulas: { slug: string; name: string; image?: string; amount: string }[];
 }
 
 const NMN_NAME = /nicotinamide mononucleotide|\bNMN\b/i;
@@ -29,16 +22,15 @@ const INGREDIENTS: IngredientDef[] = [
     id: "nmn",
     title: "NMN",
     subtitle: "Nicotinamide mononucleotide",
-    featuredSlug: "biohack",
     match: NMN_NAME,
-    whatItIs: "The direct building block of NAD+, one enzyme step away.",
+    whatItIs:
+      "The direct building block of NAD+ inside the cell, one enzyme step away.",
     whyWeUse: "Supports healthy NAD+ levels and cellular energy.*",
   },
   {
     id: "nad",
     title: "NAD+",
     subtitle: "Nicotinamide adenine dinucleotide",
-    featuredSlug: "renew",
     match: /NAD\+|nicotinamide adenine dinucleotide/i,
     whatItIs: "The coenzyme itself, in capsule or powder form.",
     whyWeUse: "A direct way to add NAD+ to your routine.*",
@@ -47,19 +39,27 @@ const INGREDIENTS: IngredientDef[] = [
     id: "resveratrol",
     title: "Resveratrol",
     subtitle: "Trans-resveratrol",
-    featuredSlug: "full-charge",
     match: /resveratrol/i,
     whatItIs: "A plant polyphenol, found in grape skins and Japanese knotweed.",
     whyWeUse: "Often paired with NMN and NAD+ in healthy aging routines.*",
+    photo: {
+      src: "/science/grapes.webp",
+      alt: "Red grapes held in two hands",
+      caption: "Resveratrol is found in grape skins.",
+    },
   },
   {
     id: "tmg",
     title: "TMG",
     subtitle: "Trimethylglycine (betaine)",
-    featuredSlug: "full-charge",
     match: /\bTMG\b|trimethylglycine/i,
     whatItIs: "A methyl donor first found in sugar beets.",
     whyWeUse: "Supports normal methylation, which NMN metabolism relies on.*",
+    photo: {
+      src: "/science/beets.webp",
+      alt: "Beets with purple stems in a colander",
+      caption: "TMG was first found in beets.",
+    },
   },
 ];
 
@@ -78,23 +78,19 @@ export function getNmnDose(
   return product && dosedActives(product, NMN_NAME)[0]?.amount;
 }
 
-// Monta os cartões a partir do catálogo: nada de preço ou nome de produto fixo.
-export function buildIngredientCards(products: Product[]): IngredientCard[] {
-  return INGREDIENTS.map((def) => {
-    const featured = products.find((p) => p.slug === def.featuredSlug);
-    const findIn = products.flatMap((p) =>
-      dosedActives(p, def.match).map((a) => `${p.name} ${a.amount}`)
-    );
-    return {
-      id: def.id,
-      title: def.title,
-      subtitle: def.subtitle,
-      featured: featured
-        ? { name: featured.name, technicalName: featured.technicalName }
-        : null,
-      whatItIs: def.whatItIs,
-      whyWeUse: def.whyWeUse,
-      findIn,
-    };
-  });
+// Fórmulas e doses saem do catálogo; ingrediente sem fórmula não aparece.
+export function buildIngredients(products: Product[]): Ingredient[] {
+  return INGREDIENTS.map(({ match, ...ingredient }) => ({
+    ...ingredient,
+    formulas: products.flatMap((product) =>
+      dosedActives(product, match)
+        .slice(0, 1)
+        .map(({ amount }) => ({
+          slug: product.slug,
+          name: product.name,
+          image: product.images[0],
+          amount,
+        }))
+    ),
+  })).filter(({ formulas }) => formulas.length > 0);
 }
