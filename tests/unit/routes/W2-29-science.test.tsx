@@ -257,6 +257,51 @@ describe("W2-29 /science content", () => {
     expect(within(section).getByRole("list")).toBeTruthy();
   });
 
+  it("shows two adults of different ages beside three qualified reasons", async () => {
+    const body = await renderScience();
+    const age = within(screen.getByRole("region", { name: "NAD+ and age" }));
+    expect(
+      age.getByRole("img", { name: /man and an older woman/i })
+    ).toBeTruthy();
+    expect(
+      age.getByText(
+        /^Animal studies and some small human studies report lower NAD\+ in certain older tissues\. Results in people are mixed, and a 2026 study found that NAD\+ in whole blood stayed stable with age\./
+      )
+    ).toBeTruthy();
+    const reasons = within(age.getByRole("list")).getAllByRole("listitem");
+    expect(reasons.map((reason) => reason.textContent)).toEqual([
+      "More demandIn animal studies, an enzyme called CD38 becomes more active with age and uses up more NAD+. Evidence in people is still limited.",
+      "Less recyclingThe salvage pathway that recycles NAD+ may work less efficiently over time.",
+      "Daily habitsIn one study, older adults who exercised regularly had muscle NAD+ closer to that of younger adults.",
+    ]);
+    expect(body.textContent).not.toMatch(/PARP/);
+  });
+
+  it("shows a photo beside the questions and keeps the FDA notice", async () => {
+    await renderScience();
+    const questions = within(
+      screen.getByRole("region", { name: "Science questions" })
+    );
+    expect(questions.getByRole("img", { name: /woman/i })).toBeTruthy();
+    expect(
+      questions.getByText(/These statements have not been evaluated/)
+    ).toBeTruthy();
+  });
+
+  it("ends the page with a photo of products, the shop and the quiz", async () => {
+    await renderScience();
+    const sections = within(screen.getByRole("main")).getAllByRole("region");
+    const last = sections[sections.length - 1];
+    const cta = within(last);
+    expect(cta.getByRole("img", { name: /BioHack/ })).toBeTruthy();
+    expect(
+      cta.getAllByRole("link").map((link) => link.getAttribute("href"))
+    ).toEqual(["/human/shop", "/human/quiz"]);
+    expect(
+      screen.queryByRole("region", { name: "Trust highlights" })
+    ).toBeNull();
+  });
+
   it("does not render design placeholders or fixed example text", async () => {
     const body = await renderScience();
     const text = body.textContent ?? "";
@@ -313,9 +358,6 @@ const lot: LabLot = {
 };
 
 describe("W2-29 /science lab reports", () => {
-  const highlights = () =>
-    within(screen.getByRole("region", { name: "Trust highlights" }));
-
   it.each([
     ["there are no lots", []],
     ["the only lot is pending", [{ ...lot, status: "pending" as const }]],
@@ -323,16 +365,9 @@ describe("W2-29 /science lab reports", () => {
   ])("does not promise public reports when %s", async (_, lots) => {
     vi.spyOn(labsProvider, "listLots").mockResolvedValue(lots);
     const body = await renderScience();
-    expect(highlights().getByText("First lots publishing soon")).toBeTruthy();
+    expect(screen.getByText("First lots publishing soon")).toBeTruthy();
     expect(body.textContent).not.toContain("Public lab reports");
     expect(body.textContent).not.toContain("Clifton");
-  });
-
-  it("promises public reports once one is published", async () => {
-    vi.spyOn(labsProvider, "listLots").mockResolvedValue([lot]);
-    await renderScience();
-    expect(highlights().getByText("Public lab reports")).toBeTruthy();
-    expect(screen.queryByText("First lots publishing soon")).toBeNull();
   });
 });
 
