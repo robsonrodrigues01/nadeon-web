@@ -3,6 +3,8 @@ export const homeGrid = "mx-auto w-[90%]";
 // Escala fluida das seções finais da home, a mesma de Our story.
 export const sectionTitle =
   "text-balance font-archivo text-[clamp(1.75rem,1rem+4vw,2.75rem)] font-black uppercase leading-none tracking-tight md:text-[clamp(1.75rem,.5rem+3.25vw,6rem)]";
+export const eyebrow =
+  "text-xs font-bold uppercase tracking-[0.18em] text-accent-text lg:text-[clamp(.875rem,.5rem+.45vw,1.5rem)]";
 export const sectionText =
   "text-base leading-relaxed lg:text-[clamp(1rem,.625rem+.6vw,2rem)]";
 export const itemTitle =

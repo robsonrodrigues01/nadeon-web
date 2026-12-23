@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import {
+  eyebrow,
   homeGrid,
   outlineButton,
   primaryButton,
@@ -35,6 +36,8 @@ export function IngredientsSection({
 }: {
   ingredients: Ingredient[];
 }) {
+  if (ingredients.length === 0) return null;
+
   return (
     <section
       id="ingredients"
@@ -44,11 +47,9 @@ export function IngredientsSection({
       <div className={`${homeGrid} py-14 md:py-[max(4rem,5.5vw)]`}>
         <div className="lg:grid lg:grid-cols-[2fr_3fr] lg:items-end lg:gap-[4vw]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent-text lg:text-[clamp(.875rem,.5rem+.45vw,1.5rem)]">
-              Ingredient deep dives
-            </p>
+            <p className={eyebrow}>Ingredient deep dives</p>
             <h2 id="ingredients-title" className={`${sectionTitle} mt-3`}>
-              Four ingredients, explained
+              Ingredients, explained
             </h2>
           </div>
           <div className="mt-8 hidden grid-cols-2 gap-[max(1rem,1.5vw)] md:grid lg:mt-0">

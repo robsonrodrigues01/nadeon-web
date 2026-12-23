@@ -38,23 +38,37 @@ describe("W2-29 /science content", () => {
     expect(headings[0].textContent).toBe("The science of NAD+");
   });
 
-  it("renders the design section headings", async () => {
+  it("renders the sections in the approved order", async () => {
     await renderScience();
-    for (const name of [
+    const main = within(screen.getByRole("main"));
+    expect(
+      main
+        .getAllByRole("heading", { level: 2 })
+        .map((heading) => heading.textContent)
+    ).toEqual([
       "A coenzyme with a big job",
       "From capsule to coenzyme",
       "NAD+ and age",
-      "Four ingredients, explained",
+      "Ingredients, explained",
+      "How we test",
       "Science questions",
-    ]) {
-      expect(screen.getByRole("heading", { name })).toBeTruthy();
-    }
+      "Start your routine today.",
+    ]);
+  });
+
+  it("hides the ingredients section when no formula has a dose", async () => {
+    vi.spyOn(catalogProvider, "getProducts").mockResolvedValue([]);
+    await renderScience();
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(
+      screen.queryByRole("heading", { name: "Ingredients, explained" })
+    ).toBeNull();
   });
 
   it("compares the dose of each formula in a table with headers", async () => {
     await renderScience();
     const table = within(
-      screen.getByRole("table", { name: "Four ingredients, explained" })
+      screen.getByRole("table", { name: "Ingredients, explained" })
     );
     expect(
       table.getAllByRole("columnheader").map((header) => header.textContent)
@@ -141,7 +155,7 @@ describe("W2-29 /science content", () => {
     );
     await renderScience();
     const table = within(
-      screen.getByRole("table", { name: "Four ingredients, explained" })
+      screen.getByRole("table", { name: "Ingredients, explained" })
     );
     expect(table.getAllByRole("rowheader")).toHaveLength(1);
     expect(table.getByRole("cell", { name: "750 mg" })).toBeTruthy();

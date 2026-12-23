@@ -1,5 +1,6 @@
 import Image from "next/image";
 import {
+  eyebrow,
   homeGrid,
   itemTitle,
   sectionText,
@@ -31,9 +32,7 @@ export function WhatNadDoes() {
   return (
     <section aria-labelledby="nad-does" className="bg-bg text-fg">
       <div className={`${homeGrid} py-14 md:py-[max(4rem,5.5vw)]`}>
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent-text lg:text-[clamp(.875rem,.5rem+.45vw,1.5rem)]">
-          What NAD+ does
-        </p>
+        <p className={eyebrow}>What NAD+ does</p>
         <h2 id="nad-does" className={`${sectionTitle} mt-3`}>
           A coenzyme with a big job
         </h2>

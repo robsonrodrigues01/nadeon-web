@@ -23,7 +23,8 @@ const INGREDIENTS: IngredientDef[] = [
     title: "NMN",
     subtitle: "Nicotinamide mononucleotide",
     match: NMN_NAME,
-    whatItIs: "The direct building block of NAD+, one enzyme step away.",
+    whatItIs:
+      "The direct building block of NAD+ inside the cell, one enzyme step away.",
     whyWeUse: "Supports healthy NAD+ levels and cellular energy.*",
   },
   {
