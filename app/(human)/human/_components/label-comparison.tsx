@@ -19,7 +19,7 @@ interface Lens {
 
 const crops = [
   { id: "blend", width: 524, height: 354 },
-  { id: "testing", width: 550, height: 250 },
+  { id: "origin", width: 312, height: 56 },
   { id: "lot", width: 284, height: 116 },
 ];
 
@@ -39,7 +39,7 @@ const topics: {
   },
   {
     id: "testing",
-    lens: { x: 50, y: 70, width: 84, crop: "testing", ratio: 550 / 250 },
+    lens: { x: 50, y: 72, width: 62, crop: "lot", ratio: 284 / 116 },
     title: "Third-party testing",
     text: "Look for a certificate of analysis from an independent lab. Check the lab’s name, test date and results for the batch on your bottle.",
     alt: "BioHack label with the batch field used to identify the matching testing report.",
@@ -53,17 +53,10 @@ const topics: {
   },
   {
     id: "facility",
-    lens: {
-      x: 48,
-      y: 82,
-      width: 86,
-      crop: "testing",
-      ratio: 550 / 134,
-      focus: 0,
-    },
+    lens: { x: 48, y: 82, width: 76, crop: "origin", ratio: 312 / 56 },
     title: "Manufacturing facility",
     text: "Read the origin statement separately from the distributor’s address. BioHack lists U.S. manufacturing with globally sourced ingredients.",
-    alt: "BioHack’s origin statement and distributor address. The manufacturing facility is not named.",
+    alt: "BioHack’s Made in USA mark. The manufacturing facility is not named.",
   },
   {
     id: "blend",
