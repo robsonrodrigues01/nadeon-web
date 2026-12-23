@@ -91,7 +91,7 @@ export function IngredientsSection({
           <Button href="/search" variant="primary">
             Shop by ingredient
           </Button>
-          <Button href="/human/shop" variant="secondary">
+          <Button href="/human/compare" variant="secondary">
             Compare formulas
           </Button>
         </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { catalogProvider } from "@/lib/providers";
+import { catalogProvider, labsProvider } from "@/lib/providers";
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from "@/lib/seo";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
@@ -15,7 +15,10 @@ import {
 } from "./_components/science-sections";
 import { IngredientsSection } from "./_components/ingredients-section";
 import { ScienceFaq, type ScienceFaqItem } from "./_components/science-faq";
-import { buildIngredientCards } from "./_components/ingredient-data";
+import {
+  buildIngredientCards,
+  getNmnDose,
+} from "./_components/ingredient-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -26,28 +29,53 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-// Só as perguntas com resposta no design. As demais ficam fora até ter texto aprovado.
-const FAQ_ITEMS: ScienceFaqItem[] = [
-  {
-    question: "Is NMN the same as NAD+?",
-    answer:
-      "No. NMN is a precursor, the building block your cells convert into NAD+ in a single enzyme step. NAD+ is the coenzyme itself. We make formulas with each, and some people use both.",
-  },
-  { question: "Is there clinical research on NMN?" },
-  { question: "How much NMN is in BioHack?" },
-  { question: "Why do some formulas add resveratrol or TMG?" },
-  { question: "Should I talk to my doctor first?" },
-];
-
-const TRUST_ITEMS: TrustItem[] = [
-  { title: "Made in our own lab", description: "In small lots" },
-  { title: "Tested every lot", description: "Public lab reports" },
-  { title: "60-day guarantee", description: "Love it or refund" },
-];
+// Só entram perguntas com resposta aprovada.
+function buildFaqItems(bioHackDose: string | undefined): ScienceFaqItem[] {
+  return [
+    {
+      question: "Is NMN the same as NAD+?",
+      answer:
+        "No. NMN is a precursor, the building block your cells convert into NAD+ in a single enzyme step. NAD+ is the coenzyme itself. We make formulas with each, and some people use both.",
+    },
+    ...(bioHackDose
+      ? [
+          {
+            question: "How much NMN is in BioHack?",
+            answer: `BioHack has ${bioHackDose} of NMN per serving. Check the label for the serving size.`,
+          },
+        ]
+      : []),
+    {
+      question: "Why do some formulas add resveratrol or TMG?",
+      answer:
+        "Resveratrol is a plant polyphenol often paired with NMN and NAD+. TMG supports normal methylation, which NMN metabolism relies on.*",
+    },
+    {
+      question: "Should I talk to my doctor first?",
+      answer:
+        "Yes, especially if you are pregnant or nursing, take medication or have a medical condition.",
+    },
+  ];
+}
 
 export default async function SciencePage() {
-  const humanProducts = await catalogProvider.getProducts({ line: "human" });
+  const [humanProducts, lots] = await Promise.all([
+    catalogProvider.getProducts({ line: "human" }),
+    labsProvider.listLots(),
+  ]);
   const ingredients = buildIngredientCards(humanProducts);
+  const faqItems = buildFaqItems(getNmnDose(humanProducts, "biohack"));
+  const hasReports = lots.some((lot) => lot.coaUrl && lot.status !== "pending");
+  const trustItems: TrustItem[] = [
+    { title: "Made in our own lab", description: "In small lots" },
+    {
+      title: "Tested every lot",
+      description: hasReports
+        ? "Public lab reports"
+        : "First lots publishing soon",
+    },
+    { title: "60-day guarantee", description: "Love it or refund" },
+  ];
 
   return (
     <>
@@ -91,7 +119,7 @@ export default async function SciencePage() {
                 All FAQs
               </Button>
             </div>
-            <ScienceFaq items={FAQ_ITEMS} />
+            <ScienceFaq items={faqItems} />
             <p role="note" className="text-xs text-fg-muted leading-relaxed">
               *These statements have not been evaluated by the Food and Drug
               Administration. These products are not intended to diagnose,
@@ -101,7 +129,7 @@ export default async function SciencePage() {
         </section>
       </main>
 
-      <TrustStrip line="human" items={TRUST_ITEMS} />
+      <TrustStrip line="human" items={trustItems} />
       <Newsletter
         variant="human"
         title="Join the Nadeon list"
