@@ -145,9 +145,7 @@ describe("W2-33: /legal/privacy route", () => {
 
     it("renders contact details for Nadeon Labs", () => {
       expect(mainEl().textContent).toContain("Nadeon Labs");
-      expect(mainEl().textContent).toContain(
-        "1081 Paulison Ave, Suite 3B, Clifton, NJ 07011"
-      );
+      expect(mainEl().textContent).toContain("support@nadeonlabs.com");
     });
 
     it("does not render forbidden raw placeholder brackets or example labels", () => {
