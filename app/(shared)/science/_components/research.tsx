@@ -14,6 +14,28 @@ const DETAILS = [
   ["funding", "Funding"],
 ] as const;
 
+const SUMMARY = [
+  {
+    title: "What we know so far",
+    points: [
+      "Taking NMN can raise NAD+ levels in blood.",
+      "A 2026 review of NMN trials, none longer than 24 weeks, found no clear increase in side effects.",
+      "The same review found no clear benefit for weight, blood sugar or cholesterol.",
+    ],
+  },
+  {
+    title: "What we do not know yet",
+    points: [
+      "Whether higher NAD+ in blood leads to a health benefit.",
+      "What happens when people take NMN for years.",
+      "Which dose works best.",
+      "How well NAD+ itself works when taken by mouth. Research in people is very limited.",
+    ],
+  },
+];
+
+const REVIEW_HREF = "https://doi.org/10.3390/nu18142251";
+
 const DOTS_PER_ROW = 15;
 const tookNmnDot = "fill-accent stroke-accent";
 const otherDot = "fill-none stroke-fg/60";
@@ -44,6 +66,29 @@ function LegendDot({ className }: { className: string }) {
     <svg viewBox="0 0 10 10" className="size-[1em] shrink-0">
       <circle cx={5} cy={5} r={3.75} className={className} />
     </svg>
+  );
+}
+
+function SourceLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${sectionText} mt-2 inline-flex min-h-11 items-center gap-1 font-bold underline decoration-fg/40 underline-offset-4 hover:decoration-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ui`}
+    >
+      <span>
+        {children}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </span>
+      <ArrowUpRight aria-hidden="true" className="size-[1.1em] shrink-0" />
+    </a>
   );
 }
 
@@ -106,21 +151,9 @@ export function Research({ studies }: { studies: Study[] }) {
                   {study.participants}
                 </p>
                 <PeopleDots people={study.people} tookNmn={study.tookNmn} />
-                <a
-                  href={study.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${sectionText} mt-2 inline-flex min-h-11 items-center gap-1 font-bold underline decoration-fg/40 underline-offset-4 hover:decoration-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ui`}
-                >
-                  <span>
-                    Read the study in {study.journal}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-[1.1em] shrink-0"
-                  />
-                </a>
+                <SourceLink href={study.href}>
+                  Read the study in {study.journal}
+                </SourceLink>
               </div>
               <dl className="mt-5 grid gap-x-[3vw] gap-y-5 sm:grid-cols-2 lg:mt-0">
                 {DETAILS.map(([key, label]) => (
@@ -137,6 +170,24 @@ export function Research({ studies }: { studies: Study[] }) {
             </article>
           ))}
         </div>
+
+        <div className="mt-12 grid gap-10 md:mt-[4vw] md:grid-cols-2 md:gap-[5vw]">
+          {SUMMARY.map(({ title, points }) => (
+            <div key={title}>
+              <h3 className={itemTitle}>{title}</h3>
+              <ul className="mt-4 divide-y divide-fg/25 border-y border-fg/25">
+                {points.map((point) => (
+                  <li key={point} className={`${sectionText} text-pretty py-4`}>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <SourceLink href={REVIEW_HREF}>
+          Read the 2026 review in Nutrients
+        </SourceLink>
       </div>
     </section>
   );

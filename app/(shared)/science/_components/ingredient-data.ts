@@ -54,7 +54,7 @@ const INGREDIENTS: IngredientDef[] = [
     subtitle: "Trimethylglycine (betaine)",
     match: /\bTMG\b|trimethylglycine/i,
     whatItIs: "A methyl donor first found in sugar beets.",
-    whyWeUse: "Supports normal methylation, which NMN metabolism relies on.*",
+    whyWeUse: "Supports normal methylation.*",
     photo: {
       src: "/science/beets.webp",
       alt: "Beets with purple stems in a colander",
