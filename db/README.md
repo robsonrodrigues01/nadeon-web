@@ -1,6 +1,6 @@
 # Operação dos envios de formulário
 
-Os dados ficam no banco D1 `nadeon-forms`, na mesma conta da Cloudflare do site, guardados nos Estados Unidos. Só o
+Os dados ficam no banco D1 `nadeon-forms`, na conta da Cloudflare que tem o domínio `nadeonlabs.com`, a mesma do site, guardados nos Estados Unidos. Só o
 Worker `nadeon-web` entra nele, pela ligação `FORMS_DB` do `wrangler.jsonc`: não há senha de banco. A prévia não tem banco.
 
 Os comandos SQL deste arquivo rodam no painel da Cloudflare, em Storage & Databases > D1 > `nadeon-forms` > Console.
@@ -17,7 +17,7 @@ Os envios de antes da mudança também estão no Neon (`nadeon_forms`, projeto `
 
 ## A rodada agendada
 
-O site roda na Cloudflare (Worker `nadeon-web`). O horário fica em `triggers.crons` no `wrangler.jsonc` e o `worker.mjs`
+O site roda na Cloudflare (Worker `nadeon-web`), na conta do `account_id` do `wrangler.jsonc`. O horário fica em `triggers.crons` no `wrangler.jsonc` e o `worker.mjs`
 chama `GET /api/cron/forms` a cada 30 minutos.
 Cada rodada, nesta ordem:
 
@@ -65,6 +65,10 @@ O build não vê esses segredos. Por isso `PROVIDERS_LIVE` e as quatro `SHOPIFY_
 Build variables, com o mesmo valor, junto com `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, que só existe ali. Mudar uma delas pede
 um novo build. Com `account` ligado e sem as `SHOPIFY_...`, o build falha.
 A prévia de PR não recebe chave nenhuma: os formulários e a conta são simulados.
+
+Enquanto o GitHub não estiver ligado a essa conta (Settings > Build), juntar na `main` não publica. Para publicar à mão,
+na `main` e com essas variáveis de build no ambiente:
+`pnpm exec opennextjs-cloudflare build && pnpm exec wrangler deploy`.
 
 ## Prazos
 
