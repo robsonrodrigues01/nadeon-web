@@ -43,7 +43,7 @@ function buildSlides(hasDayShift: boolean, hasNightShift: boolean) {
       id: "biohack",
       eyebrow: "BioHack · NMN 500 mg",
       title: "Feed your cells first.",
-      body: "Pure NMN, the direct building block of NAD⁺, tested lot by lot in our Clifton, New Jersey lab.",
+      body: "Pure NMN, the direct building block of NAD⁺, tested lot by lot in our own lab.",
       primary: { label: "Shop BioHack", href: "/human/products/biohack" },
       secondary: { label: "Find my formula", href: "/human/quiz" },
       tone: "dark",

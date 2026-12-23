@@ -13,7 +13,7 @@ import { HorseProductsSection } from "./_components/horse-products-section";
 export const metadata: Metadata = buildMetadata({
   title: "Shop Horse Formulas - Nadeon Pet",
   description:
-    "Top-dress formulas for horses, dosed by weight band. Made in our Clifton, NJ lab.",
+    "Top-dress formulas for horses, dosed by weight band. Made in our own lab.",
   pathname: "/pet/horses",
 });
 

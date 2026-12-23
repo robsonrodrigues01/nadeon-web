@@ -92,7 +92,7 @@ export function ShopHero({ products }: { products: Product[] }) {
           {/* Subtitle */}
           <p className="body mt-4 text-base sm:text-lg lg:text-[1.3vw] text-fg max-w-xl leading-relaxed">
             NMN and NAD<sup>+</sup> in capsules, powders and tinctures. Tested
-            lot by lot in our Clifton, NJ lab.
+            lot by lot in our own lab.
           </p>
         </div>
 

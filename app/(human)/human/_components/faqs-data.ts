@@ -27,6 +27,6 @@ export const HUMAN_FAQS: FaqItem[] = [
   {
     question: "Where are your products made and tested?",
     answer:
-      "All Nadeon formulas are manufactured in our own cGMP-compliant, FDA-registered facility in Clifton, New Jersey. Every lot is tested by an independent third-party lab. Results are published by lot number, and the first lots are publishing soon.",
+      "All Nadeon formulas are manufactured in our own cGMP-compliant, FDA-registered facility. Every lot is tested by an independent third-party lab. Results are published by lot number, and the first lots are publishing soon.",
   },
 ];

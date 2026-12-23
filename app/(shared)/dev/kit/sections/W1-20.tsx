@@ -67,8 +67,8 @@ export default async function W1_20Section() {
         aria-label="Trust Strip"
         className="rounded-card border border-border bg-bg-elevated p-4 text-center text-xs font-semibold tracking-wide text-fg-muted"
       >
-        Made in Clifton, NJ · Our own lab · Tested every lot · Public lab
-        reports · Free shipping · 60-day guarantee
+        Made in our own lab · Tested every lot · Public lab reports · Free
+        shipping · 60-day guarantee
       </aside>
 
       {/* ============================================================ */}

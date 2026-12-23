@@ -111,7 +111,7 @@ export default function HelpPage() {
               </h2>
               <p className="mt-3 text-sm text-fg-muted">
                 Questions about a formula, your order or your pet? Our small
-                team in Clifton, NJ reads every message. You can also email{" "}
+                team reads every message. You can also email{" "}
                 <SupportEmailLink />
               </p>
               <ContactForm topics={TOPICS} robotCheck={live.has("forms")} />

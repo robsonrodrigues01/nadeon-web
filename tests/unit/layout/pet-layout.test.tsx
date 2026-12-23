@@ -59,7 +59,7 @@ describe("Pet Layout (W1-22)", () => {
     expect(screen.getByText("Pet Home Content")).toBeDefined();
 
     // Trust strip
-    expect(screen.getByText(/Made in Clifton, NJ/i)).toBeDefined();
+    expect(screen.getByText(/Made in our own lab/i)).toBeDefined();
     expect(screen.getByText(/Tested every lot/i)).toBeDefined();
 
     // Newsletter section (Pet variant: "Join the pack")

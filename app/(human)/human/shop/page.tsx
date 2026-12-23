@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Shop All Human Formulas | Nadeon Labs",
     description:
-      "NMN and NAD+ in capsules, powders and tinctures. Tested lot by lot in our Clifton, NJ lab.",
+      "NMN and NAD+ in capsules, powders and tinctures. Tested lot by lot in our own lab.",
     pathname: "/human/shop",
   });
 }

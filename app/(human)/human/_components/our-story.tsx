@@ -2,7 +2,7 @@ import Link from "next/link";
 import { homeGrid } from "./home-grid";
 
 const highlights = [
-  { label: "Clifton, NJ", detail: "Our own lab" },
+  { label: "Our own lab", detail: "Made in small lots" },
   { label: "Every lot", detail: "Numbered and dated" },
   { label: "Raw material", detail: "Tracked to the jar" },
 ];
@@ -28,9 +28,9 @@ export function OurStory() {
             Made by people who read labels
           </h2>
           <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-fg-muted lg:mt-[2vw] lg:text-[clamp(1rem,.625rem+.6vw,2rem)]">
-            Nadeon Labs makes NMN and NAD⁺ formulas in small lots in our
-            Clifton, New Jersey lab, for people and for the animals they love.
-            Every lot is numbered, dated and tracked from raw material to jar.
+            Nadeon Labs makes NMN and NAD⁺ formulas in small lots in our own
+            lab, for people and for the animals they love. Every lot is
+            numbered, dated and tracked from raw material to jar.
           </p>
           <Link
             href="/about"

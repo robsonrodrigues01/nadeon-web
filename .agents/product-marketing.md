@@ -7,7 +7,7 @@ Rascunho feito a partir do site publicado, do Brand Kit e do plano v3. O que ain
 
 ## Product Overview
 
-**One-liner:** NMN and NAD+ formulas for people and pets, made in our own lab in Clifton, New Jersey, in small numbered lots.
+**One-liner:** NMN and NAD+ formulas for people and pets, made in our own lab, in small numbered lots.
 **What it does:** cápsulas, pós, tinturas e cuidados com a pele para pessoas; petiscos, óleos e gotas para cães, gatos e cavalos.
 **Product category:** suplementos de longevidade (NMN, NAD+).
 **Product type:** loja online direta ao consumidor, com assinatura.
@@ -35,7 +35,7 @@ Rascunho feito a partir do site publicado, do Brand Kit e do plano v3. O que ain
 
 ## Differentiation
 
-- Laboratório próprio em Clifton, NJ.
+- Laboratório próprio (nunca citar a cidade: decisão do Robson em 2026-12-23).
 - Dose exata de cada ingrediente no rótulo.
 - Lotes pequenos, numerados e datados, com amostra enviada a laboratório independente.
 - Fórmulas Pet revisadas por veterinário.
@@ -91,7 +91,7 @@ Ainda não há avaliações nem conversas reais. Não inventar. Preencher com as
 
 ## Proof Points
 
-Só o que o site já afirma: laboratório próprio em Clifton, NJ; pureza do NMN de 99% ou mais; lotes numerados; teste independente; fórmulas Pet revisadas por veterinário; garantia de 60 dias.
+Só o que o site já afirma: laboratório próprio; pureza do NMN de 99% ou mais; lotes numerados; teste independente; fórmulas Pet revisadas por veterinário; garantia de 60 dias.
 **Não usar ainda:** avaliações, número de clientes, notas, laudos ("first lots publishing soon"), estudos sem fonte.
 
 ## Goals

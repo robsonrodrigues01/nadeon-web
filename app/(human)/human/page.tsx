@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Nadeon Human | Cellular Longevity & Energy",
     description:
-      "Clean NMN and NAD+ formulas, tested lot by lot in our Clifton, New Jersey lab.",
+      "Clean NMN and NAD+ formulas, tested lot by lot in our own lab.",
     pathname: "/human",
   });
 }

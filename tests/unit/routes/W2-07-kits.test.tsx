@@ -55,7 +55,7 @@ describe("W2-07 Route: Kits (`/human/kits`)", () => {
     expect(metadata.alternates?.canonical).toBe(
       "https://www.nadeonlabs.com/human/kits"
     );
-    expect(metadata.description).toMatch(/Clifton, NJ/);
+    expect(metadata.description).toMatch(/our own lab/);
   });
 
   it("renders the page heading and breadcrumb as semantic elements", async () => {

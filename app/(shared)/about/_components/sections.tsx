@@ -20,9 +20,8 @@ export function StorySection() {
           </h1>
           <p className="text-base sm:text-lg text-fg-muted leading-relaxed max-w-xl">
             Nadeon Labs makes NMN and NAD + formulas for people and for the
-            animals they love. We do it in our own lab in Clifton, New Jersey,
-            in small numbered lots, so every jar can be traced back to the batch
-            it came from.
+            animals they love. We do it in our own lab, in small numbered lots,
+            so every jar can be traced back to the batch it came from.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button href="/human/shop" variant="primary">
@@ -51,10 +50,7 @@ export function StorySection() {
             drops for dogs, cats and horses.
           </p>
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Stat
-              term="Clifton, NJ"
-              detail="Our own lab, not a white-label factory"
-            />
+            <Stat term="Our own lab" detail="Not a white-label factory" />
             <Stat term="Every lot" detail="Numbered, dated and published" />
             <Stat term="People + pets" detail="Two lines, one standard" />
           </dl>
@@ -75,9 +71,9 @@ function Stat({ term, detail }: { term: string; detail: string }) {
 
 const WHY_ITEMS: Array<{ mark?: string; title: string; text: string }> = [
   {
-    mark: "NJ",
-    title: "Own lab in Clifton, NJ",
-    text: "Made in our own lab, not a white-label factory.",
+    mark: "LAB",
+    title: "Our own lab",
+    text: "We make every formula ourselves, not in a white-label factory.",
   },
   {
     mark: "✓",
@@ -237,7 +233,7 @@ const PROCESS = [
   },
   {
     title: "Make",
-    text: "Blended, encapsulated or filled in a small lot in our Clifton lab.",
+    text: "Blended, encapsulated or filled in a small lot in our own lab.",
   },
   {
     title: "Number",

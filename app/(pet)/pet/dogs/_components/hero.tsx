@@ -81,7 +81,7 @@ export function Hero() {
 
           <p className="lead mx-auto mt-2.5 max-w-[34ch] lg:mx-0 lg:mt-4 max-lg:text-sm! max-lg:leading-relaxed! text-fg/80 lg:max-w-xl">
             NMN soft chews, treats, oils and powder. Dosed by weight, made in
-            our Clifton, NJ lab.
+            our own lab.
           </p>
 
           {/* Species navigation */}

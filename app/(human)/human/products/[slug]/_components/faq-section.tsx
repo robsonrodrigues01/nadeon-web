@@ -89,8 +89,7 @@ const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Where is it made?",
-    answer:
-      "Manufactured in our own state-of-the-art cGMP facility located in Clifton, New Jersey.",
+    answer: "Manufactured in our own state-of-the-art cGMP facility.",
     hasAsterisk: false,
   },
   {

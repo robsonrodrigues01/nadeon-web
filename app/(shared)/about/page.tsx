@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "About | Nadeon Labs",
     description:
-      "Nadeon Labs makes NMN and NAD+ formulas for people and pets in our own lab in Clifton, New Jersey, in small numbered lots.",
+      "Nadeon Labs makes NMN and NAD+ formulas for people and pets in our own lab, in small numbered lots.",
     pathname: "/about",
   });
 }
@@ -42,7 +42,7 @@ function pick(products: Product[], slugs: readonly string[]): Product[] {
 }
 
 const TRUST_ITEMS: TrustItem[] = [
-  { title: "Made in Clifton, NJ", description: "Our own lab" },
+  { title: "Made in our own lab", description: "In small lots" },
   { title: "Tested every lot", description: "Public lab reports" },
   { title: "60-day guarantee", description: "Love it or refund" },
 ];
