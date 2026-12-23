@@ -7,12 +7,10 @@ import { TrustStrip, type TrustItem } from "@/components/brand/trust-strip";
 import { Newsletter } from "@/components/brand/newsletter";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
-import {
-  ScienceHero,
-  WhatNadDoesSection,
-  NmnPathwaySection,
-  NadDeclineSection,
-} from "./_components/science-sections";
+import { ScienceHero } from "./_components/science-hero";
+import { NadDeclineSection } from "./_components/science-sections";
+import { NmnPathway } from "./_components/nmn-pathway";
+import { WhatNadDoes } from "./_components/what-nad-does";
 import { IngredientsSection } from "./_components/ingredients-section";
 import { ScienceFaq, type ScienceFaqItem } from "./_components/science-faq";
 import {
@@ -93,8 +91,8 @@ export default async function SciencePage() {
 
       <main id="main-content" className="flex-1" tabIndex={-1}>
         <ScienceHero />
-        <WhatNadDoesSection />
-        <NmnPathwaySection />
+        <WhatNadDoes />
+        <NmnPathway />
         <NadDeclineSection />
         <IngredientsSection ingredients={ingredients} />
 

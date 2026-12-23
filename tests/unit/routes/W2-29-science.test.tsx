@@ -97,6 +97,83 @@ describe("W2-29 /science content", () => {
     ).toBeTruthy();
   });
 
+  it("links the three NAD+ roles to the cell without repeating the name", async () => {
+    await renderScience();
+    const cell = within(
+      screen.getByRole("region", { name: "A coenzyme with a big job" })
+    );
+    expect(cell.getByRole("img", { name: /mitochondrion/i })).toBeTruthy();
+    expect(
+      cell.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)
+    ).toEqual([
+      "Energy metabolism",
+      "Cellular maintenance",
+      "Sirtuin activity",
+    ]);
+    expect(cell.queryByText("Nicotinamide adenine dinucleotide")).toBeNull();
+  });
+
+  it("shows the NMN pathway in four steps with the checked wording", async () => {
+    await renderScience();
+    const pathway = within(
+      screen.getByRole("region", { name: "From capsule to coenzyme" })
+    );
+    const steps = pathway
+      .getAllByRole("heading", { level: 3 })
+      .flatMap((heading) => heading.closest("li") ?? []);
+    expect(steps).toHaveLength(4);
+    for (const [index, [name, text]] of [
+      [
+        "You take it",
+        "NMN (nicotinamide mononucleotide) is a compound related to vitamin B3, taken as a capsule or powder.",
+      ],
+      [
+        "Your body takes it in",
+        "Your body can convert NMN into related forms of vitamin B3 before cells take it up, and researchers are still studying the exact route.",
+      ],
+      [
+        "One enzyme step",
+        "Inside cells, enzymes called NMNAT join NMN to a building block from ATP. That single step makes NAD+.",
+      ],
+      [
+        "Cells put it to work",
+        "NAD+ supports energy metabolism and normal cellular upkeep.*",
+      ],
+    ].entries()) {
+      const step = within(steps[index]);
+      expect(step.getByRole("heading", { level: 3, name })).toBeTruthy();
+      expect(step.getByText(text)).toBeTruthy();
+    }
+    expect(
+      pathway.getByText(
+        /Studies have not shown that taking NMN works better than every other form of B3\.$/
+      )
+    ).toBeTruthy();
+  });
+
+  it("lets keyboard users pause the pathway animation", async () => {
+    await renderScience();
+    const pause = screen.getByRole("checkbox", { name: "Pause animation" });
+    expect((pause as HTMLInputElement).checked).toBe(false);
+    fireEvent.click(pause);
+    expect((pause as HTMLInputElement).checked).toBe(true);
+  });
+
+  it("loads only the opening image with priority", async () => {
+    await renderScience();
+    const eager = Array.from(document.querySelectorAll("main img")).filter(
+      (image) =>
+        image.getAttribute("loading") !== "lazy" ||
+        image.getAttribute("fetchpriority") === "high"
+    );
+    expect(eager).toHaveLength(1);
+    expect(
+      screen
+        .getByRole("region", { name: "The science of NAD+" })
+        .contains(eager[0])
+    ).toBe(true);
+  });
+
   it("shows the FDA disclaimer without a simulated decline curve", async () => {
     await renderScience();
     expect(

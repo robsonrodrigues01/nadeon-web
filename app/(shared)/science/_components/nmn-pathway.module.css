@@ -1,0 +1,11 @@
+/* The home thread, stretched over four drawings instead of three. */
+.steps .across {
+  aspect-ratio: 2480 / 408;
+}
+@media (min-width: 48rem) {
+  @supports (animation-timeline: view()) {
+    .steps li:nth-child(4) .object {
+      animation-range: cover 42% cover 52%;
+    }
+  }
+}
