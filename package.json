@@ -23,8 +23,8 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.6",
-    "@neondatabase/serverless": "^1.2.2",
     "@next/mdx": "^16.4.6",
+    "@opennextjs/cloudflare": "1.21.0",
     "@shopify/hydrogen-react": "^2026.4.4",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -42,7 +42,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
-    "@opennextjs/cloudflare": "1.21.0",
     "@playwright/test": "^1.65.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/react": "^16.3.3",

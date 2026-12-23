@@ -28,7 +28,6 @@ test.beforeAll(async () => {
         NODE_OPTIONS: `--require "${preload}"`,
         PROVIDERS: "",
         PROVIDERS_LIVE: "forms",
-        DATABASE_URL: "postgres://user:password@db.example.test/forms",
         CRON_SECRET: "e2e-counter-key-only",
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: "e2e-site-key",
         TURNSTILE_SECRET_KEY: "e2e-secret-key",

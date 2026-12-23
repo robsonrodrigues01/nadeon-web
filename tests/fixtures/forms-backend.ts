@@ -1,9 +1,13 @@
+import { readFileSync } from "node:fs";
+// @ts-expect-error @types/node 20 does not know this module yet.
+import { DatabaseSync } from "node:sqlite";
 import { vi } from "vitest";
 
 /**
- * In-memory stand-ins for the three things the form tests may fake: the Neon
- * driver, `fetch` to Mailyte and Shopify, and `after` from next/server. They mirror the SQL in
- * lib/forms/store.ts; an unknown query throws, so extend `runQuery` with the store.
+ * In-memory stand-ins for the three things the form tests may fake: the D1
+ * database, `fetch` to Mailyte and Shopify, and `after` from next/server. The SQL of
+ * lib/forms/store.ts runs for real, in SQLite with the tables of db/. `backend.rows`
+ * and `backend.counters` are the stored data: change them to prepare a test.
  *
  * Importing this file also fakes `next/headers`: set `backend.ip` to change the
  * visitor. `reset()` sets CRON_SECRET, the key of the counter hashes, and the
@@ -45,7 +49,6 @@ export interface FakeCustomer {
   metafields: Record<string, string>;
 }
 
-const MINUTE = 60_000;
 /** The token the fake Siteverify accepts. */
 export const ROBOT_CHECK = "valid-token";
 
@@ -60,6 +63,8 @@ export const backend = {
   sent: [] as SentRequest[],
   /** Requests to Siteverify. */
   verified: [] as SentRequest[],
+  /** False is a server without the binding, such as a preview. */
+  hasDatabase: true,
   databaseError: null as Error | null,
   /** What Mailyte answers next; throw to simulate a network failure. */
   mailyte: (): Response => Response.json({ success: true }),
@@ -88,6 +93,7 @@ export const backend = {
     this.sent = [];
     this.verified = [];
     this.siteverify = siteverify;
+    this.hasDatabase = true;
     this.databaseError = null;
     this.mailyte = () => Response.json({ success: true });
     this.customers.clear();
@@ -103,245 +109,125 @@ export const backend = {
   },
 };
 
-const DIGEST = "suspicious_digest";
+const sqlite = new DatabaseSync(":memory:");
+sqlite.exec(readFileSync("db/001_forms.sql", "utf8"));
 
-const onlyInDigest = ({ suspicious, kind }: FakeRow) =>
-  suspicious && ["privacy", "accessibility"].includes(kind);
+const iso = (ms: number | null) =>
+  ms === null ? null : new Date(ms).toISOString();
+const ms = (text: string | null) => (text === null ? null : Date.parse(text));
 
-const selected = ({ id, kind, payload, suspicious, createdAt }: FakeRow) => ({
-  id,
-  kind,
-  payload,
-  suspicious,
-  created_at: new Date(createdAt),
+function load() {
+  sqlite.exec("delete from form_submissions; delete from form_rate_limits");
+  const row = sqlite.prepare(
+    `insert into form_submissions values (${Array(13).fill("?").join(", ")})`
+  );
+  for (const r of backend.rows.values())
+    row.run(
+      r.id,
+      r.kind,
+      JSON.stringify(r.payload),
+      r.status,
+      Number(r.suspicious),
+      r.attempts,
+      iso(r.nextAttemptAt),
+      iso(r.createdAt),
+      iso(r.completedAt),
+      iso(r.deleteAfter),
+      r.failureCode,
+      iso(r.alertedAt),
+      r.digestId ?? null
+    );
+  const counter = sqlite.prepare(
+    "insert into form_rate_limits values (?, ?, ?)"
+  );
+  for (const [key, { hits, expiresAt }] of backend.counters)
+    counter.run(key, JSON.stringify(hits.map(iso)), iso(expiresAt));
+}
+
+/** Changes the rows in place, so a test can keep one and look at it later. */
+function unload() {
+  const stored = sqlite
+    .prepare("select * from form_submissions order by rowid")
+    .all();
+  const ids = new Set(stored.map((r: { id: string }) => r.id));
+  for (const id of backend.rows.keys())
+    if (!ids.has(id)) backend.rows.delete(id);
+  for (const r of stored) {
+    const row = backend.rows.get(r.id) ?? ({} as FakeRow);
+    backend.rows.set(
+      r.id,
+      Object.assign(row, {
+        id: r.id,
+        kind: r.kind,
+        payload: JSON.parse(r.payload),
+        suspicious: r.suspicious === 1,
+        status: r.status,
+        attempts: r.attempts,
+        nextAttemptAt: ms(r.next_attempt_at),
+        createdAt: ms(r.created_at),
+        completedAt: ms(r.completed_at),
+        deleteAfter: ms(r.delete_after),
+        failureCode: r.failure_code,
+        alertedAt: ms(r.alerted_at),
+        digestId: r.digest_id,
+      })
+    );
+  }
+  backend.counters.clear();
+  for (const r of sqlite.prepare("select * from form_rate_limits").all())
+    backend.counters.set(r.key, {
+      hits: JSON.parse(r.hits).map(ms),
+      expiresAt: Date.parse(r.expires_at),
+    });
+}
+
+interface Statement {
+  sql: string;
+  values: unknown[];
+}
+
+/** Like D1's batch: one transaction, all or nothing. */
+async function execute(statements: Statement[]) {
+  if (backend.databaseError) throw backend.databaseError;
+  if (
+    backend.counterError &&
+    statements.some(({ sql }) => sql.includes("form_rate_limits"))
+  )
+    throw backend.counterError;
+  load();
+  sqlite.exec("begin");
+  try {
+    const results = statements.map(({ sql, values }) => ({
+      results: sqlite.prepare(sql).all(...values),
+    }));
+    sqlite.exec("commit");
+    unload();
+    return results;
+  } catch (error) {
+    sqlite.exec("rollback");
+    throw error;
+  }
+}
+
+const prepare = (sql: string, values: unknown[] = []) => ({
+  sql,
+  values,
+  bind: (...bound: unknown[]) => prepare(sql, bound),
+  all: async () => (await execute([{ sql, values }]))[0],
+  run: async () => (await execute([{ sql, values }]))[0],
+  first: async () => (await execute([{ sql, values }]))[0].results[0] ?? null,
 });
 
-function insertRow(
-  entry: Pick<FakeRow, "id" | "kind" | "payload" | "suspicious">
-) {
-  const now = Date.now();
-  if (backend.rows.has(entry.id)) throw new Error("duplicate key");
-  backend.rows.set(entry.id, {
-    ...entry,
-    status: "pending",
-    attempts: 0,
-    nextAttemptAt: now,
-    createdAt: now,
-    completedAt: null,
-    deleteAfter: null,
-    failureCode: null,
-    alertedAt: null,
-  });
-}
-
-function runQuery(text: string, values: unknown[]) {
-  if (backend.databaseError) throw backend.databaseError;
-  const now = Date.now();
-
-  if (text.startsWith("insert into form_submissions")) {
-    for (const entry of JSON.parse(values[0] as string, (_key, value) => {
-      // As jsonb does with an escaped NUL character.
-      if (typeof value === "string" && value.includes("\0"))
-        throw new Error("unsupported Unicode escape sequence");
-      return value;
-    }))
-      insertRow(entry);
-    return [];
-  }
-
-  if (text.startsWith("with batch as (")) {
-    const [id] = values as string[];
-    const rows = [...backend.rows.values()];
-    if (rows.some((r) => r.kind === DIGEST && r.status === "pending"))
-      return [];
-    const batch = rows
-      .filter((r) => onlyInDigest(r) && r.status === "pending" && !r.digestId)
-      .sort((a, b) => a.createdAt - b.createdAt)
-      .slice(0, 50);
-    for (const row of batch) row.digestId = id;
-    if (batch.length > 0)
-      insertRow({ id, kind: DIGEST, payload: {}, suspicious: false });
-    return [];
-  }
-
-  if (text.includes("where digest_id = ?"))
-    return [...backend.rows.values()]
-      .filter((row) => row.digestId === values[0])
-      .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id))
-      .map(selected);
-
-  if (text.includes("set attempts = attempts + 1")) {
-    const row = backend.rows.get(values[0] as string);
-    if (!row || row.status !== "pending" || row.nextAttemptAt > now) return [];
-    if (onlyInDigest(row)) return [];
-    row.attempts += 1;
-    row.nextAttemptAt = now + 10 * MINUTE;
-    return [selected(row)];
-  }
-
-  if (text.includes("set status = 'delivered' where")) {
-    backend.rows.get(values[0] as string)!.status = "delivered";
-    return [];
-  }
-
-  if (text.includes("or digest_id = ?")) {
-    const [days, id] = values as [number, string];
-    for (const row of backend.rows.values()) {
-      if (row.status !== "pending" || (row.id !== id && row.digestId !== id))
-        continue;
-      row.status = "delivered";
-      if (row.kind === "privacy") continue;
-      row.completedAt = now;
-      row.deleteAfter = row.createdAt + days * 24 * 60 * MINUTE;
-    }
-    return [];
-  }
-
-  if (text.includes("set status = 'delivered'")) {
-    const [days, id] = values as [number, string];
-    const row = backend.rows.get(id)!;
-    row.status = "delivered";
-    row.completedAt = now;
-    row.deleteAfter = row.createdAt + days * 24 * 60 * MINUTE;
-    return [];
-  }
-
-  if (text.includes("set status = 'failed'")) {
-    const [code, id] = values as string[];
-    const row = backend.rows.get(id)!;
-    row.status = "failed";
-    row.failureCode = code;
-    row.nextAttemptAt = now;
-    return [];
-  }
-
-  if (text.includes("greatest(next_attempt_at")) {
-    const [seconds, newsletter] = values as [number, boolean];
-    const until = now + seconds * 1000;
-    for (const row of backend.rows.values())
-      if (
-        row.status !== "delivered" &&
-        (row.kind === "newsletter" && row.status === "pending") === newsletter
-      )
-        row.nextAttemptAt = Math.max(row.nextAttemptAt, until);
-    return [];
-  }
-
-  if (text.startsWith("select id from form_submissions")) {
-    return [...backend.rows.values()]
-      .filter((row) => row.status === "pending" && row.nextAttemptAt <= now)
-      .filter((row) => (row.kind === "newsletter") === values[0])
-      .filter((row) => !onlyInDigest(row))
-      .sort((a, b) => a.nextAttemptAt - b.nextAttemptAt)
-      .slice(0, 20)
-      .map(({ id }) => ({ id }));
-  }
-
-  if (text.includes("where status = 'failed' and alerted_at is null")) {
-    const due = [...backend.rows.values()].filter(
-      (row) =>
-        row.status === "failed" &&
-        row.alertedAt === null &&
-        row.nextAttemptAt <= now
-    );
-    for (const row of due) row.nextAttemptAt = now + 10 * MINUTE;
-    return due.map(({ id, kind, failureCode }) => ({
-      id,
-      kind,
-      failure_code: failureCode,
-    }));
-  }
-
-  if (text.includes("set alerted_at = now()")) {
-    for (const id of values[0] as string[])
-      backend.rows.get(id)!.alertedAt = now;
-    return [];
-  }
-
-  if (text.startsWith("delete from form_submissions")) {
-    const cutoff = new Date(now);
-    cutoff.setUTCMonth(cutoff.getUTCMonth() - 24);
-    for (const row of backend.rows.values()) {
-      const expired =
-        (row.deleteAfter !== null && row.deleteAfter <= now) ||
-        (row.kind === "privacy" &&
-          row.completedAt !== null &&
-          row.completedAt <= cutoff.getTime()) ||
-        (row.kind === "privacy_confirmation" &&
-          !backend.rows.has(String(row.payload.request)));
-      if (row.status === "delivered" && expired) backend.rows.delete(row.id);
-    }
-    return [];
-  }
-
-  if (text.includes("form_rate_limits")) return runCounterQuery(text, values);
-
-  throw new Error(`Query not covered by the fake database: ${text}`);
-}
-
-function runCounterQuery(text: string, values: unknown[]) {
-  if (backend.counterError) throw backend.counterError;
-  const now = Date.now();
-
-  if (text.startsWith("insert into form_rate_limits")) {
-    const [key, minutes] = values as [string, number];
-    const max = values.at(-1) as number;
-    const live = (backend.counters.get(key)?.hits ?? []).filter(
-      (hit) => hit > now - minutes * MINUTE
-    );
-    if (live.length >= max) return [];
-    backend.counters.set(key, {
-      hits: [...live, now],
-      expiresAt: now + minutes * MINUTE,
-    });
-    return [{ key }];
-  }
-
-  if (text.startsWith("delete from form_rate_limits")) {
-    for (const [key, { hits, expiresAt }] of backend.counters)
-      if (expiresAt <= now || hits[0] <= now - 47 * 60 * MINUTE)
-        backend.counters.delete(key);
-    return [];
-  }
-
-  throw new Error(`Query not covered by the fake database: ${text}`);
-}
-
-/** Like the driver's: runs when awaited, and can be embedded in another query. */
-class Query {
-  constructor(
-    private strings: readonly string[],
-    private values: unknown[]
-  ) {}
-
-  private flat(): { text: string; values: unknown[] } {
-    let text = this.strings[0];
-    const values: unknown[] = [];
-    this.values.forEach((value, i) => {
-      const part =
-        value instanceof Query ? value.flat() : { text: "?", values: [value] };
-      text += part.text + this.strings[i + 1];
-      values.push(...part.values);
-    });
-    return { text, values };
-  }
-
-  then<T, E>(
-    resolve: (rows: unknown[]) => T | PromiseLike<T>,
-    reject?: (reason: unknown) => E | PromiseLike<E>
-  ) {
-    const { text, values } = this.flat();
-    return Promise.resolve()
-      .then(() => runQuery(text.replace(/\s+/g, " ").trim(), values))
-      .then(resolve, reject);
-  }
-}
-
-export function neon(connectionString: string | undefined) {
-  if (!connectionString) throw new Error("No database connection string");
-  return (strings: TemplateStringsArray, ...values: unknown[]) =>
-    new Query(strings, values);
-}
+// Where the Worker leaves its bindings for getCloudflareContext().
+Object.assign(globalThis, {
+  [Symbol.for("__cloudflare-context__")]: {
+    env: {
+      get FORMS_DB() {
+        return backend.hasDatabase ? { prepare, batch: execute } : undefined;
+      },
+    },
+  },
+});
 
 export function after(job: () => unknown) {
   backend.jobs.push(job);

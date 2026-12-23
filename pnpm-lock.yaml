@@ -169,12 +169,12 @@ importers:
       '@hookform/resolvers':
         specifier: ^7.0.6
         version: 7.0.6(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.0)(react@19.2.9))(zod@4.6.7)
-      '@neondatabase/serverless':
-        specifier: ^1.2.2
-        version: 1.2.2
       '@next/mdx':
         specifier: ^16.4.6
         version: 16.4.6
+      '@opennextjs/cloudflare':
+        specifier: 1.21.0
+        version: 1.21.0(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@playwright/test@1.65.0)(@types/node@20.19.43)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(supports-color@7.2.0)(wrangler@4.177.0(@types/node@20.19.43)(vitest@5.1.0(@types/node@20.19.43)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.8(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.0)(yaml@2.9.1))))
       '@shopify/hydrogen-react':
         specifier: ^2026.4.4
         version: 2026.4.4(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(three@0.183.2)(vite@8.3.8(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.0)(yaml@2.9.1))
@@ -221,9 +221,6 @@ importers:
       '@axe-core/playwright':
         specifier: ^4.14.0
         version: 4.14.0(playwright-core@1.65.0)
-      '@opennextjs/cloudflare':
-        specifier: 1.21.0
-        version: 1.21.0(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@playwright/test@1.65.0)(@types/node@20.19.43)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(supports-color@7.2.0)(wrangler@4.177.0(@types/node@20.19.43)(vitest@5.1.0(@types/node@20.19.43)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.8(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.0)(yaml@2.9.1))))
       '@playwright/test':
         specifier: ^1.65.0
         version: 1.65.0
@@ -1335,10 +1332,6 @@ packages:
     peerDependencies:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
-
-  '@neondatabase/serverless@1.2.2':
-    resolution: {integrity: sha512-Zkq+/V9o34IKntqe8c0JMjxQ+MLF/t695x4IXHMKchHk/rn8rqpC1oZ3qouh1UFMDr/nRlrCtSlcsaxTmeclJg==}
-    engines: {node: '>=19.0.0'}
 
   '@next/env@16.4.6':
     resolution: {integrity: sha512-SunBjJ6t+oBtecS3dTjdVuMhUogP5wD/vrGL5EVuQYM1iS4O5ilL51HkiJ3sPjMzRHiCChvr4dbaSJbR7F3lxA==}
@@ -6694,8 +6687,6 @@ snapshots:
       '@emnapi/runtime': 2.0.0-beta.2
       '@tybys/wasm-util': 0.10.4
     optional: true
-
-  '@neondatabase/serverless@1.2.2': {}
 
   '@next/env@16.4.6': {}
 

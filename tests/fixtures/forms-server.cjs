@@ -6,36 +6,41 @@
 const realFetch = globalThis.fetch;
 const counters = new Map();
 
-const rows = (names, values) =>
-  Response.json({
-    command: "",
-    rowCount: values.length,
-    rowAsArray: true,
-    fields: names.map((name) => ({ name, dataTypeID: 25 })),
-    rows: values,
-  });
-
-/** Neon's HTTP endpoint, for the queries in lib/forms/store.ts. */
-function database({ query, params }) {
-  if (query.includes("insert into form_submissions"))
-    return params[0].includes("database-down")
-      ? Response.json({ message: "down" }, { status: 503 })
-      : rows([], []);
-  if (query.includes("insert into form_rate_limits")) {
+/** Stands in for D1, for the queries in lib/forms/store.ts. */
+const prepare = (sql, params = []) => ({
+  sql,
+  params,
+  bind: (...values) => prepare(sql, values),
+  // Nothing is ever due, so nothing is sent.
+  all: async () => ({ results: [] }),
+  run: async () => ({ results: [] }),
+  async first() {
+    if (!sql.includes("insert into form_rate_limits")) return null;
     const [key] = params;
     const hits = counters.get(key) ?? 0;
-    if (hits >= Number(params.at(-1))) return rows(["key"], []);
+    if (hits >= params.at(-1)) return null;
     counters.set(key, hits + 1);
-    return rows(["key"], [[key]]);
-  }
-  // Nothing is ever due, so nothing is sent.
-  return rows([], []);
-}
+    return { key };
+  },
+});
+
+// Where the Worker leaves its bindings for getCloudflareContext().
+globalThis[Symbol.for("__cloudflare-context__")] = {
+  env: {
+    FORMS_DB: {
+      prepare,
+      async batch(statements) {
+        if (JSON.stringify(statements).includes("database-down"))
+          throw new Error("down");
+        return statements.map(() => ({ results: [] }));
+      },
+    },
+  },
+};
 
 globalThis.fetch = async (input, init) => {
   const url = new URL(input instanceof Request ? input.url : input);
   if (url.hostname === "localhost") return realFetch(input, init);
-  if (url.pathname === "/sql") return database(JSON.parse(init.body));
   // The page is built without the widget, so there is never a token to accept:
   // Cloudflare is down here, and the counter alone protects the form.
   if (url.hostname === "challenges.cloudflare.com")

@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { runFormsQueue } from "@/lib/forms/run";
-import { getLiveProviderKeys } from "@/lib/providers";
+import { hasDatabase } from "@/lib/forms/store";
 
 function isAuthorized(request: Request): boolean {
   const secret = process.env.CRON_SECRET;
@@ -14,21 +14,15 @@ function isAuthorized(request: Request): boolean {
 
 /** Called every 30 minutes by the cron in wrangler.jsonc; see db/README.md. */
 export async function GET(request: Request): Promise<Response> {
-  // Before launch the schedule already runs, so an unconfigured site stays quiet.
-  if (!process.env.DATABASE_URL) return new Response(null, { status: 204 });
+  // Previews and local servers have no database and nothing to send.
+  if (!hasDatabase()) return new Response(null, { status: 204 });
   if (!isAuthorized(request))
     return new Response("Unauthorized", { status: 401 });
 
   // Also with the forms switched off: what was accepted must still go out and expire.
   try {
     await runFormsQueue();
-  } catch (error) {
-    // 42P01: the tables do not exist yet. Only a problem once forms need them.
-    if (
-      (error as { code?: unknown } | null)?.code === "42P01" &&
-      !getLiveProviderKeys().has("forms")
-    )
-      return new Response(null, { status: 204 });
+  } catch {
     // The driver's message may quote form content, so it stays out of the log.
     console.error("[Forms] Scheduled run failed", { code: "database_error" });
     return new Response(null, { status: 500 });

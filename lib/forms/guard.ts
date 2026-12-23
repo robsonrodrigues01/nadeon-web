@@ -57,7 +57,7 @@ function logFailure(code: string) {
 
 /**
  * CRON_SECRET keys the hash because it lives outside the database: a leaked
- * DATABASE_URL would otherwise open the table and the hashes together.
+ * copy of the table would otherwise reveal the addresses behind the hashes.
  */
 function counterKey(...parts: string[]): string {
   const secret = process.env.CRON_SECRET;

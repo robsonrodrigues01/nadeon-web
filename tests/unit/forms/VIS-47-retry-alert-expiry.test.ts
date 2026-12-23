@@ -7,9 +7,6 @@ import {
   type FakeRow,
 } from "@/tests/fixtures/forms-backend";
 
-vi.mock("@neondatabase/serverless", async () => ({
-  neon: (await import("@/tests/fixtures/forms-backend")).neon,
-}));
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/server")>()),
   after: (await import("@/tests/fixtures/forms-backend")).after,
@@ -87,7 +84,6 @@ describe("VIS-47 scheduled forms run", () => {
     errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubEnv("PROVIDERS", "");
     vi.stubEnv("PROVIDERS_LIVE", "forms");
-    vi.stubEnv("DATABASE_URL", "postgres://test");
     vi.stubEnv("MAILYTE_API_KEY", "test-key");
     vi.stubEnv("FORMS_FROM_EMAIL", "forms@nadeonlabs.com");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "");
@@ -125,35 +121,18 @@ describe("VIS-47 scheduled forms run", () => {
     it.each([
       [
         "forms are off and nothing is set",
-        { PROVIDERS_LIVE: "", CRON_SECRET: undefined, DATABASE_URL: undefined },
+        { PROVIDERS_LIVE: "", CRON_SECRET: undefined },
       ],
-      ["there is no database", { DATABASE_URL: undefined }],
+      ["there is no database", {}],
     ])("does nothing, quietly, when %s", async (_name, env) => {
       for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
-      backend.databaseError = new Error("must not be reached");
+      backend.hasDatabase = false;
       const authorized = "CRON_SECRET" in env ? null : undefined;
       expect((await run(authorized)).status).toBe(204);
       expect(errorLog).not.toHaveBeenCalled();
     });
 
-    /** What Postgres answers when a table does not exist. */
-    const noTables = () =>
-      Object.assign(new Error("relation does not exist"), { code: "42P01" });
-
-    it("stays quiet when forms are off and the tables do not exist yet", async () => {
-      vi.stubEnv("PROVIDERS_LIVE", "");
-      backend.databaseError = noTables();
-      expect((await run()).status).toBe(204);
-      expect(errorLog).not.toHaveBeenCalled();
-    });
-
-    it("reports missing tables when forms are on", async () => {
-      backend.databaseError = noTables();
-      expect((await run()).status).toBe(500);
-      expect(errorLog).toHaveBeenCalledTimes(1);
-    });
-
-    it("reports any other database failure when forms are off", async () => {
+    it("reports a database failure when forms are off", async () => {
       vi.stubEnv("PROVIDERS_LIVE", "");
       backend.databaseError = new Error("down");
       expect((await run()).status).toBe(500);
