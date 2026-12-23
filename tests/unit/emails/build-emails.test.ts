@@ -24,11 +24,10 @@ describe.each(emails)("$name", (email) => {
     expect(html).not.toContain("\u2014");
   });
 
-  it("has one title, one main button, the address and a small size", () => {
+  it("has one title, one main button and a small size", () => {
     expect(count(/<h1/g)).toBe(1);
     // The privacy confirmation asks for nothing, so it has no button.
     expect(count(/data-cta/g)).toBe(email.name.startsWith("forms/") ? 0 : 1);
-    expect(html).toContain("1081 Paulison Ave");
     expect(Buffer.byteLength(html)).toBeLessThan(100_000);
   });
 
@@ -47,6 +46,12 @@ describe.each(emails)("$name", (email) => {
     expect(layered).toHaveLength(2);
     expect(layered.join()).not.toContain("background-color");
     expect(count(/<tr style="background-color:#2a1710"><td/g)).toBe(2);
+  });
+
+  it("shows the postal address only in marketing emails", () => {
+    expect(html.includes("1081 Paulison Ave")).toBe(
+      email.family === "marketing"
+    );
   });
 
   it("offers unsubscribe only in marketing emails", () => {

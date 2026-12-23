@@ -31,8 +31,8 @@ export function QualityInNumbersSection({
             Release specs for every lot
           </h2>
           <p className={`${sectionText} my-5 text-fg-muted`}>
-            Made in small lots in our Clifton, New Jersey lab. Every lot is
-            numbered, dated and tracked.
+            Made in small lots in our own lab. Every lot is numbered, dated and
+            tracked.
             {!hasReports && " First lots publishing soon."}
           </p>
           <Link

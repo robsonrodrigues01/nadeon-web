@@ -598,9 +598,6 @@ export function PrivacyContent() {
               <div className="font-bold text-fg text-base sm:text-lg">
                 Nadeon Labs
               </div>
-              <div className="text-fg/90 mt-1">
-                1081 Paulison Ave, Suite 3B, Clifton, NJ 07011
-              </div>
               <div className="text-fg/80 mt-1">
                 Email: <SupportEmailLink />
               </div>

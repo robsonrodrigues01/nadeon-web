@@ -83,8 +83,6 @@ export function Footer({ line = "human", className = "" }: FooterProps) {
               <span>
                 © {COMPANY_IDENTITY.copyrightYear}{" "}
                 {COMPANY_IDENTITY.companyName}
-                {" · "}
-                {COMPANY_IDENTITY.address}
               </span>
               {LEGAL_LINKS.map((legal) => (
                 <React.Fragment key={legal.href}>

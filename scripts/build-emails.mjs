@@ -92,11 +92,14 @@ function footer({ family, notices }) {
   return `${BROWN_ROW}<td class="pad" bgcolor="#2a1710" style="${BROWN};padding:26px 32px 32px;text-align:center;font-family:${BODY_FONT}">
 ${links}
 ${p(`Questions? Reply to this email or write to ${a("support@nadeonlabs.com", "mailto:support@nadeonlabs.com")}`)}
-${p("Nadeon Labs, 1081 Paulison Ave, Suite&nbsp;3B, Clifton,&nbsp;NJ&nbsp;07011")}
 ${notices.length ? p(notices.map((key) => NOTICES[key]).join(" ")) : ""}
 ${
   family === "marketing"
     ? p(
+        // US law asks for a postal address in marketing emails, and only there.
+        "Nadeon Labs, 1081 Paulison Ave, Suite&nbsp;3B, Clifton,&nbsp;NJ&nbsp;07011"
+      ) +
+      p(
         `You are receiving this because you signed up for Nadeon Labs emails.<br>${a("Email preferences", `${SITE}/account/email-preferences`)} &nbsp; ${a("Unsubscribe", "{{ unsubscribe_url }}")}{{ open_tracking_block }}`
       )
     : ""

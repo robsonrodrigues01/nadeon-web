@@ -162,5 +162,4 @@ export const REGULATORY_STATEMENTS = {
 export const COMPANY_IDENTITY = {
   copyrightYear: "2027",
   companyName: "Nadeon Labs",
-  address: "1081 Paulison Ave, Suite 3B, Clifton, NJ 07011",
 } as const;

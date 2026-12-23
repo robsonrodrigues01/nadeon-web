@@ -29,8 +29,8 @@ describe("W1-07: TrustStrip Component", () => {
   it("renders Human variant with $65 free shipping threshold and exact catalog copy", () => {
     render(<TrustStrip line="human" />);
 
-    expect(screen.getByText("Made in Clifton, NJ")).toBeTruthy();
-    expect(screen.getByText("Our own lab")).toBeTruthy();
+    expect(screen.getByText("Made in our own lab")).toBeTruthy();
+    expect(screen.getByText("In small lots")).toBeTruthy();
 
     expect(screen.getByText("Tested every lot")).toBeTruthy();
     expect(screen.getByText("Public lab reports")).toBeTruthy();
@@ -45,8 +45,8 @@ describe("W1-07: TrustStrip Component", () => {
   it("renders Pet variant with $65 free shipping threshold and exact catalog copy", () => {
     render(<TrustStrip line="pet" />);
 
-    expect(screen.getByText("Made in Clifton, NJ")).toBeTruthy();
-    expect(screen.getByText("Our own lab")).toBeTruthy();
+    expect(screen.getByText("Made in our own lab")).toBeTruthy();
+    expect(screen.getByText("In small lots")).toBeTruthy();
 
     expect(screen.getByText("Tested every lot")).toBeTruthy();
     expect(screen.getByText("Public lab reports")).toBeTruthy();

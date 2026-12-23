@@ -21,10 +21,10 @@ export default function TrustStripSection() {
         </h2>
         <p className="mt-2 text-fg-muted max-w-3xl text-sm leading-relaxed">
           Informative trust indicators displayed globally on Human and Pet
-          storefronts. Highlights Clifton, NJ laboratory testing, lot-by-lot
-          public reports, free shipping thresholds ($75 Human / $49 Pet), and
-          the 60-day money-back guarantee. Built as an accessible semantic list
-          with zero interactive controls, per catalog design specifications.
+          storefronts. Highlights our own lab, lot-by-lot public reports, free
+          shipping thresholds ($75 Human / $49 Pet), and the 60-day money-back
+          guarantee. Built as an accessible semantic list with zero interactive
+          controls, per catalog design specifications.
         </p>
       </div>
 

@@ -28,7 +28,7 @@ import { toProductCardData } from "@/components/commerce/product-card/product-ca
 export const metadata: Metadata = buildMetadata({
   title: "Nadeon Pet | Cellular Longevity for Dogs, Cats & Horses",
   description:
-    "Tasty soft chews, treats, oils and drops with NMN, made in small numbered lots in Clifton, New Jersey.",
+    "Tasty soft chews, treats, oils and drops with NMN, made in small numbered lots in our own lab.",
   pathname: "/pet",
 });
 

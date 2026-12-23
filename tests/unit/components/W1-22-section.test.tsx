@@ -78,7 +78,7 @@ describe("W1-22 DevKit Showcase Section", () => {
     ).toBeDefined();
 
     // Trust strips
-    const trustElements = screen.getAllByText(/Made in Clifton, NJ/i);
+    const trustElements = screen.getAllByText(/Made in our own lab/i);
     expect(trustElements.length).toBeGreaterThanOrEqual(2);
 
     // Regulatory compliance text in footers

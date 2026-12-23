@@ -441,7 +441,7 @@ export function QuizResultHuman({
               </span>
               <span className="flex items-center justify-center sm:justify-start gap-1.5">
                 <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                Ships from Clifton, NJ
+                Made in our own lab
               </span>
             </div>
           </div>

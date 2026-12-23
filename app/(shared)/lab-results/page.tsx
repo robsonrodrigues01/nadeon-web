@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const TRUST_ITEMS: TrustItem[] = [
-  { title: "Made in Clifton, NJ", description: "Our own lab" },
+  { title: "Made in our own lab", description: "In small lots" },
   { title: "Tested every lot", description: "Public lab reports" },
   { title: "60-day guarantee", description: "Love it or refund" },
 ];

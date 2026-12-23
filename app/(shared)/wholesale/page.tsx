@@ -36,8 +36,8 @@ const partnershipBenefits = [
     description: "One contact for orders, restocks and questions.",
   },
   {
-    title: "Ships from NJ",
-    description: "Fast fulfillment from our Clifton, New Jersey facility.",
+    title: "Ships direct",
+    description: "Fast fulfillment from our own facility.",
   },
 ] as const;
 
@@ -87,8 +87,8 @@ export default async function WholesalePage() {
               </h1>
               <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-muted sm:text-lg">
                 NMN and NAD+ for people and pets, made and tested lot by lot in
-                Clifton, New Jersey. For pharmacies, health stores, gyms,
-                clinics, vets and pet shops.
+                our own lab. For pharmacies, health stores, gyms, clinics, vets
+                and pet shops.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link

@@ -12,7 +12,7 @@ import { KitsBrowser } from "./_components/kits-browser";
 export const metadata = buildMetadata({
   title: "Kits & bundles",
   description:
-    "Formulas that work well together, priced below buying them one by one. Made and tested in our Clifton, NJ lab.",
+    "Formulas that work well together, priced below buying them one by one. Made and tested in our own lab.",
   pathname: "/human/kits",
 });
 
@@ -73,7 +73,7 @@ export default async function HumanKitsPage() {
             {averageSavings !== null
               ? `priced about ${averageSavings}% below`
               : "priced below"}{" "}
-            buying them one by one. Made and tested in our Clifton, NJ lab.
+            buying them one by one. Made and tested in our own lab.
           </p>
         </header>
 

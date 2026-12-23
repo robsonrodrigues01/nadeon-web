@@ -21,7 +21,7 @@ const compactButton =
 const slides = [
   {
     title: "More good years together.",
-    body: "Tasty soft chews, treats, oils and drops with NMN, made in small numbered lots in Clifton, New Jersey.*",
+    body: "Tasty soft chews, treats, oils and drops with NMN, made in small numbered lots in our own lab.*",
     primary: { label: "Shop for dogs", href: "/pet/dogs" },
     secondary: { label: "Find the right formula", href: "/pet/quiz" },
     tone: "dark",

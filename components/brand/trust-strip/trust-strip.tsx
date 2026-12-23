@@ -36,9 +36,9 @@ export function getTrustItems(
 
   return [
     {
-      id: "clifton-lab",
-      title: "Made in Clifton, NJ",
-      description: "Our own lab",
+      id: "own-lab",
+      title: "Made in our own lab",
+      description: "In small lots",
     },
     {
       id: "tested-lots",
@@ -63,7 +63,7 @@ export interface TrustStripProps extends React.HTMLAttributes<HTMLElement> {
 
 /**
  * TrustStrip component: Displays brand trust highlights
- * (Made in Clifton, NJ · Our own lab · Tested every lot · Public lab reports ·
+ * (Made in our own lab · In small lots · Tested every lot · Public lab reports ·
  * Free shipping · 60-day guarantee).
  *
  * Implements semantic HTML (section > ul > li) as an informative indicator
