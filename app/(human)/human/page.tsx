@@ -22,7 +22,7 @@ import { OurStory } from "./_components/our-story";
 import { JournalSection } from "./_components/journal-section";
 import { FaqAccordion } from "./_components/faq-accordion";
 import { HUMAN_FAQS } from "./_components/faqs-data";
-import { KITS_ENABLED } from "@/lib/launch";
+import { KITS_ENABLED, NEWSLETTER_ENABLED } from "@/lib/launch";
 import { buildKitLines } from "./_components/kit-lines";
 import { CrossLineBanner } from "./_components/cross-line-banner";
 import { BottomCta } from "./_components/bottom-cta";
@@ -65,7 +65,19 @@ export default async function HumanPage() {
           hasDayShift={products.some((p) => p.slug === "day-shift")}
           hasNightShift={products.some((p) => p.slug === "night-shift")}
         />
-        <DailyRoutine products={products.map(toProductCardData)} />
+        <DailyRoutine
+          id="daily-routine"
+          title="Build your daily routine"
+          products={products.map(toProductCardData)}
+          tabs={["All", "Capsules", "Powders", "Tinctures"]}
+          quiz={{
+            href: "/human/quiz",
+            label: "Take the quiz",
+            text: `Answer 5 questions and get your routine${NEWSLETTER_ENABLED ? ", plus 10% off" : ""}.`,
+            photo: "/products/glow-6.webp",
+            crop: "object-[8%_30%] sm:object-[32%_30%]",
+          }}
+        />
         <AgeBands />
         <HowItWorks />
         <IngredientsSection />
