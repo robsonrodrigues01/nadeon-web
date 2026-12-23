@@ -13,10 +13,7 @@ import { NmnPathway } from "./_components/nmn-pathway";
 import { WhatNadDoes } from "./_components/what-nad-does";
 import { IngredientsSection } from "./_components/ingredients-section";
 import { ScienceFaq, type ScienceFaqItem } from "./_components/science-faq";
-import {
-  buildIngredientCards,
-  getNmnDose,
-} from "./_components/ingredient-data";
+import { buildIngredients, getNmnDose } from "./_components/ingredient-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -61,7 +58,7 @@ export default async function SciencePage() {
     catalogProvider.getProducts({ line: "human" }),
     labsProvider.listLots(),
   ]);
-  const ingredients = buildIngredientCards(humanProducts);
+  const ingredients = buildIngredients(humanProducts);
   const faqItems = buildFaqItems(getNmnDose(humanProducts, "biohack"));
   const hasReports = lots.some((lot) => lot.coaUrl && lot.status !== "pending");
   const trustItems: TrustItem[] = [
