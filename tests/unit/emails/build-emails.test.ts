@@ -6,6 +6,7 @@ import {
   loadEmails,
   parseEmail,
   renderEmail,
+  renderSection,
 } from "../../../scripts/build-emails.mjs";
 
 const emails = loadEmails();
@@ -29,6 +30,23 @@ describe.each(emails)("$name", (email) => {
     expect(count(/data-cta/g)).toBe(email.name.startsWith("forms/") ? 0 : 1);
     expect(html).toContain("1081 Paulison Ave");
     expect(Buffer.byteLength(html)).toBeLessThan(100_000);
+  });
+
+  it("keeps its alignment when Shopify ignores the align attribute", () => {
+    for (const [cell] of html.matchAll(/<t[dh][^>]* align="[^>]*>/g))
+      expect(cell).toContain("text-align:");
+    // The centered cell around the card must not center its text.
+    expect(html).toMatch(/class="card"[^>]*text-align:left/);
+  });
+
+  it("keeps the brown when Shopify drops bgcolor and merges the background rules", () => {
+    const styles = [...html.matchAll(/style="([^"]*)"/g)].map((m) => m[1]);
+    const layered = styles.filter(
+      (s) => (s.match(/gradient\(/g) ?? []).length > 1
+    );
+    expect(layered).toHaveLength(2);
+    expect(layered.join()).not.toContain("background-color");
+    expect(count(/<tr style="background-color:#2a1710"><td/g)).toBe(2);
   });
 
   it("offers unsubscribe only in marketing emails", () => {
@@ -67,4 +85,15 @@ it("refuses a missing header, an unknown notice and an unknown tag", () => {
   expect(() =>
     renderEmail(parseEmail(`${head("")}[[buton A | b]]`, "x"))
   ).toThrow("unknown [[tag]]");
+});
+
+it("gives Shopify only the styles and the card, without title or preview text", () => {
+  const email = emails.find(
+    ({ name }) => name === "journeys/00-welcome-before-opening"
+  )!;
+  const section = renderSection(email);
+  expect(section).toMatch(/^<style>[\s\S]*<\/style>\n<table/);
+  expect(section.trimEnd()).toMatch(/<\/table>$/);
+  expect(section).not.toMatch(/<title|<html|<body|&#847;/);
+  expect(section).toContain("{{ unsubscribe_url }}");
 });
