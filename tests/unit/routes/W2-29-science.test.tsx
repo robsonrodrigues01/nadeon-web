@@ -8,6 +8,7 @@ import {
   fireEvent,
 } from "@testing-library/react";
 import SciencePage, { generateMetadata } from "@/app/(shared)/science/page";
+import { STUDIES } from "@/app/(shared)/science/_components/research-data";
 import { catalogProvider, labsProvider } from "@/lib/providers";
 import type { LabLot } from "@/lib/contracts/labs";
 
@@ -49,6 +50,7 @@ describe("W2-29 /science content", () => {
       "A coenzyme with a big job",
       "From capsule to coenzyme",
       "NAD+ and age",
+      "What the research says",
       "Ingredients, explained",
       "How we test",
       "Science questions",
@@ -434,6 +436,52 @@ describe("W2-29 /science How we test", () => {
   });
 });
 
+describe("W2-29 /science research", () => {
+  it("shows each approved study with its size, limit, funding and source", async () => {
+    await renderScience();
+    const research = within(
+      screen.getByRole("region", { name: "What the research says" })
+    );
+    expect(
+      research.getByText(/These studies did not test Nadeon products\./)
+    ).toBeTruthy();
+    const sources = {
+      "Christen et al., 2026": "https://doi.org/10.1038/s42255-025-01421-8",
+      "Morifuji et al., 2024": "https://doi.org/10.1007/s11357-024-01204-1",
+      "Okabe et al., 2022": "https://doi.org/10.3389/fnut.2022.868640",
+    };
+    expect(research.getAllByRole("article")).toHaveLength(3);
+    for (const [name, href] of Object.entries(sources)) {
+      const study = within(research.getByRole("article", { name }));
+      expect(study.getByText(/^\d+ .*adults/)).toBeTruthy();
+      expect(
+        study.getAllByRole("term").map((term) => term.textContent)
+      ).toEqual(["What was measured", "What it found", "Limit", "Funding"]);
+      for (const detail of study.getAllByRole("definition")) {
+        expect(detail.textContent).not.toBe("");
+      }
+      expect(
+        study
+          .getByRole("link", { name: /^Read the study in / })
+          .getAttribute("href")
+      ).toBe(href);
+    }
+  });
+
+  it("hides the section and its question without approved studies", async () => {
+    const approved = STUDIES.splice(0);
+    try {
+      await renderScience();
+      expect(screen.queryByText("What the research says")).toBeNull();
+      expect(
+        screen.queryByText("Is there clinical research on NMN?")
+      ).toBeNull();
+    } finally {
+      STUDIES.push(...approved);
+    }
+  });
+});
+
 describe("W2-29 /science FAQ accordion", () => {
   it("uses buttons with aria-expanded and toggles the answer", async () => {
     await renderScience();
@@ -457,6 +505,8 @@ describe("W2-29 /science FAQ accordion", () => {
     await renderScience();
     const answers: Record<string, RegExp> = {
       "Is NMN the same as NAD+?": /^No\. NMN is a precursor/,
+      "Is there clinical research on NMN?":
+        /^Yes, but it is still early\. .* These studies did not test Nadeon products\.$/,
       "How much NMN is in BioHack?":
         /^BioHack has 500 mg of NMN per serving\. Check the label for the serving size\.$/,
       "Why do some formulas add resveratrol or TMG?":
