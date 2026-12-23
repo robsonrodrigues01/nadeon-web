@@ -22,7 +22,7 @@ describe("W2-01 Route: Entrada (Entrance Page `/`)", () => {
     expect(metadata).toBeDefined();
     expect(metadata.title).toMatch(/Nadeon Labs/i);
     expect(metadata.description).toBeDefined();
-    expect(metadata.alternates?.canonical).toBe("https://nadeonlabs.com/");
+    expect(metadata.alternates?.canonical).toBe("https://www.nadeonlabs.com/");
   });
 
   it.each(["mobile", "desktop"])("loads only the %s video", async (mode) => {

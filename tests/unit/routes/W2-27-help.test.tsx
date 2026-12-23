@@ -48,7 +48,7 @@ describe("W2-27: /help route", () => {
     it("exports SEO metadata with canonical path /help", () => {
       expect(metadata.title).toContain("Nadeon Labs");
       expect(metadata.alternates?.canonical).toBe(
-        "https://nadeonlabs.com/help"
+        "https://www.nadeonlabs.com/help"
       );
     });
   });

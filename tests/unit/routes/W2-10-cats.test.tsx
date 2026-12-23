@@ -62,7 +62,7 @@ describe("W2-10 Route: /pet/cats", () => {
   it("exports metadata with canonical path /pet/cats", () => {
     expect(metadata.title).toMatch(/Shop for cats/);
     expect(metadata.alternates?.canonical).toBe(
-      "https://nadeonlabs.com/pet/cats"
+      "https://www.nadeonlabs.com/pet/cats"
     );
   });
 

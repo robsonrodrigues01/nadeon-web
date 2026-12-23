@@ -49,7 +49,7 @@ describe("W2-34: /legal/do-not-sell route", () => {
         "Do Not Sell or Share My Personal Information"
       );
       expect(metadata.alternates?.canonical).toBe(
-        "https://nadeonlabs.com/legal/do-not-sell"
+        "https://www.nadeonlabs.com/legal/do-not-sell"
       );
     });
   });

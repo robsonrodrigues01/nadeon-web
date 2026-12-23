@@ -14,7 +14,7 @@ describe("JSON-LD Helpers", () => {
       price: { amount: 65, currencyCode: "USD" },
       sku: "NAD-HUM-BIO-1",
       name: "1 Jar (30 days)",
-      url: "https://nadeonlabs.com/human/products/biohack",
+      url: "https://www.nadeonlabs.com/human/products/biohack",
       priceValidUntil: "2027-12-31",
     });
 
@@ -25,7 +25,7 @@ describe("JSON-LD Helpers", () => {
       price: 65,
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
-      url: "https://nadeonlabs.com/human/products/biohack",
+      url: "https://www.nadeonlabs.com/human/products/biohack",
       priceValidUntil: "2027-12-31",
     });
   });
@@ -35,7 +35,7 @@ describe("JSON-LD Helpers", () => {
     expect(biohack).not.toBeNull();
 
     const jsonLd = buildProductJsonLd(biohack!, {
-      url: "https://nadeonlabs.com/human/products/biohack",
+      url: "https://www.nadeonlabs.com/human/products/biohack",
     });
 
     expect(jsonLd["@context"]).toBe("https://schema.org");
@@ -50,9 +50,9 @@ describe("JSON-LD Helpers", () => {
       name: "Nadeon",
     });
     expect(jsonLd.image).toEqual([
-      "https://nadeonlabs.com/products/biohack.webp",
+      "https://www.nadeonlabs.com/products/biohack.webp",
       ...[1, 2, 3, 4, 5, 6, 7].map(
-        (n) => `https://nadeonlabs.com/products/biohack-${n}.webp`
+        (n) => `https://www.nadeonlabs.com/products/biohack-${n}.webp`
       ),
     ]);
 
@@ -68,7 +68,7 @@ describe("JSON-LD Helpers", () => {
     expect(firstOffer.sku).toBe("NAD-HUM-BIO-1");
     expect(firstOffer.availability).toBe("https://schema.org/InStock");
     expect(firstOffer.url).toBe(
-      "https://nadeonlabs.com/human/products/biohack"
+      "https://www.nadeonlabs.com/human/products/biohack"
     );
 
     const secondOffer = jsonLd.offers[1];
@@ -105,7 +105,7 @@ describe("JSON-LD Helpers", () => {
     expect(org["@context"]).toBe("https://schema.org");
     expect(org["@type"]).toBe("Organization");
     expect(org.name).toBe("Nadeon Labs");
-    expect(org.url).toBe("https://nadeonlabs.com");
+    expect(org.url).toBe("https://www.nadeonlabs.com");
     expect(org.logo).toBeNull(); // No logo file specified in design yet
     expect(org.sameAs).toEqual(["https://instagram.com/nadeonlabs"]);
     expect(org.contactPoint).toBeNull();
@@ -114,14 +114,14 @@ describe("JSON-LD Helpers", () => {
   it("buildOrganizationJsonLd supports overriding options", () => {
     const org = buildOrganizationJsonLd({
       name: "Nadeon Pet Care",
-      url: "https://nadeonlabs.com/pet",
-      logo: "https://nadeonlabs.com/logo.png",
+      url: "https://www.nadeonlabs.com/pet",
+      logo: "https://www.nadeonlabs.com/logo.png",
       sameAs: ["https://twitter.com/nadeonlabs"],
     });
 
     expect(org.name).toBe("Nadeon Pet Care");
-    expect(org.url).toBe("https://nadeonlabs.com/pet");
-    expect(org.logo).toBe("https://nadeonlabs.com/logo.png");
+    expect(org.url).toBe("https://www.nadeonlabs.com/pet");
+    expect(org.logo).toBe("https://www.nadeonlabs.com/logo.png");
     expect(org.sameAs).toEqual(["https://twitter.com/nadeonlabs"]);
   });
 
@@ -141,19 +141,19 @@ describe("JSON-LD Helpers", () => {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "https://nadeonlabs.com/",
+      item: "https://www.nadeonlabs.com/",
     });
     expect(breadcrumbs.itemListElement[1]).toEqual({
       "@type": "ListItem",
       position: 2,
       name: "Human Line",
-      item: "https://nadeonlabs.com/human",
+      item: "https://www.nadeonlabs.com/human",
     });
     expect(breadcrumbs.itemListElement[2]).toEqual({
       "@type": "ListItem",
       position: 3,
       name: "BioHack",
-      item: "https://nadeonlabs.com/human/products/biohack",
+      item: "https://www.nadeonlabs.com/human/products/biohack",
     });
     expect(breadcrumbs.itemListElement[3]).toEqual({
       "@type": "ListItem",

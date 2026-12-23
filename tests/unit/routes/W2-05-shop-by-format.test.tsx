@@ -129,7 +129,7 @@ describe("W2-05 Route: Shop by format (/human/shop/[format])", () => {
     });
     expect(meta.title).toBe("Shop powders | Nadeon Labs");
     expect(meta.alternates?.canonical).toBe(
-      "https://nadeonlabs.com/human/shop/powders"
+      "https://www.nadeonlabs.com/human/shop/powders"
     );
   });
 

@@ -24,7 +24,7 @@ describe("W2-33: /legal/terms route", () => {
       expect(metadata.title).toContain("Terms of Service");
       expect(metadata.title).toContain("Nadeon");
       expect(metadata.alternates?.canonical).toBe(
-        "https://nadeonlabs.com/legal/terms"
+        "https://www.nadeonlabs.com/legal/terms"
       );
     });
   });

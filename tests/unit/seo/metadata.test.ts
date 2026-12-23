@@ -12,9 +12,6 @@ describe("SEO Metadata Helper", () => {
 
     expect(alternates).toEqual({
       "en-US": `${DEFAULT_SITE_URL}/human/products/biohack`,
-      "en-GB": `${DEFAULT_SITE_URL}/en-gb/human/products/biohack`,
-      "en-CA": `${DEFAULT_SITE_URL}/en-ca/human/products/biohack`,
-      "en-AU": `${DEFAULT_SITE_URL}/en-au/human/products/biohack`,
       "x-default": `${DEFAULT_SITE_URL}/human/products/biohack`,
     });
   });
@@ -32,19 +29,19 @@ describe("SEO Metadata Helper", () => {
 
   it("buildMarketAlternates supports custom market mappings with absolute and relative URLs", () => {
     const alternates = buildMarketAlternates("/human/products/biohack", {
-      "en-US": "https://nadeonlabs.com",
+      "en-US": "https://www.nadeonlabs.com",
       "en-EU": "https://eu.nadeonlabs.com",
       "en-SG": "/en-sg",
     });
 
     expect(alternates["en-US"]).toBe(
-      "https://nadeonlabs.com/human/products/biohack"
+      "https://www.nadeonlabs.com/human/products/biohack"
     );
     expect(alternates["en-EU"]).toBe(
       "https://eu.nadeonlabs.com/human/products/biohack"
     );
     expect(alternates["en-SG"]).toBe(
-      "https://nadeonlabs.com/en-sg/human/products/biohack"
+      "https://www.nadeonlabs.com/en-sg/human/products/biohack"
     );
   });
 
@@ -61,20 +58,22 @@ describe("SEO Metadata Helper", () => {
       },
     });
 
-    expect(metadata.metadataBase?.toString()).toBe("https://nadeonlabs.com/");
+    expect(metadata.metadataBase?.toString()).toBe(
+      "https://www.nadeonlabs.com/"
+    );
     expect(metadata.title).toBe("BioHack | Nadeon Labs");
     expect(metadata.description).toBe("Cellular Longevity & NAD+ Optimizer");
 
     // Canonical and market alternates
     expect(metadata.alternates?.canonical).toBe(
-      "https://nadeonlabs.com/human/products/biohack"
+      "https://www.nadeonlabs.com/human/products/biohack"
     );
     expect(metadata.alternates?.languages).toBeDefined();
     expect(metadata.alternates?.languages?.["en-US"]).toBe(
-      "https://nadeonlabs.com/human/products/biohack"
+      "https://www.nadeonlabs.com/human/products/biohack"
     );
     expect(metadata.alternates?.languages?.["x-default"]).toBe(
-      "https://nadeonlabs.com/human/products/biohack"
+      "https://www.nadeonlabs.com/human/products/biohack"
     );
 
     // OpenGraph
@@ -84,7 +83,7 @@ describe("SEO Metadata Helper", () => {
     );
     expect(metadata.openGraph?.siteName).toBe("Nadeon Labs");
     expect(metadata.openGraph?.url).toBe(
-      "https://nadeonlabs.com/human/products/biohack"
+      "https://www.nadeonlabs.com/human/products/biohack"
     );
     expect(metadata.openGraph?.images).toEqual(biohack!.images);
 
@@ -99,20 +98,20 @@ describe("SEO Metadata Helper", () => {
     const metadata = buildMetadata({
       title: "Custom Title",
       description: "Custom Description",
-      canonical: "https://nadeonlabs.com/custom-canonical",
+      canonical: "https://www.nadeonlabs.com/custom-canonical",
       alternates: {
-        canonical: "https://nadeonlabs.com/override-canonical",
+        canonical: "https://www.nadeonlabs.com/override-canonical",
         languages: {
-          "en-US": "https://nadeonlabs.com/override-canonical",
+          "en-US": "https://www.nadeonlabs.com/override-canonical",
         },
       },
     });
 
     expect(metadata.alternates?.canonical).toBe(
-      "https://nadeonlabs.com/override-canonical"
+      "https://www.nadeonlabs.com/override-canonical"
     );
     expect(metadata.alternates?.languages).toEqual({
-      "en-US": "https://nadeonlabs.com/override-canonical",
+      "en-US": "https://www.nadeonlabs.com/override-canonical",
     });
   });
 

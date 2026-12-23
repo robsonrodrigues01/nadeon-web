@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 
 export const DEFAULT_SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://nadeonlabs.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.nadeonlabs.com";
 export const DEFAULT_SITE_NAME = "Nadeon Labs";
 export const DEFAULT_DESCRIPTION = "Cellular Longevity for Humans and Pets";
 
+// Add a country only when its URLs exist: /en-gb and the others return 404.
 export const DEFAULT_MARKETS: Record<string, string> = {
   "en-US": "",
-  "en-GB": "/en-gb",
-  "en-CA": "/en-ca",
-  "en-AU": "/en-au",
   "x-default": "",
 };
 
