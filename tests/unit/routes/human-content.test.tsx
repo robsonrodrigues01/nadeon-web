@@ -28,3 +28,10 @@ it("describes only the label detail under the magnifier", () => {
   expect(page.getAllByRole("img")).toHaveLength(1);
   expect(page.getByRole("img").getAttribute("alt")).toMatch(/LOT and EXP/);
 });
+
+it("never loads the label crop that shows the business address", () => {
+  const page = render(<LabelComparison />);
+  expect(page.container.innerHTML).not.toContain("biohack-testing");
+  fireEvent.click(page.getByRole("button", { name: /facility/i }));
+  expect(page.getByRole("img").getAttribute("alt")).toMatch(/Made in USA/);
+});
