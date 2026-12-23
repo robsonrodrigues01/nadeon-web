@@ -200,7 +200,21 @@ describe("W3-84 Visual Fixes (Headings hierarchy, Unique Newsletter, Settings Pa
         },
       ];
 
-      render(<DailyRoutine products={mockProducts} />);
+      render(
+        <DailyRoutine
+          id="daily-routine"
+          title="Build your daily routine"
+          tabs={["All"]}
+          quiz={{
+            href: "/human/quiz",
+            label: "Take the quiz",
+            text: "",
+            photo: "/products/glow-6.webp",
+            crop: "",
+          }}
+          products={mockProducts}
+        />
+      );
 
       const images = screen.getAllByRole("img");
       for (const img of images) {

@@ -6,31 +6,54 @@ import {
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ProductCardData } from "@/components/commerce/product-card/product-card-data";
 import { extraFormats, formatSlug } from "@/lib/catalog/formats";
-import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import { RoutineCard } from "./routine-card";
 
-const BASE_TABS = ["All", "Capsules", "Powders", "Tinctures"];
-const PANEL_ID = "daily-routine-panel";
+export interface DailyRoutineProps {
+  products: ProductCardData[];
+  id: string;
+  title: string;
+  /** Known tabs, "All" first. New catalog formats get their own tab. */
+  tabs: string[];
+  matchesTab?: (format: string, tab: string) => boolean;
+  quiz: {
+    href: string;
+    label: string;
+    text: ReactNode;
+    photo: string;
+    crop: string;
+  };
+}
 
-export function DailyRoutine({ products }: { products: ProductCardData[] }) {
+export function DailyRoutine({
+  products,
+  id,
+  title,
+  tabs: baseTabs,
+  matchesTab = (format, tab) => format === tab,
+  quiz,
+}: DailyRoutineProps) {
+  const panelId = `${id}-panel`;
   const [activeTab, setActiveTab] = useState("All");
   const [edges, setEdges] = useState({ start: true, end: false });
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const rail = useRef<HTMLDivElement>(null);
 
   const tabs = [
-    ...BASE_TABS,
-    ...extraFormats(products, (format) => BASE_TABS.includes(format)),
+    ...baseTabs,
+    ...extraFormats(products, (format) =>
+      baseTabs.some((tab) => matchesTab(format, tab))
+    ),
   ];
   const shown =
     activeTab === "All"
       ? products
-      : products.filter(({ format }) => format === activeTab);
+      : products.filter(({ format }) => matchesTab(format, activeTab));
 
   function measure() {
     const el = rail.current!;
@@ -81,15 +104,15 @@ export function DailyRoutine({ products }: { products: ProductCardData[] }) {
 
   return (
     <section
-      id="daily-routine"
-      aria-labelledby="daily-routine-title"
+      id={id}
+      aria-labelledby={`${id}-title`}
       className="grid gap-y-5 border-b border-border bg-bg py-16 pl-[5%] text-fg sm:py-20 lg:grid-cols-[clamp(260px,22.5vw,400px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8 lg:gap-y-0 lg:py-24"
     >
       <h2
-        id="daily-routine-title"
+        id={`${id}-title`}
         className="pr-[5vw] font-archivo text-[clamp(1.75rem,0.625rem+2.8vw,3rem)] leading-none font-black tracking-tight text-balance uppercase lg:col-span-full lg:mb-8"
       >
-        Build your daily routine
+        {title}
       </h2>
 
       <div
@@ -98,26 +121,23 @@ export function DailyRoutine({ products }: { products: ProductCardData[] }) {
       >
         <div className="relative max-[280px]:hidden">
           <Image
-            src="/products/glow-6.webp"
+            src={quiz.photo}
             alt=""
             fill
             sizes="(min-width: 1024px) 50vw, 40vw"
-            className="object-cover object-[8%_30%] sm:object-[32%_30%]"
+            className={`object-cover ${quiz.crop}`}
           />
         </div>
         <div className="grid justify-items-start gap-1 p-4 sm:p-6 lg:gap-2 lg:pb-7">
           <h3 className="font-archivo text-[1.0625rem] leading-none font-black tracking-tight text-balance uppercase sm:text-[1.375rem] lg:text-[clamp(1.5rem,1.9vw,2.25rem)]">
             Not sure where to start?
           </h3>
-          <p className="text-sm text-fg-muted lg:text-base">
-            Answer 5 questions and get your routine
-            {NEWSLETTER_ENABLED && ", plus 10% off"}.
-          </p>
+          <p className="text-sm text-fg-muted lg:text-base">{quiz.text}</p>
           <Link
-            href="/human/quiz"
+            href={quiz.href}
             className="mt-2 inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-center text-[0.8125rem] font-bold tracking-wide text-accent-fg uppercase hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-[280px]:px-4"
           >
-            Take the quiz
+            {quiz.label}
           </Link>
         </div>
       </div>
@@ -141,7 +161,7 @@ export function DailyRoutine({ products }: { products: ProductCardData[] }) {
                 role="tab"
                 id={`tab-${formatSlug(tab)}`}
                 aria-selected={selected}
-                aria-controls={PANEL_ID}
+                aria-controls={panelId}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveTab(tab)}
                 className={`min-h-12 min-w-11 border-b-[3px] text-left text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-ui sm:text-sm ${
@@ -163,7 +183,7 @@ export function DailyRoutine({ products }: { products: ProductCardData[] }) {
                 <button
                   key={direction}
                   type="button"
-                  aria-controls={PANEL_ID}
+                  aria-controls={panelId}
                   aria-label={
                     direction < 0 ? "Previous products" : "Next products"
                   }
@@ -182,7 +202,7 @@ export function DailyRoutine({ products }: { products: ProductCardData[] }) {
 
       <div
         ref={rail}
-        id={PANEL_ID}
+        id={panelId}
         role="tabpanel"
         aria-labelledby={`tab-${formatSlug(activeTab)}`}
         onScroll={measure}

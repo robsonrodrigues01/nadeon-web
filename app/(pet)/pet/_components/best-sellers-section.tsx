@@ -1,13 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import {
-  itemTitle,
-  outlineButton,
-  sectionText,
-} from "@/app/(human)/human/_components/home-grid";
+import { DailyRoutine } from "@/app/(human)/human/_components/daily-routine";
 import type { ProductCardData } from "@/components/commerce/product-card/product-card-data";
-import { ProductCarousel } from "./product-carousel";
 
 export interface BestSellersSectionProps {
   products: ProductCardData[];
@@ -33,25 +27,19 @@ function matchesTab(rawFormat: string, tab: string): boolean {
 
 export function BestSellersSection({ products }: BestSellersSectionProps) {
   return (
-    <ProductCarousel
+    <DailyRoutine
       id="best-sellers"
       title="Daily NMN for every pet"
       products={products}
       tabs={TABS}
       matchesTab={matchesTab}
-      callout={
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-fg/25 pt-6">
-          <div>
-            <h3 className={itemTitle}>Not sure where to start?</h3>
-            <p className={`${sectionText} text-fg-muted`}>
-              Answer a few questions about your pet and get a formula.
-            </p>
-          </div>
-          <Link href="/pet/quiz" className={outlineButton}>
-            Find the right formula
-          </Link>
-        </div>
-      }
+      quiz={{
+        href: "/pet/quiz",
+        label: "Find the right formula",
+        text: "Answer a few questions about your pet and get a formula.",
+        photo: "/products/shine-on-6.webp",
+        crop: "object-[8%_30%] sm:object-[85%_30%]",
+      }}
     />
   );
 }
