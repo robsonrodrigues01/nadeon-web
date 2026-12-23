@@ -58,6 +58,8 @@ test("the routine keeps whole cards in view, prices level and its height steady"
   await expect(next).toBeHidden();
   await routine.getByRole("tab", { name: /^all$/i }).click();
   await next.click();
+  // The click only needs the arrow in view, so the cards may be below the fold.
+  await rail.evaluate((el) => el.scrollIntoView({ block: "center" }));
   await expect(cards.nth(3)).toBeInViewport({ ratio: 0.99 });
   await expect(cards.first()).not.toBeInViewport();
 
