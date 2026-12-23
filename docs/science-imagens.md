@@ -2,16 +2,20 @@
 
 Origem e licença de cada imagem da rota `/science`. Uma linha por arquivo; quem incluir foto nova registra aqui autor, página de origem e licença.
 
-| Lugar                         | Arquivo                           | Origem                                                                                                                | Licença ou situação                                 |
-| ----------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Abertura e passo 3 do caminho | `public/science/nad-molecule.svg` | Desenho próprio, com as coordenadas 2D do NAD+ no [PubChem, CID 5892](https://pubchem.ncbi.nlm.nih.gov/compound/5892) | Desenho da Nadeon; o PubChem é a fonte da estrutura |
-| What NAD+ does                | `public/science/cell.webp`        | `public/heroes/pathway-cell.webp`, da home, ampliada e com a borda alisada                                            | Mesma imagem que a home já usa                      |
-| Passo 1 do caminho            | `public/heroes/pathway-nmn.webp`  | Já usada na home                                                                                                      | Sem mudança                                         |
-| Passo 4 do caminho            | `public/heroes/pathway-cell.webp` | Já usada na home                                                                                                      | Sem mudança                                         |
+| Lugar                         | Arquivo                           | Origem                                                                                                                                       | Licença ou situação                                                   |
+| ----------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Abertura e passo 3 do caminho | `public/science/nad-molecule.svg` | Desenho próprio, com as coordenadas 2D do NAD+ no [PubChem, CID 5892](https://pubchem.ncbi.nlm.nih.gov/compound/5892)                        | Desenho da Nadeon; o PubChem é a fonte da estrutura                   |
+| What NAD+ does                | `public/science/cell.webp`        | `public/heroes/pathway-cell.webp`, da home, ampliada e com a borda alisada                                                                   | Mesma imagem que a home já usa                                        |
+| Passo 1 do caminho            | `public/heroes/pathway-nmn.webp`  | Já usada na home                                                                                                                             | Sem mudança                                                           |
+| Passo 4 do caminho            | `public/heroes/pathway-cell.webp` | Já usada na home                                                                                                                             | Sem mudança                                                           |
+| Ingredientes, resveratrol     | `public/science/grapes.webp`      | [ISO Republic, Hands Holding Grapes](https://isorepublic.com/photo/hands-holding-grapes/), de Aline Ponce. Só reduzida e comprimida          | [CC0](https://isorepublic.com/license/), falta a aprovação do Robson  |
+| Ingredientes, TMG             | `public/science/beets.webp`       | [Negative Space, Beets](https://negativespace.co/vegetables-food-background-beets/), autor não informado na página. Só reduzida e comprimida | [CC0](https://negativespace.co/license/), falta a aprovação do Robson |
 
 ## Pendente
 
 - **Foto da abertura:** ainda não há foto escolhida. O desenho do NAD+ ocupa o lugar dela em `science-hero.tsx`. A foto precisa ser real, com licença comercial, e aprovada pelo Robson.
+- **Raiz de knotweed:** não há foto livre que sirva. A seção de ingredientes usa só uva e beterraba.
+- **Beterraba:** a foto mostra beterraba comum, e o texto fala da beterraba açucareira. Por isso a legenda diz só "beets".
 
 ## Como a molécula foi conferida
 
