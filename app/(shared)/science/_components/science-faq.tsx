@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useId, useState } from "react";
+import { Claim } from "@/components/commerce/product-card/claim";
 
 export interface ScienceFaqItem {
   question: string;
-  answer?: string;
+  answer: string;
 }
 
 // Acordeão de uma coluna: um item aberto por vez, o primeiro abre por padrão.
@@ -23,37 +24,34 @@ export function ScienceFaq({ items }: { items: ScienceFaqItem[] }) {
         return (
           <li key={item.question}>
             <h3>
-              {item.answer ? (
-                <button
-                  type="button"
-                  id={buttonId}
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full min-h-11 items-center justify-between gap-4 py-4 text-left font-archivo font-bold text-base text-fg hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
-                >
-                  <span>{item.question}</span>
-                  <span aria-hidden="true" className="text-xl text-accent">
-                    {isOpen ? "−" : "+"}
-                  </span>
-                </button>
-              ) : (
-                <div className="flex w-full min-h-11 items-center justify-between gap-4 py-4 text-left font-archivo font-bold text-base text-fg">
-                  <span>{item.question}</span>
-                  <span aria-hidden="true" className="text-xl text-accent">
-                    +
-                  </span>
-                </div>
-              )}
+              <button
+                type="button"
+                id={buttonId}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpenIndex(isOpen ? null : index)}
+                className="flex w-full min-h-11 items-center justify-between gap-4 py-4 text-left font-archivo font-bold text-base text-fg hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <span>{item.question}</span>
+                <span aria-hidden="true" className="text-xl text-accent">
+                  {isOpen ? "−" : "+"}
+                </span>
+              </button>
             </h3>
-            {isOpen && item.answer && (
+            {isOpen && (
               <div
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
                 className="pb-5 text-base text-fg-muted leading-relaxed"
               >
-                <p>{item.answer}</p>
+                <p>
+                  {item.answer.endsWith("*") ? (
+                    <Claim>{item.answer}</Claim>
+                  ) : (
+                    item.answer
+                  )}
+                </p>
               </div>
             )}
           </li>

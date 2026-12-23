@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import {
   render,
   screen,
@@ -8,13 +8,18 @@ import {
   fireEvent,
 } from "@testing-library/react";
 import SciencePage, { generateMetadata } from "@/app/(shared)/science/page";
+import { catalogProvider, labsProvider } from "@/lib/providers";
+import type { LabLot } from "@/lib/contracts/labs";
 
 async function renderScience() {
   render(await SciencePage());
   return document.body;
 }
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 describe("W2-29 /science metadata", () => {
   it("builds title and canonical path from lib/seo", async () => {
@@ -69,6 +74,20 @@ describe("W2-29 /science content", () => {
     expect(scope.getByText("Prime 250 mg")).toBeTruthy();
   });
 
+  it("lists only formulas with a numeric dose", async () => {
+    await renderScience();
+    const text = document.getElementById("ingredients")?.textContent ?? "";
+    for (const cosmetic of [
+      "Fresh Start",
+      "Double Shot",
+      "Cold Brew",
+      "Day Shift",
+      "Night Shift",
+    ]) {
+      expect(text).not.toContain(cosmetic);
+    }
+  });
+
   it("wraps asterisk claims in the Claim component (asterisk kept)", async () => {
     const body = await renderScience();
     expect(
@@ -121,7 +140,7 @@ describe("W2-29 /science buttons and links (catalog 5.7)", () => {
       screen
         .getByRole("link", { name: "Compare formulas" })
         .getAttribute("href")
-    ).toBe("/human/shop");
+    ).toBe("/human/compare");
   });
 
   it("renders All FAQs as a link to the FAQ page", async () => {
@@ -129,6 +148,40 @@ describe("W2-29 /science buttons and links (catalog 5.7)", () => {
     expect(
       screen.getByRole("link", { name: "All FAQs" }).getAttribute("href")
     ).toBe("/faq");
+  });
+});
+
+describe("W2-29 /science lab reports", () => {
+  const lot: LabLot = {
+    lotNumber: "TEST-LOT",
+    productSlug: "biohack",
+    productName: "BioHack",
+    manufacturedDate: "2026-01-01",
+    expiryDate: "2028-01-01",
+    coaUrl: "https://example.com/coa.pdf",
+    status: "passed",
+    testResults: [],
+  };
+  const highlights = () =>
+    within(screen.getByRole("region", { name: "Trust highlights" }));
+
+  it.each([
+    ["there are no lots", []],
+    ["the only lot is pending", [{ ...lot, status: "pending" as const }]],
+    ["the only lot has no report", [{ ...lot, coaUrl: "" }]],
+  ])("does not promise public reports when %s", async (_, lots) => {
+    vi.spyOn(labsProvider, "listLots").mockResolvedValue(lots);
+    const body = await renderScience();
+    expect(highlights().getByText("First lots publishing soon")).toBeTruthy();
+    expect(body.textContent).not.toContain("Public lab reports");
+    expect(body.textContent).not.toContain("Clifton");
+  });
+
+  it("promises public reports once one is published", async () => {
+    vi.spyOn(labsProvider, "listLots").mockResolvedValue([lot]);
+    await renderScience();
+    expect(highlights().getByText("Public lab reports")).toBeTruthy();
+    expect(screen.queryByText("First lots publishing soon")).toBeNull();
   });
 });
 
@@ -151,16 +204,69 @@ describe("W2-29 /science FAQ accordion", () => {
     expect(screen.getByText(/No\. NMN is a precursor/)).toBeTruthy();
   });
 
-  it("includes the four board-listed questions without inventing answers", async () => {
+  it("opens an approved answer for every question shown", async () => {
     await renderScience();
-    for (const question of [
-      "Is there clinical research on NMN?",
-      "How much NMN is in BioHack?",
-      "Why do some formulas add resveratrol or TMG?",
-      "Should I talk to my doctor first?",
-    ]) {
-      expect(screen.getByRole("heading", { name: question })).toBeTruthy();
+    const answers: Record<string, RegExp> = {
+      "Is NMN the same as NAD+?": /^No\. NMN is a precursor/,
+      "How much NMN is in BioHack?":
+        /^BioHack has 500 mg of NMN per serving\. Check the label for the serving size\.$/,
+      "Why do some formulas add resveratrol or TMG?":
+        /^Resveratrol is a plant polyphenol often paired with NMN and NAD\+\. TMG supports normal methylation, which NMN metabolism relies on\.\*$/,
+      "Should I talk to my doctor first?":
+        /^Yes, especially if you are pregnant or nursing, take medication or have a medical condition\.$/,
+    };
+    const faq = within(
+      screen.getByRole("region", { name: "Science questions" })
+    );
+    expect(
+      faq
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => within(heading).getByRole("button").textContent)
+        .map((text) => text?.replace(/[+−]$/, ""))
+    ).toEqual(Object.keys(answers));
+
+    for (const [name, answer] of Object.entries(answers)) {
+      const question = faq.getByRole("button", { name });
+      if (question.getAttribute("aria-expanded") === "false") {
+        fireEvent.click(question);
+      }
+      expect(faq.getByRole("region", { name }).textContent).toMatch(answer);
     }
-    expect(screen.queryByText(/To be confirmed/i)).toBeNull();
+  });
+
+  it("takes the BioHack dose from the catalog", async () => {
+    const products = await catalogProvider.getProducts({ line: "human" });
+    vi.spyOn(catalogProvider, "getProducts").mockResolvedValue(
+      products.map((product) =>
+        product.slug === "biohack"
+          ? { ...product, actives: [{ name: "NMN", amount: "750 mg" }] }
+          : product
+      )
+    );
+    await renderScience();
+    fireEvent.click(
+      screen.getByRole("button", { name: "How much NMN is in BioHack?" })
+    );
+    expect(
+      screen.getByText(/BioHack has 750 mg of NMN per serving/)
+    ).toBeTruthy();
+  });
+
+  it.each([
+    ["the product", null],
+    ["a numeric dose", [{ name: "NMN", amount: "Nicotinamide" }]],
+  ])("hides the BioHack question without %s", async (_, actives) => {
+    const products = await catalogProvider.getProducts({ line: "human" });
+    vi.spyOn(catalogProvider, "getProducts").mockResolvedValue(
+      products.flatMap((product) => {
+        if (product.slug !== "biohack") return [product];
+        return actives ? [{ ...product, actives }] : [];
+      })
+    );
+    await renderScience();
+    expect(screen.queryByText("How much NMN is in BioHack?")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Should I talk to my doctor first?" })
+    ).toBeTruthy();
   });
 });
