@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nadeon-web",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "images": { "binding": "IMAGES" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "nadeon-web" }],
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/30 * * * *"] },
+  // Keys are secrets of the Worker, never here: this repository is public.
+  "vars": { "SITE_ENV": "production" },
+  // Pull request previews inherit nothing from above: no keys, so forms stay simulated.
+  "previews": {
+    "vars": { "SITE_ENV": "preview" },
+    "images": { "binding": "IMAGES" },
+  },
+}

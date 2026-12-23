@@ -67,7 +67,7 @@ describe("VIS-46 contact and accessibility delivery", () => {
     vi.stubEnv("MAILYTE_API_KEY", "test-key");
     vi.stubEnv("FORMS_FROM_EMAIL", "forms@nadeonlabs.com");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "");
-    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_ENV", "production");
   });
 
   afterEach(() => {
@@ -172,9 +172,9 @@ describe("VIS-46 contact and accessibility delivery", () => {
   });
 
   it.each(["preview", "development", undefined])(
-    "sends only to the test inbox when VERCEL_ENV is %s",
+    "sends only to the test inbox when SITE_ENV is %s",
     async (env) => {
-      vi.stubEnv("VERCEL_ENV", env);
+      vi.stubEnv("SITE_ENV", env);
       vi.stubEnv("FORMS_TEST_RECIPIENT", "inbox@example.org");
       await sendContact();
       await backend.runAfterResponse();
@@ -184,7 +184,7 @@ describe("VIS-46 contact and accessibility delivery", () => {
   );
 
   it("sends nothing outside production without a test inbox", async () => {
-    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("SITE_ENV", "preview");
     expect(await sendContact()).toEqual({ status: "sent" });
     await backend.runAfterResponse();
     expect(backend.sent).toEqual([]);

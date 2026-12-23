@@ -91,7 +91,7 @@ describe("VIS-47 scheduled forms run", () => {
     vi.stubEnv("MAILYTE_API_KEY", "test-key");
     vi.stubEnv("FORMS_FROM_EMAIL", "forms@nadeonlabs.com");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "");
-    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_ENV", "production");
     vi.stubEnv("CRON_SECRET", SECRET);
   });
 
@@ -162,7 +162,7 @@ describe("VIS-47 scheduled forms run", () => {
     it.each([
       ["MAILYTE_API_KEY", {}],
       ["FORMS_FROM_EMAIL", {}],
-      ["FORMS_TEST_RECIPIENT", { VERCEL_ENV: "preview" }],
+      ["FORMS_TEST_RECIPIENT", { SITE_ENV: "preview" }],
     ])(
       "keeps the queue untouched and still expires data without %s",
       async (name, env) => {

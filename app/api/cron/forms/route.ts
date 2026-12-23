@@ -12,7 +12,7 @@ function isAuthorized(request: Request): boolean {
   );
 }
 
-/** Called every 30 minutes by the schedule in vercel.json; see db/README.md. */
+/** Called every 30 minutes by the cron in wrangler.jsonc; see db/README.md. */
 export async function GET(request: Request): Promise<Response> {
   // Before launch the schedule already runs, so an unconfigured site stays quiet.
   if (!process.env.DATABASE_URL) return new Response(null, { status: 204 });

@@ -10,7 +10,8 @@ O site entra com um usuário limitado por banco: `nadeon_forms_app` (produção)
 
 ## A rodada agendada
 
-O `vercel.json` chama `GET /api/cron/forms` a cada 30 minutos (Vercel Schedules, em Beta).
+O site roda na Cloudflare (Worker `nadeon-web`). O horário fica em `triggers.crons` no `wrangler.jsonc` e o `worker.mjs`
+chama `GET /api/cron/forms` a cada 30 minutos.
 Cada rodada, nesta ordem:
 
 1. apaga o que venceu, inclusive o contador de envios;
@@ -29,37 +30,34 @@ A rodada acontece sempre que existem `DATABASE_URL` e `CRON_SECRET`, mesmo com o
 - 401: `CRON_SECRET` ausente ou errado.
 - 500: banco fora do ar, ou formulários ligados sem a tabela criada.
 
-Sem as chaves do Mailyte, ou sem `FORMS_TEST_RECIPIENT` fora de produção, a rodada só apaga o que venceu.
+Sem as chaves do Mailyte, ou sem `FORMS_TEST_RECIPIENT` fora de produção (`SITE_ENV` no `wrangler.jsonc`), a rodada só apaga o que venceu.
 
 ### Parar todos os envios
 
 Desligar os formulários só impede envios novos. Para nada mais sair, nem o que está na fila:
 
-1. tire `forms` de `PROVIDERS_LIVE` e apague `FORMS_FROM_EMAIL` na Vercel;
-2. faça um novo deploy: sem ele, nada muda.
+1. apague o segredo `FORMS_FROM_EMAIL` do Worker: vale na hora, sem novo deploy;
+2. tire `forms` de `PROVIDERS_LIVE` nos segredos do Worker e nas variáveis de build, e refaça o build.
 
-A fila fica guardada e a exclusão por prazo continua. Ao devolver `FORMS_FROM_EMAIL` e publicar de novo, tudo o que
+A fila fica guardada e a exclusão por prazo continua. Ao devolver `FORMS_FROM_EMAIL`, tudo o que
 esperava é enviado, mesmo com os formulários desligados. Os prazos de privacidade continuam correndo: atenda os pedidos
 pela consulta abaixo. Não desligue o agendamento para isso, porque aí os dados também param de vencer.
 
-`CRON_SECRET`: texto aleatório com 16 caracteres ou mais, sem espaço nem quebra de linha (o build
-falha se houver). Uma troca só vale depois de um novo deploy.
+`CRON_SECRET`: texto aleatório com 16 caracteres ou mais, sem espaço nem quebra de linha. Trocar também zera o
+contador de envios.
 
-Em prévia o agendamento nasce desligado. Para testar, use "Run Schedule" no painel, em Schedules.
+Na prévia não há agendamento. Rodadas e falhas aparecem no painel da Cloudflare, no Worker, em Settings > Trigger Events.
 
-## Plano B: Vercel Cron
+## Chaves na Cloudflare
 
-Se o Schedules sair do ar ou mudar, troque o conteúdo do `vercel.json`. A rota e o segredo são os mesmos.
-Nunca deixe `schedules` e `crons` juntos: a rota rodaria em dobro.
+Tudo fica em segredos do Worker, porque o deploy apaga variáveis comuns que não estão no `wrangler.jsonc`:
+`DATABASE_URL`, `CRON_SECRET`, `MAILYTE_API_KEY`, `FORMS_FROM_EMAIL`, `TURNSTILE_SECRET_KEY`, `PROVIDERS_LIVE`,
+`SHOPIFY_STORE_DOMAIN`, `SHOPIFY_SHOP_ID`, `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID` e `SHOPIFY_GOOGLE_SIGN_IN`.
 
-```json
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/api/cron/forms", "schedule": "0 9 * * *" }]
-}
-```
-
-No plano grátis o Cron roda só uma vez por dia; `*/30 * * * *` faz o deploy falhar. No Pro, pode usar `*/30 * * * *`.
+O build não vê esses segredos. Por isso `PROVIDERS_LIVE` e as quatro `SHOPIFY_...` ficam também em Settings > Build >
+Build variables, com o mesmo valor, junto com `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, que só existe ali. Mudar uma delas pede
+um novo build. Com `account` ligado e sem as `SHOPIFY_...`, o build falha.
+A prévia de PR não recebe chave nenhuma: os formulários e a conta são simulados.
 
 ## Prazos
 

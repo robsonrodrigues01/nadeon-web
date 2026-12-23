@@ -42,6 +42,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
+    "@opennextjs/cloudflare": "1.21.0",
     "@playwright/test": "^1.65.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/react": "^16.3.3",
@@ -55,7 +56,8 @@
     "prettier": "^3.10.1",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "wrangler": "4.177.0"
   },
   "packageManager": "pnpm@12.18.0"
 }

@@ -53,7 +53,7 @@ async function visit(page: Page, width: number, route: string) {
   visitors += 1;
   await page.setViewportSize({ width, height: 800 });
   await page.setExtraHTTPHeaders({
-    "x-forwarded-for": `203.0.113.${visitors}`,
+    "cf-connecting-ip": `203.0.113.${visitors}`,
   });
   await page.goto(ORIGIN + route, { waitUntil: "networkidle" });
   return `visitor-${visitors}@example.com`;

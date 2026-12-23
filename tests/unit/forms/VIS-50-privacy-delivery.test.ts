@@ -103,7 +103,7 @@ describe("VIS-50 privacy requests", () => {
     vi.stubEnv("MAILYTE_API_KEY", "test-key");
     vi.stubEnv("FORMS_FROM_EMAIL", "forms@nadeonlabs.com");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "");
-    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_ENV", "production");
     vi.stubEnv("CRON_SECRET", SECRET);
   });
 
@@ -242,7 +242,7 @@ describe("VIS-50 privacy requests", () => {
   });
 
   it("sends the person's email to the test inbox outside production", async () => {
-    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("SITE_ENV", "preview");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "inbox@example.org");
     await ask("access");
     await backend.runAfterResponse();

@@ -106,7 +106,7 @@ describe("VIS-53 newsletter signup", () => {
     vi.stubEnv("SHOPIFY_ADMIN_CLIENT_SECRET", "client-secret");
     vi.stubEnv("FORMS_FROM_EMAIL", "forms@nadeonlabs.com");
     vi.stubEnv("FORMS_TEST_RECIPIENT", "");
-    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_ENV", "production");
     vi.stubEnv("CRON_SECRET", SECRET);
   });
 
@@ -387,7 +387,7 @@ describe("VIS-53 newsletter signup", () => {
   });
 
   it("never subscribes a real address outside production", async () => {
-    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("SITE_ENV", "preview");
     await signUp();
     await backend.runAfterResponse();
     expect(backend.shopifySent).toEqual([]);

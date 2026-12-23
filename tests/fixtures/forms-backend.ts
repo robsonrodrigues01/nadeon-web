@@ -11,7 +11,7 @@ import { vi } from "vitest";
  */
 vi.mock("next/headers", () => ({
   headers: async () =>
-    new Headers(backend.ip ? { "x-forwarded-for": backend.ip } : {}),
+    new Headers(backend.ip ? { "cf-connecting-ip": backend.ip } : {}),
 }));
 
 export interface FakeRow {
