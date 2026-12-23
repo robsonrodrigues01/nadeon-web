@@ -26,6 +26,12 @@ const PACKS: Record<string, { height: string; shadow: string }> = {
   Capsules: { height: "h-[72%]", shadow: "w-[44%]" },
   Powders: { height: "h-[52%]", shadow: "w-[60%]" },
   Tinctures: { height: "h-[76%]", shadow: "w-[36%]" },
+  "Soft chews": { height: "h-[68%]", shadow: "w-[54%]" },
+  Treats: { height: "h-[68%]", shadow: "w-[54%]" },
+  Powder: { height: "h-[52%]", shadow: "w-[56%]" },
+  Oils: { height: "h-[76%]", shadow: "w-[36%]" },
+  Drops: { height: "h-[76%]", shadow: "w-[36%]" },
+  "Top-dress": { height: "h-[58%]", shadow: "w-[62%]" },
 };
 
 const SIZES =
@@ -42,9 +48,10 @@ export function RoutineCard({ product }: { product: ProductCardData }) {
   const discount = product.sellingPlans[0]?.discountPercentage;
   const benefit =
     product.claims.find(({ isClaim }) => isClaim)?.text ?? product.benefits[0];
-  const href = `/human/products/${slug}`;
+  const isPet = product.line === "pet";
+  const href = `/${isPet ? "pet" : "human"}/products/${slug}`;
   const pack = PACKS[product.format];
-  // Every human gallery keeps the photo of the product in use second to last.
+  // Every gallery keeps the photo of the product in use second to last.
   const inUse = images.length > 2 ? images.at(-2) : undefined;
   const tint = TINTS[slug] ?? product.color ?? "var(--product-amber)";
 
@@ -90,19 +97,19 @@ export function RoutineCard({ product }: { product: ProductCardData }) {
       </Link>
 
       <div className="min-h-36 pt-2 pb-3">
-        <div className="flex flex-wrap items-center justify-between gap-x-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 min-[280px]:flex-nowrap">
           <h3
             id={`product-heading-${slug}`}
-            className="font-archivo text-xl leading-tight font-black tracking-tight uppercase"
+            className={`font-archivo leading-tight font-black tracking-tight uppercase ${isPet ? "text-lg" : "text-xl"}`}
           >
             <Link
               href={href}
-              className="inline-flex min-h-11 min-w-11 items-center hover:text-accent focus-visible:outline-2 focus-visible:outline-accent-ui"
+              className="inline-flex min-h-11 min-w-11 items-center py-1.5 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent-ui"
             >
               {name}
             </Link>
           </h3>
-          <span className="text-[0.8125rem] text-fg-muted">
+          <span className="text-[0.8125rem] whitespace-nowrap text-fg-muted">
             {product.format}
           </span>
         </div>
@@ -112,6 +119,13 @@ export function RoutineCard({ product }: { product: ProductCardData }) {
         {benefit && (
           <p className="mt-1.5 text-sm leading-snug text-fg-muted">
             <Claim>{benefit}</Claim>
+          </p>
+        )}
+        {isPet && (
+          <p role="note" className="mt-1.5 text-xs text-accent-text">
+            For animal use only.
+            {product.species === "horse" &&
+              " Equine products: not for horses intended for food."}
           </p>
         )}
       </div>

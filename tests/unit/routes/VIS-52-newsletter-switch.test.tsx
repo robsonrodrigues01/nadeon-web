@@ -23,7 +23,7 @@ import {
 } from "@/components/commerce/quiz";
 import { Hero } from "@/app/(human)/human/_components/hero";
 import { BottomCta } from "@/app/(human)/human/_components/bottom-cta";
-import { DailyRoutine } from "@/app/(human)/human/_components/daily-routine";
+import HumanPage from "@/app/(human)/human/page";
 import { QuizBanner } from "@/app/(human)/human/shop/_components/quiz-banner";
 import { BottomCtaBanner } from "@/app/(pet)/pet/_components/bottom-cta-banner";
 import { JournalBrowser } from "@/app/(shared)/journal/_components/journal-browser";
@@ -90,7 +90,7 @@ const places: [string, () => React.ReactNode | Promise<React.ReactNode>][] = [
   ["popup", () => popup],
   ["Human hero", () => <Hero />],
   ["Human bottom CTA", () => <BottomCta />],
-  ["Human daily routine", () => <DailyRoutine products={[]} />],
+  ["Human home", () => HumanPage()],
   ["shop quiz banner", () => <QuizBanner />],
   ["Pet bottom CTA", () => <BottomCtaBanner />],
   ["journal", journal],
