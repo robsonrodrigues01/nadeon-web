@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { DailyRoutine } from "@/app/(human)/human/_components/daily-routine";
 import {
   itemTitle,
   outlineButton,
   sectionText,
 } from "@/app/(human)/human/_components/home-grid";
 import type { ProductCardData } from "@/components/commerce/product-card/product-card-data";
+import { ProductCarousel } from "./product-carousel";
 
 export interface BestSellersSectionProps {
   products: ProductCardData[];
@@ -33,9 +33,8 @@ function matchesTab(rawFormat: string, tab: string): boolean {
 
 export function BestSellersSection({ products }: BestSellersSectionProps) {
   return (
-    <DailyRoutine
+    <ProductCarousel
       id="best-sellers"
-      eyebrow=""
       title="Daily NMN for every pet"
       products={products}
       tabs={TABS}

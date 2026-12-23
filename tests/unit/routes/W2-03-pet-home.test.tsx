@@ -20,6 +20,7 @@ import { FaqSection } from "@/app/(pet)/pet/_components/faq-section";
 import { AndForYouSection } from "@/app/(pet)/pet/_components/and-for-you-section";
 import { BottomCtaBanner } from "@/app/(pet)/pet/_components/bottom-cta-banner";
 import { PetRegulatoryNotice } from "@/app/(pet)/pet/_components/pet-regulatory-notice";
+import { toProductCardData } from "@/components/commerce/product-card/product-card-data";
 import { Footer } from "@/components/layout/footer";
 import { mockCatalogProvider } from "@/lib/providers/mock/catalog";
 
@@ -372,6 +373,57 @@ describe("W2-03 Pet Home Route (/pet)", () => {
         screen.getByText(
           /for animal use only\. equine products: not for horses intended for food\./i
         )
+      ).toBeDefined();
+    });
+  });
+
+  describe("Best sellers carousel", () => {
+    it("moves products slowly left between frames and stops on pause", async () => {
+      const products = (
+        await mockCatalogProvider.getProducts({ line: "pet" })
+      ).map(toProductCardData);
+      const frame = vi
+        .spyOn(window, "requestAnimationFrame")
+        .mockReturnValue(1);
+      render(<BestSellersSection products={products} />);
+      const rail = screen.getByRole("tabpanel");
+      Object.defineProperties(rail, {
+        clientWidth: { value: 1000 },
+        scrollWidth: { value: 3040 },
+      });
+      vi.spyOn(rail, "getBoundingClientRect").mockReturnValue(
+        new DOMRect(0, 10, 1000, 500)
+      );
+      const tick = (time: number) => frame.mock.calls.at(-1)![0](time);
+      tick(100);
+      tick(150);
+      expect(rail.scrollLeft).toBeGreaterThan(0);
+      expect(rail.scrollLeft).toBeLessThan(3);
+      const cancel = vi.spyOn(window, "cancelAnimationFrame");
+      fireEvent.click(
+        screen.getByRole("button", { name: "Pause product carousel" })
+      );
+      expect(cancel).toHaveBeenCalledWith(1);
+    });
+
+    it("hides navigation as soon as a filtered format fits the rail", async () => {
+      const products = (
+        await mockCatalogProvider.getProducts({ line: "pet" })
+      ).map(toProductCardData);
+      render(<BestSellersSection products={products} />);
+      const rail = screen.getByRole("tabpanel");
+      const total = rail.children.length;
+      Object.defineProperties(rail, {
+        clientWidth: { value: 1152 },
+        scrollWidth: {
+          get: () => (rail.children.length === total ? 3040 : 1152),
+        },
+      });
+      fireEvent.click(screen.getByRole("tab", { name: "Powder" }));
+      expect(screen.queryByRole("button", { name: "Next product" })).toBeNull();
+      fireEvent.click(screen.getByRole("tab", { name: "All" }));
+      expect(
+        screen.getByRole("button", { name: "Next product" })
       ).toBeDefined();
     });
   });

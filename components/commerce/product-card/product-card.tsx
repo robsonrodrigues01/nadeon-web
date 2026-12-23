@@ -1,15 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { ProductPhoto } from "@/components/commerce/product-photo";
 import Link from "next/link";
 import type { Cart, CartProvider } from "@/lib/contracts/cart";
-import { cartProvider as defaultCartProvider } from "@/lib/providers/client";
 import { useMarket } from "@/lib/market/context";
 import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import { Button } from "@/components/ui/button";
-import { flyToCart } from "../fly-to-cart";
 import { Claim } from "./claim";
+import { useAddToCart } from "./use-add-to-cart";
 import type { ProductCardData } from "./product-card-data";
 
 export interface ProductCardProps {
@@ -24,11 +23,14 @@ export function ProductCard({
   product,
   headingLevel = 3,
   className = "",
-  cartProvider = defaultCartProvider,
+  cartProvider,
   onAddToCartSuccess,
 }: ProductCardProps) {
-  const [isAdding, setIsAdding] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const { isAdding, feedback, addToCart } = useAddToCart(
+    product,
+    cartProvider,
+    onAddToCartSuccess
+  );
   const { market } = useMarket();
 
   const primaryVariant = product.variants[0];
@@ -50,31 +52,6 @@ export function ProductCard({
   const imageSrc =
     product.images[0] ||
     (isPet ? "/products/more-good-years.webp" : "/products/biohack.webp");
-
-  const handleAddToCart = async (event: React.MouseEvent<HTMLElement>) => {
-    if (!primaryVariant) return;
-    const card = event.currentTarget.closest("article");
-    setIsAdding(true);
-    setFeedback(null);
-    try {
-      const updatedCart = await cartProvider.addLines([
-        {
-          variantId: primaryVariant.id,
-          quantity: 1,
-        },
-      ]);
-      setFeedback(`Added ${product.name} to cart`);
-      flyToCart(card);
-      if (onAddToCartSuccess) {
-        onAddToCartSuccess(updatedCart);
-      }
-      setTimeout(() => setFeedback(null), 3000);
-    } catch {
-      setFeedback("Failed to add to cart");
-    } finally {
-      setIsAdding(false);
-    }
-  };
 
   return (
     <article
@@ -196,7 +173,7 @@ export function ProductCard({
             size="default"
             isLoading={isAdding}
             loadingText="Adding..."
-            onClick={handleAddToCart}
+            onClick={addToCart}
             aria-label={`Add to cart: ${product.name}, ${formattedPrice}`}
           >
             Add to cart

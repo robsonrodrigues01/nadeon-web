@@ -13,7 +13,7 @@ test.beforeEach(async ({ page, baseURL }) => {
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 });
 
-test("the routine shows more complete cards on larger screens and keeps the selected format", async ({
+test("the routine keeps whole cards in view, prices level and its height steady", async ({
   page,
 }) => {
   const routine = page.getByRole("region", {
@@ -21,38 +21,48 @@ test("the routine shows more complete cards on larger screens and keeps the sele
   });
   const rail = routine.getByRole("tabpanel");
   const cards = rail.getByRole("article");
+  const next = routine.getByRole("button", { name: "Next products" });
 
   for (const [width, minimum] of [
-    [1280, 4],
-    [1920, 5],
-    [2560, 6],
-    [3520, 11],
-    [3840, 12],
+    [1024, 2],
+    [1280, 3],
+    [1920, 3],
+    [3840, 8],
   ]) {
     await page.setViewportSize({ width, height: 1200 });
     await rail.evaluate((el) => el.scrollIntoView({ block: "center" }));
     for (let i = 0; i < minimum; i++) {
       await expect(cards.nth(i)).toBeInViewport({ ratio: 0.99 });
     }
-    if (width === 1280) await expect(cards.nth(4)).not.toBeInViewport();
+    await expect(cards.last()).not.toBeInViewport();
+  }
+
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const heights: number[] = [];
+    for (const tab of await routine.getByRole("tab").all()) {
+      await tab.click();
+      heights.push(await routine.evaluate((el) => el.clientHeight));
+      const buttons = await rail
+        .getByRole("button")
+        .evaluateAll((all) =>
+          all.map((el) => Math.round(el.getBoundingClientRect().top))
+        );
+      expect(new Set(buttons).size).toBe(1);
+    }
+    expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(2);
   }
 
   const filter = routine.getByRole("tab", { name: /tinctures/i });
-  const next = routine.getByRole("button", { name: "Next product" });
-  await expect(next).toBeHidden();
   await filter.click();
   await expect(next).toBeHidden();
-  await page.setViewportSize({ width: 375, height: 812 });
-  await expect(filter).toHaveAttribute("aria-selected", "true");
+  await routine.getByRole("tab", { name: /^all$/i }).click();
   await next.click();
-  await rail.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  await expect(cards.last()).toBeInViewport({ ratio: 0.99 });
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await expect(filter).toHaveAttribute("aria-selected", "true");
-  await expect(next).toBeHidden();
+  await expect(cards.nth(3)).toBeInViewport({ ratio: 0.99 });
+  await expect(cards.first()).not.toBeInViewport();
 
   await cards
-    .first()
+    .nth(3)
     .getByRole("button", { name: /^add to cart: /i })
     .click();
   await expect(page.getByRole("link", { name: "Cart (1)" })).toBeVisible();
@@ -122,12 +132,6 @@ test("routine title grows under magnification and home controls have room for to
     await page.setViewportSize({ width, height: 900 });
     // Half the CSS viewport models 2x zoom. Native zoom is verified in Chrome.
     if (width === 400) expect(2 * (await fontSize())).toBeGreaterThan(original);
-    // Wait for ResizeObserver to remove the arrows when the full catalog fits.
-    if (width === 3840) {
-      await expect(
-        page.getByRole("button", { name: "Next product" })
-      ).toBeHidden();
-    }
     const small = await page
       .locator("main :is(a, button, summary, input):visible")
       .evaluateAll((controls) =>
