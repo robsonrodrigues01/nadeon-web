@@ -2,16 +2,21 @@
 
 Origem e licença de cada imagem da rota `/science`. Uma linha por arquivo; quem incluir foto nova registra aqui autor, página de origem e licença.
 
-| Lugar                         | Arquivo                           | Origem                                                                                                                | Licença ou situação                                 |
-| ----------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Abertura e passo 3 do caminho | `public/science/nad-molecule.svg` | Desenho próprio, com as coordenadas 2D do NAD+ no [PubChem, CID 5892](https://pubchem.ncbi.nlm.nih.gov/compound/5892) | Desenho da Nadeon; o PubChem é a fonte da estrutura |
-| What NAD+ does                | `public/science/cell.webp`        | `public/heroes/pathway-cell.webp`, da home, ampliada e com a borda alisada                                            | Mesma imagem que a home já usa                      |
-| Passo 1 do caminho            | `public/heroes/pathway-nmn.webp`  | Já usada na home                                                                                                      | Sem mudança                                         |
-| Passo 4 do caminho            | `public/heroes/pathway-cell.webp` | Já usada na home                                                                                                      | Sem mudança                                         |
+| Lugar                         | Arquivo                                            | Origem                                                                                                                                                               | Licença ou situação                                                                                                                 |
+| ----------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Abertura e passo 3 do caminho | `public/science/nad-molecule.svg`                  | Desenho próprio, com as coordenadas 2D do NAD+ no [PubChem, CID 5892](https://pubchem.ncbi.nlm.nih.gov/compound/5892)                                                | Desenho da Nadeon; o PubChem é a fonte da estrutura                                                                                 |
+| What NAD+ does                | `public/science/cell.webp`                         | `public/heroes/pathway-cell.webp`, da home, ampliada e com a borda alisada                                                                                           | Mesma imagem que a home já usa                                                                                                      |
+| Passo 1 do caminho            | `public/heroes/pathway-nmn.webp`                   | Já usada na home                                                                                                                                                     | Sem mudança                                                                                                                         |
+| Passo 4 do caminho            | `public/heroes/pathway-cell.webp`                  | Já usada na home                                                                                                                                                     | Sem mudança                                                                                                                         |
+| NAD+ and age                  | `public/science/age-selfie.webp`                   | [selfie-with-grandma](https://www.shopify.com/stock-photos/photos/selfie-with-grandma), de Shopify Photos, no Burst                                                  | [Burst](https://www.shopify.com/stock-photos/legal/terms): uso comercial grátis, crédito opcional. Só recorte 6:5 e compressão      |
+| Science questions             | `public/science/questions-sofa.webp`               | [a-woman-sat-with-coffee-at-the-foot-of-a-sofa](https://www.shopify.com/stock-photos/photos/a-woman-sat-with-coffee-at-the-foot-of-a-sofa), de Sarah Pflug, no Burst | [Burst](https://www.shopify.com/stock-photos/legal/terms): uso comercial grátis, crédito opcional. Só recorte quadrado e compressão |
+| Chamada final                 | `public/heroes/routine-sunrise-d.webp` e `-m.webp` | Já usadas na home, no mesmo componente (`BottomCta`)                                                                                                                 | Sem mudança                                                                                                                         |
 
-## Pendente
+## Decisões
 
-- **Foto da abertura:** ainda não há foto escolhida. O desenho do NAD+ ocupa o lugar dela em `science-hero.tsx`. A foto precisa ser real, com licença comercial, e aprovada pelo Robson.
+- **Abertura:** a molécula do NAD+ é a imagem escolhida, não um espaço provisório. Ainda não existe foto real do NMN da Nadeon. Se um dia existir, a troca é uma decisão nova do Robson.
+- **Pessoas nas fotos:** o Burst exige que o autor tenha a autorização das pessoas, mas não mostra o documento. Não sugerir que elas usam ou indicam a Nadeon.
+- **Corte da foto de idade:** nunca mais estreita que um quadrado, para não cortar o celular nem as cabeças.
 
 ## Como a molécula foi conferida
 

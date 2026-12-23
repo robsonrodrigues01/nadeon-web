@@ -7,7 +7,7 @@ import {
   sectionText,
 } from "@/app/(human)/human/_components/home-grid";
 
-// shortcut: the NAD+ drawing holds the photo's place, replace it when the opening photo is approved.
+// shortcut: the NAD+ molecule is the chosen opening image, consider a photo only once a real one of our NMN exists.
 export function ScienceHero() {
   return (
     <section
