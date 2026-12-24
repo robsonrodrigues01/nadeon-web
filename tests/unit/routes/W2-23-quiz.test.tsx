@@ -1,15 +1,20 @@
 // @vitest-environment jsdom
 import React from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import HumanQuizPage, { metadata } from "@/app/(human-quiz)/human/quiz/page";
 import { HumanQuizClient } from "@/app/(human-quiz)/human/quiz/_components/human-quiz-client";
 import { QuizHeader } from "@/components/commerce/quiz/quiz-header";
 import { QuizFooter } from "@/components/commerce/quiz/quiz-footer";
-import { QuizAnalyzing, QuizResultHuman } from "@/components/commerce/quiz";
-import { getQuiz, evaluateQuizRecommendation } from "@/lib/quiz";
-import { catalogProvider } from "@/lib/providers";
-import { QuizWizard } from "@/components/commerce/quiz/quiz-wizard";
+import { getAllProducts } from "@/data/products";
+import { toQuizProducts } from "@/lib/quiz/human";
+import { cartProvider } from "@/lib/providers/client";
 
 // A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
 vi.mock("@/lib/launch", async (importOriginal) => ({
@@ -18,10 +23,9 @@ vi.mock("@/lib/launch", async (importOriginal) => ({
 }));
 
 // Mock next/navigation
-const pushMock = vi.fn();
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
-    push: pushMock,
+    push: vi.fn(),
     replace: vi.fn(),
     prefetch: vi.fn(),
     back: vi.fn(),
@@ -41,6 +45,25 @@ vi.mock("@/lib/providers/client", () => ({
     addLines: vi.fn().mockResolvedValue({}),
   },
 }));
+
+const products = toQuizProducts(getAllProducts());
+const pick = (name: RegExp) => {
+  fireEvent.click(screen.getByRole("radio", { name }));
+  fireEvent.click(
+    screen.getByRole("button", { name: /^(continue|see my routine)/i })
+  );
+};
+const answerAll = () => {
+  fireEvent.click(screen.getByRole("button", { name: /start the quiz/i }));
+  for (const name of [
+    /^More energy/,
+    /^In the morning/,
+    /^Capsules/,
+    /^Yes/,
+    /^Two/,
+  ])
+    pick(name);
+};
 
 describe("Route /human/quiz Suite (W2-23)", () => {
   beforeEach(() => {
@@ -113,213 +136,83 @@ describe("Route /human/quiz Suite (W2-23)", () => {
     });
   });
 
-  describe("Quiz Flow Elements (Catalog Section 5.6)", () => {
-    it("completes all five Human questions and shows the result after analysis", async () => {
-      const humanQuiz = getQuiz("human");
-      render(<QuizWizard initialQuiz={humanQuiz!} />);
+  describe("Quiz flow", () => {
+    it("goes from the start to a priced routine and adds it to the cart", async () => {
+      render(<HumanQuizClient products={products} />);
+      answerAll();
 
-      fireEvent.click(screen.getByRole("button", { name: /start the quiz/i }));
-      for (const answer of [
-        "35 to 44",
-        "Daily energy",
-        "Most days",
-        "Capsules",
-        "No, I am new to NMN",
-      ]) {
-        fireEvent.click(
-          await screen.findByRole("button", { name: new RegExp(`^${answer}`) })
-        );
-        fireEvent.click(
-          screen.getByRole("button", { name: /continue to next step/i })
-        );
-      }
+      const result = within(screen.getByTestId("quiz-result-human"));
+      const title = result.getByRole("heading", { level: 1 });
+      expect(title.textContent).toBe("Your routine: BioHack + Renew");
+      expect(document.activeElement).toBe(title);
+      const total = products.biohack!.price + products.renew!.price;
+      expect(result.getByText(`$${total.toFixed(2)}`)).toBeDefined();
 
-      expect(await screen.findByTestId("quiz-analyzing")).toBeTruthy();
-      expect(
-        await screen.findByTestId("quiz-result-human", {}, { timeout: 5000 })
-      ).toBeTruthy();
-    });
-
-    it("Start Screen: renders semantic Start button, time and question count without placeholders", () => {
-      const humanQuiz = getQuiz("human");
-      expect(humanQuiz).toBeDefined();
-
-      render(<HumanQuizClient quiz={humanQuiz!} />);
-
-      // Start button
-      const startButton = screen.getByRole("button", {
-        name: /start the quiz/i,
-      });
-      expect(startButton).toBeDefined();
-      expect(startButton.tagName).toBe("BUTTON");
-
-      // Dynamic time & questions
-      expect(
-        screen.getAllByText(/takes about 1 minute/i).length
-      ).toBeGreaterThan(0);
-      expect(screen.getByText(/5 questions/i)).toBeDefined();
-
-      // Ensure no raw [X] placeholders are displayed
-      expect(screen.queryByText(/\[x\]/i)).toBeNull();
-    });
-
-    it("Question Screen: renders option cards, progressbar, and navigation buttons", async () => {
-      const humanQuiz = getQuiz("human");
-      render(<HumanQuizClient quiz={humanQuiz!} />);
-
-      // Start quiz
-      const startButton = screen.getByRole("button", {
-        name: /start the quiz/i,
-      });
-      fireEvent.click(startButton);
-
-      // Progress bar
-      const progressbar = await screen.findByRole("progressbar");
-      expect(progressbar).toBeDefined();
-
-      // Step indicators
-      expect(await screen.findByText(/step 1 of 5/i)).toBeDefined();
-
-      // Navigation buttons: Back (Previous question) and Continue (Continue to next step)
-      const backButton = screen.getByRole("button", {
-        name: /previous question/i,
-      });
-      const continueButton = screen.getByRole("button", {
-        name: /continue to next step/i,
-      });
-      expect(backButton).toBeDefined();
-      expect(continueButton).toBeDefined();
-
-      // Pick an option card for step 1 (age-range)
-      const optionCard = await screen.findByText("35 to 44");
-      expect(optionCard).toBeDefined();
-      fireEvent.click(optionCard);
-
-      // Click Continue to step 2
-      fireEvent.click(continueButton);
-      expect(await screen.findByText(/step 2 of 5/i)).toBeDefined();
-    });
-
-    it("Analyzing Screen: renders analysis steps with Done and In progress indicators", () => {
-      const humanQuiz = getQuiz("human");
-      render(
-        <QuizAnalyzing
-          quiz={humanQuiz!}
-          answers={{
-            "age-range": "35-to-44",
-            goal: "daily-energy",
-            "afternoon-slump": "sometimes",
-            format: "capsules",
-            "takes-nmn": "no",
-          }}
-          onComplete={vi.fn()}
-        />
+      fireEvent.click(
+        result.getByRole("button", { name: "Add routine to cart" })
       );
-
-      // Screen indicates analyzing state
-      expect(screen.getByText(/analyzing your answers/i)).toBeDefined();
-      expect(screen.getByText(/almost there/i)).toBeDefined();
-
-      // Analyzing steps badges
-      expect(screen.getByText("Done")).toBeDefined();
-      expect(screen.getByText("In progress")).toBeDefined();
-    });
-
-    it("Result Screen: renders answers summary, Add routine to cart, alternatives, Retake the quiz, and email form", async () => {
-      const humanQuiz = getQuiz("human");
-      const [products, kits] = await Promise.all([
-        catalogProvider.getProducts({ line: "human" }),
-        catalogProvider.getKits("human"),
+      await screen.findByText("Added your routine to cart");
+      expect(cartProvider.addLines).toHaveBeenCalledWith([
+        { variantId: products.biohack!.variantId, quantity: 1 },
+        { variantId: products.renew!.variantId, quantity: 1 },
       ]);
+    });
 
-      const productsMap = Object.fromEntries(products.map((p) => [p.slug, p]));
-      const kitsMap = Object.fromEntries(kits.map((k) => [k.slug, k]));
-
-      const answers = {
-        "age-range": "35-to-44",
-        goal: "daily-energy",
-        "afternoon-slump": "most-days",
-        format: "capsules",
-        "takes-nmn": "no",
-      };
-
-      const recommendation = await evaluateQuizRecommendation(
-        humanQuiz!,
-        answers
+    it("says so when the cart fails", async () => {
+      vi.mocked(cartProvider.addLines).mockRejectedValueOnce(new Error("down"));
+      render(<HumanQuizClient products={products} />);
+      answerAll();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Add routine to cart" })
       );
+      expect(await screen.findByText(/failed to add to cart/i)).toBeDefined();
+      expect(screen.queryByText(/^Added/)).toBeNull();
+    });
 
-      const onRetake = vi.fn();
-      const onEditAnswers = vi.fn();
+    it("moves on after a tap, but only selects with the keyboard", () => {
+      render(<HumanQuizClient products={products} />);
+      fireEvent.click(screen.getByRole("button", { name: /start the quiz/i }));
+      const next = screen.getByRole("button", { name: "Continue" });
+      expect(next.hasAttribute("disabled")).toBe(true);
 
-      render(
-        <QuizResultHuman
-          quiz={humanQuiz!}
-          answers={answers}
-          recommendation={recommendation}
-          productsMap={productsMap}
-          kitsMap={kitsMap}
-          onRetake={onRetake}
-          onEditAnswers={onEditAnswers}
-        />
-      );
-
-      // Headline and routine section
+      const energy = screen.getByRole("radio", { name: /^More energy/ });
+      fireEvent.click(energy);
+      expect(next.hasAttribute("disabled")).toBe(false);
       expect(
-        screen.getByRole("heading", { level: 1, name: /your routine/i })
+        screen.getByRole("heading", { level: 1, name: /main goal/i })
       ).toBeDefined();
 
-      // Answers Summary
-      expect(screen.getByText("Your answers")).toBeDefined();
-      expect(screen.getByText("35 to 44")).toBeDefined();
-
-      // Add to cart button
-      const addToCartBtn = screen.getByRole("button", {
-        name: /add routine to cart/i,
+      fireEvent.click(screen.getByRole("radio", { name: /^Healthy aging/ }), {
+        detail: 1,
       });
-      expect(addToCartBtn).toBeDefined();
-
-      // Retake quiz button
-      const retakeBtn = screen.getByRole("button", {
-        name: /retake the quiz/i,
-      });
-      expect(retakeBtn).toBeDefined();
-      fireEvent.click(retakeBtn);
-      expect(onRetake).toHaveBeenCalledTimes(1);
-
-      // Alternatives buttons (e.g. Choose Full Charge / Just BioHack)
-      if (
-        recommendation.alternatives &&
-        recommendation.alternatives.length > 0
-      ) {
-        for (const alt of recommendation.alternatives) {
-          const altBtn = screen.getByRole("button", { name: alt.title });
-          expect(altBtn).toBeDefined();
-        }
-      }
-
-      // Email input field and submit button
-      const emailInput = screen.getByLabelText(/email address/i);
-      expect(emailInput).toBeDefined();
-      expect(emailInput.getAttribute("type")).toBe("email");
-
-      const emailSubmitBtn = screen.getByRole("button", {
-        name: /get 10% off/i,
-      });
-      expect(emailSubmitBtn).toBeDefined();
+      expect(
+        screen.getByRole("heading", { level: 1, name: /more like you/i })
+      ).toBeDefined();
+      fireEvent.click(screen.getByRole("button", { name: "Back" }));
+      expect(
+        screen.getByRole<HTMLInputElement>("radio", { name: /^Healthy aging/ })
+          .checked
+      ).toBe(true);
     });
 
-    it("Exit quiz redirects user to /human", () => {
-      const humanQuiz = getQuiz("human");
-      render(<HumanQuizClient quiz={humanQuiz!} />);
+    it("changes one answer and returns to the result", () => {
+      render(<HumanQuizClient products={products} />);
+      answerAll();
+      fireEvent.click(
+        screen.getByRole("button", { name: /how many products/i })
+      );
+      pick(/^One/);
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Your routine: BioHack" })
+      ).toBeDefined();
+      expect(
+        screen.getByRole("button", { name: "Add BioHack to cart" })
+      ).toBeDefined();
 
-      // Start quiz
-      fireEvent.click(screen.getByRole("button", { name: /start the quiz/i }));
-
-      // Click Exit quiz inside question component
-      const exitBtn = screen.getByRole("button", { name: /exit quiz/i });
-      fireEvent.click(exitBtn);
-
-      expect(pushMock).toHaveBeenCalledWith("/human");
+      fireEvent.click(screen.getByRole("button", { name: "Retake the quiz" }));
+      expect(
+        screen.getByRole("button", { name: /start the quiz/i })
+      ).toBeDefined();
     });
   });
 
@@ -339,6 +232,9 @@ describe("Route /human/quiz Suite (W2-23)", () => {
 
       // Header and quiz container rendered
       expect(screen.getByRole("banner")).toBeDefined();
+      expect(
+        screen.getByRole("link", { name: "Exit quiz" }).getAttribute("href")
+      ).toBe("/human");
       expect(
         screen.getByRole("button", { name: /start the quiz/i })
       ).toBeDefined();

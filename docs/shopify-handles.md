@@ -8,9 +8,9 @@
 
 | Category                  | Total Count | Renders Available | Pending Renders |
 | :------------------------ | :---------- | :---------------- | :-------------- |
-| **Human Products (SKUs)** | 7           | 5                 | 2               |
+| **Human Products (SKUs)** | 13          | 5                 | 8               |
 | **Pet Products (SKUs)**   | 14          | 4                 | 10              |
-| **Total Products (SKUs)** | **21**      | **9**             | **12**          |
+| **Total Products (SKUs)** | **27**      | **9**             | **18**          |
 | **Human Kits & Bundles**  | 4           | 0                 | 4               |
 | **Pet Kits & Bundles**    | 4           | 0                 | 4               |
 | **Total Kits & Bundles**  | **8**       | **0**             | **8**           |
@@ -24,8 +24,14 @@
 | **Renew**<br/>_NAD+ + Resveratrol_              | Product (human) | `renew`               | Capsules          | $65.00                           | 1J: $65.00 (NAD-HUM-REN-1)<br/>2J: $117.00 (NAD-HUM-REN-2)<br/>3J: $165.00 (NAD-HUM-REN-3)   | 30d (-15%), 60d (-15%), 90d (-15%) | `line:human, format:capsules, brand:nadeon, subscription:eligible`               | `renew.png`           |
 | **Glow**<br/>_Collagen + NMN_                   | Product (human) | `glow`                | Powders           | $59.00                           | 1J: $59.00 (NAD-HUM-GLO-1)<br/>2J: $106.00 (NAD-HUM-GLO-2)<br/>3J: $150.00 (NAD-HUM-GLO-3)   | 30d (-15%), 60d (-15%), 90d (-15%) | `line:human, format:powders, brand:nadeon, subscription:eligible`                | **Pendente**          |
 | **Prime**<br/>_Pure NAD+ powder_                | Product (human) | `prime`               | Powders           | $49.00                           | 1J: $49.00 (NAD-HUM-PRI-1)<br/>2J: $88.00 (NAD-HUM-PRI-2)<br/>3J: $125.00 (NAD-HUM-PRI-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:human, format:powders, brand:nadeon, subscription:eligible`                | **Pendente**          |
+| **BioHack Powder**<br/>_NMN 500 mg_             | Product (human) | `biohack-powder`      | Powders           | $65.00                           | 1J: $65.00 (NAD-HUM-BIP-1)                                                                   |                                    | `line:human, format:powders, brand:nadeon`                                       | **Pendente**          |
 | **Powerhouse**<br/>_Mito Oil_                   | Product (human) | `powerhouse`          | Tinctures         | $45.00                           | 1J: $45.00 (NAD-HUM-POW-1)<br/>2J: $81.00 (NAD-HUM-POW-2)<br/>3J: $115.00 (NAD-HUM-POW-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:human, format:tinctures, brand:nadeon, subscription:eligible`              | `powerhouse.png`      |
 | **Daylight**<br/>_D3 + K2_                      | Product (human) | `daylight`            | Tinctures         | $29.00                           | 1J: $29.00 (NAD-HUM-DAY-1)<br/>2J: $52.00 (NAD-HUM-DAY-2)<br/>3J: $74.00 (NAD-HUM-DAY-3)     | 30d (-15%), 60d (-15%), 90d (-15%) | `line:human, format:tinctures, brand:nadeon, subscription:eligible`              | `daylight.png`        |
+| **Fresh Start**<br/>_Prep face essence_         | Product (human) | `fresh-start`         | Topicals          | $39.00                           | 1J: $39.00 (NAD-HUM-FS-1)                                                                    |                                    | `line:human, format:topicals, brand:nadeon`                                      | **Pendente**          |
+| **Double Shot**<br/>_Concentrated face serum_   | Product (human) | `double-shot`         | Topicals          | $59.00                           | 1J: $59.00 (NAD-HUM-DS-1)                                                                    |                                    | `line:human, format:topicals, brand:nadeon`                                      | **Pendente**          |
+| **Cold Brew**<br/>_Cooling eye contour serum_   | Product (human) | `cold-brew`           | Topicals          | $45.00                           | 1J: $45.00 (NAD-HUM-CB-1)                                                                    |                                    | `line:human, format:topicals, brand:nadeon`                                      | **Pendente**          |
+| **Day Shift**<br/>_Hydrating day gel-cream_     | Product (human) | `day-shift`           | Topicals          | $49.00                           | 1J: $49.00 (NAD-HUM-DY-1)                                                                    |                                    | `line:human, format:topicals, brand:nadeon`                                      | **Pendente**          |
+| **Night Shift**<br/>_Nourishing night cream_    | Product (human) | `night-shift`         | Topicals          | $55.00                           | 1J: $55.00 (NAD-HUM-NS-1)                                                                    |                                    | `line:human, format:topicals, brand:nadeon`                                      | **Pendente**          |
 | **More Good Time**<br/>_Senior · NMN 75 mg_     | Product (pet)   | `more-good-years`     | Soft chews (dog)  | $44.00                           | 1J: $44.00 (NAD-PET-MGY-1)<br/>2J: $80.00 (NAD-PET-MGY-2)<br/>3J: $108.00 (NAD-PET-MGY-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`  | `more-good-years.png` |
 | **Golden Years**<br/>_Joints · NMN 50 mg_       | Product (pet)   | `golden-years`        | Soft chews (dog)  | $44.00                           | 1J: $44.00 (NAD-PET-GYR-1)<br/>2J: $80.00 (NAD-PET-GYR-2)<br/>3J: $108.00 (NAD-PET-GYR-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`  | `golden-years.png`    |
 | **Still Sharp**<br/>_Calm · NMN 50 mg_          | Product (pet)   | `still-sharp`         | Soft chews (dog)  | $44.00                           | 1J: $44.00 (NAD-PET-STP-1)<br/>2J: $80.00 (NAD-PET-STP-2)<br/>3J: $108.00 (NAD-PET-STP-3)    | 30d (-15%), 60d (-15%), 90d (-15%) | `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`  | `still-sharp.png`     |
@@ -146,6 +152,20 @@
   - **2 jars every 60 days (15% off)**: Interval 60 days · Discount 15%
   - **3 jars every 90 days (15% off)**: Interval 90 days · Discount 15%
 
+### BioHack Powder (`biohack-powder`)
+
+- **Technical Name:** NMN 500 mg
+- **Line:** human
+- **Format:** Powders
+- **Net Weight / Serving:** 30 g (1 scoop (500 mg) once daily in water or juice)
+- **Servings Per Jar:** 60
+- **Provisional Price (1 Jar):** $65.00
+- **Tags:** `line:human, format:powders, brand:nadeon`
+- **Render / Label Artwork:** **Pendente** (Pending label texture / 3D render)
+- **Variants (1 / 2 / 3 Jars):**
+  - **1 jar** (1 jar): SKU `NAD-HUM-BIP-1` · Price: $65.00 (Compare at: $65.00)
+- **Subscription Selling Plans:**
+
 ### Powerhouse (`powerhouse`)
 
 - **Technical Name:** Mito Oil
@@ -184,6 +204,76 @@
   - **Delivery every 60 days (15% off)**: Interval 60 days · Discount 15%
   - **Delivery every 90 days (15% off)**: Interval 90 days · Discount 15%
 
+### Fresh Start (`fresh-start`)
+
+- **Technical Name:** Prep face essence
+- **Line:** human
+- **Format:** Topicals
+- **Net Weight / Serving:** 100 mL / 3.4 fl oz (press 1-2 pumps onto face and neck.)
+- **Servings Per Jar:** undefined
+- **Provisional Price (1 Jar):** $39.00
+- **Tags:** `line:human, format:topicals, brand:nadeon`
+- **Render / Label Artwork:** **Pendente** (Pending label texture / 3D render)
+- **Variants (1 / 2 / 3 Jars):**
+  - **1 bottle** (1 jar): SKU `NAD-HUM-FS-1` · Price: $39.00 (Compare at: N/A)
+- **Subscription Selling Plans:**
+
+### Double Shot (`double-shot`)
+
+- **Technical Name:** Concentrated face serum
+- **Line:** human
+- **Format:** Topicals
+- **Net Weight / Serving:** 30 mL / 1 fl oz (press 3-4 drops onto face and neck.)
+- **Servings Per Jar:** undefined
+- **Provisional Price (1 Jar):** $59.00
+- **Tags:** `line:human, format:topicals, brand:nadeon`
+- **Render / Label Artwork:** **Pendente** (Pending label texture / 3D render)
+- **Variants (1 / 2 / 3 Jars):**
+  - **1 bottle** (1 jar): SKU `NAD-HUM-DS-1` · Price: $59.00 (Compare at: N/A)
+- **Subscription Selling Plans:**
+
+### Cold Brew (`cold-brew`)
+
+- **Technical Name:** Cooling eye contour serum
+- **Line:** human
+- **Format:** Topicals
+- **Net Weight / Serving:** 30 mL / 1 fl oz (pat 1 pump around the eye contour.)
+- **Servings Per Jar:** undefined
+- **Provisional Price (1 Jar):** $45.00
+- **Tags:** `line:human, format:topicals, brand:nadeon`
+- **Render / Label Artwork:** **Pendente** (Pending label texture / 3D render)
+- **Variants (1 / 2 / 3 Jars):**
+  - **1 bottle** (1 jar): SKU `NAD-HUM-CB-1` · Price: $45.00 (Compare at: N/A)
+- **Subscription Selling Plans:**
+
+### Day Shift (`day-shift`)
+
+- **Technical Name:** Hydrating day gel-cream
+- **Line:** human
+- **Format:** Topicals
+- **Net Weight / Serving:** 50 mL / 1.7 fl oz (smooth 1-2 pumps over face and neck. Finish with sunscreen.)
+- **Servings Per Jar:** undefined
+- **Provisional Price (1 Jar):** $49.00
+- **Tags:** `line:human, format:topicals, brand:nadeon`
+- **Render / Label Artwork:** **Pendente** (Pending label texture / 3D render)
+- **Variants (1 / 2 / 3 Jars):**
+  - **1 bottle** (1 jar): SKU `NAD-HUM-DY-1` · Price: $49.00 (Compare at: N/A)
+- **Subscription Selling Plans:**
+
+### Night Shift (`night-shift`)
+
+- **Technical Name:** Nourishing night cream
+- **Line:** human
+- **Format:** Topicals
+- **Net Weight / Serving:** 50 g / 1.7 oz (massage a small amount onto face and neck.)
+- **Servings Per Jar:** undefined
+- **Provisional Price (1 Jar):** $55.00
+- **Tags:** `line:human, format:topicals, brand:nadeon`
+- **Render / Label Artwork:** **Pendente** (Pending label texture / 3D render)
+- **Variants (1 / 2 / 3 Jars):**
+  - **1 jar** (1 jar): SKU `NAD-HUM-NS-1` · Price: $55.00 (Compare at: N/A)
+- **Subscription Selling Plans:**
+
 ## 3. Pet Line Products (14 SKUs)
 
 > **Regulatory Notice:** All Pet line products must include _'For animal use only'_. Equine formulas must display _'Not for horses intended for food'_.
@@ -194,8 +284,8 @@
 - **Line:** pet
 - **Species:** dog
 - **Format:** Soft chews
-- **Net Weight / Serving:** 60 soft chews (1 to 4 soft chews depending on canine weight)
-- **Servings Per Jar:** 60
+- **Net Weight / Serving:** 30 soft chews (1 to 4 soft chews depending on canine weight)
+- **Servings Per Jar:** 30
 - **Provisional Price (1 Jar):** $44.00
 - **Tags:** `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`
 - **Render / Label Artwork:** `public/renders/more-good-years.png` (Present)
@@ -214,8 +304,8 @@
 - **Line:** pet
 - **Species:** dog
 - **Format:** Soft chews
-- **Net Weight / Serving:** 60 soft chews (1 to 4 soft chews depending on canine weight)
-- **Servings Per Jar:** 60
+- **Net Weight / Serving:** 30 soft chews (1 to 4 soft chews depending on canine weight)
+- **Servings Per Jar:** 30
 - **Provisional Price (1 Jar):** $44.00
 - **Tags:** `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`
 - **Render / Label Artwork:** `public/renders/golden-years.png` (Present)
@@ -234,8 +324,8 @@
 - **Line:** pet
 - **Species:** dog
 - **Format:** Soft chews
-- **Net Weight / Serving:** 60 soft chews (1 to 4 soft chews depending on canine weight)
-- **Servings Per Jar:** 60
+- **Net Weight / Serving:** 30 soft chews (1 to 4 soft chews depending on canine weight)
+- **Servings Per Jar:** 30
 - **Provisional Price (1 Jar):** $44.00
 - **Tags:** `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`
 - **Render / Label Artwork:** `public/renders/still-sharp.png` (Present)
@@ -254,8 +344,8 @@
 - **Line:** pet
 - **Species:** dog
 - **Format:** Soft chews
-- **Net Weight / Serving:** 60 soft chews (1 to 4 soft chews depending on canine weight)
-- **Servings Per Jar:** 60
+- **Net Weight / Serving:** 30 soft chews (1 to 4 soft chews depending on canine weight)
+- **Servings Per Jar:** 30
 - **Provisional Price (1 Jar):** $44.00
 - **Tags:** `line:pet, species:dog, format:soft-chews, brand:nadeon, subscription:eligible`
 - **Render / Label Artwork:** `public/renders/shine-on.png` (Present)
@@ -274,8 +364,8 @@
 - **Line:** pet
 - **Species:** dog
 - **Format:** Treats
-- **Net Weight / Serving:** 60 treats (1 to 4 treats depending on canine weight)
-- **Servings Per Jar:** 60
+- **Net Weight / Serving:** 50 treats (1 to 4 treats depending on canine weight)
+- **Servings Per Jar:** 50
 - **Provisional Price (1 Jar):** $29.00
 - **Tags:** `line:pet, species:dog, format:treats, brand:nadeon, subscription:eligible`
 - **Render / Label Artwork:** **Pendente** (Pending label texture / 3D render)

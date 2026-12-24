@@ -16,11 +16,7 @@ import { Footer } from "@/components/layout/footer";
 import { FirstVisitPopup } from "@/components/layout/popup";
 import { ConsentProvider } from "@/lib/consent";
 import { QuizHeader } from "@/components/commerce/quiz/quiz-header";
-import {
-  QuizResultHuman,
-  QuizResultPet,
-  QuizStart,
-} from "@/components/commerce/quiz";
+import { QuizResultPet, QuizStart } from "@/components/commerce/quiz";
 import { Hero } from "@/app/(human)/human/_components/hero";
 import { BottomCta } from "@/app/(human)/human/_components/bottom-cta";
 import HumanPage from "@/app/(human)/human/page";
@@ -29,6 +25,9 @@ import { BottomCtaBanner } from "@/app/(pet)/pet/_components/bottom-cta-banner";
 import { JournalBrowser } from "@/app/(shared)/journal/_components/journal-browser";
 import { SIGNUP_RECEIVED } from "@/lib/forms/newsletter";
 import { contentProvider, formsProvider } from "@/lib/providers";
+import { HumanQuizResult } from "@/app/(human-quiz)/human/quiz/_components/human-quiz-result";
+import { getAllProducts } from "@/data/products";
+import { toQuizProducts } from "@/lib/quiz/human";
 import { getQuiz, type QuizRecommendationResult } from "@/lib/quiz";
 
 const launch = vi.hoisted(() => ({ newsletter: false }));
@@ -42,7 +41,6 @@ vi.mock("@/lib/launch", async (importOriginal) => {
   };
 });
 
-const humanQuiz = getQuiz("human")!;
 const dogQuiz = getQuiz("dog")!;
 const recommendation: QuizRecommendationResult = {
   recommendedProductSlug: "biohack",
@@ -50,12 +48,17 @@ const recommendation: QuizRecommendationResult = {
   reasons: [],
 };
 const human = (
-  <QuizResultHuman
-    quiz={humanQuiz}
-    answers={{ goal: "daily-energy" }}
-    recommendation={recommendation}
+  <HumanQuizResult
+    answers={{
+      goal: "energy",
+      want: "am",
+      how: "caps",
+      vitd: "yes",
+      size: "2",
+    }}
+    products={toQuizProducts(getAllProducts())}
+    onEdit={vi.fn()}
     onRetake={vi.fn()}
-    onEditAnswers={vi.fn()}
   />
 );
 const pet = (
@@ -95,7 +98,6 @@ const places: [string, () => React.ReactNode | Promise<React.ReactNode>][] = [
   ["Pet bottom CTA", () => <BottomCtaBanner />],
   ["journal", journal],
   ["quiz header", () => <QuizHeader />],
-  ["Human quiz start", () => <QuizStart quiz={humanQuiz} onStart={vi.fn()} />],
   ["Pet quiz start", () => <QuizStart quiz={dogQuiz} onStart={vi.fn()} />],
   ["Human quiz result", () => human],
   ["Pet quiz result", () => pet],

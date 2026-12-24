@@ -28,10 +28,6 @@ const QuizAnalyzing = dynamic(
   () => import("./quiz-analyzing").then((module) => module.QuizAnalyzing),
   { loading: QuizLoading }
 );
-const QuizResultHuman = dynamic(
-  () => import("./quiz-result-human").then((module) => module.QuizResultHuman),
-  { loading: QuizLoading }
-);
 const QuizResultPet = dynamic(
   () => import("./quiz-result-pet").then((module) => module.QuizResultPet),
   { loading: QuizLoading }
@@ -171,31 +167,18 @@ export function QuizWizard({
         />
       )}
 
-      {screen === "result" &&
-        recommendation &&
-        (activeQuiz.line === "human" ? (
-          <QuizResultHuman
-            quiz={activeQuiz}
-            answers={answers}
-            recommendation={recommendation}
-            productsMap={productsMap}
-            kitsMap={kitsMap}
-            onRetake={handleRetake}
-            onEditAnswers={handleEditAnswers}
-            locale={locale}
-          />
-        ) : (
-          <QuizResultPet
-            quiz={activeQuiz}
-            answers={answers}
-            recommendation={recommendation}
-            productsMap={productsMap}
-            kitsMap={kitsMap}
-            onRetake={handleRetake}
-            onEditAnswers={handleEditAnswers}
-            locale={locale}
-          />
-        ))}
+      {screen === "result" && recommendation && (
+        <QuizResultPet
+          quiz={activeQuiz}
+          answers={answers}
+          recommendation={recommendation}
+          productsMap={productsMap}
+          kitsMap={kitsMap}
+          onRetake={handleRetake}
+          onEditAnswers={handleEditAnswers}
+          locale={locale}
+        />
+      )}
     </div>
   );
 }

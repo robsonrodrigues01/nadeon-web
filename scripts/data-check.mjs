@@ -158,7 +158,7 @@ export function runDataCheck() {
   }
 
   // Verify total SKU count
-  const EXPECTED_PRODUCTS_COUNT = 26;
+  const EXPECTED_PRODUCTS_COUNT = 27;
   if (allProducts.length !== EXPECTED_PRODUCTS_COUNT) {
     errors.push(
       `Expected exactly ${EXPECTED_PRODUCTS_COUNT} products across all 4 JSON files, found ${allProducts.length}`

@@ -21,35 +21,23 @@ if (!process.env.VITEST) {
       await expect(startButton).toBeVisible();
       await startButton.click();
 
-      // Question 1: Age range
-      await expect(page.getByRole("heading", { level: 2 })).toBeVisible();
-      await page.getByRole("button", { name: "35 to 44" }).click();
-      await page.getByRole("button", { name: /continue/i }).click();
+      // A click picks the answer and opens the next question
+      for (const answer of [
+        /^More energy/,
+        /^In the morning/,
+        /^Powder/,
+        /^Yes/,
+        /^One/,
+      ]) {
+        await page.getByRole("radio", { name: answer }).click();
+      }
 
-      // Question 2: Main goal
-      await page.getByRole("button", { name: "Daily energy" }).click();
-      await page.getByRole("button", { name: /continue/i }).click();
-
-      // Question 3: Afternoon slump
-      await page.getByRole("button", { name: "Most days" }).click();
-      await page.getByRole("button", { name: /continue/i }).click();
-
-      // Question 4: Format preference
-      await page.getByRole("button", { name: "Capsules" }).click();
-      await page.getByRole("button", { name: /continue/i }).click();
-
-      // Question 5: Takes NMN
-      await page.getByRole("button", { name: "No, I am new to NMN" }).click();
-      await page.getByRole("button", { name: /continue/i }).click();
-
-      // Analyzing screen appears
-      await expect(page.getByRole("status")).toBeVisible();
-
-      // Results screen appears after analysis
-      // Verify personalized recommendation elements
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible({
-        timeout: 10000,
-      });
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: "Your routine: BioHack Powder",
+        })
+      ).toBeVisible({ timeout: 10000 });
       await expect(
         page.getByRole("button", { name: /retake the quiz/i })
       ).toBeVisible();

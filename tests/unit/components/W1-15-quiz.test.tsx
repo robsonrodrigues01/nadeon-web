@@ -13,7 +13,6 @@ import {
   QuizStart,
   QuizQuestionComponent,
   QuizAnalyzing,
-  QuizResultHuman,
   QuizResultPet,
   QuizWizard,
 } from "@/components/commerce/quiz";
@@ -205,74 +204,6 @@ describe("Quiz Component Suite (W1-15)", () => {
         },
         { timeout: 500 }
       );
-    });
-  });
-
-  describe("QuizResultHuman Component", () => {
-    it("renders kit recommendation, add to cart button, alternatives, and email capture", async () => {
-      const humanQuiz = getQuiz("human");
-      const recommendation = await evaluateQuizRecommendation(humanQuiz!, {
-        goal: "daily-energy",
-        "age-range": "45-to-54",
-        "afternoon-slump": "most-days",
-        format: "capsules",
-        "takes-nmn": "no",
-      });
-
-      const onRetake = vi.fn();
-      const onEditAnswers = vi.fn();
-
-      render(
-        <QuizResultHuman
-          quiz={humanQuiz!}
-          answers={{
-            goal: "daily-energy",
-            "age-range": "45-to-54",
-            "afternoon-slump": "most-days",
-            format: "capsules",
-            "takes-nmn": "no",
-          }}
-          recommendation={recommendation}
-          onRetake={onRetake}
-          onEditAnswers={onEditAnswers}
-        />
-      );
-
-      // Buttons
-      const addToCartBtn = screen.getByRole("button", {
-        name: /add routine to cart/i,
-      });
-      expect(addToCartBtn).toBeDefined();
-      fireEvent.click(addToCartBtn);
-
-      const retakeBtn = screen.getByRole("button", {
-        name: /retake the quiz/i,
-      });
-      expect(retakeBtn).toBeDefined();
-      fireEvent.click(retakeBtn);
-      expect(onRetake).toHaveBeenCalled();
-
-      // Alternatives
-      const fullChargeBtn = screen.getByRole("button", {
-        name: /choose full charge/i,
-      });
-      expect(fullChargeBtn).toBeDefined();
-
-      const justBiohackBtn = screen.getByRole("button", {
-        name: /just biohack/i,
-      });
-      expect(justBiohackBtn).toBeDefined();
-
-      // Email capture
-      const emailInput = screen.getByLabelText(/email address/i);
-      expect(emailInput).toBeDefined();
-      const emailBtn = screen.getByRole("button", {
-        name: /get 10% off/i,
-      });
-      expect(emailBtn).toBeDefined();
-
-      fireEvent.change(emailInput, { target: { value: "test@example.com" } });
-      fireEvent.click(emailBtn);
     });
   });
 

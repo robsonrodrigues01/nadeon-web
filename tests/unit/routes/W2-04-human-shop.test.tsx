@@ -180,9 +180,9 @@ describe("W2-04: /human/shop Route & Components", () => {
       render(<ShopCollection products={products} />);
 
       // Format filter buttons
-      const allBtn = screen.getByRole("button", { name: /all 12/i });
+      const allBtn = screen.getByRole("button", { name: /all 13/i });
       const capsulesBtn = screen.getByRole("button", { name: /capsules 3/i });
-      const powdersBtn = screen.getByRole("button", { name: /powders 2/i });
+      const powdersBtn = screen.getByRole("button", { name: /powders 3/i });
       const tincturesBtn = screen.getByRole("button", { name: /tinctures 2/i });
       expect(screen.getByRole("button", { name: /topicals 5/i })).toBeTruthy();
 
@@ -194,7 +194,7 @@ describe("W2-04: /human/shop Route & Components", () => {
       // Default state: All is active
       expect(allBtn.getAttribute("aria-pressed")).toBe("true");
       expect(capsulesBtn.getAttribute("aria-pressed")).toBe("false");
-      expect(screen.getByText("12 products")).toBeTruthy();
+      expect(screen.getByText("13 products")).toBeTruthy();
 
       // Filter by Capsules
       fireEvent.click(capsulesBtn);
@@ -216,7 +216,7 @@ describe("W2-04: /human/shop Route & Components", () => {
 
       // Filter by Powders
       fireEvent.click(powdersBtn);
-      expect(screen.getByText("2 products")).toBeTruthy();
+      expect(screen.getByText("3 products")).toBeTruthy();
       expect(
         screen.getByRole("heading", { level: 2, name: "Glow" })
       ).toBeTruthy();
@@ -229,7 +229,7 @@ describe("W2-04: /human/shop Route & Components", () => {
 
       // Back to All
       fireEvent.click(allBtn);
-      expect(screen.getByText("12 products")).toBeTruthy();
+      expect(screen.getByText("13 products")).toBeTruthy();
     });
 
     it("renders goal filter buttons and handles goal selection", async () => {
@@ -259,7 +259,7 @@ describe("W2-04: /human/shop Route & Components", () => {
       // Toggle off Beauty
       fireEvent.click(beautyBtn);
       expect(beautyBtn.getAttribute("aria-pressed")).toBe("false");
-      expect(screen.getByText("12 products")).toBeTruthy();
+      expect(screen.getByText("13 products")).toBeTruthy();
     });
 
     it("renders sort select menu with all options and updates order", async () => {
@@ -286,7 +286,7 @@ describe("W2-04: /human/shop Route & Components", () => {
       // Sort by price: low to high
       fireEvent.change(sortSelect, { target: { value: "price-asc" } });
       const articles = screen.getAllByRole("article");
-      expect(articles.length).toBe(12);
+      expect(articles.length).toBe(13);
       // First should be Daylight ($29)
       expect(articles[0].textContent).toContain("Daylight");
     });
@@ -311,7 +311,7 @@ describe("W2-04: /human/shop Route & Components", () => {
 
       // Verify Add to cart button
       const addBiohackBtn = screen.getByRole("button", {
-        name: /^add to cart: biohack/i,
+        name: /^add to cart: biohack,/i,
       });
       expect(addBiohackBtn).toBeTruthy();
       expect(addBiohackBtn.getAttribute("type")).toBe("button");

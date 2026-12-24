@@ -8,16 +8,20 @@ export interface FaqItem {
   question: string;
   answer: string;
   hasAsterisk?: boolean;
+  /** True for any product, not only for the BioHack capsules. */
+  general?: boolean;
 }
 
 export interface FaqSectionProps {
   productName?: string;
-  items?: FaqItem[];
+  /** The product's own questions, shown before the general ones. */
+  ownItems?: FaqItem[];
 }
 
 const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   {
     question: "How is NMN different from NAD+?",
+    general: true,
     answer:
       "NMN is a building block your cells use to make NAD+. BioHack gives you NMN; Renew gives you NAD+ directly. Many people pair them. Talk to your doctor before starting any supplement.*",
     hasAsterisk: true,
@@ -42,6 +46,7 @@ const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Can I take it with my medication?",
+    general: true,
     answer:
       "Always consult your physician or healthcare provider before combining NMN with any prescription medications.",
     hasAsterisk: false,
@@ -54,6 +59,7 @@ const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Can I take it if I'm pregnant or nursing?",
+    general: true,
     answer:
       "Not recommended for pregnant or nursing individuals without explicit medical supervision.",
     hasAsterisk: false,
@@ -66,6 +72,7 @@ const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "How pure is your NMN and how do you test it?",
+    general: true,
     answer: "Lab results are published per lot. First lots publishing soon.",
     hasAsterisk: false,
   },
@@ -89,6 +96,7 @@ const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Where is it made?",
+    general: true,
     answer: "Manufactured in our own state-of-the-art cGMP facility.",
     hasAsterisk: false,
   },
@@ -100,6 +108,7 @@ const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "What is your return policy?",
+    general: true,
     answer:
       "We offer a 60-day money-back guarantee. If you're not fully satisfied, contact us for a hassle-free refund.",
     hasAsterisk: false,
@@ -108,8 +117,11 @@ const DEFAULT_FAQ_ITEMS: FaqItem[] = [
 
 export function FaqSection({
   productName = "BioHack",
-  items = DEFAULT_FAQ_ITEMS,
+  ownItems,
 }: FaqSectionProps) {
+  const items = ownItems
+    ? [...ownItems, ...DEFAULT_FAQ_ITEMS.filter((item) => item.general)]
+    : DEFAULT_FAQ_ITEMS;
   // First item open by default like the design board
   const [openItems, setOpenItems] = useState<Record<number, boolean>>({
     0: true,
