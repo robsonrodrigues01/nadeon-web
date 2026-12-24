@@ -86,8 +86,8 @@ export default async function SubscribePage() {
         title="Subscription FAQ"
         faqs={faqs}
         photo={{
-          src: "/products/prime-6.webp",
-          alt: "Woman in a white shirt drinking a glass of water beside a jar of Prime",
+          src: "/heroes/subscribe-kitchen.webp",
+          alt: "Woman at a kitchen table taking a jar of Prime out of a delivery box",
         }}
       />
       <BottomCta discountPercentage={discountPercentage} />

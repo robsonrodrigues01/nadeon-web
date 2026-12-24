@@ -29,16 +29,16 @@ export function FlexibilitySection() {
         >
           Always in control
         </h2>
-        {/* The crop stops before the jar on the right of the photo. */}
-        <div className="-mx-[5.5%] mt-6 aspect-[1/1.1] overflow-hidden mask-b-from-60% md:absolute md:inset-y-0 md:left-[37%] md:-z-10 md:m-0 md:aspect-auto md:w-[32%] md:mask-b-from-100% md:mask-x-from-65%">
+        <div className="-mx-[5.5%] mt-6 aspect-[1/1.1] overflow-hidden mask-b-from-60% md:absolute md:inset-0 md:-z-10 md:m-0 md:aspect-auto md:mask-b-from-100%">
           <Image
-            src="/products/biohack-6.webp"
+            src="/heroes/subscribe-airport.webp"
             alt=""
-            width={1200}
-            height={1200}
-            sizes="(min-width: 48rem) 50vw, 155vw"
-            className="aspect-square w-[155%] max-w-none object-cover object-left brightness-90 sepia-[.3] md:aspect-auto md:h-full md:w-full"
+            width={2400}
+            height={1350}
+            sizes="(min-width: 48rem) 100vw, 196vw"
+            className="h-full w-full object-cover object-[47%_50%]"
           />
+          <div className="absolute inset-0 hidden bg-linear-to-r from-bg/90 via-bg/75 via-32% to-transparent to-52% md:block" />
         </div>
         <div className="relative -mt-[38vw] md:col-start-2 md:row-span-4 md:row-start-1 md:m-0 md:self-center">
           <SubscriptionSimulation />
