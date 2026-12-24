@@ -717,5 +717,94 @@
       }
     ],
     "dosingByWeight": []
+  },
+  {
+    "slug": "biohack-powder",
+    "handle": "biohack-powder",
+    "name": "BioHack Powder",
+    "technicalName": "NMN 500 mg",
+    "line": "human",
+    "species": null,
+    "format": "Powders",
+    "color": "#1A0A2C",
+    "images": [
+      "/products/biohack-powder.webp",
+      "/products/biohack-powder-1.webp",
+      "/products/biohack-powder-2.webp",
+      "/products/biohack-powder-3.webp",
+      "/products/biohack-powder-4.webp",
+      "/products/biohack-powder-5.webp",
+      "/products/biohack-powder-6.webp",
+      "/products/biohack-powder-7.webp"
+    ],
+    "imageAlts": [
+      "BioHack Powder pack",
+      "Front of the BioHack Powder pack",
+      "BioHack Powder pack with a scoop and a glass of water",
+      "BioHack Powder benefits at a glance",
+      "BioHack Powder active ingredient and amount",
+      "How to use BioHack Powder",
+      "BioHack Powder as part of a daily routine",
+      "BioHack Powder label panels"
+    ],
+    "actives": [
+      {
+        "name": "NMN (β-nicotinamide mononucleotide)",
+        "amount": "500 mg"
+      }
+    ],
+    "serving": "1 scoop (500 mg) once daily in water or juice",
+    "servingsPerJar": 60,
+    "netWeight": "30 g",
+    "variants": [
+      {
+        "id": "var_biohack_powder_1",
+        "jars": 1,
+        "title": "1 jar",
+        "price": {
+          "amount": 65,
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": {
+          "amount": 65,
+          "currencyCode": "USD"
+        },
+        "sku": "NAD-HUM-BIP-1"
+      }
+    ],
+    "sellingPlans": [],
+    "benefits": [
+      "Supports cellular energy*",
+      "Supports healthy aging*",
+      "500 mg of NMN per scoop, 60 servings per jar",
+      "One ingredient, nothing else added"
+    ],
+    "howToUse": "Mix 1 scoop into water or juice once daily, preferably in the morning. Do not exceed the suggested use. Talk to your doctor if pregnant, nursing or on medication.",
+    "faq": [
+      {
+        "question": "How is BioHack Powder different from the capsules?",
+        "answer": "Both give you 500 mg of NMN per serving. The powder is one scoop stirred into a drink, with 60 servings per jar. The capsules are two a day, with 30 servings per jar."
+      },
+      {
+        "question": "How do I take it?",
+        "answer": "Mix 1 scoop into water or juice once a day, preferably in the morning."
+      }
+    ],
+    "related": ["biohack", "prime", "glow"],
+    "claims": [
+      {
+        "text": "Supports cellular energy*",
+        "isClaim": true
+      },
+      {
+        "text": "Supports healthy aging*",
+        "isClaim": true
+      },
+      {
+        "text": "500 mg of NMN per scoop, 60 servings per jar",
+        "isClaim": false
+      }
+    ],
+    "dosingByWeight": []
   }
 ]

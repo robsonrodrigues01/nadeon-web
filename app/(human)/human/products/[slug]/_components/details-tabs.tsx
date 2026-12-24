@@ -9,11 +9,13 @@ import {
 
 export interface DetailsTabsProps {
   product: Product;
+  /** Uses the product's own dose instead of the capsules one. */
+  ownCopy?: boolean;
 }
 
 type TabKey = "supplement-facts" | "how-to-use" | "benefits" | "lab-results";
 
-export function DetailsTabs({ product }: DetailsTabsProps) {
+export function DetailsTabs({ product, ownCopy = false }: DetailsTabsProps) {
   const [activeTab, setActiveTab] = useState<TabKey>("supplement-facts");
   const [openAccordion, setOpenAccordion] = useState<Record<TabKey, boolean>>({
     "supplement-facts": true,
@@ -208,10 +210,14 @@ export function DetailsTabs({ product }: DetailsTabsProps) {
                     </span>
                     <div>
                       <p className="font-bold text-sm text-bg">
-                        Take 2 capsules daily
+                        {ownCopy
+                          ? `Take ${product.serving}`
+                          : "Take 2 capsules daily"}
                       </p>
                       <p className="text-xs text-bg/70">
-                        With water, in the morning.
+                        {ownCopy
+                          ? "Preferably in the morning. Do not exceed the suggested use."
+                          : "With water, in the morning."}
                       </p>
                     </div>
                   </div>

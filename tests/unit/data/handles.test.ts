@@ -14,15 +14,15 @@ const rendersDir = path.join(rootDir, "public/renders");
 const docPath = path.join(rootDir, "docs/shopify-handles.md");
 
 describe("Shopify Handles and Catalog Integrity", () => {
-  // Topicals have their own single-size shape; the 21-SKU plan covers the rest.
+  // Topicals have their own single-size shape; the 22-SKU plan covers the rest.
   const products = getAllProducts().filter((p) => p.format !== "Topicals");
   const kits = getAllKits();
 
-  it("contains exactly 21 products across human and pet lines", () => {
-    expect(products.length).toBe(21);
+  it("contains exactly 22 products across human and pet lines", () => {
+    expect(products.length).toBe(22);
     const humanCount = products.filter((p) => p.line === "human").length;
     const petCount = products.filter((p) => p.line === "pet").length;
-    expect(humanCount).toBe(7);
+    expect(humanCount).toBe(8);
     expect(petCount).toBe(14);
   });
 
@@ -50,11 +50,16 @@ describe("Shopify Handles and Catalog Integrity", () => {
       allHandles.add(kit.handle);
     }
 
-    expect(allHandles.size).toBe(29);
+    expect(allHandles.size).toBe(30);
   });
 
   it("ensures every product has 1, 2, and 3 jars variants with valid SKUs and provisional pricing", () => {
     for (const product of products) {
+      // BioHack Powder is sold as one jar, with no subscription.
+      if (product.slug === "biohack-powder") {
+        expect(product.variants).toHaveLength(1);
+        continue;
+      }
       expect(product.variants.length).toBe(3);
       const jars = product.variants.map((v) => v.jars).sort();
       expect(jars).toEqual([1, 2, 3]);
@@ -70,6 +75,11 @@ describe("Shopify Handles and Catalog Integrity", () => {
 
   it("ensures every product has 3 selling plans (30, 60, 90 days) with discounts", () => {
     for (const product of products) {
+      // BioHack Powder is sold as one jar, with no subscription.
+      if (product.slug === "biohack-powder") {
+        expect(product.sellingPlans).toHaveLength(0);
+        continue;
+      }
       expect(product.sellingPlans.length).toBe(3);
       const intervals = product.sellingPlans
         .map((p) => p.intervalDays)
@@ -108,7 +118,7 @@ describe("Shopify Handles and Catalog Integrity", () => {
     expect(kitTags).toContain("brand:nadeon");
   });
 
-  it("detects the 9 copied renders and marks the remaining 12 products and 8 kits as pending", () => {
+  it("detects the 9 copied renders and marks the remaining 13 products and 8 kits as pending", () => {
     const allHandles = [
       ...products.map((p) => p.handle),
       ...kits.map((k) => k.handle),
@@ -136,7 +146,7 @@ describe("Shopify Handles and Catalog Integrity", () => {
     const pendingProducts = products.filter(
       (p) => !expectedRenders.includes(p.handle)
     );
-    expect(pendingProducts.length).toBe(12);
+    expect(pendingProducts.length).toBe(13);
     for (const p of pendingProducts) {
       expect(renders.get(p.handle)?.hasRender).toBe(false);
     }

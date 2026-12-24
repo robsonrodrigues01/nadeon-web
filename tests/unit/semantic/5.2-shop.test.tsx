@@ -62,10 +62,10 @@ describe("5.2 Semantic Elements: Loja", () => {
       const page = await HumanShopPage();
       render(page);
 
-      // Filters by format: All 7 / Capsules 3 / Powders 2 / Tinctures 2
-      expect(screen.getByRole("button", { name: /all 12/i })).toBeDefined();
+      // Filters by format: All 13 / Capsules 3 / Powders 3 / Tinctures 2
+      expect(screen.getByRole("button", { name: /all 13/i })).toBeDefined();
       expect(screen.getByRole("button", { name: /capsules 3/i })).toBeDefined();
-      expect(screen.getByRole("button", { name: /powders 2/i })).toBeDefined();
+      expect(screen.getByRole("button", { name: /powders 3/i })).toBeDefined();
       expect(
         screen.getByRole("button", { name: /tinctures 2/i })
       ).toBeDefined();

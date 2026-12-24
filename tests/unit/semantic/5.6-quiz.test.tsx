@@ -5,6 +5,8 @@ import PetQuizPage from "@/app/(pet-quiz)/pet/quiz/page";
 import { HumanQuizClient } from "@/app/(human-quiz)/human/quiz/_components/human-quiz-client";
 import { QuizAnalyzing } from "@/components/commerce/quiz";
 import { getQuiz } from "@/lib/quiz";
+import { getAllProducts } from "@/data/products";
+import { toQuizProducts } from "@/lib/quiz/human";
 
 // A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
 vi.mock("@/lib/launch", async (importOriginal) => ({
@@ -48,6 +50,25 @@ vi.mock("@/lib/providers", () => ({
   },
 }));
 
+const products = toQuizProducts(getAllProducts());
+const pick = (name: RegExp) => {
+  fireEvent.click(screen.getByRole("radio", { name }));
+  fireEvent.click(
+    screen.getByRole("button", { name: /^(continue|see my routine)/i })
+  );
+};
+const answerAll = () => {
+  fireEvent.click(screen.getByRole("button", { name: /start the quiz/i }));
+  for (const name of [
+    /^More energy/,
+    /^In the morning/,
+    /^Capsules/,
+    /^Yes/,
+    /^Two/,
+  ])
+    pick(name);
+};
+
 describe("5.6 Semantic Elements: Quiz", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -59,10 +80,7 @@ describe("5.6 Semantic Elements: Quiz", () => {
 
   describe("Início Human `/human/quiz`", () => {
     it("renders Start the quiz button and exit link", () => {
-      const humanQuiz = getQuiz("human");
-      expect(humanQuiz).toBeDefined();
-
-      render(<HumanQuizClient quiz={humanQuiz!} />);
+      render(<HumanQuizClient products={products} />);
 
       expect(
         screen.getByRole("button", { name: /start the quiz/i })
@@ -89,27 +107,17 @@ describe("5.6 Semantic Elements: Quiz", () => {
   });
 
   describe("Pergunta Human", () => {
-    it("renders option buttons, navigation controls (Back, Continue), and progress bar", async () => {
-      const humanQuiz = getQuiz("human")!;
-      render(<HumanQuizClient quiz={humanQuiz} />);
-
-      // Start quiz to enter questions
+    it("renders radios in a titled group, Back, Continue and a progress bar", () => {
+      render(<HumanQuizClient products={products} />);
       fireEvent.click(screen.getByRole("button", { name: /start the quiz/i }));
 
-      // Progress bar
-      expect(await screen.findByRole("progressbar")).toBeDefined();
-
-      // Navigation buttons
+      expect(screen.getByRole("progressbar")).toBeDefined();
       expect(
-        screen.getByRole("button", { name: /previous question/i })
+        screen.getByRole("group", { name: "What is your main goal?" })
       ).toBeDefined();
-      expect(
-        screen.getByRole("button", { name: /continue to next step/i })
-      ).toBeDefined();
-
-      // Multiple choice option buttons
-      const options = screen.getAllByRole("button");
-      expect(options.length).toBeGreaterThan(2);
+      expect(screen.getAllByRole("radio")).toHaveLength(3);
+      expect(screen.getByRole("button", { name: "Back" })).toBeDefined();
+      expect(screen.getByRole("button", { name: "Continue" })).toBeDefined();
     });
   });
 
@@ -177,59 +185,18 @@ describe("5.6 Semantic Elements: Quiz", () => {
   });
 
   describe("Resultado Human", () => {
-    it("renders recommended kit CTA, alternatives, retake action, and email signup", async () => {
-      const humanQuiz = getQuiz("human")!;
-      render(<HumanQuizClient quiz={humanQuiz} />);
+    it("renders the routine CTA, alternatives, retake action, and email signup", () => {
+      render(<HumanQuizClient products={products} />);
+      answerAll();
 
-      // Step through all 5 questions
-      fireEvent.click(screen.getByRole("button", { name: /start the quiz/i }));
-
-      await screen.findByRole("progressbar");
-
-      // Question 1
-      fireEvent.click(screen.getByRole("button", { name: /^35 to 44\b/ }));
-      fireEvent.click(
-        screen.getByRole("button", { name: /continue to next step/i })
-      );
-
-      // Question 2
-      fireEvent.click(screen.getByRole("button", { name: /^Daily energy\b/ }));
-      fireEvent.click(
-        screen.getByRole("button", { name: /continue to next step/i })
-      );
-
-      // Question 3
-      fireEvent.click(screen.getByRole("button", { name: /^Sometimes\b/ }));
-      fireEvent.click(
-        screen.getByRole("button", { name: /continue to next step/i })
-      );
-
-      // Question 4
-      fireEvent.click(screen.getByRole("button", { name: /^Capsules\b/ }));
-      fireEvent.click(
-        screen.getByRole("button", { name: /continue to next step/i })
-      );
-
-      // Question 5
-      fireEvent.click(
-        screen.getByRole("button", { name: /^No, I am new to NMN\b/ })
-      );
-      fireEvent.click(
-        screen.getByRole("button", { name: /continue to next step/i })
-      );
-
-      // Fast forward past analyzing
-      const viewResults = await screen.findByRole("button", {
-        name: /view results now/i,
-      });
-      fireEvent.click(viewResults);
-
-      // Recommendation result CTA and retake action
       expect(
-        await screen.findByRole("button", { name: /add routine to cart/i })
+        screen.getByRole("button", { name: "Add routine to cart" })
       ).toBeDefined();
       expect(
-        screen.getByRole("button", { name: /retake the quiz/i })
+        screen.getAllByRole("button", { name: /^Add to cart: / }).length
+      ).toBeGreaterThan(0);
+      expect(
+        screen.getByRole("button", { name: "Retake the quiz" })
       ).toBeDefined();
       expect(
         screen.getByLabelText("Email address", { selector: "input" })
