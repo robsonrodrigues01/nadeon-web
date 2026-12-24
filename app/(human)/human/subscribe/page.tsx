@@ -12,11 +12,10 @@ import { MARKET_COOKIE_NAME } from "@/lib/market/cookies";
 import { getDefaultMarket, getMarket } from "@/lib/market/markets";
 
 import { Hero } from "./_components/hero";
-import { HowItWorks } from "./_components/how-it-works";
-import { MathComparison } from "./_components/math-comparison";
-import { FrequencySection } from "./_components/frequency-section";
+import { FaqAccordion } from "../_components/faq-accordion";
+import { toBoxProducts } from "../build-your-box/_components/box-math";
+import { SavingsPicker } from "./_components/savings-picker";
 import { FlexibilitySection } from "./_components/flexibility-section";
-import { SubscribeFaq } from "./_components/subscribe-faq";
 import { getSubscribeFaqs } from "./_components/subscribe-faq-data";
 import { BottomCta } from "./_components/bottom-cta";
 import {
@@ -62,8 +61,7 @@ export default async function SubscribePage() {
 
   const products = await catalogProvider.getProducts({ line: "human" });
   const discountPercentage = getSubscriptionDiscountPercentage(products);
-  const sellingPlans = getUniqueSellingPlans(products);
-  const intervals = sellingPlans.map((p) => p.intervalDays);
+  const intervals = getUniqueSellingPlans(products).map((p) => p.intervalDays);
   const faqs = getSubscribeFaqs(discountPercentage);
 
   const breadcrumbsLd = buildBreadcrumbJsonLd([
@@ -78,14 +76,20 @@ export default async function SubscribePage() {
       <JsonLd data={{ ...breadcrumbsLd }} id="breadcrumb-jsonld" />
       <JsonLd data={{ ...faqLd }} id="faq-jsonld" />
       <Hero products={products} discountPercentage={discountPercentage} />
-      <HowItWorks
-        discountPercentage={discountPercentage}
+      <SavingsPicker
+        products={toBoxProducts(products)}
         intervals={intervals}
+        market={market}
       />
-      <MathComparison products={products} market={market} />
-      <FrequencySection plans={sellingPlans} />
       <FlexibilitySection />
-      <SubscribeFaq faqs={faqs} discountPercentage={discountPercentage} />
+      <FaqAccordion
+        title="Subscription FAQ"
+        faqs={faqs}
+        photo={{
+          src: "/products/prime-6.webp",
+          alt: "Woman in a white shirt drinking a glass of water beside a jar of Prime",
+        }}
+      />
       <BottomCta discountPercentage={discountPercentage} />
     </main>
   );

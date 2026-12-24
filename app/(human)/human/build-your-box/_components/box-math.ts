@@ -1,8 +1,31 @@
 import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import type { Market } from "@/lib/market/types";
+import type { Product } from "@/lib/contracts/catalog";
 import type { BoxPlan, BoxProduct } from "./types";
 
 export const MAX_JARS_PER_LINE = 6;
+
+/** A formula without a selling plan cannot ship on a schedule. */
+export function toBoxProducts(products: Product[]): BoxProduct[] {
+  return products.flatMap((product) => {
+    const single = product.variants.find((v) => v.jars === 1);
+    if (!single || product.sellingPlans.length === 0) return [];
+    return [
+      {
+        slug: product.slug,
+        name: product.name,
+        technicalName: product.technicalName,
+        format: product.format,
+        cover: product.images[0],
+        listPrice: single.price.amount,
+        plans: product.sellingPlans.map((plan) => ({
+          intervalDays: plan.intervalDays,
+          discountPercentage: plan.discountPercentage,
+        })),
+      },
+    ];
+  });
+}
 
 /** One jar per 30 days of supply, so a 60-day box ships 2 jars of each formula. */
 export function defaultQuantity(intervalDays: number): number {

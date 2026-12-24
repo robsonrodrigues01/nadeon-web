@@ -1,0 +1,84 @@
+.pack {
+  position: relative;
+  flex: 0 0 38vw;
+  scroll-snap-align: start;
+  padding: 1.5rem 0.25rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  text-align: center;
+  cursor: pointer;
+}
+.pack::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 4px;
+  background: var(--accent-ui);
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pack:has(:checked)::after {
+  transform: none;
+}
+.photo {
+  transform-origin: bottom;
+  transform: scale(0.84);
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s;
+}
+.pack:hover .photo {
+  transform: scale(0.9);
+}
+.pack:has(:checked) .photo {
+  transform: none;
+  filter: drop-shadow(0 1rem 0.9rem rgb(42 23 16 / 28%));
+}
+.rhythm {
+  position: relative;
+  flex: 1;
+  padding: 0.9rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.rhythm:hover {
+  border-color: var(--fg);
+}
+.rhythm:has(:checked) {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg-elevated);
+}
+.pack:has(:focus-visible),
+.rhythm:has(:focus-visible) {
+  outline: 2px solid var(--accent-ui);
+  outline-offset: 2px;
+}
+.amount {
+  animation: settle 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes settle {
+  from {
+    filter: blur(0.35rem);
+    transform: translateY(0.18em);
+  }
+}
+@media (min-width: 48rem) {
+  .pack {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack::after,
+  .photo,
+  .rhythm {
+    transition: none;
+  }
+  .amount {
+    animation: none;
+  }
+}

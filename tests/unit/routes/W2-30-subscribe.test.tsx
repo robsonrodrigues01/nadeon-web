@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { render, screen, cleanup, fireEvent } from "@testing-library/react";
+import {
+  render,
+  screen,
+  cleanup,
+  fireEvent,
+  within,
+} from "@testing-library/react";
 
 vi.mock("next/headers", () => ({
   cookies: async () => ({
@@ -12,11 +18,9 @@ import SubscribePage, {
   generateMetadata,
 } from "@/app/(human)/human/subscribe/page";
 import { Hero } from "@/app/(human)/human/subscribe/_components/hero";
-import { HowItWorks } from "@/app/(human)/human/subscribe/_components/how-it-works";
-import { MathComparison } from "@/app/(human)/human/subscribe/_components/math-comparison";
-import { FrequencySection } from "@/app/(human)/human/subscribe/_components/frequency-section";
+import { SavingsPicker } from "@/app/(human)/human/subscribe/_components/savings-picker";
+import { toBoxProducts } from "@/app/(human)/human/build-your-box/_components/box-math";
 import { BottomCta } from "@/app/(human)/human/subscribe/_components/bottom-cta";
-import { SubscribeFaq } from "@/app/(human)/human/subscribe/_components/subscribe-faq";
 import { getSubscribeFaqs } from "@/app/(human)/human/subscribe/_components/subscribe-faq-data";
 import {
   getSubscriptionDiscountPercentage,
@@ -24,7 +28,7 @@ import {
   getUniqueSellingPlans,
 } from "@/lib/subscriptions/plan-utils";
 import { getDefaultMarket } from "@/lib/market/markets";
-import type { Product, SellingPlan } from "@/lib/contracts/catalog";
+import type { Product } from "@/lib/contracts/catalog";
 
 import { catalogProvider } from "@/lib/providers";
 it("shows subscription formats with accessible pack photos", async () => {
@@ -43,7 +47,8 @@ it("keeps shopping available without eligible photos", async () => {
     )
   );
   await renderSubscribe();
-  expect(screen.queryByRole("img")).toBeNull();
+  expect(screen.queryByRole("img", { name: /BioHack, Glow/i })).toBeNull();
+  expect(document.querySelector("fieldset img")).toBeNull();
   expect(
     screen
       .getAllByRole("link", { name: /build your box/i })[0]
@@ -82,9 +87,7 @@ describe("W2-30 /human/subscribe structure and headings", () => {
   it("renders all key section h2 headings", async () => {
     await renderSubscribe();
     const expectedHeadings = [
-      "Three steps, then relax",
       "What you save",
-      "Pick your rhythm",
       "Always in control",
       "Subscription FAQ",
       "Set it once. Save every time.",
@@ -131,50 +134,65 @@ describe("W2-30 /human/subscribe CTAs and navigation", () => {
 });
 
 describe("W2-30 /human/subscribe sections content", () => {
-  it("renders How It Works 3 steps", async () => {
+  it("shows the yearly saving and the box price for the chosen formula and rhythm", async () => {
     await renderSubscribe();
-    expect(screen.getByText("Choose")).toBeTruthy();
-    expect(screen.getByText("Set the rhythm")).toBeTruthy();
+    // Opens on the same rhythm as Build your box.
     expect(
-      screen.getByRole("heading", { level: 3, name: /Save 15%/i })
-    ).toBeTruthy();
+      (screen.getByRole("radio", { name: /60/ }) as HTMLInputElement).checked
+    ).toBe(true);
+    expect(screen.getByText("$117")).toBeTruthy();
+    expect(screen.getByText(/2 jars every 60 days/)).toBeTruthy();
+    expect(screen.getByText(/\$110\.50 per box/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("radio", { name: /Full Charge/ }));
+    expect(screen.getByText("$124.20", { selector: "span" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("radio", { name: /90/ }));
+    expect(screen.getByText(/3 jars every 90 days/)).toBeTruthy();
+    expect(screen.getByText(/\$175\.95 per box/)).toBeTruthy();
+    expect(screen.getByText("$124.20", { selector: "span" })).toBeTruthy();
   });
 
-  it("renders Math savings table/cards from catalog data", async () => {
+  it("lists only the formulas that can be subscribed to", async () => {
     await renderSubscribe();
-    expect(screen.getAllByText(/BioHack/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Assumes one jar per month/i)).toBeTruthy();
+    const rows = screen.getAllByRole("rowheader", { hidden: true });
+    expect(rows.map((row) => row.textContent)).toEqual([
+      "BioHack",
+      "Full Charge",
+      "Renew",
+      "Glow",
+      "Prime",
+      "Powerhouse",
+      "Daylight",
+    ]);
+    expect(document.body.textContent).not.toContain("$0.00");
   });
 
-  it("renders delivery frequency options derived from sellingPlans", async () => {
+  it("demo offers only what the live account can do", async () => {
     await renderSubscribe();
-    // Mock human products have intervalDays 30, 60, 90
-    expect(screen.getAllByText(/30/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/60/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/90/).length).toBeGreaterThan(0);
-  });
+    const demo = within(
+      screen.getByRole("group", { name: "Subscription demo" })
+    );
+    expect(
+      demo.queryByRole("button", { name: /change date|swap/i })
+    ).toBeNull();
 
-  it("renders the interactive subscription simulation panel with action buttons", async () => {
-    await renderSubscribe();
-    const skipBtn = screen.getByRole("button", { name: /Skip next/i });
-    const pauseBtn = screen.getByRole("button", { name: /Pause/i });
-    const changeDateBtn = screen.getByRole("button", { name: /Change date/i });
-    const swapBtn = screen.getByRole("button", { name: /Swap formula/i });
-    const cancelBtn = screen.getByRole("button", {
-      name: /Cancel subscription/i,
-    });
+    fireEvent.click(demo.getByRole("button", { name: "Skip next box" }));
+    expect(demo.getByRole("status").textContent).toMatch(/Next box skipped/);
 
-    expect(skipBtn).toBeTruthy();
-    expect(pauseBtn).toBeTruthy();
-    expect(changeDateBtn).toBeTruthy();
-    expect(swapBtn).toBeTruthy();
-    expect(cancelBtn).toBeTruthy();
+    fireEvent.click(demo.getByRole("button", { name: "Pause" }));
+    expect(demo.getByRole("status").textContent).toBe("Subscription paused.");
+    expect(
+      demo
+        .getByRole("button", { name: "Skip next box" })
+        .hasAttribute("disabled")
+    ).toBe(true);
+    fireEvent.click(demo.getByRole("button", { name: "Resume" }));
 
-    fireEvent.click(skipBtn);
-    expect(screen.getByText(/Next box skipped/i)).toBeTruthy();
-
-    fireEvent.click(pauseBtn);
-    expect(screen.getByText(/Subscription paused/i)).toBeTruthy();
+    fireEvent.click(demo.getByRole("button", { name: "Cancel" }));
+    expect(demo.getByText("Cancelled")).toBeTruthy();
+    fireEvent.click(demo.getByRole("button", { name: "Restart demo" }));
+    expect(demo.getByText("Active")).toBeTruthy();
   });
 
   it("allows toggling FAQ accordion items", async () => {
@@ -185,7 +203,7 @@ describe("W2-30 /human/subscribe sections content", () => {
     expect(faqQuestion).toBeTruthy();
 
     fireEvent.click(faqQuestion);
-    expect(screen.getByText(/When each box ships/i)).toBeTruthy();
+    expect(screen.getByText(/^When each box ships/)).toBeTruthy();
   });
 });
 
@@ -256,49 +274,16 @@ describe("W2-30 plan-utils unit tests without plans and with plans", () => {
   });
 });
 
-describe("W2-30 FrequencySection empty state and dynamic plans", () => {
-  it("renders empty state without frequency cards when plans=[]", () => {
-    render(<FrequencySection plans={[]} />);
-    expect(
-      screen.getByText(/No delivery frequencies currently available/i)
-    ).toBeTruthy();
-    expect(screen.queryByText("Popular")).toBeNull();
-    expect(screen.queryByText("EVERY")).toBeNull();
-  });
-
-  it("renders empty state when plans prop is omitted", () => {
-    render(<FrequencySection />);
-    expect(
-      screen.getByText(/No delivery frequencies currently available/i)
-    ).toBeTruthy();
-    expect(screen.queryByText("Popular")).toBeNull();
-  });
-
-  it("renders provided plans when non-empty", () => {
-    const testPlans: SellingPlan[] = [
-      {
-        id: "plan_45",
-        name: "Delivery every 45 days (special rhythm)",
-        intervalDays: 45,
-        discountPercentage: 10,
-      },
-      {
-        id: "plan_90",
-        name: "Quarterly stock up",
-        intervalDays: 90,
-        discountPercentage: 15,
-      },
-    ];
-
-    render(<FrequencySection plans={testPlans} />);
-
-    expect(screen.getByText("45")).toBeTruthy();
-    expect(
-      screen.getByText("Delivery every 45 days (special rhythm)")
-    ).toBeTruthy();
-    expect(screen.getByText("90")).toBeTruthy();
-    expect(screen.getByText("Quarterly stock up")).toBeTruthy();
-    expect(screen.queryByText("30")).toBeNull();
+describe("W2-30 SavingsPicker without plans", () => {
+  it("renders nothing when no formula can be subscribed to", () => {
+    const { container } = render(
+      <SavingsPicker
+        products={toBoxProducts([])}
+        intervals={[]}
+        market={getDefaultMarket()}
+      />
+    );
+    expect(container.innerHTML).toBe("");
   });
 });
 
@@ -310,71 +295,17 @@ describe("W2-30 components omit percentage when discount is null", () => {
     expect(screen.getByText(/Save on every box/i)).toBeTruthy();
   });
 
-  it("HowItWorks omits percentage when discountPercentage is null", () => {
-    render(<HowItWorks discountPercentage={null} />);
-    expect(
-      screen.getByRole("heading", { level: 3, name: /^Save on every box$/i })
-    ).toBeTruthy();
-  });
-
   it("BottomCta omits percentage when discountPercentage is null", () => {
     render(<BottomCta discountPercentage={null} />);
-    expect(screen.getByText("SAVE ON EVERY BOX")).toBeTruthy();
-    expect(screen.queryByText(/SAVE \d+% ON EVERY BOX/i)).toBeNull();
+    expect(screen.getByText(/^Save on every box/)).toBeTruthy();
+    expect(screen.queryByText(/Save \d+% on every box/i)).toBeNull();
   });
 
-  it("SubscribeFaq omits percentage when discountPercentage is null", () => {
-    const faqs = getSubscribeFaqs(null);
-    render(<SubscribeFaq faqs={faqs} discountPercentage={null} />);
-    expect(
-      screen.getByRole("button", {
-        name: /Does the subscription discount stack with other offers\?/i,
-      })
-    ).toBeTruthy();
-    expect(screen.queryByText(/Does the \d+%/i)).toBeNull();
-  });
-
-  it("MathComparison handles product with no discount gracefully", () => {
-    const market = getDefaultMarket();
-    const productWithoutDiscount: Product = {
-      slug: "no-discount",
-      handle: "no-discount",
-      name: "Standard Formula",
-      technicalName: "Daily Formula",
-      line: "human",
-      species: null,
-      format: "Capsules",
-      color: "var(--accent)",
-      images: [],
-      actives: [],
-      serving: "2 capsules",
-      servingsPerJar: 30,
-      netWeight: "60g",
-      variants: [
-        {
-          id: "var_std_1",
-          jars: 1,
-          title: "1 Jar",
-          price: { amount: 50, currencyCode: "USD" },
-          compareAtPrice: { amount: 50, currencyCode: "USD" },
-          sku: "STD-1",
-        },
-      ],
-      sellingPlans: [],
-      benefits: ["Daily energy*"],
-      howToUse: "Daily",
-      faq: [],
-      related: [],
-      claims: [],
-      dosingByWeight: [],
-    };
-
-    render(
-      <MathComparison products={[productWithoutDiscount]} market={market} />
+  it("FAQ omits percentage when discountPercentage is null", () => {
+    const questions = getSubscribeFaqs(null).map((faq) => faq.question);
+    expect(questions).toContain(
+      "Does the subscription discount stack with other offers?"
     );
-
-    expect(screen.getAllByText("Standard Formula").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Subscribe").length).toBeGreaterThan(0);
-    expect(screen.queryByText(/Subscribe \(\d+% off\)/i)).toBeNull();
+    expect(questions.join()).not.toMatch(/\d+%/);
   });
 });
