@@ -57,8 +57,6 @@ describe("5.7 Semantic Elements: Conteúdo e páginas de apoio", () => {
     expect(
       screen.getByRole("link", { name: /visit nadeon pet/i })
     ).toBeDefined();
-    expect(screen.getByRole("link", { name: /^shop human$/i })).toBeDefined();
-    expect(screen.getByRole("link", { name: /^shop pet$/i })).toBeDefined();
   });
 
   it("FAQ renders the search, category tabs, contact, and tracking actions", () => {

@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
+import { labsProvider } from "@/lib/providers";
+import type { LabLot } from "@/lib/contracts/labs";
 import AboutPage, { generateMetadata } from "@/app/(shared)/about/page";
 
 // A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
@@ -33,34 +35,15 @@ describe("W2-25 /about content", () => {
     ).toBeTruthy();
   });
 
-  it("renders the design section headings", async () => {
+  it("renders the section headings", async () => {
     await renderAbout();
     for (const name of [
       "Made by people who read labels",
-      "Five things we never skip",
-      "Make NAD + support simple, honest and easy to verify.",
-      "What we stand for",
       "From raw material to jar",
       "For people and pets",
-      "Ready to try Nadeon?",
+      "Make NAD+ support simple, honest and easy to verify.",
     ]) {
-      expect(screen.getByRole("heading", { name })).toBeTruthy();
-    }
-  });
-
-  it("lists the human and pet products from the catalog provider", async () => {
-    const body = await renderAbout();
-    for (const name of [
-      "BioHack",
-      "Full Charge",
-      "Renew",
-      "Glow",
-      "More Good Time",
-      "Golden Years",
-      "Still Sharp",
-      "Shine On",
-    ]) {
-      expect(within(body).getAllByText(name).length).toBeGreaterThan(0);
+      expect(screen.getByRole("heading", { level: 2, name })).toBeTruthy();
     }
   });
 
@@ -76,28 +59,32 @@ describe("W2-25 /about content", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("renders the sixth board-backed quality item", async () => {
+  it("keeps the 60-day guarantee where the home page links to", async () => {
     await renderAbout();
-    expect(
-      screen.getByRole("heading", { name: "NMN purity ≥99%" })
-    ).toBeTruthy();
-    expect(
-      screen.getByText("Purity confirmed on each lot report.")
-    ).toBeTruthy();
+    expect(document.getElementById("about-why")?.textContent).toContain(
+      "60-day guarantee"
+    );
   });
 
-  it("does not render design placeholders or fixed example text", async () => {
+  it("promises lab reports only once a real one is published", async () => {
+    const listLots = vi.spyOn(labsProvider, "listLots").mockResolvedValue([]);
+    await renderAbout();
+    const main = () => document.querySelector("main")!.textContent ?? "";
+    expect(main()).toContain("First lot reports publishing soon");
+    expect(main()).not.toMatch(/99%|goes online/);
+    cleanup();
+
+    listLots.mockResolvedValue([
+      { status: "passed", coaUrl: "https://example.com/coa.pdf" } as LabLot,
+    ]);
+    await renderAbout();
+    expect(main()).toContain("the lab report goes online for that lot");
+    listLots.mockRestore();
+  });
+
+  it("does not render placeholders or the city", async () => {
     const body = await renderAbout();
-    const text = body.textContent ?? "";
-    expect(text).not.toContain("[X]");
-    expect(text).not.toContain("$XX");
-    expect(text).not.toContain("(example)");
-    expect(text).not.toContain("Lab photo goes here");
-    expect(
-      screen
-        .getByRole("region", { name: "Small lots. Big care." })
-        .querySelector("img")
-    ).toBeNull();
+    expect(body.textContent).not.toMatch(/\[X\]|\$XX|\(example\)|Clifton/);
   });
 
   it("does not hard-code a dollar price in the route content", async () => {
@@ -115,8 +102,8 @@ describe("W2-25 /about buttons and fields (catalog 5.7)", () => {
     ["Shop the human line", "/human/shop"],
     ["Shop for pets", "/pet"],
     ["See our lab results", "/lab-results"],
-    ["Visit Nadeon Human →", "/human"],
-    ["Visit Nadeon Pet →", "/pet"],
+    ["Visit Nadeon Human", "/human"],
+    ["Visit Nadeon Pet", "/pet"],
   ];
 
   for (const [name, href] of links) {
@@ -127,14 +114,6 @@ describe("W2-25 /about buttons and fields (catalog 5.7)", () => {
       expect(link.getAttribute("href")).toBe(href);
     });
   }
-
-  it('vitrines "Shop Human" and "Shop Pet" are links', async () => {
-    await renderAbout();
-    const shopHuman = within(main()).getByRole("link", { name: "Shop Human" });
-    const shopPet = within(main()).getByRole("link", { name: "Shop Pet" });
-    expect(shopHuman.getAttribute("href")).toBe("/human");
-    expect(shopPet.getAttribute("href")).toBe("/pet");
-  });
 
   it("newsletter field is a labelled input", async () => {
     await renderAbout();
