@@ -73,7 +73,6 @@ export async function flood(
       (width * 0.7) / from.width
     );
     copy = pack.cloneNode() as HTMLImageElement;
-    copy.className = "";
     copy.style.cssText = `left:${from.x - left}px;top:${from.y}px;width:${from.width}px;height:${from.height}px;max-width:none`;
     veil.append(copy);
     const dx = width / 2 - (from.x - left + from.width / 2);
