@@ -15,21 +15,21 @@ const cards = [
     species: "dog",
     formats: "Chews, treats, oils and powder",
     href: "/pet/dogs",
-    photo: "/heroes/pet-who-dog.webp",
+    photo: "/heroes/pet-who-vizsla.webp",
   },
   {
     name: "Cats",
     species: "cat",
     formats: "Drops",
     href: "/pet/cats",
-    photo: "/heroes/pet-who-cat.webp",
+    photo: "/heroes/pet-who-shorthair.webp",
   },
   {
     name: "Horses",
     species: "horse",
     formats: "Top-dress powders",
     href: "/pet/horses",
-    photo: "/heroes/pet-who-horse.webp",
+    photo: "/heroes/pet-who-warmblood.webp",
   },
 ];
 
