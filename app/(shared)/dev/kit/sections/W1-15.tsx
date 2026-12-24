@@ -12,10 +12,9 @@ export default async function W1_15Section() {
   const productsMap = Object.fromEntries(products.map((p) => [p.slug, p]));
   const kitsMap = Object.fromEntries(kits.map((k) => [k.slug, k]));
 
-  const humanQuiz = getQuiz("human");
   const dogQuiz = getQuiz("dog");
 
-  if (!humanQuiz || !dogQuiz) {
+  if (!dogQuiz) {
     return null;
   }
 
@@ -42,40 +41,11 @@ export default async function W1_15Section() {
           Quiz Engine &amp; Routine Builder
         </h2>
         <p className="text-sm text-fg-muted mt-2 max-w-3xl leading-relaxed">
-          Interactive multi-step routine and plan builders for Nadeon Human and
-          Nadeon Pet. Pure recommendation engine matching user answers to
-          clinically formulated kits, weight-based pet dosing, automatic
-          analyzing transitions, and accessible semantic controls.
+          Interactive multi-step plan builder for Nadeon Pet. Pure
+          recommendation engine matching user answers to clinically formulated
+          kits, weight-based pet dosing, automatic analyzing transitions, and
+          accessible semantic controls.
         </p>
-      </div>
-
-      {/* Human Line Showcase */}
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/50 pb-3">
-          <div>
-            <span className="label inline-block rounded-pill bg-accent/20 px-2.5 py-0.5 text-xs font-bold text-accent uppercase tracking-wider">
-              Human Line
-            </span>
-            <h3 className="text-xl font-bold text-fg mt-1">
-              Personalized NAD+ Routine Quiz
-            </h3>
-          </div>
-          <span className="text-xs text-fg-muted">
-            5 questions · Dynamic minutes calculation · Dark theme
-          </span>
-        </div>
-
-        <div
-          data-theme="human"
-          className="rounded-card border border-border bg-bg p-4 sm:p-8"
-        >
-          <QuizWizard
-            initialQuiz={humanQuiz}
-            productsMap={productsMap}
-            kitsMap={kitsMap}
-            locale="en-US"
-          />
-        </div>
       </div>
 
       {/* Pet Line Showcase */}

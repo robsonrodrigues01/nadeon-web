@@ -35,7 +35,7 @@ describe("W5-01 semantic compare formulas route", () => {
     for (const product of products) {
       expect(
         within(table).getByRole("columnheader", {
-          name: new RegExp(product.name),
+          name: new RegExp(`${product.name} \\$`),
         })
       ).toBeTruthy();
     }
@@ -69,7 +69,7 @@ describe("W5-01 semantic compare formulas route", () => {
       screen.getByRole("checkbox", { name: "Show differences only" })
     );
     expect(
-      within(table).queryByRole("rowheader", { name: "Servings" })
+      within(table).queryByRole("rowheader", { name: "Best for" })
     ).toBeNull();
   });
 

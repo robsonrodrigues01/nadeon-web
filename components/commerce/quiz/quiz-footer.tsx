@@ -8,12 +8,12 @@ export function QuizFooter() {
       role="contentinfo"
     >
       <div className="max-w-4xl mx-auto space-y-3">
-        <p className="leading-relaxed opacity-75">
+        <p className="leading-relaxed">
           *These statements have not been evaluated by the Food and Drug
           Administration. These products are not intended to diagnose, treat,
           cure or prevent any disease.
         </p>
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/20 text-[11px] opacity-60">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/20 text-[11px]">
           <span>&copy; Nadeon Labs</span>
           <span aria-hidden="true">&middot;</span>
           <Link

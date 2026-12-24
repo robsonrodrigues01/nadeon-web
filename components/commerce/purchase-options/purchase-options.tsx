@@ -36,7 +36,7 @@ export function PurchaseOptions({
   const freeShippingThreshold = getFreeShippingThreshold(market, product.line);
   const freeShippingLabel = formatFreeShippingLabel(market, product.line);
   const [purchaseType, setPurchaseType] = useState<"subscription" | "one-time">(
-    defaultPurchaseType
+    product.sellingPlans.length > 0 ? defaultPurchaseType : "one-time"
   );
 
   // Default to 2 jars variant if available, otherwise first variant
@@ -196,136 +196,138 @@ export function PurchaseOptions({
       <fieldset className="space-y-3 border-none p-0 m-0">
         <legend className="sr-only">Purchase options</legend>
 
-        {/* Subscribe & Save Box */}
-        <div
-          className={`rounded-card border-2 transition-all p-4 ${
-            purchaseType === "subscription"
-              ? "border-accent bg-bg/80"
-              : "border-border/60 bg-transparent hover:border-border"
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <label
-              htmlFor={`${componentId}-purchase-type-subscription`}
-              className="flex items-center gap-3 cursor-pointer min-h-11 py-1"
-            >
-              <input
-                type="radio"
-                id={`${componentId}-purchase-type-subscription`}
-                name={`${componentId}-purchase-type`}
-                value="subscription"
-                checked={purchaseType === "subscription"}
-                onChange={() => setPurchaseType("subscription")}
-                className="h-5 w-5 accent-accent focus-visible:ring-2 focus-visible:ring-accent"
-              />
-              <span className="text-base font-extrabold uppercase tracking-wide text-fg">
-                Subscribe &amp; save {discountRate}%
+        {/* Subscribe & Save Box, only when the product has a plan */}
+        {product.sellingPlans.length > 0 && (
+          <div
+            className={`rounded-card border-2 transition-all p-4 ${
+              purchaseType === "subscription"
+                ? "border-accent bg-bg/80"
+                : "border-border/60 bg-transparent hover:border-border"
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label
+                htmlFor={`${componentId}-purchase-type-subscription`}
+                className="flex items-center gap-3 cursor-pointer min-h-11 py-1"
+              >
+                <input
+                  type="radio"
+                  id={`${componentId}-purchase-type-subscription`}
+                  name={`${componentId}-purchase-type`}
+                  value="subscription"
+                  checked={purchaseType === "subscription"}
+                  onChange={() => setPurchaseType("subscription")}
+                  className="h-5 w-5 accent-accent focus-visible:ring-2 focus-visible:ring-accent"
+                />
+                <span className="text-base font-extrabold uppercase tracking-wide text-fg">
+                  Subscribe &amp; save {discountRate}%
+                </span>
+              </label>
+
+              <span className="label inline-flex items-center rounded-pill bg-accent/15 px-2.5 py-1 text-[11px] font-bold text-accent">
+                FREE SHIPPING EVERY DELIVERY
               </span>
-            </label>
+            </div>
 
-            <span className="label inline-flex items-center rounded-pill bg-accent/15 px-2.5 py-1 text-[11px] font-bold text-accent">
-              FREE SHIPPING EVERY DELIVERY
-            </span>
-          </div>
+            {/* Subscription Plans List */}
+            {purchaseType === "subscription" &&
+              product.sellingPlans.length > 0 && (
+                <div className="mt-4 pl-0 sm:pl-8 space-y-2">
+                  <fieldset className="space-y-2 border-none p-0 m-0">
+                    <legend className="sr-only">Delivery frequency</legend>
 
-          {/* Subscription Plans List */}
-          {purchaseType === "subscription" &&
-            product.sellingPlans.length > 0 && (
-              <div className="mt-4 pl-0 sm:pl-8 space-y-2">
-                <fieldset className="space-y-2 border-none p-0 m-0">
-                  <legend className="sr-only">Delivery frequency</legend>
+                    {product.sellingPlans.map((plan) => {
+                      const correspondingVariant =
+                        plan.intervalDays === 30
+                          ? variant1
+                          : plan.intervalDays === 60
+                            ? variant2
+                            : variant3;
 
-                  {product.sellingPlans.map((plan) => {
-                    const correspondingVariant =
-                      plan.intervalDays === 30
-                        ? variant1
-                        : plan.intervalDays === 60
-                          ? variant2
-                          : variant3;
+                      const rawAmount =
+                        correspondingVariant?.price.amount ??
+                        selectedVariant?.price.amount ??
+                        0;
+                      const discountedAmount = Number(
+                        (
+                          (rawAmount * (100 - plan.discountPercentage)) /
+                          100
+                        ).toFixed(2)
+                      );
+                      const isRecommended = plan.intervalDays === 60;
+                      const isSelected = selectedSellingPlanId === plan.id;
 
-                    const rawAmount =
-                      correspondingVariant?.price.amount ??
-                      selectedVariant?.price.amount ??
-                      0;
-                    const discountedAmount = Number(
-                      (
-                        (rawAmount * (100 - plan.discountPercentage)) /
-                        100
-                      ).toFixed(2)
-                    );
-                    const isRecommended = plan.intervalDays === 60;
-                    const isSelected = selectedSellingPlanId === plan.id;
+                      const planSubtitle =
+                        plan.intervalDays === 30
+                          ? product.servingsPerJar
+                            ? `${product.servingsPerJar} servings · 30 days`
+                            : "30 days"
+                          : plan.intervalDays === 60
+                            ? "Recommended: fewer deliveries, same discount"
+                            : "Stock up for the quarter";
 
-                    const planSubtitle =
-                      plan.intervalDays === 30
-                        ? product.servingsPerJar
-                          ? `${product.servingsPerJar} servings · 30 days`
-                          : "30 days"
-                        : plan.intervalDays === 60
-                          ? "Recommended: fewer deliveries, same discount"
-                          : "Stock up for the quarter";
-
-                    return (
-                      <label
-                        key={plan.id}
-                        htmlFor={`${componentId}-plan-${plan.id}`}
-                        className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-field border p-3 transition-colors ${
-                          isSelected
-                            ? "border-accent bg-bg-elevated"
-                            : "border-border/60 bg-transparent hover:border-border"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <input
-                            type="radio"
-                            id={`${componentId}-plan-${plan.id}`}
-                            name={`${componentId}-selling-plan`}
-                            value={plan.id}
-                            checked={isSelected}
-                            onChange={() => handleSelectPlan(plan)}
-                            className="h-4 w-4 accent-accent focus-visible:ring-2 focus-visible:ring-accent"
-                          />
-                          <div>
-                            <div className="text-sm font-bold text-fg flex items-center gap-2 flex-wrap">
-                              <span>
-                                {plan.intervalDays === 30
-                                  ? "1 jar every 30 days"
-                                  : plan.intervalDays === 60
-                                    ? "2 jars every 60 days"
-                                    : "3 jars every 90 days"}
-                              </span>
-                              {isRecommended && (
-                                <span className="label rounded-pill bg-gradient-gold text-accent-fg px-2 py-0.5 text-[10px] font-extrabold tracking-wider">
-                                  RECOMMENDED
+                      return (
+                        <label
+                          key={plan.id}
+                          htmlFor={`${componentId}-plan-${plan.id}`}
+                          className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-field border p-3 transition-colors ${
+                            isSelected
+                              ? "border-accent bg-bg-elevated"
+                              : "border-border/60 bg-transparent hover:border-border"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="radio"
+                              id={`${componentId}-plan-${plan.id}`}
+                              name={`${componentId}-selling-plan`}
+                              value={plan.id}
+                              checked={isSelected}
+                              onChange={() => handleSelectPlan(plan)}
+                              className="h-4 w-4 accent-accent focus-visible:ring-2 focus-visible:ring-accent"
+                            />
+                            <div>
+                              <div className="text-sm font-bold text-fg flex items-center gap-2 flex-wrap">
+                                <span>
+                                  {plan.intervalDays === 30
+                                    ? "1 jar every 30 days"
+                                    : plan.intervalDays === 60
+                                      ? "2 jars every 60 days"
+                                      : "3 jars every 90 days"}
                                 </span>
-                              )}
-                            </div>
-                            <div className="text-[11px] text-fg-muted mt-0.5">
-                              {planSubtitle}
+                                {isRecommended && (
+                                  <span className="label rounded-pill bg-gradient-gold text-accent-fg px-2 py-0.5 text-[10px] font-extrabold tracking-wider">
+                                    RECOMMENDED
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[11px] text-fg-muted mt-0.5">
+                                {planSubtitle}
+                              </div>
                             </div>
                           </div>
-                        </div>
 
-                        <div className="text-right shrink-0">
-                          <span className="font-extrabold text-sm text-fg">
-                            {formatMoneyWithMarket(
-                              { amount: discountedAmount, currencyCode },
-                              market
-                            )}
-                          </span>
-                        </div>
-                      </label>
-                    );
-                  })}
-                </fieldset>
+                          <div className="text-right shrink-0">
+                            <span className="font-extrabold text-sm text-fg">
+                              {formatMoneyWithMarket(
+                                { amount: discountedAmount, currencyCode },
+                                market
+                              )}
+                            </span>
+                          </div>
+                        </label>
+                      );
+                    })}
+                  </fieldset>
 
-                <p className="text-[11px] text-fg-muted pt-2 leading-relaxed">
-                  Skip, pause or cancel anytime from your account. One code per
-                  order.
-                </p>
-              </div>
-            )}
-        </div>
+                  <p className="text-[11px] text-fg-muted pt-2 leading-relaxed">
+                    Skip, pause or cancel anytime from your account. One code
+                    per order.
+                  </p>
+                </div>
+              )}
+          </div>
+        )}
 
         {/* One-time Purchase Box */}
         <div

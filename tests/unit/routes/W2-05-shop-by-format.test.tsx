@@ -166,8 +166,8 @@ describe("W2-05 Route: Shop by format (/human/shop/[format])", () => {
         .getAttribute("href")
     ).toBe("/human/shop/tinctures");
     expect(
-      within(tabs).getByRole("link", { name: /3 formulas/ })
-    ).toBeDefined();
+      within(tabs).getAllByRole("link", { name: /3 formulas/ })
+    ).toHaveLength(2);
     expect(container.textContent).toContain("2 formulas");
   });
 
@@ -229,7 +229,7 @@ describe("W2-05 Route: Shop by format (/human/shop/[format])", () => {
     const first = screen.getAllByRole("article")[0];
     expect(
       within(first).getByRole("heading", { level: 3 }).textContent
-    ).toContain("Glow");
+    ).toContain("BioHack Powder");
   });
 
   it("falls back to featured when the sort value is invalid", async () => {

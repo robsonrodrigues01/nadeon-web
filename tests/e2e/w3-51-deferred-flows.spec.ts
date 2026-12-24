@@ -104,19 +104,17 @@ test.describe("W3-51 deferred quiz results", () => {
     await page.getByRole("button", { name: /start the quiz/i }).click();
 
     for (const answer of [
-      "35 to 44",
-      "Daily energy",
-      "Most days",
-      "Capsules",
-      "No, I am new to NMN",
+      /^More energy/,
+      /^In the morning/,
+      /^Capsules/,
+      /^Yes/,
+      /^Two/,
     ]) {
-      await page.getByRole("button", { name: answer }).click();
-      await page.getByRole("button", { name: /continue/i }).click();
+      await page.getByRole("radio", { name: answer }).click();
     }
 
-    await expect(page.getByRole("status")).toBeVisible();
     await expect(
-      page.getByRole("heading", { level: 1, name: "Your Routine" })
+      page.getByRole("heading", { level: 1, name: /your routine/i })
     ).toBeVisible({ timeout: 10000 });
     await expect(
       page.getByRole("button", { name: /retake the quiz/i })

@@ -8,7 +8,7 @@ describe("W1-15 Dev Kit Section", () => {
     cleanup();
   });
 
-  it("renders showcase section with Human and Pet lines", async () => {
+  it("renders showcase section with the Pet line", async () => {
     const jsx = await W1_15Section();
     render(jsx);
 
@@ -30,21 +30,12 @@ describe("W1-15 Dev Kit Section", () => {
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: /personalized nad\+ routine quiz/i,
-      })
-    ).toBeTruthy();
-
-    expect(
-      screen.getByRole("heading", {
-        level: 3,
         name: /dog, cat & horse longevity plan quiz/i,
       })
     ).toBeTruthy();
 
-    // Human & Pet theme boundaries
-    const humanBlock = document.querySelector('[data-theme="human"]');
+    // Pet theme boundary
     const petBlock = document.querySelector('[data-theme="pet"]');
-    expect(humanBlock).toBeTruthy();
     expect(petBlock).toBeTruthy();
   });
 });

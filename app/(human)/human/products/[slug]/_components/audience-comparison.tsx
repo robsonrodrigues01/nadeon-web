@@ -3,6 +3,7 @@ import { Claim } from "@/components/commerce/product-card/claim";
 
 export interface AudienceComparisonProps {
   productName?: string;
+  capsule?: boolean;
 }
 
 const AUDIENCE_CARDS = [
@@ -70,6 +71,7 @@ const COMPARISON_ROWS = [
 
 export function AudienceComparison({
   productName = "BioHack",
+  capsule = true,
 }: AudienceComparisonProps) {
   return (
     <section
@@ -156,7 +158,9 @@ export function AudienceComparison({
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">
-                {COMPARISON_ROWS.map((row) => (
+                {COMPARISON_ROWS.filter(
+                  (row) => capsule || row.metric !== "Vegan capsule"
+                ).map((row) => (
                   <tr
                     key={row.metric}
                     className="hover:bg-bg/40 transition-colors"

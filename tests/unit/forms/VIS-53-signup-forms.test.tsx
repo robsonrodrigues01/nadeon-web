@@ -20,7 +20,10 @@ import {
 } from "@testing-library/react";
 import { Newsletter } from "@/components/brand/newsletter";
 import * as actions from "@/components/brand/newsletter/actions";
-import { QuizResultHuman, QuizResultPet } from "@/components/commerce/quiz";
+import { HumanQuizResult } from "@/app/(human-quiz)/human/quiz/_components/human-quiz-result";
+import { getAllProducts } from "@/data/products";
+import { toQuizProducts } from "@/lib/quiz/human";
+import { QuizResultPet } from "@/components/commerce/quiz";
 import { NewsletterForm } from "@/components/layout/footer";
 import { FirstVisitPopup } from "@/components/layout/popup";
 import { ConsentProvider } from "@/lib/consent";
@@ -51,11 +54,18 @@ const places: [string, string, React.ReactElement][] = [
   [
     "Human quiz",
     "human-quiz",
-    <QuizResultHuman
+    <HumanQuizResult
       key="q"
-      {...quiz}
-      quiz={getQuiz("human")!}
-      answers={{ goal: "daily-energy" }}
+      answers={{
+        goal: "energy",
+        want: "am",
+        how: "caps",
+        vitd: "yes",
+        size: "2",
+      }}
+      products={toQuizProducts(getAllProducts())}
+      onEdit={() => {}}
+      onRetake={() => {}}
     />,
   ],
   ...(["dog", "cat", "horse"] as const).map(
@@ -148,7 +158,7 @@ describe("VIS-53 signup forms", () => {
           { honeypot: undefined, turnstileToken: "" },
         ],
       ]);
-      expect(screen.getByRole("status").textContent).toMatch(
+      expect(screen.getAllByRole("status").at(-1)!.textContent).toMatch(
         /Check your inbox.*can take until the next day.*Signed up before\?/
       );
     }

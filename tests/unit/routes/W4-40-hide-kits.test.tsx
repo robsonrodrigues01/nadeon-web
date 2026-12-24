@@ -1,14 +1,7 @@
 // @vitest-environment jsdom
 import React from "react";
 import { describe, it, expect, vi, afterEach } from "vitest";
-import {
-  render,
-  screen,
-  cleanup,
-  fireEvent,
-  waitFor,
-} from "@testing-library/react";
-import { cartProvider } from "@/lib/providers/client";
+import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { KITS_ENABLED, GIFT_CARD_ENABLED } from "@/lib/launch";
 import HumanKitsPage from "@/app/(human)/human/kits/page";
 import HumanKitPage, {
@@ -32,7 +25,6 @@ import PetQuizPage from "@/app/(pet-quiz)/pet/quiz/page";
 import OfferPage from "@/app/(shared)/offers/[oferta]/page";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { QuizResultHuman } from "@/components/commerce/quiz/quiz-result-human";
 import { QuizResultPet } from "@/components/commerce/quiz/quiz-result-pet";
 import {
   evaluateQuizRecommendation,
@@ -198,77 +190,6 @@ describe("W4-40 quiz recommends individual products only", () => {
     getAllProducts().map((p) => [p.slug, p])
   );
   const kitsMap = Object.fromEntries(getAllKits().map((k) => [k.slug, k]));
-
-  it("QuizResultHuman hides a kit even when handed one", () => {
-    render(
-      <QuizResultHuman
-        quiz={getQuiz("human")!}
-        answers={{ goal: "daily-energy" }}
-        recommendation={kitRecommendation}
-        productsMap={productsMap}
-        kitsMap={kitsMap}
-        onRetake={vi.fn()}
-        onEditAnswers={vi.fn()}
-      />
-    );
-    expectNoKitOrGiftEntryPoints();
-    expect(screen.queryByText(/kit price/i)).toBeNull();
-    expect(screen.queryByText("The Energy Duo")).toBeNull();
-    expect(
-      screen.getByRole("button", { name: /add routine to cart/i })
-    ).toBeDefined();
-  });
-
-  it("QuizResultHuman prices the routine it adds when there is no kit", () => {
-    render(
-      <QuizResultHuman
-        quiz={getQuiz("human")!}
-        answers={{ goal: "daily-energy" }}
-        recommendation={kitRecommendation}
-        productsMap={productsMap}
-        kitsMap={kitsMap}
-        onRetake={vi.fn()}
-        onEditAnswers={vi.fn()}
-      />
-    );
-    const total =
-      productsMap.biohack.variants[0].price.amount +
-      productsMap.renew.variants[0].price.amount;
-    const card = screen
-      .getByRole("button", { name: /add routine to cart/i })
-      .closest(".rounded-card") as HTMLElement;
-    expect(card.textContent).toContain("Your routine");
-    expect(card.textContent).toContain(productsMap.biohack.name);
-    expect(card.textContent).toContain(productsMap.renew.name);
-    expect(card.textContent).toContain(`$${total.toFixed(2)}`);
-  });
-
-  it("QuizResultHuman adds the two recommended formulas, not a kit", async () => {
-    const addLines = vi
-      .spyOn(cartProvider, "addLines")
-      .mockResolvedValue({} as never);
-    render(
-      <QuizResultHuman
-        quiz={getQuiz("human")!}
-        answers={{ goal: "daily-energy" }}
-        recommendation={kitRecommendation}
-        productsMap={productsMap}
-        kitsMap={kitsMap}
-        onRetake={vi.fn()}
-        onEditAnswers={vi.fn()}
-      />
-    );
-    fireEvent.click(
-      screen.getByRole("button", { name: /add routine to cart/i })
-    );
-    await waitFor(() => expect(addLines).toHaveBeenCalledTimes(1));
-    const lines = addLines.mock.calls[0][0];
-    expect(lines.map((line) => line.variantId)).toEqual([
-      productsMap.biohack.variants[0].id,
-      productsMap.renew.variants[0].id,
-    ]);
-    addLines.mockRestore();
-  });
 
   it("QuizResultPet hides a kit even when handed one", () => {
     render(

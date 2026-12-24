@@ -70,6 +70,9 @@ export default async function ProductPage({ params }: PageProps) {
   const relatedProducts = allHumanProducts.filter(
     (p) => p.slug !== product.slug
   );
+  // The sections below were written for the BioHack capsules. shortcut: only
+  // BioHack Powder uses its own copy, extend when the others are reviewed.
+  const ownCopy = product.slug === "biohack-powder";
   const jsonLdData = buildProductJsonLd(product);
 
   // Price only from the catalog; a missing variant or plan hides that price
@@ -282,13 +285,13 @@ export default async function ProductPage({ params }: PageProps) {
         </section>
 
         {/* Section 3: Inside the jar / Details Tabs */}
-        <DetailsTabs product={product} />
+        <DetailsTabs product={product} ownCopy={ownCopy} />
 
         {/* Section 4: Science Section */}
         <ScienceSection productName={product.name} />
 
         {/* Section 5: Target Audience & Competitor Comparison */}
-        <AudienceComparison productName={product.name} />
+        <AudienceComparison productName={product.name} capsule={!ownCopy} />
 
         {/* Section 6: Kit & Pairs Well With */}
         <KitAndPairs
@@ -301,7 +304,10 @@ export default async function ProductPage({ params }: PageProps) {
         <ReviewsSection productName={product.name} />
 
         {/* Section 8: FAQ */}
-        <FaqSection productName={product.name} />
+        <FaqSection
+          productName={product.name}
+          ownItems={ownCopy ? product.faq : undefined}
+        />
       </main>
 
       {/* Global Footer */}

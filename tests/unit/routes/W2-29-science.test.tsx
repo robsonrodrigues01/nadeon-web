@@ -97,6 +97,7 @@ describe("W2-29 /science content", () => {
       ["NMN", "BioHack", "/human/products/biohack", "500 mg"],
       ["NMN", "Full Charge", "/human/products/full-charge", "500 mg"],
       ["NMN", "Glow", "/human/products/glow", "250 mg"],
+      ["NMN", "BioHack Powder", "/human/products/biohack-powder", "500 mg"],
       ["NAD+", "Renew", "/human/products/renew", "500 mg"],
       ["NAD+", "Prime", "/human/products/prime", "250 mg"],
       ["Resveratrol", "Full Charge", "/human/products/full-charge", "100 mg"],
