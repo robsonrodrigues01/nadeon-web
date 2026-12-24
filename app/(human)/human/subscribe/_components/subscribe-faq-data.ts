@@ -22,7 +22,7 @@ export function getSubscribeFaqs(
     {
       question: "When will I be charged?",
       answer:
-        "When each box ships. You get an email reminder 3 days before, so you can skip or change it.",
+        "When each box ships. You get an email reminder 3 days before, so you can skip, pause or cancel first.",
     },
     {
       question: "Can I subscribe to more than one formula?",
@@ -40,7 +40,7 @@ export function getSubscribeFaqs(
     {
       question: "What if it is not for me?",
       answer:
-        "You can pause or cancel anytime with one click in your account, plus your first order is backed by our 60-day guarantee.",
+        "You can pause or cancel anytime from your account, plus your first order is backed by our 60-day guarantee.",
     },
   ];
 }

@@ -18,9 +18,21 @@ export { HUMAN_FAQS };
 
 export interface FaqAccordionProps {
   faqs?: FaqItem[];
+  title?: string;
+  photo?: { src: string; mobileSrc?: string; alt: string };
 }
 
-export function FaqAccordion({ faqs = HUMAN_FAQS }: FaqAccordionProps) {
+const HOME_PHOTO = {
+  src: "/heroes/faq-prime-window-d.webp",
+  mobileSrc: "/heroes/faq-prime-window-m.webp",
+  alt: "Man smiling toward a kitchen window with a glass of water in his hand and a jar of Prime on the counter",
+};
+
+export function FaqAccordion({
+  faqs = HUMAN_FAQS,
+  title = "Questions, answered",
+  photo = HOME_PHOTO,
+}: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggle = (index: number) => {
@@ -31,13 +43,12 @@ export function FaqAccordion({ faqs = HUMAN_FAQS }: FaqAccordionProps) {
     <section aria-labelledby="faq-title" className="bg-bg-elevated text-fg">
       <div className={`${homeGrid} grid md:grid-cols-[38%_1fr] md:gap-[5vw]`}>
         <picture className="mt-10 block md:my-[3vw] md:self-center">
-          <source
-            media="(width < 48rem)"
-            srcSet="/heroes/faq-prime-window-m.webp"
-          />
+          {photo.mobileSrc && (
+            <source media="(width < 48rem)" srcSet={photo.mobileSrc} />
+          )}
           <Image
-            src="/heroes/faq-prime-window-d.webp"
-            alt="Man smiling toward a kitchen window with a glass of water in his hand and a jar of Prime on the counter"
+            src={photo.src}
+            alt={photo.alt}
             width={1254}
             height={1254}
             sizes="(min-width: 48rem) 35vw, 90vw"
@@ -47,7 +58,7 @@ export function FaqAccordion({ faqs = HUMAN_FAQS }: FaqAccordionProps) {
         <div className="py-10 md:self-center md:py-[3vw]">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4 md:mb-[2vw]">
             <h2 id="faq-title" className={sectionTitle}>
-              Questions, answered
+              {title}
             </h2>
             <Link href="/faq" className={outlineButton}>
               All FAQs

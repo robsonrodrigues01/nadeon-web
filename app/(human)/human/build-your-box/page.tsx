@@ -9,8 +9,8 @@ import {
   JsonLd,
 } from "@/lib/seo";
 import { BoxBuilder } from "./_components/box-builder";
-import { frequencyOptions } from "./_components/box-math";
-import type { BoxFaq, BoxProduct } from "./_components/types";
+import { frequencyOptions, toBoxProducts } from "./_components/box-math";
+import type { BoxFaq } from "./_components/types";
 import { getDefaultMarket } from "@/lib/market/markets";
 
 const BOX_FAQS: BoxFaq[] = [
@@ -37,25 +37,7 @@ export default async function BuildYourBoxPage() {
     subscriptionProvider.capabilities(),
   ]);
 
-  const boxProducts: BoxProduct[] = products
-    .map((product) => {
-      const single = product.variants.find((v) => v.jars === 1);
-      // A formula without a selling plan cannot ship on a schedule.
-      if (!single || product.sellingPlans.length === 0) return null;
-      return {
-        slug: product.slug,
-        name: product.name,
-        technicalName: product.technicalName,
-        format: product.format,
-        cover: product.images[0],
-        listPrice: single.price.amount,
-        plans: product.sellingPlans.map((plan) => ({
-          intervalDays: plan.intervalDays,
-          discountPercentage: plan.discountPercentage,
-        })),
-      };
-    })
-    .filter((p) => p !== null);
+  const boxProducts = toBoxProducts(products);
 
   const frequencies = frequencyOptions(
     boxProducts,
