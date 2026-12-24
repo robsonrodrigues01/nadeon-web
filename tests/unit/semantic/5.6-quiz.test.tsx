@@ -1,12 +1,11 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import PetQuizPage from "@/app/(pet-quiz)/pet/quiz/page";
+import { PetQuizClient } from "@/app/(pet-quiz)/pet/quiz/_components/pet-quiz-client";
 import { HumanQuizClient } from "@/app/(human-quiz)/human/quiz/_components/human-quiz-client";
-import { QuizAnalyzing } from "@/components/commerce/quiz";
-import { getQuiz } from "@/lib/quiz";
 import { getAllProducts } from "@/data/products";
 import { toQuizProducts } from "@/lib/quiz/human";
+import { toPetProducts } from "@/lib/quiz/pet";
 
 // A newsletter sai desligada (lib/launch.ts); estes testes cobrem o código com ela ligada.
 vi.mock("@/lib/launch", async (importOriginal) => ({
@@ -42,15 +41,8 @@ vi.mock("@/lib/providers/client", async (importOriginal) => ({
   },
 }));
 
-vi.mock("@/lib/providers", () => ({
-  catalogProvider: {
-    getProducts: vi.fn().mockResolvedValue([]),
-    getKits: vi.fn().mockResolvedValue([]),
-    getProduct: vi.fn().mockResolvedValue(null),
-  },
-}));
-
 const products = toQuizProducts(getAllProducts());
+const petProducts = toPetProducts(getAllProducts());
 const pick = (name: RegExp) => {
   fireEvent.click(screen.getByRole("radio", { name }));
   fireEvent.click(
@@ -90,19 +82,15 @@ describe("5.6 Semantic Elements: Quiz", () => {
   });
 
   describe("Início Pet `/pet/quiz`", () => {
-    it("renders channel start buttons: dog, cat, horse", async () => {
-      const page = await PetQuizPage();
-      render(page);
+    it("renders Start the quiz button and exit link", () => {
+      render(<PetQuizClient products={petProducts} />);
 
       expect(
-        screen.getByRole("button", { name: /start dog quiz/i })
+        screen.getByRole("button", { name: /start the quiz/i })
       ).toBeDefined();
       expect(
-        screen.getByRole("button", { name: /start cat quiz/i })
-      ).toBeDefined();
-      expect(
-        screen.getByRole("button", { name: /start horse quiz/i })
-      ).toBeDefined();
+        screen.getByRole("link", { name: /exit quiz/i }).getAttribute("href")
+      ).toBe("/pet");
     });
   });
 
@@ -122,65 +110,17 @@ describe("5.6 Semantic Elements: Quiz", () => {
   });
 
   describe("Pergunta Pet", () => {
-    it("renders pet profile fields, age option buttons, and navigation controls", async () => {
-      const page = await PetQuizPage();
-      render(page);
+    it("renders radios in a titled group, Back, Continue and a progress bar", () => {
+      render(<PetQuizClient products={petProducts} />);
+      fireEvent.click(screen.getByRole("button", { name: /start the quiz/i }));
 
-      // Start dog quiz
-      fireEvent.click(screen.getByRole("button", { name: "Start dog quiz" }));
-
-      // Progress bar
-      expect(await screen.findByRole("progressbar")).toBeDefined();
-
-      // Inputs: pet name and weight
-      const nameInput = screen.getByLabelText(/name/i, { selector: "input" });
-      expect(nameInput.tagName).toBe("INPUT");
-
-      const weightInput = screen.getByLabelText(/weigh/i, {
-        selector: "input",
-      });
-      expect(weightInput.tagName).toBe("INPUT");
-
-      // Age buttons (Puppy, Adult, Senior)
-      for (const age of ["Puppy", "Adult", "Senior"]) {
-        expect(
-          screen.getByRole("button", { name: new RegExp(`^${age}`) })
-        ).toBeDefined();
-      }
-
-      // Navigation buttons
+      expect(screen.getByRole("progressbar")).toBeDefined();
       expect(
-        screen.getByRole("button", { name: "Previous question" })
+        screen.getByRole("group", { name: "Who is it for?" })
       ).toBeDefined();
-      expect(
-        screen.getByRole("button", { name: "Continue to next step" })
-      ).toBeDefined();
-    });
-  });
-
-  describe("Analisando (Human e Pet)", () => {
-    it("renders analyzing state with Done and In progress indicators", () => {
-      const humanQuiz = getQuiz("human")!;
-      render(
-        <QuizAnalyzing
-          quiz={humanQuiz}
-          answers={{
-            "age-range": "35-to-44",
-            goal: "daily-energy",
-            "afternoon-slump": "sometimes",
-            format: "capsules",
-            "takes-nmn": "no",
-          }}
-          onComplete={vi.fn()}
-        />
-      );
-
-      expect(screen.getByRole("status")).toBeDefined();
-      expect(screen.getAllByText("Done").length).toBeGreaterThan(0);
-      expect(screen.getAllByText("In progress").length).toBeGreaterThan(0);
-      expect(
-        screen.getByRole("button", { name: /view results now/i })
-      ).toBeDefined();
+      expect(screen.getAllByRole("radio")).toHaveLength(3);
+      expect(screen.getByRole("button", { name: "Back" })).toBeDefined();
+      expect(screen.getByRole("button", { name: "Continue" })).toBeDefined();
     });
   });
 
@@ -208,50 +148,16 @@ describe("5.6 Semantic Elements: Quiz", () => {
   });
 
   describe("Resultado Pet", () => {
-    it("renders Add plan to cart button, subscription/one-time toggle, Retake button, and email input with submit button", async () => {
-      const page = await PetQuizPage();
-      render(page);
+    it("renders the routine CTA, retake action, and email signup", () => {
+      render(<PetQuizClient products={petProducts} />);
+      fireEvent.click(screen.getByRole("button", { name: /start the quiz/i }));
+      for (const name of [/^My cat/, /^Joints/, /^Two/]) pick(name);
 
-      // Start dog quiz
-      fireEvent.click(screen.getByRole("button", { name: "Start dog quiz" }));
-      fireEvent.change(screen.getByLabelText(/name/i, { selector: "input" }), {
-        target: { value: "Buddy" },
-      });
-      fireEvent.click(screen.getByRole("button", { name: /^Senior/ }));
-      fireEvent.click(
-        screen.getByRole("button", { name: "Continue to next step" })
-      );
-
-      // Step 2
-      const dogQuiz = getQuiz("dog")!;
-      const concern = dogQuiz.questions[1].options[0].label;
-      fireEvent.click(
-        screen.getByRole("button", { name: new RegExp(`^${concern}`) })
-      );
-      fireEvent.click(
-        screen.getByRole("button", { name: "Continue to next step" })
-      );
-
-      // Step 3
-      const picky = dogQuiz.questions[2].options[0].label;
-      fireEvent.click(
-        screen.getByRole("button", { name: new RegExp(`^${picky}`) })
-      );
-      fireEvent.click(
-        screen.getByRole("button", { name: "Continue to next step" })
-      );
-
-      // Pet Result Screen
-      const result = await screen.findByTestId(
-        "quiz-result-pet",
-        {},
-        { timeout: 5000 }
-      );
-      expect(result).toBeTruthy();
-
-      expect(screen.getByRole("button", { name: /one-time/i })).toBeDefined();
       expect(
-        screen.getByRole("button", { name: /add plan to cart/i })
+        screen.getByRole("button", { name: "Add routine to cart" })
+      ).toBeDefined();
+      expect(
+        screen.getByRole("button", { name: "Retake the quiz" })
       ).toBeDefined();
       expect(
         screen.getByLabelText("Email address", { selector: "input" })

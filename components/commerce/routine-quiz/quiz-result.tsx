@@ -10,34 +10,26 @@ import { NEWSLETTER_ENABLED } from "@/lib/launch";
 import { useMarket } from "@/lib/market/context";
 import { formatMoneyWithMarket } from "@/lib/market/formatter";
 import { cartProvider } from "@/lib/providers/client";
-import {
-  ROUTINE,
-  humanAlternatives,
-  humanQuestion,
-  humanRoutine,
-  humanSteps,
-  type HumanAnswers,
-  type HumanSlug,
-  type HumanStep,
-  type QuizProducts,
-} from "@/lib/quiz/human";
+import type { Answers, QuizProducts, RoutineQuiz } from "@/lib/quiz/routine";
 import { QuizHeaderBar } from "./quiz-header-bar";
 import { countUp, reducedMotion, shine } from "./quiz-motion";
 import { QuizPack, slot } from "./quiz-pack";
-import styles from "./human-quiz.module.css";
+import styles from "./routine-quiz.module.css";
 
 const shinePack = (image: HTMLImageElement, wait?: number) =>
   shine(image, image.className, wait);
 
-export function HumanQuizResult({
+export function QuizResult({
+  quiz,
   answers,
   products,
   onEdit,
   onRetake,
 }: {
-  answers: HumanAnswers;
+  quiz: RoutineQuiz;
+  answers: Answers;
   products: QuizProducts;
-  onEdit: (step: HumanStep) => void;
+  onEdit: (step: string) => void;
   onRetake: () => void;
 }) {
   const { market } = useMarket();
@@ -48,16 +40,16 @@ export function HumanQuizResult({
   const totalRef = useRef<HTMLSpanElement>(null);
   const alternativesRef = useRef<HTMLDivElement>(null);
 
-  const routine = humanRoutine(answers, products);
-  const alternatives = humanAlternatives(answers, products);
-  const steps = humanSteps(answers);
+  const routine = quiz.routine(answers, products);
+  const alternatives = quiz.alternatives(answers, products);
+  const steps = quiz.steps(answers);
   const total = routine.reduce(
     (sum, slug) => sum + (products[slug]?.price ?? 0),
     0
   );
   const money = (amount: number) => formatMoneyWithMarket(amount, market);
-  const answerTo = (step: HumanStep) => {
-    const question = humanQuestion(step, answers, products);
+  const answerTo = (step: string) => {
+    const question = quiz.question(step, answers, products);
     return {
       title: question.title,
       label: question.options.find((o) => o.value === answers[step])?.label,
@@ -99,7 +91,7 @@ export function HumanQuizResult({
     return () => observer.disconnect();
   }, []);
 
-  async function add(slugs: HumanSlug[], name: string) {
+  async function add(slugs: string[], name: string) {
     setAdding(true);
     setMessage("");
     try {
@@ -110,7 +102,7 @@ export function HumanQuizResult({
         }))
       );
       setMessage(`Added ${name} to cart`);
-      openCartDrawer("human");
+      openCartDrawer(quiz.line);
     } catch {
       setMessage("Failed to add to cart. Please try again.");
     } finally {
@@ -120,16 +112,17 @@ export function HumanQuizResult({
 
   const names = routine.map((slug) => products[slug]?.name).join(" + ");
   const single = routine.length === 1;
+  const owner = quiz.owner(answers);
 
   return (
     <>
-      <QuizHeaderBar className={styles.resultHeader} />
+      <QuizHeaderBar line={quiz.line} className={styles.resultHeader} />
       <section
         className={styles.dark}
         data-theme="dark"
-        data-testid="quiz-result-human"
+        data-testid={`quiz-result-${quiz.line}`}
       >
-        <div ref={shelf} className={styles.shelf} data-theme="human">
+        <div ref={shelf} className={styles.shelf} data-theme={quiz.line}>
           {routine.map((slug, i) => (
             <div
               key={slug}
@@ -141,7 +134,9 @@ export function HumanQuizResult({
                   shinePack(image);
               }}
             >
-              <span className={styles.when}>{ROUTINE[slug].when}</span>
+              <span className={styles.when}>
+                {quiz.item(slug, answers, products).when}
+              </span>
               <QuizPack
                 slug={slug}
                 product={products[slug]}
@@ -153,30 +148,39 @@ export function HumanQuizResult({
         </div>
         <div className={styles.buy}>
           <h1 tabIndex={-1}>
-            {routine.length > 2
-              ? "Your three-part routine"
-              : `Your routine: ${names}`}
+            {owner}{" "}
+            {routine.length > 2 ? (
+              <>
+                <span className="whitespace-nowrap">three-part</span> routine
+              </>
+            ) : (
+              `routine: ${names}`
+            )}
           </h1>
           <p className={styles.why}>
             Based on:{" "}
             {steps
-              .slice(0, -2)
+              .filter((step) => !quiz.quiet.includes(step))
               .map((step) => answerTo(step).label)
               .join(", ")}
             .
           </p>
           <ul>
-            {routine.map((slug, i) => (
-              <li key={slug} style={slot(i)}>
-                <h2>{products[slug]?.name}</h2>
-                <span className={styles.price}>
-                  {money(products[slug]?.price ?? 0)}
-                </span>
-                <p>
-                  <Claim>{ROUTINE[slug].why}</Claim>
-                </p>
-              </li>
-            ))}
+            {routine.map((slug, i) => {
+              const { why, note } = quiz.item(slug, answers, products);
+              return (
+                <li key={slug} style={slot(i)}>
+                  <h2>{products[slug]?.name}</h2>
+                  <span className={styles.price}>
+                    {money(products[slug]?.price ?? 0)}
+                  </span>
+                  <p>
+                    <Claim>{why}</Claim>
+                    {note && <span className="block">{note}</span>}
+                  </p>
+                </li>
+              );
+            })}
           </ul>
           <div className={styles.total}>
             <span>{single ? "Total" : "One of each"}</span>
@@ -219,52 +223,51 @@ export function HumanQuizResult({
               Retake the quiz
             </button>
           </section>
-          <section>
-            <h2>Also a good fit</h2>
-            <div
-              ref={alternativesRef}
-              className={`${styles.alternatives} ${seen ? styles.rise : ""}`}
-            >
-              {alternatives.map((slug, i) => {
-                const product = products[slug]!;
-                return (
-                  <div
-                    key={slug}
-                    className={styles.alternative}
-                    style={slot(i, slug)}
-                  >
-                    <QuizPack slug={slug} product={product} />
-                    <div>
-                      <h3>
-                        <Link href={`/human/products/${slug}`}>
-                          {product.name}
-                        </Link>
-                      </h3>
-                      <p>
-                        {product.technicalName} · {money(product.price)}
-                      </p>
-                      <button
-                        type="button"
-                        className={styles.text}
-                        disabled={adding}
-                        aria-label={`Add to cart: ${product.name}`}
-                        onClick={() => void add([slug], product.name)}
-                      >
-                        Add to cart
-                        <ArrowRight className="size-5" aria-hidden="true" />
-                      </button>
+          {alternatives.length > 0 && (
+            <section>
+              <h2>Also a good fit</h2>
+              <div
+                ref={alternativesRef}
+                className={`${styles.alternatives} ${seen ? styles.rise : ""}`}
+              >
+                {alternatives.map((slug, i) => {
+                  const product = products[slug]!;
+                  return (
+                    <div
+                      key={slug}
+                      className={styles.alternative}
+                      style={slot(i, slug)}
+                    >
+                      <QuizPack slug={slug} product={product} />
+                      <div>
+                        <h3>
+                          <Link href={`/${quiz.line}/products/${slug}`}>
+                            {product.name}
+                          </Link>
+                        </h3>
+                        <p>
+                          {product.technicalName} · {money(product.price)}
+                        </p>
+                        <button
+                          type="button"
+                          className={styles.text}
+                          disabled={adding}
+                          aria-label={`Add to cart: ${product.name}`}
+                          onClick={() => void add([slug], product.name)}
+                        >
+                          Add to cart
+                          <ArrowRight className="size-5" aria-hidden="true" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
-        {NEWSLETTER_ENABLED && <QuizSignup source="human-quiz" />}
-        <p className={styles.doctor}>
-          Talk to your doctor before starting any supplement, especially if you
-          are pregnant, nursing or taking prescription medication.
-        </p>
+        {NEWSLETTER_ENABLED && <QuizSignup source={`${quiz.line}-quiz`} />}
+        <p className={styles.doctor}>{quiz.advice}</p>
       </div>
     </>
   );

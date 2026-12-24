@@ -20,26 +20,19 @@ import {
 } from "@testing-library/react";
 import { Newsletter } from "@/components/brand/newsletter";
 import * as actions from "@/components/brand/newsletter/actions";
-import { HumanQuizResult } from "@/app/(human-quiz)/human/quiz/_components/human-quiz-result";
+import { QuizResult } from "@/components/commerce/routine-quiz/quiz-result";
 import { getAllProducts } from "@/data/products";
-import { toQuizProducts } from "@/lib/quiz/human";
-import { QuizResultPet } from "@/components/commerce/quiz";
+import { HUMAN_QUIZ, toQuizProducts } from "@/lib/quiz/human";
+import { PET_QUIZ, toPetProducts } from "@/lib/quiz/pet";
 import { NewsletterForm } from "@/components/layout/footer";
 import { FirstVisitPopup } from "@/components/layout/popup";
 import { ConsentProvider } from "@/lib/consent";
-import { getQuiz } from "@/lib/quiz";
 
 vi.mock("@/lib/launch", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/launch")>()),
   NEWSLETTER_ENABLED: true,
 }));
 
-const recommendation = {
-  recommendedProductSlug: "biohack",
-  headline: "Based on your answers",
-  reasons: [],
-};
-const quiz = { recommendation, onRetake() {}, onEditAnswers() {} };
 const places: [string, string, React.ReactElement][] = [
   ["Human footer", "human-footer", <NewsletterForm key="f" />],
   ["Pet footer", "pet-footer", <NewsletterForm key="f" line="pet" />],
@@ -54,8 +47,9 @@ const places: [string, string, React.ReactElement][] = [
   [
     "Human quiz",
     "human-quiz",
-    <HumanQuizResult
+    <QuizResult
       key="q"
+      quiz={HUMAN_QUIZ}
       answers={{
         goal: "energy",
         want: "am",
@@ -69,14 +63,16 @@ const places: [string, string, React.ReactElement][] = [
     />,
   ],
   ...(["dog", "cat", "horse"] as const).map(
-    (species): [string, string, React.ReactElement] => [
-      `${species} quiz`,
+    (pet): [string, string, React.ReactElement] => [
+      `${pet} quiz`,
       "pet-quiz",
-      <QuizResultPet
+      <QuizResult
         key="q"
-        {...quiz}
-        quiz={getQuiz(species)!}
-        answers={{ petName: "Max", weightLbs: 35, concern: "joints-mobility" }}
+        quiz={PET_QUIZ}
+        answers={{ pet, want: "joints", how: "chew", weight: "50", size: "1" }}
+        products={toPetProducts(getAllProducts())}
+        onEdit={() => {}}
+        onRetake={() => {}}
       />,
     ]
   ),

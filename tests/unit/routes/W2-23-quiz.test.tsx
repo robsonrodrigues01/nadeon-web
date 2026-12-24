@@ -10,7 +10,6 @@ import {
 } from "@testing-library/react";
 import HumanQuizPage, { metadata } from "@/app/(human-quiz)/human/quiz/page";
 import { HumanQuizClient } from "@/app/(human-quiz)/human/quiz/_components/human-quiz-client";
-import { QuizHeader } from "@/components/commerce/quiz/quiz-header";
 import { QuizFooter } from "@/components/commerce/quiz/quiz-footer";
 import { getAllProducts } from "@/data/products";
 import { toQuizProducts } from "@/lib/quiz/human";
@@ -83,31 +82,7 @@ describe("Route /human/quiz Suite (W2-23)", () => {
     });
   });
 
-  describe("Quiz Header & Footer Components", () => {
-    it("renders semantic header with navigation link, brand, status, and exit link", () => {
-      render(<QuizHeader statusText="Takes about 1 minute · 10% off" />);
-
-      // Banner role
-      const header = screen.getByRole("banner");
-      expect(header).toBeDefined();
-
-      // Home link with label
-      const homeLink = screen.getByRole("link", { name: /nadeon human home/i });
-      expect(homeLink).toBeDefined();
-      expect(homeLink.getAttribute("href")).toBe("/human");
-
-      // Line pill
-      expect(screen.getByText("HUMAN")).toBeDefined();
-
-      // Status text
-      expect(screen.getByText(/takes about 1 minute/i)).toBeDefined();
-
-      // Exit link
-      const exitLink = screen.getByRole("link", { name: /exit quiz/i });
-      expect(exitLink).toBeDefined();
-      expect(exitLink.getAttribute("href")).toBe("/human");
-    });
-
+  describe("Quiz footer", () => {
     it("renders semantic footer with FDA claim disclaimer, legal links, and advisory", () => {
       render(<QuizFooter />);
 
