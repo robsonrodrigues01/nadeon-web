@@ -1,7 +1,6 @@
 import type React from "react";
 import { FoundationSection } from "./foundation";
 import SW1_20 from "./W1-20";
-import SW1_15 from "./W1-15";
 import SW1_14 from "./W1-14";
 import SW1_13 from "./W1-13";
 import SW1_10 from "./W1-10";
@@ -44,7 +43,6 @@ export const sections: DevKitSection[] = [
   { id: "W1-10", title: "Analytics", Component: SW1_10 },
   { id: "W1-13", title: "Weight ]; dosing", Component: SW1_13 },
   { id: "W1-14", title: "Cart drawer", Component: SW1_14 },
-  { id: "W1-15", title: "Quiz engine", Component: SW1_15 },
   { id: "W1-20", title: "Shopify handles & renders", Component: SW1_20 },
 ];
 

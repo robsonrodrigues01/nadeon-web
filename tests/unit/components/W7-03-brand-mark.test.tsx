@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { QuizHeader } from "@/components/commerce/quiz/quiz-header";
+import { QuizHeaderBar } from "@/components/commerce/routine-quiz/quiz-header-bar";
 import { Logo } from "@/components/layout/header/logo";
 
 const tsxFiles = (dir: string): string[] =>
@@ -18,7 +18,7 @@ describe("W7-03 official brand mark", () => {
     ] as const) {
       for (const element of [
         <Logo key="logo" variant={line} />,
-        <QuizHeader key="quiz" line={line} exitHref="/" />,
+        <QuizHeaderBar key="quiz" line={line} />,
       ])
         expect(renderToString(element)).toContain(`data-brand-mark="${tone}"`);
     }

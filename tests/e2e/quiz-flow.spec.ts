@@ -43,51 +43,31 @@ if (!process.env.VITEST) {
       ).toBeVisible();
     });
 
-    test("completes the pet quiz for dogs from species selection to personalized result", async ({
+    test("completes the pet quiz for a dog", async ({
       page,
     }: {
       page: Page;
     }) => {
       await page.goto("/pet/quiz");
+      await page.getByRole("button", { name: /start the quiz/i }).click();
+      for (const answer of [
+        /^My dog/,
+        /^Hips and joints/,
+        /^Soft chews/,
+        /^51 to 90 lbs/,
+        /^One/,
+      ]) {
+        await page.getByRole("radio", { name: answer }).click();
+      }
 
-      // Verify pet quiz start screen
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-
-      // Select Dog quiz
-      const startDogButton = page.getByRole("button", {
-        name: /start dog quiz/i,
-      });
-      await expect(startDogButton).toBeVisible();
-      await startDogButton.click();
-
-      // Question 1: Dog profile (name, weight, age)
-      await expect(page.getByRole("heading", { level: 2 })).toBeVisible();
-      await page.getByLabel(/what is your dog's name/i).fill("Test pet");
-      await page.getByLabel(/how much does .* weigh/i).fill("65");
-
-      await page.getByRole("button", { name: "Senior" }).click();
-      await page.getByRole("button", { name: /continue/i }).click();
-
-      // Question 2: Primary concern
-      await page.getByRole("button", { name: "Joints and mobility" }).click();
-      await page.getByRole("button", { name: /continue/i }).click();
-
-      // Question 3: Picky eater
-      await page
-        .getByRole("button", { name: "No, eats almost anything" })
-        .click();
-      await page.getByRole("button", { name: /continue/i }).click();
-
-      // Analyzing screen appears
-      await expect(page.getByRole("status")).toBeVisible();
-
-      // Pet results screen appears
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible({
-        timeout: 10000,
-      });
       await expect(
-        page.getByTestId("quiz-result-pet").getByText(/for animal use only/i)
-      ).toBeVisible();
+        page.getByRole("heading", {
+          level: 1,
+          name: "Your dog’s routine: Golden Years",
+        })
+      ).toBeVisible({ timeout: 10000 });
+      await expect(page.getByText("3 soft chews a day")).toBeVisible();
+      await expect(page.getByText(/for animal use only/i)).toBeVisible();
     });
   });
 }

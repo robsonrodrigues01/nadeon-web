@@ -2,6 +2,16 @@
 // about ingredients. Names, prices and photos come from the catalog.
 
 import type { Product } from "@/lib/contracts/catalog";
+import {
+  firstMissing,
+  pickProducts,
+  sizeQuestion,
+  type Question as QuizQuestion,
+  type QuizOption,
+  type QuizProducts,
+  type RoutineQuiz,
+  type Shape,
+} from "./routine";
 
 export type HumanSlug =
   | "biohack"
@@ -21,27 +31,13 @@ export type HumanSlug =
 export type HumanStep = "goal" | "want" | "how" | "vitd" | "size";
 export type HumanAnswers = Partial<Record<HumanStep, string>>;
 
-/** What the quiz needs from a catalog product. */
-export interface QuizProduct {
-  name: string;
-  technicalName: string;
-  image: string;
-  variantId: string;
-  price: number;
-}
-export type QuizProducts = Partial<Record<HumanSlug, QuizProduct>>;
-
-export interface HumanOption {
-  value: string;
-  label: string;
-  text: string;
-  pack?: HumanSlug;
-}
+type HumanOption = QuizOption<HumanSlug>;
+type Question = QuizQuestion<HumanSlug>;
 
 /** `when` and `why` on the result, in the order the routine is taken. */
 export const ROUTINE: Record<
   HumanSlug,
-  { when: string; why: string; shape?: "jar" | "box" }
+  { when: string; why: string; shape?: Shape }
 > = {
   biohack: {
     when: "In the morning",
@@ -172,12 +168,6 @@ const GOALS = [
   ),
 ];
 
-interface Question {
-  title: string;
-  hint: string;
-  options: HumanOption[];
-}
-
 const WANT: Record<string, Question> = {
   energy: {
     title: "When do you feel most tired?",
@@ -284,8 +274,6 @@ const VITAMIN_D: Question = {
   ],
 };
 
-const COUNT = ["One", "Two", "Three"];
-
 const wanted = (answers: HumanAnswers): Pick | undefined =>
   PICK[answers.goal ?? ""]?.[answers.want ?? ""];
 
@@ -294,23 +282,8 @@ function mainPick(answers: HumanAnswers): HumanSlug | undefined {
   return typeof pick === "string" ? pick : pick?.[answers.how ?? ""];
 }
 
-/** Products missing from the catalog are never suggested. */
-export function toQuizProducts(catalog: Product[]): QuizProducts {
-  const products: QuizProducts = {};
-  for (const slug of HUMAN_SLUGS) {
-    const product = catalog.find((item) => item.slug === slug);
-    const variant = product?.variants[0];
-    if (!product || !variant) continue;
-    products[slug] = {
-      name: product.name,
-      technicalName: product.technicalName,
-      image: product.images[0],
-      variantId: variant.id,
-      price: variant.price.amount,
-    };
-  }
-  return products;
-}
+export const toQuizProducts = (catalog: Product[]) =>
+  pickProducts(catalog, ROUTINE);
 
 /** The questions this person sees, in order. */
 export function humanSteps(answers: HumanAnswers): HumanStep[] {
@@ -383,31 +356,37 @@ export function humanQuestion(
       ),
     };
   }
-  const list = ranked(answers, products);
-  return {
-    title: "How many products?",
-    hint: list[0] ? `Every option includes ${products[list[0]]?.name}.` : "",
-    options: COUNT.slice(0, list.length).map((label, i) =>
-      option(
-        String(i + 1),
-        label,
-        humanRoutine(answers, products, i + 1)
-          .map((slug) => products[slug]?.name)
-          .join(" + ")
-      )
-    ),
-  };
-}
-
-/** The first question without a valid answer. Changing one can void the next. */
-export function missingStep(
-  answers: HumanAnswers,
-  products: QuizProducts
-): HumanStep | undefined {
-  return humanSteps(answers).find(
-    (step) =>
-      !humanQuestion(step, answers, products).options.some(
-        (o) => o.value === answers[step]
-      )
+  return sizeQuestion(ranked(answers, products), products, (size) =>
+    humanRoutine(answers, products, size)
   );
 }
+
+const PHOTOS = [
+  { screen: "start", src: "/products/renew-6.webp", position: "54% 50%" },
+  { screen: "goal", src: "/products/full-charge-6.webp", position: "66% 50%" },
+  { screen: "want", src: "/products/prime-6.webp", position: "48% 50%" },
+  { screen: "how", src: "/products/powerhouse-6.webp", position: "42% 50%" },
+  { screen: "vitd", src: "/products/daylight-6.webp", position: "48% 50%" },
+  { screen: "size", src: "/products/glow-6.webp", position: "58% 50%" },
+];
+
+export const HUMAN_QUIZ: RoutineQuiz = {
+  line: "human",
+  start: {
+    title: "Find your daily routine",
+    lead: "A few quick questions, then what to take and when.",
+  },
+  advice:
+    "Talk to your doctor before starting any supplement, especially if you are pregnant, nursing or taking prescription medication.",
+  quiet: ["vitd", "size"],
+  photos: () => PHOTOS,
+  owner: () => "Your",
+  steps: humanSteps,
+  question: humanQuestion,
+  routine: humanRoutine,
+  alternatives: humanAlternatives,
+  item: (slug: HumanSlug) => ROUTINE[slug],
+};
+
+export const missingStep = (answers: HumanAnswers, products: QuizProducts) =>
+  firstMissing(HUMAN_QUIZ, answers, products) as HumanStep | undefined;

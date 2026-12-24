@@ -121,31 +121,17 @@ test.describe("W3-51 deferred quiz results", () => {
     ).toBeVisible();
   });
 
-  test("loads the Pet result after the final answer", async ({
-    page,
-  }, testInfo) => {
+  test("loads the Pet result after the final answer", async ({ page }) => {
     await page.goto("/pet/quiz");
-    await page.getByRole("button", { name: /start dog quiz/i }).click();
+    await page.getByRole("button", { name: /start the quiz/i }).click();
 
-    const petName = `Pet-${Date.now()}-${testInfo.workerIndex}`;
-    await page.getByLabel(/what is your dog's name/i).fill(petName);
-    await page.getByLabel(/how much does .* weigh/i).fill("65");
-    await page.getByRole("button", { name: "Senior" }).click();
-    await page.getByRole("button", { name: /continue/i }).click();
-    await page.getByRole("button", { name: "Joints and mobility" }).click();
-    await page.getByRole("button", { name: /continue/i }).click();
-    await page
-      .getByRole("button", { name: "No, eats almost anything" })
-      .click();
-    await page.getByRole("button", { name: /continue/i }).click();
+    for (const answer of [/^My horse/, /^Hooves/, /^Two/]) {
+      await page.getByRole("radio", { name: answer }).click();
+    }
 
-    await expect(page.getByRole("status")).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible({
-      timeout: 10000,
-    });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      petName
-    );
+    await expect(
+      page.getByRole("heading", { level: 1, name: /your horse’s routine/i })
+    ).toBeVisible({ timeout: 10000 });
   });
 });
 

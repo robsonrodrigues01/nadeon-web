@@ -104,7 +104,11 @@ describe("W5-28 image usage audit", () => {
         if (!hasSizes) violations.push(`${location}: missing sizes`);
         if (/\b(?:priority|preload)\b/.test(props)) {
           preloadedImages += 1;
-          if (!/(?:human\/.*hero|commerce\/product-gallery)\.tsx$/.test(file)) {
+          if (
+            !/(?:human\/.*hero|routine-quiz\/quiz-hero|commerce\/product-gallery)\.tsx$/.test(
+              file
+            )
+          ) {
             violations.push(`${location}: preload must be a route hero image`);
           }
         }

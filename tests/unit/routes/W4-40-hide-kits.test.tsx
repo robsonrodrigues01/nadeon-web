@@ -25,14 +25,7 @@ import PetQuizPage from "@/app/(pet-quiz)/pet/quiz/page";
 import OfferPage from "@/app/(shared)/offers/[oferta]/page";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { QuizResultPet } from "@/components/commerce/quiz/quiz-result-pet";
-import {
-  evaluateQuizRecommendation,
-  getQuiz,
-  listQuizzes,
-  type QuizRecommendationResult,
-} from "@/lib/quiz";
-import { getAllKits, getAllProducts } from "@/data/products";
+import { evaluateQuizRecommendation, listQuizzes } from "@/lib/quiz";
 
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),
@@ -173,42 +166,5 @@ describe("W4-40 quiz recommends individual products only", () => {
         expect(result.recommendedProductSlug).toBeDefined();
       }
     }
-  });
-
-  const kitRecommendation: QuizRecommendationResult = {
-    recommendedKitSlug: "energy-duo",
-    recommendedProductSlug: "biohack",
-    secondaryProductSlug: "renew",
-    headline: "Based on your answers.*",
-    reasons: ["Reason.*"],
-    alternatives: [
-      { title: "Choose Full Routine", type: "kit", slug: "full-routine" },
-      { title: "Just BioHack", type: "product", slug: "biohack" },
-    ],
-  };
-  const productsMap = Object.fromEntries(
-    getAllProducts().map((p) => [p.slug, p])
-  );
-  const kitsMap = Object.fromEntries(getAllKits().map((k) => [k.slug, k]));
-
-  it("QuizResultPet hides a kit even when handed one", () => {
-    render(
-      <QuizResultPet
-        quiz={getQuiz("dog")!}
-        answers={{ petName: "Max", weightLbs: 35, ageGroup: "senior" }}
-        recommendation={{
-          ...kitRecommendation,
-          recommendedKitSlug: "chew-oil",
-          recommendedProductSlug: "more-good-years",
-          secondaryProductSlug: "golden-years-oil",
-        }}
-        productsMap={productsMap}
-        kitsMap={kitsMap}
-        onRetake={vi.fn()}
-        onEditAnswers={vi.fn()}
-      />
-    );
-    expectNoKitOrGiftEntryPoints();
-    expect(screen.queryByText(/kit price/i)).toBeNull();
   });
 });
