@@ -1,0 +1,203 @@
+/* Marks sit in % of the label art (1809 x 1464); leader lines in % of the figure. */
+.figure {
+  position: relative;
+  margin-top: 2rem;
+}
+.label {
+  position: relative;
+  /* On phones only the top 60% shows, with the facts panel filling the width. */
+  width: 186vw;
+  margin: 0 -5.5vw calc(-60.2vw - 3.5rem);
+  clip-path: inset(0 0 40%);
+  box-shadow: var(--shadow-elevated);
+}
+.dose,
+.other {
+  position: absolute;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+}
+.dose {
+  inset: 22.6% 54.4% 69.7% 4.8%;
+}
+.other {
+  inset: 36.7% 59.6% 59.8% 3.4%;
+}
+.lot {
+  position: relative;
+  width: 9.5rem;
+  height: auto;
+  border: 3px solid var(--bg-elevated);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-elevated);
+}
+.leaders {
+  display: none;
+}
+.notes {
+  margin-top: 1.5rem;
+}
+.notes li {
+  padding-block: 1rem;
+  border-top: 2px solid var(--accent-border);
+}
+
+@media (min-width: 48rem) {
+  .label {
+    width: 100%;
+    margin: 0;
+    clip-path: none;
+  }
+  .lot {
+    position: absolute;
+    top: 38vw;
+    left: 1.5rem;
+    width: 12rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .figure {
+    margin-top: 4vw;
+    aspect-ratio: 100 / 50.2;
+  }
+  .label {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 62%;
+  }
+  .lot {
+    top: 57.5%;
+    left: 36%;
+    width: 15%;
+  }
+  .leaders {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--accent-border);
+    stroke-width: 0.17;
+    stroke-linejoin: round;
+  }
+  .notes {
+    margin: 0;
+  }
+  .notes li {
+    position: absolute;
+    left: 0;
+    width: 32%;
+    padding: 0;
+    border: 0;
+  }
+  .notes li:nth-child(1) {
+    top: 4.5%;
+  }
+  .notes li:nth-child(2) {
+    top: 37%;
+  }
+  .notes li:nth-child(3) {
+    top: 70.5%;
+  }
+}
+
+/* The gold line runs down on phones and across from 64rem. */
+.steps {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding-left: 2rem;
+  view-timeline: --process block;
+}
+.steps::before,
+.steps::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0;
+  left: 0.4375rem;
+  width: 2px;
+  background: var(--border);
+}
+.steps::after {
+  background: var(--accent);
+  transform-origin: 0 0;
+}
+.steps li {
+  position: relative;
+}
+.steps li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0.25rem;
+  left: -2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.375rem var(--bg);
+}
+
+@media (min-width: 64rem) {
+  .steps {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2vw;
+    margin-top: 4vw;
+    padding: 3vw 0 0;
+  }
+  .steps::before,
+  .steps::after {
+    top: 0.4375rem;
+    right: -5.6vw;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 2px;
+  }
+  .steps li::before {
+    top: -3vw;
+    left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .steps::after {
+      animation: grow-down linear both;
+      animation-timeline: --process;
+      animation-range: cover 18% cover 62%;
+    }
+    @media (min-width: 64rem) {
+      .leaders path {
+        stroke-dasharray: 1;
+        animation: draw linear both;
+        animation-timeline: view();
+        animation-range: cover 10% cover 34%;
+      }
+      .steps::after {
+        animation-name: grow-across;
+        animation-range: cover 12% cover 50%;
+      }
+    }
+  }
+}
+@keyframes grow-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes grow-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
